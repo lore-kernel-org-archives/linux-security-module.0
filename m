@@ -1,84 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956062;
-	b=Kne55SYvtF9gFIH/HbsVqrpVo96du4r9ENYgEBiT3v8uRwinDQZwHxZ5LpdM6yoPhEck
-	 du1YA3DNIIonWC5/6Yl878oCaj/yNk77lRb5rDYA/m0lAsDinJap4XcSFIb9nW6azdmqd
-	 UOTXjU7eN9MiK4xIDPNqHiDefhL6irb8sSAfHhESOOt2CGG8TE+mubFlz3TnBHccr+4e7
-	 l7Q5Nr095gsyX8XR03sEnwQTHESxSBB0gJtdn9MCsYvbL5lYyJzDCZGFOshNLCSfStIxg
-	 ROx77IrnZT1NVjY+TjEJ2lv+AangIbk0s0gG6XNRQZZIW/E69wLQhLfLdpB4axHZ13Q==
+	t=1795962787;
+	b=wI7qBZfl0tzISyKdBeNV2qYxqsTbGIPSh1cufjCwln6/oogZbvfUJje8eK4Rs5IDHKLp
+	 n6rnqTXm2FXdSyfLFZAYwcmpTLn1fQJT8BhA7jb72rDuqKS6xEhjLgFcw/3S+/B2+vj19
+	 wi4vvzEuzwx59pGxIb0lmIAqr5WOYCJVXrKsc7AR46y1qkHp0cIMAwewJb/3CztPvg3bv
+	 y0kpSf5/0oAtHitpK+J1ZwEFg6ZzvlmqMlAzKphh/RX4cmIMwaohPWWExfHAWaJYTYLDM
+	 VLJGY2ZS2+h2hO4sC/dXyJVn34oLldSkk940a6CSPL03wTKykxLtq0WXhez0hZY66MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795962787;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=cI2OoVrcd9uPUMrapeeL2g7pOqQiuDqmSF/l1UNbdIk=;
-	b=BcLlN2M+ewHh9HKnW2r7ZMMz0v4F4ZjLWW2u1gMvXF2iIE678/ER6lBFY5mkJXxxIHez
-	 56vAII+18kaOTre/xJW14yo2IjK8cinIVhVS1vSJ1LcT6tYfHKVPEPyNK4TY0HH3th4HM
-	 5vOqGhP6Ct4xeX8/NLogaR+MxPQEn2aujlF2UZwyU6IMy2grKWlPtVtw7WrNR5L4aD8aG
-	 qXVP3ErIdHBFWxG4rlsOJUxP/DXAn/x27FDZpLk84qmHC0++AAc+7WvZO17yz+fIuja1L
-	 tls7o1XWUCR1JzqFTZSerMa3yItrOlZKCoU6gh3NU5e2vn+R846Zjqurma/f83RGa8w==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rqu1yjVo+RKyJRr6Th0O/pO/uooxGGL1KiNraXIJT+8=;
+	b=I7buc7DgzNomSs8Yl2oEtApC4k1lTZlxdBBMkDAo4fQbJ50QNhSct7c3zt6hcVFvNMfx
+	 1KKLmVU2PPE/HUskwIXxZyBtCYMkqQxUb3nOrVn6aLNL21Ynd6ZKPn3Tu2QHMbsBTOHk1
+	 YmJ6Rkra9Y+UBbdniqzWe5U6XZpCmp8qYIpE7VWNedmAH6u0mUHKgG5/pk4KW6omkr/WK
+	 9hVCplzbZdHmR1okiIn+is1moBUwrwmU1WA/uBI8J9IvUVCIhcBEbh1EIqBljv77KEHyK
+	 E2xAEQE+kdOxhJaSh9ndrjJ9KmnVfVbmFMvN0bb07aUs2BqoXVmreYfqllzAkNiL3zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOmrJL5L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K03XQGMq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1600B606A325;
-	Sun, 29 Nov 2026 12:41:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A0BB2606A31C;
+	Sun, 29 Nov 2026 14:33:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOmrJL5L
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B526F1F000C1;
-	Sun, 29 Nov 2026 12:41:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K03XQGMq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F4C81F000C1;
+	Sun, 29 Nov 2026 14:33:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956061;
-	bh=cI2OoVrcd9uPUMrapeeL2g7pOqQiuDqmSF/l1UNbdIk=;
+	s=k20260515; t=1795962787;
+	bh=rqu1yjVo+RKyJRr6Th0O/pO/uooxGGL1KiNraXIJT+8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NOmrJL5LaCdZRwnTpywlAF2duLgINIzYimOOfRWNgKu5xH1W1wPGas/6C0lL/6hfL
-	 zV1sdDbU17NTPIBFQwBY1UiSqBXY+39+8tWPbtGS4FqMfAMEhi8DzI0146zUBpGzh3
-	 n0708VsWd115Y2tQKumu6NVZpnxDGV265A6YPMcac7yIC3tcUj7+FKU6HpmelJpzeD
-	 20WwzA53bDNQzppwEK0CcMrdPSK+vKQq7UgquK9FApQa/U3pLsA4akxxUBHFiDLO+K
-	 0ky9xI3vnPHU5vDzNW+NBrq0/hJgu8/oU6M/6lvbYpn1ZH4qbloKR8L29y+PTtJmiG
-	 EpX7uYdJ9Q+0g==
-Date: Sun, 29 Nov 2026 14:40:58 +0200
+	b=K03XQGMqmDOFPzQoVgQ9dNesy1HJYyDdsakUf2dfpmBmHcVmFB8YiuFNQFtN6N+Rm
+	 +CquhOI+TwccSoKS+3Xa2ME51P9HQxpfdpAvvs0WGmaY2TuRBU12lYGn9vJz/qAUe+
+	 z2mW6EZV7xF+WYM6aiKuO2zQg5nMYlLYqi1YLM+MCsAmJgD3cG35th+z9OzCXULURH
+	 VaukK95Uj9IiB+ay06FDmfMRc+w6Un23HiSn3RxH3PrGbbPp5N0DAWNrlwTe8qlOVM
+	 3l8ySLOPIIdnMJ3L6ZH9OtPLXJL6r6XBJbCLHrogvNtksvz+VExulMHpqSj3qwhxRV
+	 VvvTFCH6VBqLQ==
+Date: Sun, 29 Nov 2026 16:33:03 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
 	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
 	Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Matthew Garrett <mjg59@srcf.ucam.org>
-Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
-Message-ID: <awwdWqdVFkmxHFk0@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
- <awwZUkqkzxLZ-LZy@kernel.org>
- <awwcjBTPDZtHJunO@kernel.org>
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 12/29] userland: Add core infrastructure
+Message-ID: <aww3nz0ZRlcO-YvY@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-13-jarkko@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -88,233 +86,314 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <awwcjBTPDZtHJunO@kernel.org>
+In-Reply-To: <20261128235808.2369970-13-jarkko@kernel.org>
 
-On Sun, Nov 29, 2026 at 02:37:36PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 02:23:50PM +0200, Jarkko Sakkinen wrote:
-> > On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
-> > > OVERVIEW
-> > > ========
-> > > 
-> > > Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> > > (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
-> > > (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
-> > > key_type_trusted. In addition, extend TPMKey support to derive a
-> > > transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
-> > > hierarchy handles (such as TPM2_RH_OWNER).
-> > > 
-> > > This allows provisioning an asymmetric key whose private portion stays
-> > > sealed to the TPM rather than sitting in plaintext on disk or in kernel
-> > > memory, while letting privileged setup load the blob into a keyring and
-> > > grant signing or decryption access via KEYCTL_PKEY_* without exposing
-> > > /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
-> > > UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
-> > > can have its X.509 certificate enrolled into MokList while its private
-> > > key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
-> > > network daemons such as iwd can similarly authenticate with TPM-bound
-> > > client keys.
-> > > 
-> > > Earlier iterations ([2], [3]) added a separate subtype under
-> > > key_type_asymmetric. Instead, factor public-key keyctl dispatch behind
-> > > CONFIG_KEYCTL_PKEY and wire optional asymmetric callbacks onto
-> > > key_type_trusted, reusing trusted-key backend selection, authorization
-> > > options, and TPM2 HMAC bus sessions without enabling software asymmetric
-> > > private-key operations (CONFIG_ASYMMETRIC_KEY_PKEY). Prerequisite
-> > > tpm2-sessions and tpm-buf cleanups from [4] are folded in.
-> > > 
-> > > [1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
-> > > [2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
-> > > [3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
-> > > [4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
-> > > 
-> > > CHANGES
-> > > =======
-> > > 
-> > > v6:
-> > > - docs: Move asymmetric trusted-key documentation into modular
-> > >   kernel-doc sections and struct/callback comments in
-> > >   include/keys/trusted-type.h, include/keys/trusted_tpm.h,
-> > >   trusted_core.c, and trusted_tpm2.c, including a UEFI Secure Boot MOK
-> > >   provisioning and signing example, and include them from
-> > >   Documentation/security/keys/trusted-encrypted.rst.
-> > > - Describe motivation and add base-commit metadata.
-> > > 
-> > > v5:
-> > > - tpm / trusted: Fold in the tpm2-sessions and fallible tpm_buf_read*()
-> > >   patches [4] (adding Jonathan McDowell's Reviewed-by to "tpm2-sessions:
-> > >   Drop TPM2_NAME_SIZE"), resolve handle names with tpm2_read_public(),
-> > >   and replace the custom tpm2_read_*() / tpm2_skip_bytes() helpers with
-> > >   tpm_buf_read_u{16,32}() in tpm2_asym_parse_*_public().
-> > > - trusted: Split "KEYS: trusted: Add asymmetric key support for TPM2"
-> > >   into a framework patch ("KEYS: trusted: Add asymmetric key
-> > >   operations", adding optional asym_* callbacks on struct
-> > >   trusted_key_ops and HAVE_TRUSTED_KEYS_ASYMMETRIC) and the TPM2 backend
-> > >   patch.
-> > > - trusted: Move "KEYS: trusted: Validate public_len before reading key
-> > >   attributes" to patch 01/18 and add the Fixes tag for e5fb5d2c5a03.
-> > > 
-> > > v4:
-> > > - KEYS: Turn CONFIG_KEYCTL_PKEY into a hidden helper symbol selected per
-> > >   subsystem: add off-by-default CONFIG_ASYMMETRIC_KEY_PKEY for software
-> > >   asymmetric keys, and switch TURRIS_SIGNING_KEY,
-> > >   TURRIS_OMNIA_MCU_KEYCTL, and TURRIS_MOX_RWTM_KEYCTL from
-> > >   CONFIG_ASYMMETRIC_KEY_TYPE to CONFIG_KEYCTL_PKEY (remaining default y).
-> > > - trusted: Default CONFIG_TRUSTED_KEYS_ASYMMETRIC to y and select
-> > >   CONFIG_KEYCTL_PKEY.
-> > > - trusted: Split "KEYS: trusted: Factor out TPM2 blob loading" into
-> > >   separate patches for public_len bounds checking, the private backend
-> > >   pointer in trusted_key_payload, and TPM2 blob loading.
-> > > 
-> > > v3:
-> > > - KEYS: Move CONFIG_KEYCTL_PKEY factoring to the beginning of the series
-> > >   and make it an off-by-default prompt instead of selecting it from
-> > >   CONFIG_ASYMMETRIC_KEY_TYPE.
-> > > - trusted: Make CONFIG_TRUSTED_KEYS_ASYMMETRIC depend on
-> > >   CONFIG_KEYCTL_PKEY instead of selecting it.
-> > > - trusted: Use unsigned int instead of u16 for data_len and min_len in
-> > >   tpm2_unseal_cmd().
-> > > - asn1: The reason for not supporting implicit tags was that it follows
-> > >   what other functions do in asn1_encoder.c, and is that way coherent.
-> > > 
-> > > v2:
-> > > - lib/asn1_encoder: Remove unreachable !bytes_len branch in
-> > >   asn1_encode_integer_bytes().
-> > > - tpm: Bounds-check ECC coordinates, defer state updates until after
-> > >   validation, and verify subsequent TPM2_RH_NULL primaries against
-> > >   chip->null_key_name in tpm2_parse_create_primary().
-> > > - trusted: Reject trailing or truncated TPM2B bytes in tpm2_key_decode() so
-> > >   tpm2_load_cmd() and tpm2_asym_load() pass the same blob length.
-> > > - trusted: Avoid 32-bit param_size wraparound in tpm2_asym_rsa_decrypt()
-> > >   and tpm2_asym_parse_signature().
-> > > 
-> > > VERSIONS
-> > > ========
-> > > 
-> > > v5: https://lore.kernel.org/keyrings/20261127055602.2357884-1-jarkko@kernel.org/
-> > > v4: https://lore.kernel.org/keyrings/20261126205021.2200819-1-jarkko@kernel.org/
-> > > v3: https://lore.kernel.org/keyrings/20261125180616.1854753-1-jarkko@kernel.org/
-> > > v2: https://lore.kernel.org/keyrings/20261124194043.1651679-1-jarkko@kernel.org/
-> > > v1: https://lore.kernel.org/keyrings/20261124120044.1481752-1-jarkko@kernel.org/
-> > > 
-> > > Cc: dm-devel@lists.linux.dev
-> > > Cc: keyrings@vger.kernel.org
-> > > Cc: linux-crypto@vger.kernel.org
-> > > Cc: linux-doc@vger.kernel.org
-> > > Cc: linux-integrity@vger.kernel.org
-> > > Cc: linux-kernel@vger.kernel.org
-> > > Cc: linux-security-module@vger.kernel.org
-> > > Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>
-> > > Cc: Alasdair Kergon <agk@redhat.com>
-> > > Cc: Andrew Morton <akpm@linux-foundation.org>
-> > > Cc: Benjamin Marzinski <bmarzins@redhat.com>
-> > > Cc: David Gstir <david@sigma-star.at>
-> > > Cc: David Howells <dhowells@redhat.com>
-> > > Cc: David Laight <david.laight.linux@gmail.com>
-> > > Cc: "David S. Miller" <davem@davemloft.net>
-> > > Cc: David Woodhouse <dwmw2@infradead.org>
-> > > Cc: Eric Biggers <ebiggers@kernel.org>
-> > > Cc: Herbert Xu <herbert@gondor.apana.org.au>
-> > > Cc: Ignat Korchagin <ignat@linux.win>
-> > > Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
-> > > Cc: James Morris <jmorris@namei.org>
-> > > Cc: James Prestwood <prestwoj@gmail.com>
-> > > Cc: Jarkko Sakkinen <jarkko@kernel.org>
-> > > Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> > > Cc: Jonathan Corbet <corbet@lwn.net>
-> > > Cc: Jonathan McDowell <noodles@meta.com>
-> > > Cc: Lukas Wunner <lukas@wunner.de>
-> > > Cc: Marek Behún <kabel@kernel.org>
-> > > Cc: Mike Snitzer <snitzer@kernel.org>
-> > > Cc: Mikulas Patocka <mpatocka@redhat.com>
-> > > Cc: Mimi Zohar <zohar@linux.ibm.com>
-> > > Cc: Paul Moore <paul@paul-moore.com>
-> > > Cc: Peter Huewe <peterhuewe@gmx.de>
-> > > Cc: Randy Dunlap <rdunlap@infradead.org>
-> > > Cc: "Serge E. Hallyn" <serge@hallyn.com>
-> > > Cc: Shuah Khan <skhan@linuxfoundation.org>
-> > > Cc: Sumit Garg <sumit.garg@kernel.org>
-> > > 
-> > > Jarkko Sakkinen (18):
-> > >   KEYS: trusted: Validate public_len before reading key attributes
-> > >   KEYS: Factor out KEYCTL_PKEY
-> > >   tpm2-sessions: Drop TPM2_NAME_SIZE
-> > >   KEYS: trusted: Open code tpm2_buf_append_auth()
-> > >   KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
-> > >   tpm2-sessions: Re-orchestrate tpm2_read_public() use
-> > >   tpm-buf: Make tpm_buf_read*() fallible
-> > >   KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than MIN_KEY_SIZE
-> > >   lib/asn1_encoder: Add asn1_encode_integer_bytes()
-> > >   tpm: Export tpm2_create_primary()
-> > >   tpm: Add persistent hierarchies to tpm2_create_primary()
-> > >   KEYS: trusted: Extend TPMKey support
-> > >   KEYS: trusted: Reject zero-length keys in symmetric consumers
-> > >   KEYS: trusted: Add private backend data to trusted_key_payload
-> > >   KEYS: trusted: Factor out TPM2 blob loading
-> > >   KEYS: trusted: Add asymmetric key operations
-> > >   KEYS: trusted: Add asymmetric key support for TPM2
-> > >   docs: trusted-encrypted: Document asymmetric trusted keys
-> > > 
-> > >  .../security/keys/trusted-encrypted.rst       |   77 +-
-> > >  crypto/af_alg.c                               |    2 +
-> > >  crypto/asymmetric_keys/Kconfig                |   11 +
-> > >  crypto/asymmetric_keys/asymmetric_keys.h      |    2 +
-> > >  crypto/asymmetric_keys/asymmetric_type.c      |    4 +
-> > >  drivers/char/tpm/Kconfig                      |    2 +-
-> > >  drivers/char/tpm/tpm-buf.c                    |   56 +-
-> > >  drivers/char/tpm/tpm-sysfs.c                  |    2 +-
-> > >  drivers/char/tpm/tpm2-cmd.c                   |    9 +-
-> > >  drivers/char/tpm/tpm2-sessions.c              |  523 +++---
-> > >  drivers/firmware/Kconfig                      |    1 -
-> > >  drivers/md/dm-crypt.c                         |    2 +-
-> > >  drivers/platform/cznic/Kconfig                |    3 +-
-> > >  include/keys/trusted-type.h                   |   67 +-
-> > >  include/keys/trusted_tpm.h                    |   45 +-
-> > >  include/linux/asn1_encoder.h                  |    3 +
-> > >  include/linux/tpm.h                           |   20 +-
-> > >  include/linux/tpm_buf.h                       |    6 +-
-> > >  include/linux/tpm_command.h                   |   13 +
-> > >  lib/asn1_encoder.c                            |   56 +
-> > >  security/keys/Kconfig                         |    3 +
-> > >  security/keys/Makefile                        |    2 +-
-> > >  .../keys/encrypted-keys/masterkey_trusted.c   |    5 +
-> > >  security/keys/internal.h                      |    2 +-
-> > >  security/keys/keyctl.c                        |    2 +-
-> > >  security/keys/trusted-keys/Kconfig            |   15 +
-> > >  security/keys/trusted-keys/tpm2key.asn1       |   19 +
-> > >  security/keys/trusted-keys/trusted_core.c     |  141 +-
-> > >  security/keys/trusted-keys/trusted_tpm1.c     |   24 +
-> > >  security/keys/trusted-keys/trusted_tpm2.c     | 1467 +++++++++++++++--
-> > >  30 files changed, 2159 insertions(+), 425 deletions(-)
-> > > 
-> > > 
-> > > base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
-> > > prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
-> > > prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
-> > > prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
-> > > prerequisite-patch-id: 4517a290b914c1a79717aece49041479eca4b399
-> > > prerequisite-patch-id: 0b49963321abe30437c8e82ffd64fa235c9746bd
-> > > --
-> > > 2.47.3
-> > > 
-> > > 
-> > 
-> > Cc: Matthew Garrett <mjg59@srcf.ucam.org>
-> > 
-> > This has some intersection to lockdown-hibernate mostly doing likely
-> > useful initial shoehorning in terms of exporting functions and stuff.
+On Sun, Nov 29, 2026 at 01:57:51AM +0200, Jarkko Sakkinen wrote:
+> Linux namespaces can be created and entered individually, but userspace
+> orchestrators lack a single control object that binds a full detached
+> namespace set and an init process lifecycle behind a pollable file
+> descriptor. Because this object manages process lifecycle, wait and
+> signal delivery, VFS mount delegation, and LSM state rather than
+> representing an nsfs namespace entity, model it as a distinct userland
+> abstraction.
 > 
-> One idea (unconsidered) that actually came to mind right now is that
-> could tpm2-sessions and hibernate use in-kernel trusted key instance
-> if it provided asymmetric operations. Not a suggestion just writing
-> this down.
+> Add struct userland, its lifecycle states, reference counting, uAPI
+> flags, and anonymous inode file operations under CONFIG_USERLAND. Drop
+> active and passive namespace references on final release, send SIGKILL
+> to the userland init thread group on close when USERLAND_KILL_ON_CLOSE
+> is set, and report EPOLLHUP from poll() once the userland reaches
+> USERLAND_DEAD.
+> 
+> Co-developed-by: David Howells <dhowells@redhat.com>
+> Signed-off-by: David Howells <dhowells@redhat.com>
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-What I plan to do right after this patch set is to enable policy
-command parsing and execution from TPMKey files. Doing that in 
-the scope of this initial work would be too big leap but that's
-the obvious next thing (for both keyedhash and asymmetric trusted
-keys).
+This follows the Golden Standard of kernel development i.e.,
+
+1. Do as little as possible at ring-0.
+2. Offload as much as possible to ring-3.
+
+This patch and the patch that follows are the most complex part of the
+patch set. The majority of the patch set  is merely consequential wiring
+for the most part.
+
+The overall patch set complexity is 2K insertions of which this few
+hundred lines is essential review material to grasp the gist (and
+USERLAND_SHARE_NSFD perhaps).
+
+> ---
+>  include/linux/userland.h      | 83 +++++++++++++++++++++++++++++++
+>  include/uapi/linux/userland.h | 24 +++++++++
+>  init/Kconfig                  | 10 ++++
+>  kernel/Makefile               |  2 +
+>  kernel/userland.c             | 94 +++++++++++++++++++++++++++++++++++
+>  5 files changed, 213 insertions(+)
+>  create mode 100644 include/linux/userland.h
+>  create mode 100644 include/uapi/linux/userland.h
+>  create mode 100644 kernel/userland.c
+> 
+> diff --git a/include/linux/userland.h b/include/linux/userland.h
+> new file mode 100644
+> index 000000000000..364dd27f0eb0
+> --- /dev/null
+> +++ b/include/linux/userland.h
+> @@ -0,0 +1,83 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
+> + * Copyright (C) 2026 Opinsys Oy
+> + */
+> +
+> +#ifndef _LINUX_USERLAND_H
+> +#define _LINUX_USERLAND_H
+> +
+> +#include <linux/refcount.h>
+> +#include <linux/spinlock.h>
+> +#include <linux/wait.h>
+> +#include <uapi/linux/userland.h>
+> +
+> +#define USERLAND_ALL_FLAGS	(USERLAND_KILL_ON_CLOSE | USERLAND_CLOEXEC)
+> +
+> +struct file;
+> +struct nsproxy;
+> +struct pid;
+> +struct user_namespace;
+> +
+> +/**
+> + * enum userland_state - Userland lifecycle states
+> + * @USERLAND_INIT:	Build phase after ``userland_open()`` before any
+> + *			process has entered. ``USERLAND_SHARE_NSFD`` is
+> + *			permitted, ID mappings may be configured on the owning
+> + *			user namespace, and ``"/"`` must be mounted in the
+> + *			mount namespace before entry.
+> + * @USERLAND_FORKING:	Bootstrap phase while the first
+> + *			``clone3(CLONE_INTO_USERLAND)`` call creates PID 1.
+> + *			Concurrent callers wait killably; reverts to
+> + *			%USERLAND_INIT if ``copy_process()`` fails, or advances
+> + *			to %USERLAND_RUNNING once PID 1 is attached.
+
+This could be "STAGING" instead. It's just a name that I used a year
+ago, and has not been updated since.
+
+> + * @USERLAND_RUNNING:	Live phase while PID 1 is attached. Subsequent
+> + *			``clone3(CLONE_INTO_USERLAND)`` calls join the PID
+> + *			namespace until teardown begins,
+> + *			``USERLAND_GET_NSFD(CLONE_NEWPID)`` and
+> + *			``pidfd_send_signal()`` are enabled, and
+> + *			``USERLAND_SHARE_NSFD`` returns ``-EBUSY``.
+> + * @USERLAND_DEAD:	Terminal phase entered after PID 1 exits and the PID
+> + *			namespace has killed and reaped all member processes.
+> + *			``poll()`` reports ``EPOLLHUP`` and
+> + *			``waitid(P_USERLAND, ...)`` reports PID 1's exit status
+> + *			without consuming it.
+> + *
+> + * State transitions advance from %USERLAND_INIT through %USERLAND_FORKING and
+> + * %USERLAND_RUNNING to %USERLAND_DEAD, reverting from %USERLAND_FORKING to
+> + * %USERLAND_INIT only if the initial bootstrap fork fails.
+> + */
+> +enum userland_state {
+> +	USERLAND_INIT		= 0,
+> +	USERLAND_FORKING	= 1,
+> +	USERLAND_RUNNING	= 2,
+> +	USERLAND_DEAD		= 3,
+> +};
+> +
+> +struct userland {
+> +	refcount_t		usage;
+> +	int			exit_code;
+> +	struct user_namespace	*user_ns;
+> +	struct nsproxy		*ns;
+> +	struct pid		*init_pid;
+> +	spinlock_t		lock;		/* Guards userland lifecycle state */
+> +	wait_queue_head_t	waitq;
+> +	unsigned int		flags;
+> +	enum userland_state	state;
+> +};
+> +
+> +#ifdef CONFIG_USERLAND
+> +void userland_put(struct userland *c);
+> +bool userland_is_file(struct file *file);
+> +#else
+> +static inline void userland_put(struct userland *c)
+> +{
+> +}
+> +
+> +static inline bool userland_is_file(struct file *file)
+> +{
+> +	return false;
+> +}
+> +#endif /* CONFIG_USERLAND */
+> +
+> +#endif /* _LINUX_USERLAND_H */
+> diff --git a/include/uapi/linux/userland.h b/include/uapi/linux/userland.h
+> new file mode 100644
+> index 000000000000..ecc9cc3fb539
+> --- /dev/null
+> +++ b/include/uapi/linux/userland.h
+> @@ -0,0 +1,24 @@
+> +/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+> +/*
+> + * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
+> + * Copyright (C) 2026 Opinsys Oy
+> + */
+> +
+> +#ifndef _UAPI_LINUX_USERLAND_H
+> +#define _UAPI_LINUX_USERLAND_H
+> +
+> +/**
+> + * enum userland_flags - Flags for userland_open()
+> + * @USERLAND_KILL_ON_CLOSE:	Send %SIGKILL to userland init on final fd
+> + *				release.
+> + * @USERLAND_CLOEXEC:		Set %O_CLOEXEC on the returned control fd.
+> + *
+> + * Every userland created by userland_open() allocates a full set of
+> + * detached namespaces owned by a fresh user namespace.
+> + */
+> +enum userland_flags {
+> +	USERLAND_KILL_ON_CLOSE	= 0x00000001,
+> +	USERLAND_CLOEXEC	= 0x00000002,
+> +};
+> +
+> +#endif /* _UAPI_LINUX_USERLAND_H */
+> diff --git a/init/Kconfig b/init/Kconfig
+> index c8a7cfa60a6e..0c5fada1ba88 100644
+> --- a/init/Kconfig
+> +++ b/init/Kconfig
+> @@ -1283,6 +1283,16 @@ config NET_NS
+>  
+>  endif # NAMESPACES
+>  
+> +config USERLAND
+> +	bool "Userland support"
+> +	depends on NAMESPACES && USER_NS && PID_NS && UTS_NS && IPC_NS && NET_NS && CGROUPS
+> +	help
+> +	  Allow user space to open and manage isolated userlands and their init
+> +	  process lifecycle through an anonymous-inode control file descriptor
+> +	  via userland_open(), waitid(P_USERLAND), pidfd_send_signal(),
+> +	  USERLAND_GET_NSFD, USERLAND_SHARE_NSFD, FSCONFIG_SET_USERLAND, and
+> +	  clone3() with CLONE_INTO_USERLAND.
+> +
+>  config CHECKPOINT_RESTORE
+>  	bool "Checkpoint/restore support"
+>  	depends on PROC_FS
+> diff --git a/kernel/Makefile b/kernel/Makefile
+> index 4ff92e24680c..80eb26639776 100644
+> --- a/kernel/Makefile
+> +++ b/kernel/Makefile
+> @@ -152,6 +152,8 @@ KCOV_INSTRUMENT_kstack_erase.o := n
+>  
+>  obj-$(CONFIG_SCF_TORTURE_TEST) += scftorture.o
+>  
+> +obj-$(CONFIG_USERLAND) += userland.o
+> +
+>  $(obj)/configs.o: $(obj)/config_data.gz
+>  
+>  # .config is small, so it is compressed with gzip rather than the image compressor.
+> diff --git a/kernel/userland.c b/kernel/userland.c
+> new file mode 100644
+> index 000000000000..7be0c4b5385b
+> --- /dev/null
+> +++ b/kernel/userland.c
+> @@ -0,0 +1,94 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
+> + * Copyright (C) 2026 Opinsys Oy
+> + */
+> +
+> +/**
+> + * DOC: Overview
+> + *
+> + * A userland is an anonymous-inode control object opened by ``userland_open()``
+> + * that binds a detached namespace set, an initially empty mount namespace, an
+> + * owning user namespace, and an init process lifecycle.
+> + */
+> +#include <linux/poll.h>
+> +#include <linux/wait.h>
+> +#include <uapi/linux/wait.h>
+> +#include <linux/file.h>
+> +#include <linux/fs.h>
+> +#include <linux/anon_inodes.h>
+> +#include <linux/userland.h>
+> +#include <linux/sched/signal.h>
+> +#include <linux/sched/task.h>
+> +#include <linux/slab.h>
+> +#include <linux/syscalls.h>
+> +#include <linux/uaccess.h>
+> +#include <linux/mnt_namespace.h>
+> +#include <linux/nsproxy.h>
+> +#include <linux/ns_common.h>
+> +#include <linux/nsfs.h>
+> +#include <linux/pid.h>
+> +#include <linux/pid_namespace.h>
+> +#include <linux/time_namespace.h>
+> +#include <linux/user_namespace.h>
+> +#include <linux/idr.h>
+> +#include <uapi/linux/userland.h>
+> +
+> +void userland_put(struct userland *c)
+> +{
+> +	if (!c || !refcount_dec_and_test(&c->usage))
+> +		return;
+> +
+> +	if (c->ns)
+> +		put_nsproxy(c->ns);
+> +	if (c->init_pid)
+> +		put_pid(c->init_pid);
+> +	if (c->user_ns) {
+> +		ns_ref_active_put(c->user_ns);
+> +		put_user_ns(c->user_ns);
+> +	}
+> +	kfree(c);
+> +}
+> +
+> +static __poll_t userland_poll(struct file *file, poll_table *wait)
+> +{
+> +	struct userland *userland = file->private_data;
+> +	__poll_t mask = 0;
+> +
+> +	poll_wait(file, &userland->waitq, wait);
+> +
+> +	if (READ_ONCE(userland->state) == USERLAND_DEAD)
+> +		mask |= EPOLLHUP;
+> +
+> +	return mask;
+> +}
+> +
+> +static int userland_release(struct inode *inode, struct file *file)
+> +{
+> +	struct userland *userland = file->private_data;
+> +
+> +	if (userland->flags & USERLAND_KILL_ON_CLOSE) {
+> +		struct pid *pid = NULL;
+> +
+> +		scoped_guard(spinlock, &userland->lock) {
+> +			if (userland->state == USERLAND_RUNNING)
+> +				pid = get_pid(userland->init_pid);
+> +		}
+> +		if (pid) {
+> +			kill_pid(pid, SIGKILL, true);
+> +			put_pid(pid);
+> +		}
+> +	}
+> +	userland_put(userland);
+> +	return 0;
+> +}
+> +
+> +static const struct file_operations userland_fops = {
+> +	.poll		= userland_poll,
+> +	.release	= userland_release,
+> +};
+> +
+> +bool userland_is_file(struct file *file)
+> +{
+> +	return file->f_op == &userland_fops;
+> +}
+> -- 
+> 2.47.3
+> 
+> 
 
 Br, Jarkko
