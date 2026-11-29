@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795971954;
-	b=0VVzastKWaDVuXL6P+arQGykw5glMBbrr7n8e8HCpDweZ4NeBb6IdpsgH3zY7mnsW/bu
-	 6a/S8EkQ+09HmiEfVCh51ydTggRRTbKLTnN3sA2AF9e2y+kKlNon1Nk8vUo7Fc5WHWXOv
-	 EbmPElCijLS5F7nMuAZC3mYwS2mK1PB0G1hPOGnp8bzO+LxkmtbQfRS/Uza2R33csZLzq
-	 WMMoionRqUj0IKTVgTizj5hNUgkpWnsy1Fy10nmZz6Qzn6b1KIrfrluFOhPgy0I/T7bDT
-	 UNbNLUZHoonZlZCtJQWzeD4lXgyO/Zs0wfNyP2QChjYFHC+4KCk/4ECWNnZ5evwGjBg==
+	t=1795971966;
+	b=pwHBjCnJXjdWWDSLRwGQKqFa9ks9HzGG7Yv5EyESp5npDuydRbXvN3tDoycQod/png64
+	 od9YsncSmeJdYXcT7RqnANlqivbtcmbWP+X5hd34QXBH02pN3IeTvQZ+aRQUlDFvAz44w
+	 E/o/D/wqh/n/fsoMSsud3Q4qbOET8bb7w63x0V0xEzGT0sP6FOAQg02xsNbuuwajtAq/L
+	 o8ZZ4pS2DZ311DK7bFGD7txNzOx+RfBOdex4O8MlS2ikhKmF/RwYZx2yRqqvI4fDSxWXw
+	 AliKsowIJbtjpUeii/AJs9ZwUQh22dEqubixRXWKVNP87BnMLiLBDiyo9JvI4Kw6XGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795971954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795971966;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SG7VoDGRpAUqT1pEav+gwQ338D83g88QPv53y8hIL1E=;
-	b=fE7WL42uo3In5/dzIdg0Swn1J0UDzoQ3j6G64rQN6AHv/4wazspZTiF94h08j4U7U/Iv
-	 Y8VGETS8H4m7agxcDH131XxVEWJ1JlROgUUYDuj7UoCzhH6CHoMhEgACJiasK3EesXOKu
-	 xMmLoqfk048rVPGQoQgp5mkm572Rgf3m6084byBgBdH6iwQe4VAzeudlFX+A44yLSiEC8
-	 TCdYrW4QMTmHmtDrNY26Iqh2kz6pOhmWd9oKPHJaZ66hv9R+nljoYVpDP5LF1Na8Z/t5Y
-	 CHouu9pDvd9/aiaN4SanHoWZV2p+w7JMxtdx8h8IrEqv08yC2E/mYGEcpTKpbk8MdOQ==
+	bh=5pMIEBtwP/KokzPCPg9Vppo1yUSa9gbzz0sqxSBABWk=;
+	b=zEp9tzFUUDyx3C//piEtbNHgWSrzGbLhqPDQFHHeG8O71vnhntRLFWOUzaq0phZ2PC80
+	 ATc2ONKlhyXyaGn2P0Tm+e2V4fmkSIzwE/MayRy/JQWfx3b15dBbhQZ676cv9kbFew0ey
+	 HCuU5xiUwkNvOd+O1/UvfcCDAJv1ax14XqCmltuLG/vbqM9600sVuz2/mZolSygbldBkp
+	 HaS+q05YJQ8kN5bHJHNtwaeXvhnbIdXBRnwgKSFcG8ISY8quiw7KIAqpVrbtFRDZRWZMK
+	 15eGWXd4v+tUWXj/vroJB0fY+hit5ogjxQTKxRt+7/lhnhMx2ju6u0SXiAN1iDYO8Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTzlkwCn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDdEoHw4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B28AA606A32F;
-	Sun, 29 Nov 2026 17:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 95160606A680;
+	Sun, 29 Nov 2026 17:06:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTzlkwCn
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1AA091F00927;
-	Sun, 29 Nov 2026 17:05:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDdEoHw4
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 960FD1F008A0;
+	Sun, 29 Nov 2026 17:06:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795971953;
-	bh=SG7VoDGRpAUqT1pEav+gwQ338D83g88QPv53y8hIL1E=;
+	s=k20260515; t=1795971966;
+	bh=5pMIEBtwP/KokzPCPg9Vppo1yUSa9gbzz0sqxSBABWk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LTzlkwCnhuTGwWgxkDc0kNLha5igphu3Tr6PPyeyBhTs3LncPmnDvnMfCsLVrus7t
-	 20xAS2IEjFRzMV9czJWhsoMvtJFTJVhSkX6rGuk2DwrwgNwh4TpB1DHxTFjgQ6uc+7
-	 KJyE+Pd51f4knOrVPTiLKYyx6zeXt8fURyIe0I9MeBInyM9YEsiX0UG7kTvi7zRHab
-	 QQ/XqfycrlxNWhngPtgoxDHTkYNufjo4Lm/w/bRTaGzedL/Q0lmJluIjkuRG/nNi2c
-	 0fKkeal0S3PXltDG91GQ9RV2dD8Qq1arLdUZLtLy0GzHnZc8zzQLSHm4KLldEMiD1L
-	 zojJSqnWbnzfw==
+	b=QDdEoHw4CwP1E7K6WDoxKNcO37jaWaDbSg3LWgOnr0voB/5dCNOMp4iaRrHtaLeKM
+	 idGn528Vib0J7OV2H1JP1iSnnK/Odskfr15GzqGEBAD/GxioKTbWxet0xOjRshLMOW
+	 JBNuafTxsQrONIWzWGdhDFtksfGPuqXxsMN67HU8EarFDk2aC4Y+EWGwux29K7jNIo
+	 qCZTEYFr8x0cxWJwuccEUqenIgrHlVWnyKv/ZIDIP97V5SbxyNEifSnljiMWYZLbbr
+	 lQ4Q2onYFhIuZGl9sI+Fy30L/P+ehIWj5fQ4HcccMVEFKHMnR5kqvN94/awmJ1D+2S
+	 9ytFhVtikkEPA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -83,9 +83,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Trond Myklebust <trondmy@kernel.org>,
 	Vasily Gorbik <gor@linux.ibm.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH v7 01/14] KEYS: Move key garbage collection to a dedicated workqueue
-Date: Sun, 29 Nov 2026 19:05:30 +0200
-Message-ID: <20261129170543.2915157-2-jarkko@kernel.org>
+Subject: [PATCH v7 04/14] dns_resolver: Move the key type into a separate module
+Date: Sun, 29 Nov 2026 19:05:33 +0200
+Message-ID: <20261129170543.2915157-5-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129170543.2915157-1-jarkko@kernel.org>
 References: <20261129170543.2915157-1-jarkko@kernel.org>
@@ -100,105 +100,328 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-key_gc_work is currently scheduled on the default system workqueue,
-sharing execution and flush domains with unrelated system work items.
+Once keys pin to the kernel module of their key type, having the DNS key
+type in the same modules as the resolver will introduce a circular
+dependency preventing module_exit() from ever running.
 
-Allocate a dedicated key_gc workqueue in key_init() with WQ_PERCPU to
-preserve the per-CPU bound execution and cache locality of
-schedule_work(), and queue key_gc_work onto key_gc_wq.
+Introduce dns_resolver_key.ko containing key_type_dns_resolver. On module
+exit, clear the resolver keyring, drop the credentials, and call
+key_gc_flush() to drain unreferenced DNS resolver keys.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/keys/gc.c       | 10 ++++++----
- security/keys/internal.h |  1 +
- security/keys/key.c      |  6 +++++-
- 3 files changed, 12 insertions(+), 5 deletions(-)
+ Documentation/networking/dns_resolver.rst |  8 ++-
+ net/Makefile                              |  2 +-
+ net/dns_resolver/Kconfig                  | 15 +++++
+ net/dns_resolver/Makefile                 |  4 +-
+ net/dns_resolver/dns_key.c                | 65 ++++-----------------
+ net/dns_resolver/dns_query.c              | 70 +++++++++++++++++++++++
+ net/dns_resolver/internal.h               |  7 ---
+ 7 files changed, 104 insertions(+), 67 deletions(-)
 
-diff --git a/security/keys/gc.c b/security/keys/gc.c
-index 61cb2b9a7aaf..a095e5d48529 100644
---- a/security/keys/gc.c
-+++ b/security/keys/gc.c
-@@ -19,6 +19,8 @@ unsigned key_gc_delay = 5 * 60;
-  * Reaper for unused keys.
+diff --git a/Documentation/networking/dns_resolver.rst b/Documentation/networking/dns_resolver.rst
+index 52f298834db6..898f4d7e10da 100644
+--- a/Documentation/networking/dns_resolver.rst
++++ b/Documentation/networking/dns_resolver.rst
+@@ -39,6 +39,7 @@ Compilation
+ 
+ The module should be enabled by turning on the kernel configuration options::
+ 
++	CONFIG_DNS_KEY		- tristate "DNS Resolver key type"
+ 	CONFIG_DNS_RESOLVER	- tristate "DNS Resolver support"
+ 
+ 
+@@ -116,8 +117,8 @@ Keys of dns_resolver type can be read from userspace using keyctl_read() or
+ Mechanism
+ =========
+ 
+-The dns_resolver module registers a key type called "dns_resolver".  Keys of
+-this type are used to transport and cache DNS lookup results from userspace.
++The dns_resolver_key module registers a key type called "dns_resolver".  Keys
++of this type are used to transport and cache DNS lookup results from userspace.
+ 
+ When dns_query() is invoked, it calls request_key() to search the local
+ keyrings for a cached DNS result.  If that fails to find one, it upcalls to
+@@ -148,6 +149,7 @@ Debugging
+ =========
+ 
+ Debugging messages can be turned on dynamically by writing a 1 into the
+-following file::
++following files::
+ 
+ 	/sys/module/dns_resolver/parameters/debug
++	/sys/module/dns_resolver_key/parameters/debug
+diff --git a/net/Makefile b/net/Makefile
+index 5b2dd7f07a85..69c16a7851b4 100644
+--- a/net/Makefile
++++ b/net/Makefile
+@@ -55,7 +55,7 @@ obj-$(CONFIG_IEEE802154)	+= ieee802154/
+ obj-$(CONFIG_MAC802154)		+= mac802154/
+ 
+ obj-$(CONFIG_SYSCTL)		+= sysctl_net.o
+-obj-$(CONFIG_DNS_RESOLVER)	+= dns_resolver/
++obj-$(CONFIG_DNS_KEY)		+= dns_resolver/
+ obj-$(CONFIG_CEPH_LIB)		+= ceph/
+ obj-$(CONFIG_BATMAN_ADV)	+= batman-adv/
+ obj-$(CONFIG_NFC)		+= nfc/
+diff --git a/net/dns_resolver/Kconfig b/net/dns_resolver/Kconfig
+index 7c2dba273e35..2618bad2e771 100644
+--- a/net/dns_resolver/Kconfig
++++ b/net/dns_resolver/Kconfig
+@@ -1,10 +1,25 @@
+ # SPDX-License-Identifier: GPL-2.0-only
++
++#
++# Configuration for DNS Resolver key type
++#
++config DNS_KEY
++	tristate "DNS Resolver key type"
++	depends on KEYS
++	help
++	  Support the key type used to cache DNS lookups independently of
++	  the in-kernel DNS query service.
++
++	  To compile this as a module, choose M here: the module is called
++	  dns_resolver_key.
++
+ #
+ # Configuration for DNS Resolver
+ #
+ config DNS_RESOLVER
+ 	tristate "DNS Resolver support"
+ 	depends on KEYS
++	select DNS_KEY
+ 	help
+ 	  Saying Y here will include support for the DNS Resolver key type
+ 	  which can be used to make upcalls to perform DNS lookups in
+diff --git a/net/dns_resolver/Makefile b/net/dns_resolver/Makefile
+index 877532d662d0..586e4c6514de 100644
+--- a/net/dns_resolver/Makefile
++++ b/net/dns_resolver/Makefile
+@@ -3,6 +3,8 @@
+ # Makefile for the Linux DNS Resolver.
+ #
+ 
++obj-$(CONFIG_DNS_KEY) += dns_resolver_key.o
+ obj-$(CONFIG_DNS_RESOLVER) += dns_resolver.o
+ 
+-dns_resolver-y :=  dns_key.o dns_query.o
++dns_resolver-y := dns_query.o
++dns_resolver_key-y := dns_key.o
+diff --git a/net/dns_resolver/dns_key.c b/net/dns_resolver/dns_key.c
+index 451247864a63..7eecbefa1816 100644
+--- a/net/dns_resolver/dns_key.c
++++ b/net/dns_resolver/dns_key.c
+@@ -9,6 +9,7 @@
+  *              Wang Lei (wang840925@gmail.com)
+  *		David Howells (dhowells@redhat.com)
   */
- static void key_garbage_collector(struct work_struct *work);
 +
-+struct workqueue_struct *key_gc_wq __ro_after_init;
- DECLARE_WORK(key_gc_work, key_garbage_collector);
+ #include <linux/module.h>
+ #include <linux/moduleparam.h>
+ #include <linux/slab.h>
+@@ -22,15 +23,13 @@
+ #include <keys/user-type.h>
+ #include "internal.h"
  
- /*
-@@ -59,7 +61,7 @@ void key_schedule_gc(time64_t gc_at)
+-MODULE_DESCRIPTION("DNS Resolver");
++MODULE_DESCRIPTION("DNS Resolver key type");
+ MODULE_AUTHOR("Wang Lei");
+ MODULE_LICENSE("GPL");
  
- 	if (gc_at <= now || test_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags)) {
- 		kdebug("IMMEDIATE");
--		schedule_work(&key_gc_work);
-+		queue_work(key_gc_wq, &key_gc_work);
- 	} else if (gc_at < key_gc_next_run) {
- 		kdebug("DEFERRED");
- 		key_gc_next_run = gc_at;
-@@ -87,7 +89,7 @@ void key_set_expiry(struct key *key, time64_t expiry)
- void key_schedule_gc_links(void)
+-unsigned int dns_resolver_debug;
++static unsigned int dns_resolver_debug;
+ module_param_named(debug, dns_resolver_debug, uint, 0644);
+-MODULE_PARM_DESC(debug, "DNS Resolver debugging mask");
+-
+-const struct cred *dns_resolver_cache;
++MODULE_PARM_DESC(debug, "DNS Resolver key debugging mask");
+ 
+ #define	DNS_ERRORNO_OPTION	"dnserror"
+ 
+@@ -318,61 +317,17 @@ struct key_type key_type_dns_resolver = {
+ 	.describe	= dns_resolver_describe,
+ 	.read		= dns_resolver_read,
+ };
++EXPORT_SYMBOL_GPL(key_type_dns_resolver);
+ 
+-static int __init init_dns_resolver(void)
++static int __init init_dns_key(void)
  {
- 	set_bit(KEY_GC_KEY_EXPIRED, &key_gc_flags);
--	schedule_work(&key_gc_work);
-+	queue_work(key_gc_wq, &key_gc_work);
+-	struct cred *cred;
+-	struct key *keyring;
+-	int ret;
+-
+-	/* create an override credential set with a special thread keyring in
+-	 * which DNS requests are cached
+-	 *
+-	 * this is used to prevent malicious redirections from being installed
+-	 * with add_key().
+-	 */
+-	cred = prepare_kernel_cred(&init_task);
+-	if (!cred)
+-		return -ENOMEM;
+-
+-	keyring = keyring_alloc(".dns_resolver",
+-				GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred,
+-				(KEY_POS_ALL & ~KEY_POS_SETATTR) |
+-				KEY_USR_VIEW | KEY_USR_READ,
+-				KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
+-	if (IS_ERR(keyring)) {
+-		ret = PTR_ERR(keyring);
+-		goto failed_put_cred;
+-	}
+-
+-	ret = register_key_type(&key_type_dns_resolver);
+-	if (ret < 0)
+-		goto failed_put_key;
+-
+-	/* instruct request_key() to use this special keyring as a cache for
+-	 * the results it looks up */
+-	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
+-	cred->thread_keyring = keyring;
+-	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
+-	dns_resolver_cache = cred;
+-
+-	kdebug("DNS resolver keyring: %d\n", key_serial(keyring));
+-	return 0;
+-
+-failed_put_key:
+-	key_put(keyring);
+-failed_put_cred:
+-	put_cred(cred);
+-	return ret;
++	return register_key_type(&key_type_dns_resolver);
  }
  
- /*
-@@ -121,7 +123,7 @@ void key_gc_keytype(struct key_type *ktype)
- 	set_bit(KEY_GC_REAP_KEYTYPE, &key_gc_flags);
- 
- 	kdebug("schedule");
--	schedule_work(&key_gc_work);
-+	queue_work(key_gc_wq, &key_gc_work);
- 
- 	kdebug("sleep");
- 	wait_on_bit(&key_gc_flags, KEY_GC_REAPING_KEYTYPE,
-@@ -335,7 +337,7 @@ static void key_garbage_collector(struct work_struct *work)
- 	}
- 
- 	if (gc_state & KEY_GC_REAP_AGAIN)
--		schedule_work(&key_gc_work);
-+		queue_work(key_gc_wq, &key_gc_work);
- 	kleave(" [end %x]", gc_state);
- 	return;
- 
-diff --git a/security/keys/internal.h b/security/keys/internal.h
-index 73d71de274c2..e7a999d226d3 100644
---- a/security/keys/internal.h
-+++ b/security/keys/internal.h
-@@ -166,6 +166,7 @@ extern void key_change_session_keyring(struct callback_head *twork);
- 
- extern struct work_struct key_gc_work;
- extern unsigned key_gc_delay;
-+extern struct workqueue_struct *key_gc_wq;
- extern void keyring_gc(struct key *keyring, time64_t limit);
- extern void keyring_restriction_gc(struct key *keyring,
- 				   struct key_type *dead_type);
-diff --git a/security/keys/key.c b/security/keys/key.c
-index 3c3fe43d874c..4f38b58b1a45 100644
---- a/security/keys/key.c
-+++ b/security/keys/key.c
-@@ -742,7 +742,7 @@ void key_put(struct key *key)
- 			}
- 			/* Mark key as safe for GC after key->user done. */
- 			clear_bit_unlock(KEY_FLAG_USER_ALIVE, &key->flags);
--			schedule_work(&key_gc_work);
-+			queue_work(key_gc_wq, &key_gc_work);
- 		}
- 	}
+-static void __exit exit_dns_resolver(void)
++static void __exit exit_dns_key(void)
+ {
+-	key_revoke(dns_resolver_cache->thread_keyring);
+ 	unregister_key_type(&key_type_dns_resolver);
+-	put_cred(dns_resolver_cache);
  }
-@@ -1366,6 +1366,10 @@ void __init key_init(void)
- 	key_jar = kmem_cache_create("key_jar", sizeof(struct key),
- 			0, SLAB_HWCACHE_ALIGN | SLAB_PANIC | SLAB_NO_MERGE, NULL);
  
-+	key_gc_wq = alloc_workqueue("key_gc", WQ_PERCPU, 0);
-+	if (!key_gc_wq)
-+		panic("Cannot create key_gc workqueue\n");
+-module_init(init_dns_resolver)
+-module_exit(exit_dns_resolver)
+-MODULE_LICENSE("GPL");
++module_init(init_dns_key);
++module_exit(exit_dns_key);
+diff --git a/net/dns_resolver/dns_query.c b/net/dns_resolver/dns_query.c
+index b8fb9a1245bf..9fd3ac16b19d 100644
+--- a/net/dns_resolver/dns_query.c
++++ b/net/dns_resolver/dns_query.c
+@@ -24,8 +24,10 @@
+  */
+ 
+ #include <linux/module.h>
++#include <linux/moduleparam.h>
+ #include <linux/slab.h>
+ #include <linux/cred.h>
++#include <linux/keyctl.h>
+ #include <linux/dns_resolver.h>
+ #include <linux/err.h>
+ #include <net/net_namespace.h>
+@@ -35,6 +37,9 @@
+ 
+ #include "internal.h"
+ 
++static unsigned int dns_resolver_debug;
++static const struct cred *dns_resolver_cache;
 +
- 	/* add the special key types */
- 	list_add_tail(&key_type_keyring.link, &key_types_list);
- 	list_add_tail(&key_type_dead.link, &key_types_list);
+ /**
+  * dns_query - Query the DNS
+  * @net: The network namespace to operate in.
+@@ -137,3 +142,68 @@ int dns_query(struct net *net,
+ 	return ret;
+ }
+ EXPORT_SYMBOL(dns_query);
++
++static int __init init_dns_resolver(void)
++{
++	struct cred *cred;
++	struct key *keyring;
++	int ret;
++
++	/*
++	 * Create an override credential set with a special thread keyring in
++	 * which DNS requests are cached.  This prevents malicious redirections
++	 * from being installed with add_key().
++	 */
++	cred = prepare_kernel_cred(&init_task);
++	if (!cred)
++		return -ENOMEM;
++
++	keyring = keyring_alloc(".dns_resolver",
++				GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred,
++				(KEY_POS_ALL & ~KEY_POS_SETATTR) |
++				KEY_USR_VIEW | KEY_USR_READ,
++				KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
++	if (IS_ERR(keyring)) {
++		ret = PTR_ERR(keyring);
++		goto failed_put_cred;
++	}
++
++	/*
++	 * Instruct request_key() to use this special keyring as a cache for
++	 * the results it looks up.
++	 */
++	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
++	cred->thread_keyring = keyring;
++	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
++	dns_resolver_cache = cred;
++
++	kdebug("DNS resolver keyring: %d\n", key_serial(keyring));
++	return 0;
++
++failed_put_cred:
++	put_cred(cred);
++	return ret;
++}
++
++static void __exit exit_dns_resolver(void)
++{
++	int ret;
++
++	ret = keyring_clear(dns_resolver_cache->thread_keyring);
++	key_revoke(dns_resolver_cache->thread_keyring);
++	put_cred(dns_resolver_cache);
++	/* Drain deferred credential and keyring destruction. */
++	if (ret)
++		key_gc_flush(&key_type_keyring);
++	key_gc_flush(&key_type_dns_resolver);
++}
++
++module_init(init_dns_resolver);
++module_exit(exit_dns_resolver);
++
++MODULE_DESCRIPTION("DNS Resolver");
++MODULE_AUTHOR("Wang Lei");
++MODULE_LICENSE("GPL");
++
++module_param_named(debug, dns_resolver_debug, uint, 0644);
++MODULE_PARM_DESC(debug, "DNS Resolver debugging mask");
+diff --git a/net/dns_resolver/internal.h b/net/dns_resolver/internal.h
+index d0d8edcea092..855e0bbf2dd5 100644
+--- a/net/dns_resolver/internal.h
++++ b/net/dns_resolver/internal.h
+@@ -18,16 +18,9 @@ enum {
+ 	dns_key_error,
+ };
+ 
+-/*
+- * dns_key.c
+- */
+-extern const struct cred *dns_resolver_cache;
+-
+ /*
+  * debug tracing
+  */
+-extern unsigned int dns_resolver_debug;
+-
+ #define	kdebug(FMT, ...)				\
+ do {							\
+ 	if (unlikely(dns_resolver_debug))		\
 -- 
 2.47.3
 
