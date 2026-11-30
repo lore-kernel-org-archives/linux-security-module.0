@@ -1,87 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040863;
-	b=TO+dx/yeaYp1SRKx/71xwyfYr9OIQ1rvoFGam54oV0UhXKCvZgs/txC+3laEjVgefvcJ
-	 kXE9v73NZPMarCN0vlPElq/q+O09+m9HlQ4T48mFWAfrjZnufIPvtbtMTTlEF+xVIbsBk
-	 E5WK5tr1/KE2nojJS0XpX50htFW76RJx1U0LszKd2yLeZ9l89H/rP+spOx1p/4EKYxqvg
-	 UUovqUFRtUW5kEW0GxZssoApqTaPSXJ0uwYoo9MslAT0tMaE4tvMClTBBXNyrXKJGV5Hw
-	 H+lHG1uy+O2p9Ra4WMlDmnd2WfOGudh2e2X1tkj/ExbqUTMEJEmkRonlI4J+WvNsrPg==
+	t=1796043401;
+	b=FviMgfUgqTL/o7Vbpv+6wcuWansR/lK/Ic2B+7wMX0DN7RwjwP1q1IqRic5SCn3a4emh
+	 UMqc8Gnf9GTihnNNtT4k1kuAGPopD39zIfxyZUo3C6+JlooyYHUFKFYeK7RG9UyKkejvQ
+	 5SGOLV36PWqZplWYwzz4wyPjP2x7rw+Ebfc8kMiRuVR/j1fwWEYfYRq+fibzt0N+sGcRV
+	 BWiDsgrTekU0c5UgFFU5DZLb5E5yBc/XkXL7m/wfBqYYCNyiANn/pI5OOMoxMq+o8XOFw
+	 6zaIc9qNNZ7h9kBliHo+CjY+MCrf0rG7TB2A1kbLL3FMw3zy5wwBcfn/vNaZ90yk3dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040863;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=emIpb712CX4AH+szvCOuwgms8R5xjDtOHTFrCx2OIBM=;
-	b=t8bAmr0PgA5IcOx+I+IWsiNuFULahuImbfktpC+CXzDNTHF3EUF7qAU0fEzia5HX4HR4
-	 wuPhdJT2F6UA5kI7lIE2fDcICVWPMILY6sc1ri8qgd2iQJGjUCZNO0Reaw5Z+kH4UeHMy
-	 rxQ/aRNNNwQTUCSpPHkUGWHd5y3j+08R6aDvTSIW/RizQHB2fmcunNS+XlVFV/Jrm956R
-	 3h4bzv8GKkK7SuLpG1FVPBl55GgXAV7gZEthyFRvE0U9zR4ngka3o7LBmEdhxFGsty6gs
-	 MesADXNV9sjh558jGnT8YGl7/S72dTxKUFuauYx7VdZDvIR/WXRuX1kQ/XU/AcZotGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043401;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=J8Y7dF7CU+Md0iwchOU8iZZ8YOPt8mgWc97wQzSr2iY=;
+	b=4YKaSKZE0VOWs1h5hi6yNWusLd20ZX2oWpGWjf+lfqlae00tMY7I+LWpY2vVl5XEb72N
+	 xDSA+YsrceQ52mquMsT96nlnfMs2opOjN8VRlUIUEOUVqv5l1+/2mC2WDA21yWhhCs27v
+	 JjkrRJyqzHtM0CsmYU0fauWdATIVRqL09vh6FPuJrVk5fgpuEDX/24EjVDz2nxAo+RUSN
+	 ORbzAQKhPzYL0VRjkCXCXjId1QakEkFRfggM3ErhMAluCGDJLngloqOaYRGQgiH69fSTU
+	 T3mu0sXtp3HB7OCztOIShvRXVIut1hUWXfNxLamQ1+c+HRvrnNKWhW+5VxADR/UtNew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF7GNolb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=IKBEf880;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 55F10606A332;
-	Mon, 30 Nov 2026 12:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799A3606A329
+	for <linux-security-module@vger.kernel.org>; Mon, 30 Nov 2026 12:56:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 799A3606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF7GNolb
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1F5011F00897;
-	Mon, 30 Nov 2026 12:14:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796040862;
-	bh=emIpb712CX4AH+szvCOuwgms8R5xjDtOHTFrCx2OIBM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RF7GNolbAI4/pp9wlXROoUhPzxCXnmdZG9y68k1n86gH/ViRaqQfHrFTi6eMqUXmC
-	 xaIEybA9CPdMj4zN5zsOljjJ9I648OEcif8fXC0yyLv1Mbm0L87N2TQ//sSqB5u1Vw
-	 wW0NSrowRLgIoTBU9wt6nwD0XErajyefLeCS3A3dQMgZ+4NfJv0dNr/G/8ji3Yw2wo
-	 5s6KFkRXCHxyx+vAnWG6KlKEfh4aowVtdGioGuTiSmq8S9w0ITpABwTj/vtC+jtoJA
-	 mL5RrOnifldSDlkVFsKowuHPUcwD58dpiA4KtkZc3etzGWvp3cauMD4eYyUsc8ohOF
-	 xZLzDEfnsTxgg==
-Date: Mon, 30 Nov 2026 14:14:18 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw1omhddq3c-_gtM@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
- <aw0fSTHHo9vMYyEH@kernel.org>
- <aw1Ltw6fvcuDX2sq@kernel.org>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=IKBEf880
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so6450341f8f.0
+        for <linux-security-module@vger.kernel.org>; Mon, 30 Nov 2026 04:56:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796043399; x=1796648199; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=J8Y7dF7CU+Md0iwchOU8iZZ8YOPt8mgWc97wQzSr2iY=;
+        b=IKBEf880I7BUZxkDlzLi6e1JwN1V8sugVUJT8A2P7bNRuyWxVuuicdMcEMFw/6qRfF
+         vCYdiRGDuFDLK4m7rSWJ99WsgsJcf2jEP/IQYeHqTNaiv3EgOcwmHtYrHH4wxgm7Xb0E
+         MXePbXXXr1OXiKJH3J44aB5fTEh8D0q4Z5vi9gEQb+cwmDaqH8v2CJDszhBX8jwDlWz+
+         a1atZGfe9w5v+b5+81VN1mnyfCefI18rpGdxH8mTvXLpI8phCtza6/wlnPUl8zmxdXcf
+         29HyAGmYF9P+Cw+NovCf9S56/sJycz897STQGcbc5whnGoOrJhPpWsI42+REH8u6Tsvk
+         NxCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796043399; x=1796648199;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J8Y7dF7CU+Md0iwchOU8iZZ8YOPt8mgWc97wQzSr2iY=;
+        b=F3ac0kpfAsjCPIromzEUL8Ytvdxj9TJus3/fg7h9/tjKq8bBk2OQTTC6XfU7ZFAF1f
+         uJ3HchSmL/Hbz9Gatrqo2TsSaSgLeEZLFpBVhWLV8I7IzrzjTeaZWnuD95mrV+6Tz7WL
+         EcCoPPAVj8O6m40RQqrsNKw3GibMHKtfpwxzuWWmU+Fk3m4QldoT8Tsmm+Q/l+nOttyd
+         NKjCNPOI98aLHfKXza8V4mbKnXP3Y9LB0L16808WKX0g0agV1wZ845tBKEyFvR/2TAyH
+         B/Ly+kp6x7PntNTORyi68sT2a3wBdjUhNoLIZAdekQVVInEvRb/AsQhgM0Ae8Et78i8f
+         bc1w==
+X-Forwarded-Encrypted: i=1; AL+hErHOV45G8GAObWicZLf7XeQHO3pQoY7jrm939InBL+TaH7CXCxf9VYHjEjwFKlC1iFdFLmDL0wf9k0y5GTDMVTsTanGuB80=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95hYQAYVA8uaOJVsny+e69KcsOREftmc9gqfXBjH1rH/PnDdT3
+	7omKDcJhE3fSB2rAvYgYT2FvKzZvmpyNfi178rmj20Rar1ki7u9+U+DceDsNaFS2Dds=
+X-Gm-Gg: AZFdTZc7kiuggWKyUEdEbr9/XH+Z5koH7RVK34ZpG7sxcU7Qx5Lgv0XutPyVjHHmm+m
+	y1lijXvvp6DB74/wfM3MIrQCrDUve4x1Vd378WquG1bTcd04M+HXBTrxQ3QLS7ZJ7AA0IIo5dyx
+	d+cNlGK4yCqRLfbpJPONUAQ2ZVQL11qzXYCy/WEiWdAtO5FeKyqodjNU/g1GUIqAS4Fkbq6O5g4
+	XyTm6NF7ycmSbNCTJ0tfM9mOXLL1/Bl/TpOvEHAoQEzTqOSWFHdxWyNpH61+2k3NR2FjO+wxkvH
+	IBBvalk7fDA+eS0MnBBPiGbPaFX3FS1FQFBEUivzqKPeVLwvWHnoxUsPOofowo8qCrGKMGwvlKN
+	vLeGQicge2bCbrGBCucDP8aRFZIbU1NUyFm6Cz7+oSUy04X2E0zVNXgpMazl21eXAAn73gcIEaX
+	eAsvi1qljRWQryicJSD9y3hyre1ZN43zunCYeF8phfxo0aor4//celIFmp0fei+F/L8RYvu8z5A
+	9MbH3l0WgWkKsMNOwFpbu6xh7ccCzsBrUxuxFEisYMA6pqeDhaJNun6zXD5F5IsXJeTTv2H3Rl9
+	FvCNcTDxZoMq+O9vdhF1GTz3bI1EfriRIAQsx16K
+X-Received: by 2002:adf:f192:0:b0:491:e477:6820 with SMTP id ffacd0b85a97d-4abb3a4d388mr49508853f8f.20.1796043398552;
+        Mon, 30 Nov 2026 04:56:38 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989eesm64145566f8f.50.2026.11.30.04.56.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 04:56:38 -0800 (PST)
+Date: Mon, 30 Nov 2026 13:56:33 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Suzuki Poulose <suzuki.poulose@arm.com>, Steven Price <steven.price@arm.com>, 
+	Sami Mujawar <sami.mujawar@arm.com>, thuth@redhat.com, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>, Pawel Chmielewski <pawel.chmielewski@intel.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH RFC v3 7/8] attestation: providers: introduce CCA Guest
+ attestation provider
+Message-ID: <aw1vgdl1YYpVHana@FV6GYCPJ69>
+References: <20261127-arm_cca_mr-v3-0-df3230afce8f@arm.com>
+ <20261127-arm_cca_mr-v3-7-df3230afce8f@arm.com>
+ <20261127170722.GT246011@ziepe.ca>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -93,391 +110,252 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw1Ltw6fvcuDX2sq@kernel.org>
+In-Reply-To: <20261127170722.GT246011@ziepe.ca>
 
-On Mon, Nov 30, 2026 at 12:11:08PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> > > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > > > Verify the userland_open() control object, namespace sharing,
-> > > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > > > 
-> > > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > > > 
-> > > > > 
-> > > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > > > 
-> > > > > 	$ make
-> > > > > 	  make help                 Show this help
-> > > > > 	  make list                 List available defconfigs
-> > > > > 	  make download             Prime the download cache
-> > > > > 	  make sdk                  Build and cache SDK toolchains
-> > > > > 	  make configure            Force <BOARD> configuration
-> > > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > > > 	  make clean                Remove build artifacts
-> > > > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > > > 	  make lint                 Run linters
-> > > > > 
-> > > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > > > environment because I needed something like that for testing lockdown
-> > > > > hibernate patches.
-> > > > > 
-> > > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > > > BOARD=tpmdd_amd64" running the kselftest:
-> > > > > 
-> > > > > 	TAP version 13
-> > > > > 	1..1
-> > > > > 	kselftest: Running tests in userland
-> > > > > 	# timeout set to 45
-> > > > > 	# selftests: userland: test_smoke.sh
-> > > > > 	# TAP version 13
-> > > > > 	# 1..17
-> > > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > > > 	ok 1 selftests: userland: test_smoke.sh
-> > > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > > > 
-> > > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > > > 
-> > > > > Generally I plan to make it model based stochastic test with seed
-> > > > > printed at start so that failures can be replayed.
-> > > > > 
-> > > > > I've used model based testing lately very successfully in my Landstrip
-> > > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > > > format): https://github.com/landstrip/landstrip
-> > > > > 
-> > > > > It feels like right way to go so that the syscall interface can be
-> > > > > actually stressed.
-> > > > 
-> > > > It's also "crypto-ready" architecture. I.e. given that entities are
-> > > > inspired by confidential computing workloads, there's a clean staging
-> > > > phase, and that provides integration points for having cryptograhic
-> > > > measurement, if that is ever wanted. Obviously, that would be still
-> > > > non-trivial problem but architecture is doing best effort on helping
-> > > > to resolve it.
-> > > 
-> > > This could be useful actually in lockdown-hibernate. It could have
-> > > more zeroing host OS state mode as long as boostrap can decrypt
-> > > the container after powering up back from S4.
-> > > 
-> > > Unconsidered idea, and partly off-topic but had to write this down
-> > > as lockdown-hibernate is active review process.
-> > > 
-> > > I.e., possibly in addition to PCR 5 trampoline, it should have
-> > > "container mode".
-> > 
-> > In container-S4-wakeup the same trampoline would be used but I'm
-> > thinking could you only sign a critical portion of the RAM and
-> > forget rest and wake up rest of the state from a container.
-> > 
-> > Might be a bad idea but highlights how important it would be for a
-> > container abstraction to be relatively opaque object so that other
-> > things like authentication and power management have also room for
-> > consideration.
-> > 
-> > I think where the design is going wrong all the time is to consider this
-> > as Linux namespaces feature while container is actually more like "soft
-> > arch" and the feature that I've been doing can be imagined as "soft
-> > kexec".
-> 
-> I have now rudimentary model-based test. Initially it just generates a
-> test case per category but before I push this I'll make it generate a
-> bunch of test cases per category; each randomized per run.
-> 
-> I also pixel-perfected Cells-emulator quite a lot and it is much more
-> comparable than the one in this patch set. These obviously exercise
-> also kselftest/cells/userland stack. The test is now in fact in good
-> shape enough that it would be easy to to make it even cross patch
-> set compatible.
-> 
-> Example output:
-> 
-> 	TAP version 13
-> 	1..1
-> 	# timeout set to 120
-> 	# selftests: userland: test_smoke.sh
-> 	# TAP version 13
-> 	# 1..6
-> 	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
-> 	# ok 1 reproduce 
-> 	# ok 2 lifecycle 
-> 	# ok 3 idmap 
-> 	# ok 4 mounts 
-> 	# ok 5 cells 
-> 	# # landlock: Landlock not enabled
-> 	# ok 6 landlock # SKIP
-> 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> 	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
-> 	ok 1 selftests: userland: test_smoke.sh
-> 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+Fri, Nov 27, 2026 at 06:07:22PM +0100, jgg@ziepe.ca wrote:
+>On Fri, Nov 27, 2026 at 03:33:02PM +0000, Yeoreum Yun wrote:
+>> Introduce CCA Realm Guest attestation provider for retrieving:
+>> 
+>>   - RIM, REM0-REM3 measurement registers.
+>>   - CCA attestation token
+>>   - CCEL event log
+>> 
+>> used for CCA Realm Guest attestation.
+>
+>This is great to see positive proof that the API fits CCA!
+>
+>> Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
+>> ---
+>>  drivers/attestation/Kconfig               |  10 +
+>>  drivers/attestation/Makefile              |   5 +
+>>  drivers/attestation/providers/cca_guest.c | 582 ++++++++++++++++++++++++++++++
+>>  3 files changed, 597 insertions(+)
+>
+>But we need to do alot more work on this to make the drivers slimmer.
+>
+>First, we need to pull drivers/virt/coco/arm-cca-guest/main.c which is
+>the evidence part of this driver into drivers/attestation and build
+>the MR stuff on top of that.
+>
+>Second, things like CCEL need to be handled by core code. The driver
+>should only indicate it "claims" the CCEL if the core code happens to
+>find one. TDX and ARM shouldn't have any direct CCEL stuff beyond
+>that.
+>
+>Similarly the TCG log should work the same way.
+>
+>I'm also wondering if too much code is leaking into to drivers to
+>implement the uAPI. We should take a look at this vs the TDX one and
+>make sure we have the right level of helpers and abstraction.
+>
+>I also can't help but notice there isn't a single comment in any of
+>this, it should be a bit more descriptive why some of these things are
+>in here.
+>
+>> +static enum hash_algo cca_guest_attestation_algorithms[] = {
+>> +	HASH_ALGO_SHA512,
+>> +};
+>
+>static const
+>
+>> +
+>> +static const struct attestation_mr_props cca_guest_attestation_mrs[] = {
+>> +	{
+>> +		.id = 0,
+>> +		.name = "rim",
+>> +		.algorithms = cca_guest_attestation_algorithms,
+>> +		.algorithms_count = ARRAY_SIZE(cca_guest_attestation_algorithms),
+>> +	},
+>> +	{
+>> +		.id = 1,
+>> +		.name = "rem0",
+>> +		.algorithms = cca_guest_attestation_algorithms,
+>> +		.algorithms_count = ARRAY_SIZE(cca_guest_attestation_algorithms),
+>> +		.has_register_index = true,
+>> +		.register_index = 0,
+>> +		.extendable = true,
+>> +	},
+>> +	{
+>> +		.id = 2,
+>> +		.name = "rem1",
+>> +		.algorithms = cca_guest_attestation_algorithms,
+>> +		.algorithms_count = ARRAY_SIZE(cca_guest_attestation_algorithms),
+>> +		.has_register_index = true,
+>> +		.register_index = 1,
+>> +		.extendable = true,
+>> +	},
+>> +	{
+>> +		.id = 3,
+>> +		.name = "rem2",
+>> +		.algorithms = cca_guest_attestation_algorithms,
+>> +		.algorithms_count = ARRAY_SIZE(cca_guest_attestation_algorithms),
+>> +		.has_register_index = true,
+>> +		.register_index = 2,
+>> +		.extendable = true,
+>> +	},
+>> +	{
+>> +		.id = 4,
+>> +		.name = "rem3",
+>> +		.algorithms = cca_guest_attestation_algorithms,
+>> +		.algorithms_count = ARRAY_SIZE(cca_guest_attestation_algorithms),
+>> +		.has_register_index = true,
+>> +		.register_index = 3,
+>> +		.extendable = true,
+>> +	},
+>> +};
+>
+>Jiri this probably isn't going to scale when we get to 32 PCRs on a
+>TPM.
 
-Perhaps this should be named as userns_* something i.e. from
-userland_open to userns_something() (userns_container()?). It's userns
-subsystem "enough" feature so that I don't think it really even needs a
-subsystem. Subsystem partitioning has not been considered much yet.
+Perhaps we can have some groups, like:
 
-I just had a well-though solution for the long-running problem,
-and wanted to address that. MAINTAINERS exists in the patch set
-only because the current partitioning enforces to do so.
+static const struct attestation_mr_props cca_guest_attestation_mrs[] = {
+	{
+		.first_id = 0,
+		.mrs_count = 1,
+		.name = "rim",
+		.algorithms = cca_guest_attestation_algorithms,
+		.algorithms_count =
+			ARRAY_SIZE(cca_guest_attestation_algorithms),
+	},
+	{
+		.first_id = 1,
+		.mrs_count = 4,
+		.name = "rem%u",
+		.algorithms = cca_guest_attestation_algorithms,
+		.algorithms_count =
+			ARRAY_SIZE(cca_guest_attestation_algorithms),
+		.has_register_index = true,
+		.first_register_index = 0,
+		.extendable = true,
+	},
+};
 
-I wanted to address that because I'm not seeking for "influential power"
-willingly or eagerly.
+?
 
-I look at different things in Linux, and namespaces is more alien world
-to me. Sometimes it helps to look at alien topics because it enforced me
-to play flipper with the sequencing to see what happens, what works and
-what does not.
+>
+>> +
+>> +static const struct attestation_evidence_format cca_attestation_token_formats[] = {
+>> +	{ .vendor = true, .value = CTLV_ATTESTATION_CCA_GUEST_EVIDENCE_VENDOR_FORMAT_CCA_ATTESTATION_TOKEN },
+>> +};
+>
+>should be the generic EAT token type
+>
+>> +
+>> +static const struct attestation_evidence_format cca_guest_attestation_log_formats[] = {
+>> +	{ .value = CTLV_ATTESTATION_EVIDENCE_FORMAT_CCEL },
+>> +};
+>> +
+>> +static const struct attestation_evidence_challenge_length
+>> +cca_guest_attestation_challenge_lengths[] = {
+>> +	{ .min = RSI_ATTEST_CHALLENGE_MIN_SIZE, .max = RSI_ATTEST_CHALLENGE_MAX_SIZE },
+>> +};
+>> +
+>> +static struct attestation_evidence_supported_object
+>> +cca_guest_attestation_evidence_objects[] = {
+>> +	{
+>> +		.evidence_class = ATTESTATION_EVIDENCE_SIGNED,
+>> +		.formats = cca_attestation_token_formats,
+>> +		.formats_count = ARRAY_SIZE(cca_attestation_token_formats),
+>> +		.challenge_lengths = cca_guest_attestation_challenge_lengths,
+>> +		.challenge_lengths_count =
+>> +			ARRAY_SIZE(cca_guest_attestation_challenge_lengths),
+>> +		.max_length = 0,
+>> +		.binds_mrs = true,
+>> +	},
+>> +#ifdef CONFIG_ACPI
+>> +	{
+>> +		.evidence_class = ATTESTATION_EVIDENCE_EVENT_LOG,
+>> +		.formats = cca_guest_attestation_log_formats,
+>> +		.formats_count = ARRAY_SIZE(cca_guest_attestation_log_formats),
+>> +		.max_length = 0,
+>> +	},
+>> +#endif
+>
+>Jiri, same scaling issue, CCEL should be handled by core code so it
+>needs to be inserted dynamically into the evidence list.
 
-Informal reasoning is a great thing, isn't it? :-)
+Yeah, I was thingking about it. We can build the evidence-object list
+during initialization, rather than treating the provider's array as the
+final list.
 
-And I absolutely had to do all the wiring and Python-Cells because it
-would be ultimately stupid (or trolling) to put out something like this
-if you are not bullet proof on what you're saying about your work. Or
-alternatively, be wrong but from honest grounds.
+Also. I think each object should have own callback.
 
-I extended tests to 16 per category (and will enable landlock):
 
-	TAP version 13
-	1..1
-	# timeout set to 120
-	# selftests: userland: test_smoke.sh
-	# TAP version 13
-	# 1..192
-	# # seed 0x7c037cb17bfb774a (replay: USERLAND_SEED=0x7c037cb17bfb774a)
-	# ok 1 reproduce.00 
-	# ok 2 reproduce.01 
-	# ok 3 reproduce.02 
-	# ok 4 reproduce.03 
-	# ok 5 reproduce.04 
-	# ok 6 reproduce.05 
-	# ok 7 reproduce.06 
-	# ok 8 reproduce.07 
-	# ok 9 reproduce.08 
-	# ok 10 reproduce.09 
-	# ok 11 reproduce.10 
-	# ok 12 reproduce.11 
-	# ok 13 reproduce.12 
-	# ok 14 reproduce.13 
-	# ok 15 reproduce.14 
-	# ok 16 reproduce.15 
-	# ok 17 reproduce.16 
-	# ok 18 reproduce.17 
-	# ok 19 reproduce.18 
-	# ok 20 reproduce.19 
-	# ok 21 reproduce.20 
-	# ok 22 reproduce.21 
-	# ok 23 reproduce.22 
-	# ok 24 reproduce.23 
-	# ok 25 reproduce.24 
-	# ok 26 reproduce.25 
-	# ok 27 reproduce.26 
-	# ok 28 reproduce.27 
-	# ok 29 reproduce.28 
-	# ok 30 reproduce.29 
-	# ok 31 reproduce.30 
-	# ok 32 reproduce.31 
-	# ok 33 lifecycle.00 
-	# ok 34 lifecycle.01 
-	# ok 35 lifecycle.02 
-	# ok 36 lifecycle.03 
-	# ok 37 lifecycle.04 
-	# ok 38 lifecycle.05 
-	# ok 39 lifecycle.06 
-	# ok 40 lifecycle.07 
-	# ok 41 lifecycle.08 
-	# ok 42 lifecycle.09 
-	# ok 43 lifecycle.10 
-	# ok 44 lifecycle.11 
-	# ok 45 lifecycle.12 
-	# ok 46 lifecycle.13 
-	# ok 47 lifecycle.14 
-	# ok 48 lifecycle.15 
-	# ok 49 lifecycle.16 
-	# ok 50 lifecycle.17 
-	# ok 51 lifecycle.18 
-	# ok 52 lifecycle.19 
-	# ok 53 lifecycle.20 
-	# ok 54 lifecycle.21 
-	# ok 55 lifecycle.22 
-	# ok 56 lifecycle.23 
-	# ok 57 lifecycle.24 
-	# ok 58 lifecycle.25 
-	# ok 59 lifecycle.26 
-	# ok 60 lifecycle.27 
-	# ok 61 lifecycle.28 
-	# ok 62 lifecycle.29 
-	# ok 63 lifecycle.30 
-	# ok 64 lifecycle.31 
-	# ok 65 idmap.00 
-	# ok 66 idmap.01 
-	# ok 67 idmap.02 
-	# ok 68 idmap.03 
-	# ok 69 idmap.04 
-	# ok 70 idmap.05 
-	# ok 71 idmap.06 
-	# ok 72 idmap.07 
-	# ok 73 idmap.08 
-	# ok 74 idmap.09 
-	# ok 75 idmap.10 
-	# ok 76 idmap.11 
-	# ok 77 idmap.12 
-	# ok 78 idmap.13 
-	# ok 79 idmap.14 
-	# ok 80 idmap.15 
-	# ok 81 idmap.16 
-	# ok 82 idmap.17 
-	# ok 83 idmap.18 
-	# ok 84 idmap.19 
-	# ok 85 idmap.20 
-	# ok 86 idmap.21 
-	# ok 87 idmap.22 
-	# ok 88 idmap.23 
-	# ok 89 idmap.24 
-	# ok 90 idmap.25 
-	# ok 91 idmap.26 
-	# ok 92 idmap.27 
-	# ok 93 idmap.28 
-	# ok 94 idmap.29 
-	# ok 95 idmap.30 
-	# ok 96 idmap.31 
-	# ok 97 mounts.00 
-	# ok 98 mounts.01 
-	# ok 99 mounts.02 
-	# ok 100 mounts.03 
-	# ok 101 mounts.04 
-	# ok 102 mounts.05 
-	# ok 103 mounts.06 
-	# ok 104 mounts.07 
-	# ok 105 mounts.08 
-	# ok 106 mounts.09 
-	# ok 107 mounts.10 
-	# ok 108 mounts.11 
-	# ok 109 mounts.12 
-	# ok 110 mounts.13 
-	# ok 111 mounts.14 
-	# ok 112 mounts.15 
-	# ok 113 mounts.16 
-	# ok 114 mounts.17 
-	# ok 115 mounts.18 
-	# ok 116 mounts.19 
-	# ok 117 mounts.20 
-	# ok 118 mounts.21 
-	# ok 119 mounts.22 
-	# ok 120 mounts.23 
-	# ok 121 mounts.24 
-	# ok 122 mounts.25 
-	# ok 123 mounts.26 
-	# ok 124 mounts.27 
-	# ok 125 mounts.28 
-	# ok 126 mounts.29 
-	# ok 127 mounts.30 
-	# ok 128 mounts.31 
-	# ok 129 cells.00 
-	# ok 130 cells.01 
-	# ok 131 cells.02 
-	# ok 132 cells.03 
-	# ok 133 cells.04 
-	# ok 134 cells.05 
-	# ok 135 cells.06 
-	# ok 136 cells.07 
-	# ok 137 cells.08 
-	# ok 138 cells.09 
-	# ok 139 cells.10 
-	# ok 140 cells.11 
-	# ok 141 cells.12 
-	# ok 142 cells.13 
-	# ok 143 cells.14 
-	# ok 144 cells.15 
-	# ok 145 cells.16 
-	# ok 146 cells.17 
-	# ok 147 cells.18 
-	# ok 148 cells.19 
-	# ok 149 cells.20 
-	# ok 150 cells.21 
-	# ok 151 cells.22 
-	# ok 152 cells.23 
-	# ok 153 cells.24 
-	# ok 154 cells.25 
-	# ok 155 cells.26 
-	# ok 156 cells.27 
-	# ok 157 cells.28 
-	# ok 158 cells.29 
-	# ok 159 cells.30 
-	# ok 160 cells.31 
-	# # landlock: Landlock not enabled
-	# ok 161 landlock.00 # SKIP
-	# ok 162 landlock.01 # SKIP
-	# ok 163 landlock.02 # SKIP
-	# ok 164 landlock.03 # SKIP
-	# ok 165 landlock.04 # SKIP
-	# ok 166 landlock.05 # SKIP
-	# ok 167 landlock.06 # SKIP
-	# ok 168 landlock.07 # SKIP
-	# ok 169 landlock.08 # SKIP
-	# ok 170 landlock.09 # SKIP
-	# ok 171 landlock.10 # SKIP
-	# ok 172 landlock.11 # SKIP
-	# ok 173 landlock.12 # SKIP
-	# ok 174 landlock.13 # SKIP
-	# ok 175 landlock.14 # SKIP
-	# ok 176 landlock.15 # SKIP
-	# ok 177 landlock.16 # SKIP
-	# ok 178 landlock.17 # SKIP
-	# ok 179 landlock.18 # SKIP
-	# ok 180 landlock.19 # SKIP
-	# ok 181 landlock.20 # SKIP
-	# ok 182 landlock.21 # SKIP
-	# ok 183 landlock.22 # SKIP
-	# ok 184 landlock.23 # SKIP
-	# ok 185 landlock.24 # SKIP
-	# ok 186 landlock.25 # SKIP
-	# ok 187 landlock.26 # SKIP
-	# ok 188 landlock.27 # SKIP
-	# ok 189 landlock.28 # SKIP
-	# ok 190 landlock.29 # SKIP
-	# ok 191 landlock.30 # SKIP
-	# ok 192 landlock.31 # SKIP
-	# # 32 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-	# # Totals: pass:160 fail:0 xfail:0 xpass:0 skip:32 error:0
-	ok 1 selftests: userland: test_smoke.sh
-	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+>
+>> +static long cca_guest_get_max_token_size(void)
+>> +{
+>> +	u8 dummy[RSI_ATTEST_CHALLENGE_MAX_SIZE] = { 0x00, };
+>> +
+>> +	return rsi_attestation_token_init(dummy, RSI_ATTEST_CHALLENGE_MAX_SIZE);
+>> +}
+>> +
+>> +static int cca_guest_get_attest_tokens(const struct cca_guest_attestation *cca_guest_att,
+>> +				       const void *challenge, size_t challenge_size,
+>> +				       u8 *token, size_t *token_size)
+>> +{
+>> +	int ret;
+>> +	long max_token_size;
+>> +	void *buf;
+>> +	unsigned long granule, offset, len, rsi_ret;
+>> +
+>> +	guard(migrate)();
+>> +
+>> +	max_token_size = rsi_attestation_token_init(challenge, challenge_size);
+>> +	if (max_token_size <= 0)
+>> +		return -EINVAL;
+>> +
+>> +	if (max_token_size != cca_guest_att->max_token_size)
+>> +		return -ESTALE;
+>
+>What is this and the related work? That isn't making sense to
+>me. If the token size is not absolutely fixed when the driver starts
+>then it should be fully dynamic and this just streams the variable
+>sized token.
+>
+>Ideally directly into user memory so we don't need to allocate a kvmalloc.
+>
+>> +static int
+>> +cca_guest_attestation_evidence_get(struct attestation_dev *att,
+>> +				   const struct attestation_evidence_request *request,
+>> +				   struct attestation_evidence_result *result)
+>> +{
+>> +	struct cca_guest_attestation *cca_guest_att = to_cca_guest_attestation(att);
+>> +	size_t i, length;
+>> +	void *buffer;
+>> +	int ret = 0, ccel_obj_idx;
+>> +
+>> +	ccel_obj_idx = cca_guest_att->ccel_obj_idx;
+>> +
+>> +	for (i = 0; !ret && i < request->objects_count; i++) {
+>> +		const struct attestation_evidence_object_request *object =
+>> +			&request->objects[i];
+>> +		struct attestation_evidence_object_result *produced =
+>> +			&result->objects[i];
+>
+>I feel like the core code should be doing more of this for the
+>drivers... Drivers should have an op to return a single evidence, for
+>an ID that they control. ie the core code should be returning the CCEL
+>for its id, and when we get to SPDM other common code will handle ids
+>too.
+>
+>Maybe the evidence itself needs an ops?
 
-Not yet pushed. I think it could generate a test name just for the
-output based on the sequence.
+Okay, makes sense the core may help a bit more. Perhaps just a simple
+change of evidence_get (or per object callback) being called per-object
+and core doing the iteration?
 
-Just wanted to address maintainer part. Nope. Not that interested.
 
-Br, Jarkko
+>
+>> +static const struct arm_smccc_device_id cca_guest_attest_id_table[] = {
+>> +	{ .func_id = SMC_RSI_ABI_VERSION, },
+>> +	{ },
+>> +};
+>> +MODULE_DEVICE_TABLE(arm_smccc, cca_guest_attest_id_table);
+>
+>This isn't OK.. We only get one struct device per RSI and it gets to
+>bind to only one driver. Given there are other drivers that will need
+>to use the RSI, like the TSM and others, this needs some other
+>solution?
+>
+>Jason
