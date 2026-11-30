@@ -1,88 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077780;
-	b=x9h/rEeG2DctTixot+iXM5B2MIHK/2Jfks5FELez5kSdSRna2UdW+RFdc2cwenCuaoaX
-	 UgZ14cN3ibbGv4E3TVp0j8R/uDMSgqL8KqxjspKdNsKfyvQtDCprSn0yZ18l0nI3kLyxL
-	 3zIr3wt4aW5tt2N4f0EUkLXCuIwzuSxXCo4W6d/cShzYSjBOryZ0zNWWnI7qQClh59H7b
-	 2A9RyX7yQAfJ4guB3ebQY+PdHs58uBqQf0kVKus7Em6i/PWmgDaK1ZthJsfQ6oeWhzVeT
-	 NhJJu/2G5I6bP6A11osoolfx5XfmHENaRZXP681+ew/mxVzZHqI67mAHXV5y/JMHuyg==
+	t=1796077784;
+	b=0HoaNuuELi4cungZeUvNByCAZj0WjIzC+IgVzEMesDb3asxRqhSwrL5+8WEoCPld3i1O
+	 6iCUxVge4srCPdUr/1wmQfzDaT/pyMHwiBoQjLs2wRkqzm6xoFIWOqWmdbmFwPC9YKgtl
+	 0WB8/OR8ANTFTjIpxRntSmV1FSCA++JGFyLMULRRy3QKtcW82DGIR++91KG2YK9t+mXOT
+	 QqZgPKvEmgG16CDkTSF1JnuJpoM6p10TTM24zKfRyGZSVMugtDo2y8uEqXxCAguuo42mm
+	 8I4uxKbNaxJjbbsiig4OXXm8OK+x7/Pil60r7SuhbG6ATQ/Y0iyt/S7aWJ5swOtttAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077784;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject;
-	bh=H4VKmRLKC+F6vvi1CD/rn0mA7+VFl82npy3XQpOnceY=;
-	b=mSc1BZOmfhgo2wXL00I5nKoE9KBrjUDreTrw19aMTVhfwXaIsD7+o+YaIdO9lLMQUKuw
-	 bmkpH57p2pHZlc1afU9FXXcj7CMir/96Xrgok3Lbc5ZjRrDzAl/bTl+j5upLba3BmpTfx
-	 vdT9eHL88gYnEmCFzycl/a4rj1iTDFks4GGA4onpfKQtqJAdUa6zVhT6QBsgARElfbkRG
-	 RpN8Bquseh3o+xNyUU0N6eyiK2sz1owbNKZ2t9M/yqSYgSUPzJe2zH9FM/ysdMcOHTV+o
-	 CbwrhVpO/YK6T5/HvCgrrRbS7JBUV+r4qo3XI2h1Dy62Bm6KtIeL4yNQzDdssmJJpDg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject;
+	bh=dQBTX0jrhrFXtlUFUB8uYasV9NXQ77RXzTWyQVxB9L4=;
+	b=MvRVpsRnmc44fzMvM3UF3koEq494qTgyXs8dsfpST1cr6HquC6ve/pjPk+KSQznstdyd
+	 aMHDOb6xAuxOOYYxAwL+LPBsNamiehD6IpKx7IKFOXzEKsJQ6do6VS/djmOR8F0EU/PTt
+	 nvIbpaLcQlf4acymDleFGO0PltVpDMNa3I+nT3Qw3K0uzOC/B5tlMUOFsZ/+Nw3fQK34/
+	 l/fhqanlhhbPgGzCNKTwMo8W2FLhsPz8DWzZFkacalsnyajLU8bcEk2t/TIw5CTsHhFxN
+	 Xp6WBI4BNOZGvB3PTxRQBpuKTYxlj0EpiTQDLLekd43pvuRi4JV4HeqixdWSwxEoJ7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=paul-moore.com;
 	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QX8rJoIb;
-	arc=none smtp.remote-ip=209.85.219.48
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=fGyfnjyf;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BC0606A31A
-	for <linux-security-module@vger.kernel.org>; Mon, 30 Nov 2026 22:29:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BC0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C07606A325
+	for <linux-security-module@vger.kernel.org>; Mon, 30 Nov 2026 22:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C07606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QX8rJoIb
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-91e7af9a67fso67466526d6.2
-        for <linux-security-module@vger.kernel.org>; Mon, 30 Nov 2026 14:29:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=fGyfnjyf
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9214b9e4d74so60617256d6.1
+        for <linux-security-module@vger.kernel.org>; Mon, 30 Nov 2026 14:29:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796077778; x=1796682578; darn=vger.kernel.org;
+        d=paul-moore.com; s=google; t=1796077782; x=1796682582; darn=vger.kernel.org;
         h=subject:cc:to:from:message-id:date:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H4VKmRLKC+F6vvi1CD/rn0mA7+VFl82npy3XQpOnceY=;
-        b=QX8rJoIbJ79xfdB33FsDEm7QRxxrXiFgXoJ9iMdypCUQ/jV5sGtKMW97k26VBtyIDh
-         mgiInHomguGDEfJb2zBHAVaDaNrQ2SNUkeWSLBE/Vym/ARILQTRWeoTw14sEyuT0CAnP
-         Z+5iXrMIrIUO0FaH3jlNUAt2Y+sycaOkQX9uFW3R8sqFpQMA0edIU5shqCzRg0/js495
-         Q2N0UoQVLfAP2JPl3d7Zrpxr9CCv28C7f1HTXMzhzK8QTnqF1rh6BOHytAYdBUcnzTW3
-         97xB6vrzY2nCb5uwLs/U9mub2UX+7kFLET0KbtD9GVPSmlneOQZCziIJYt+euDam4EAM
-         UIlg==
+        bh=dQBTX0jrhrFXtlUFUB8uYasV9NXQ77RXzTWyQVxB9L4=;
+        b=fGyfnjyf568gNVYEOGsIE3pWgR66bFjPS28JCFo35Rp4YEQ57NFHfHIKUY7UCu2vOd
+         r3ItPmsAx4cg7qkS/Prh9yhFjuFWKEfyooWGkY+uVYhL70ZtZZBCuNFU9LACqsDlajMl
+         JpSbNBpid1Qn8+iPKc5n2DgOmyDFFOTezYOmWqaRYalqK8qvE2/n9T53WumfpwabXq65
+         DWjY3OJkJDyHsp698UTNleEc3xiegE/pecZ+cyTwvFY1dGs+ZdQ04jAM+IEfT69544Ez
+         JaoJH2mU2Xc+kZUjyG1iffHFV/u+NusGfCvEZ5W8QQ9tK4rguHRy9aBzx95hF+cSHt26
+         Ke9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796077778; x=1796682578;
+        d=1e100.net; s=20260707; t=1796077782; x=1796682582;
         h=subject:cc:to:from:message-id:date:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H4VKmRLKC+F6vvi1CD/rn0mA7+VFl82npy3XQpOnceY=;
-        b=gFhwAUv9aKdyZLiAZ5DLSWfD4qKJzFYMuAt40WiNB8/FXPCcinW8D2X/qXRnIMDa3i
-         55jiMTw68jrQ+rhtKc7gm0/GPdMUDI6l6H6abON5bopNHLTMM8Xr85XFncPFkypiySpM
-         JYAtUEi5XoLK7Mbovcl4TNfXzqami5GaIg9/6/Hi+ff4+zZh28AIvlD6fTL88JIW2uzL
-         R2k88NCJ1myDZryphKgSrIasEJGr21SRM91C7C39427vP12x9Xj+BdpHv/iHj56iawOK
-         rjBRLJjMKnm9KG3+qWkahi55q1HUHPJS1uOu0zx6Avh2vaj7SrH8mu8EkGRZi3HP6t2z
-         NBvQ==
-X-Forwarded-Encrypted: i=1; AL+hErF0kYHt4ZzeoJZzNpAh2kOUYHH4FYxOZD15RcTBJ34VaL+oGgKdUodgFG2c9j6hMTrUhRiRiaFeubbkwTMCADQcXkLVz8A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+G8DnLbF1/RJNmovj4LTHAFxQN4seqNj1qvQop2io9mDS/l+XU
-	nBXjjrXWhdiGSyYOwjxwZEqmiF53HqyWyOI2k2qQ+tzVPxQZLxY2/ze0Z3QYm71N0Qca+3y9dPf
-	DqiE06g==
-X-Gm-Gg: AZFdTZem5TWiC2th2pX5a+mj6JVXHejX01bwGUga/3koDll1EYiyn3zGx8laVL6ENbY
-	RQh+Rv8MclsbdTLu7wzk6RC5gTD2+yqWKj+qjUbfFZFPYHZz26XhwZhtKaiv4cBxcjrB1htMdVR
-	mJ4IF/jNc3umvbqJQsN0f7OIn41BmmeHSMC/SyvcmnUo8QgD31xeQVc3EKUE4GjqqH4LujTzLi2
-	1K2njXHyQNum+YtLlOex9EZEXXs6ggbYimvWzdXqn9UHb0jr4YLLT5vngkRvQRzDaX0uoCmhQFn
-	7OiLq7gHIXHtauy3SfubBcXQ7TWjUi0tOINDx2bTjWhS7UW1+lOdWFDJAhlM8iRJ+Z4zO/O9wAV
-	o10aw9oRNzlmVVwZFBRV7rQAcNa+gmCTkgwXcFXJnMbKpfQ12nO034jNHcQ3DbZVZjxxZFK3cid
-	NESamcmYog6z8WO0t5Ci4cG/6U5HJz1nLGVzBjICv3WLbMEwVBhm3Aurv+JnwFnveUzqTRb552J
-	vf83q/6UFOqch7Fvigl7h+qK3J+LE1kHO9jo1WC1Lora76al2lPyedholPCCnbQJIGLetevmMa5
-	w/UCuGyOdqJ7K65tHBZkmxyDZQLeD7UFGwBF/NX2b1AnehKqstkoy07tb+tkcxbyJmLRUwCSy6a
-	YZ++CsfxBaoQwFF81tYeCToQLL72Isw==
-X-Received: by 2002:ad4:5ae1:0:b0:921:55b1:8b37 with SMTP id 6a1803df08f44-92155b19119mr536998336d6.11.1796077778318;
-        Mon, 30 Nov 2026 14:29:38 -0800 (PST)
+        bh=dQBTX0jrhrFXtlUFUB8uYasV9NXQ77RXzTWyQVxB9L4=;
+        b=Icu4/dt5cVLFu4ObideSiykCMwihZakis+CG2qnvdMGFkn247tXejK7sbk9ceV9E1l
+         a8wiWsrMm7l4gnU0XglvbH4ZAmXAapmiLDuEyLFE3tk6FQx7GKcz3AlcIJHPg7obIQA3
+         TO6PRJ5wIOZT2K2BnyI+Nnd0ww0Lt4to/rgfPdhA1kiXaba8xy/IlkM0DpZD8I6AZQRK
+         wk4DooamaAPGAz2wEX10rf3V9dPenw7U4rkdNuJ/N7UNui7V6ekkuM885h4fXid0DpAA
+         a//wtawqbP3FUw9Ecn8Z89AtFlOLl64vfqKg9t8lvRasaK0Rp6AaLX/CkZit9dAf70gX
+         bLuQ==
+X-Gm-Message-State: APuU4Z9lWn3wgWnRzq69kyWeuOCPK8S7hoMzdCuP97HsjyFIXcmrTGh0
+	3vPrzoBpCRj8Y5xnyGWnUU+esy8QM+DdKYRbm9K0UwglazuLJKyIIjcujiJr82bAfA==
+X-Gm-Gg: AZFdTZdBHlhI763y9rB0HI2C1kwXrUuTwU5TTMIZeKpP0Q/t1z4uMp68XHo/luwurVB
+	rsyrVkZ3WDHAFiLMzu6NS4Ls1GQihbG4j4AXSukp72pgGf+IpPcGh57XanE5MbeIgdAK/C8lyqu
+	M4ch6eGXx6vJRIbt89suROg9YOdmOjVgj6S6NReiCJC3gG92uoZ73bHeb4UB3NM0/lgGqn3/Eb5
+	wVv94Pe1JxkkDlJWamiCX/Cj1rA4pQg/G+Vsv1+ELU726I2EjWeG870HBfglMDNhWWknJiCbcdb
+	seaCw2OHeggxtfOmLgtUUt5SukDBJtG6tWo1Gf0VSpcb8xi283ewzCFI6mc6XRVuGlGs+svZvMz
+	bPN/tsduCUIbmy/fx/BYo+7ETer0sQgzoOfnap5V8d4SDt2JhJ9cSkS4JEdTbjIbv33V5uePcgc
+	1++7aNj2uUAEC80hTE5zYrhs0YwB+46sY0YYD7pbbVO+J+d2WUNMVjDSKQlZHJ31kPPpYzKGTOB
+	iAsI4MKZ2IzYdM2VnORzBJDmdm8Lf8KrbtmWgYpxwGlrXxkZZEo6R1Tr8Waj6goXX+O9YJWqZeq
+	K/oV8ofIY2YjJyNf3NDYjGSePzVmcHKOrAnHmO5qnFpG3IYTpwvyHQZCXRDeeDQ8rVpHcXP2eQ3
+	jg+pX/87SQBSTYxg3HF2mJvLZeIaa+Q==
+X-Received: by 2002:a05:6214:2dca:b0:921:1255:4be8 with SMTP id 6a1803df08f44-9212e07819bmr697289216d6.6.1796077782529;
+        Mon, 30 Nov 2026 14:29:42 -0800 (PST)
 Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a1d948sm305710606d6.40.2026.11.30.14.29.37
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92181384803sm150069796d6.43.2026.11.30.14.29.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:29:37 -0800 (PST)
-Date: Mon, 30 Nov 2026 17:29:37 -0500
-Message-ID: <13945934a668581f5cbe71802d2ffbb2@paul-moore.com>
+        Mon, 30 Nov 2026 14:29:41 -0800 (PST)
+Date: Mon, 30 Nov 2026 17:29:41 -0500
+Message-ID: <2ba6d95e9b717b3fbf37c03009a1edcd@paul-moore.com>
 From: Paul Moore <paul@paul-moore.com>
 To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: selinux@vger.kernel.org, linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] selinux/selinux-pr-20261130
+Cc: linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] lsm/lsm-pr-20261130
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -94,41 +92,36 @@ Precedence: list
 
 Linus,
 
-Two SELinux fixes for the next v7.4-rc release: one tightens a size check
-in SELinux's labeled IPsec code, the other ensures that the source and
-destination port of network related SELinux audit denial records
-(commonly known as "AVC" records) are properly initialized.  Please merge.
+A single fix for the LSM framework to ensure that the
+security_inode_copy_up() error handling code properly cleans up after
+itself.  Please merge for the next v7.4-rc release.
 
 Paul
 
 --
-The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux.git
-    tags/selinux-pr-20261130
+  https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm.git
+    tags/lsm-pr-20261130
 
-for you to fetch changes up to ccdf17db1bca87a0a8cce47d51a3cb21290b8536:
+for you to fetch changes up to 1868b4bac64325bf0059bd141d0185c0de5469c7:
 
-  selinux: reject a 65535-byte xfrm context that ctx_len cannot hold
-    (2026-11-23 21:19:45 -0500)
+  lsm: put the copy up creds when an LSM hook fails
+    (2026-11-20 20:23:29 -0500)
 
 ----------------------------------------------------------------
-selinux/stable-7.4 PR 20261130
+lsm/stable-7.4 PR 20261130
 ----------------------------------------------------------------
 
-Arina Kharlamova (1):
-      selinux: reject a 65535-byte xfrm context that ctx_len cannot hold
+Chris Mason (1):
+      lsm: put the copy up creds when an LSM hook fails
 
-Eduard Orehov (1):
-      selinux: initialize sport/dport in __ad_net_init()
-
- security/selinux/hooks.c |    2 ++
- security/selinux/xfrm.c  |    3 ++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ security/security.c |   14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
 --
 paul-moore.com
