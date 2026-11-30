@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.188.251
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049830;
-	b=YcvO+kNEh/h5XKGT2xqEsUhdO0jUBLvSwKrqqF6KcNURoDjFVrRdWwcUvbu3UDS4oFX3
-	 ggrlHkCyCDYT1Hos4K6kLnoGocpVFVLQNFwwYAq37zdCm/P4yNI8v5a/104sFEvVnw1Pz
-	 XsJlJ2oWWt7rmRvV1BlKF9mj/TXNEe5NvzVPb82oeDXm2DkHICziQsozAhmUHFTFwanHS
-	 FYtirb6cVXobGZ2NuZQMd7RrFJ2siLNLyPNuWdZpW50dHJeoLqYbMJJKOjrNufHDSalVm
-	 juHukS+xAaF/M5KUjk4C4Ar4RU8YB/819sF+UUuZ+MyLuBIkh9YyBv7URwjOEJDoBLA==
+	t=1796050412;
+	b=EUufjuA1Dh6hqmqgWG05iWYbI/W5uVDohI8jjqlFX5I5k1/fMkLaV7elcH4QJotmFSOG
+	 Dxj4hKdU+Epl+So2nkuASR/F6Y5kHl7+NGDExDYSL11R8lj37r+242436eN91aUAK00k1
+	 dskjIoStgr6ZgrSDsCwd6/+5KHHPDXBI3orB3R7+AYgIPatOvkkwLFCYzfH/nBUC8lRC8
+	 ubvffboBqj72KAdZCnqOAXMDp/m0YHc2Gqomz1mzvAxFFcvbvLQMfNsSyRSmsKOFJ5ScN
+	 agkWP376eiXSb6d1Y2ywwK8LEpNXPyr5J27udyeoThzIH+JZEEIEWIzzzB2TE5LGn1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049830;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jb8+WQcVclXTrpfRfGlQlh7OKRB8q5lohKwZiXeYMYo=;
-	b=rqtKbdQljVLxT536mEGQjhmjLmb5pWxrDxJKdOsgowjSWXy45RDiDMbjRFi1olb5faGi
-	 Zf2xH+F2UfVKm3zo6grw87iPEus+5kM1IB01ZPVjv/WuEGqG6y8riyWP3bSJECmFN00UM
-	 eK+Cu6pPwKKJgXOtpvAh/ta2XxxUVQ/GWD+Uc600qS0RgsWsWKftXyVWNrXhZf8ZuVoYJ
-	 KDgIBhS32E6RU3su36R3Lw4yHJ4WVj9MfksxKCGD95u0r7S4CRBXCVWUPc0QtNlOa3Hn8
-	 ZKUPn31ca6KxqqIM1UkcHYkNwJWwpicIWUF5vVCrsq1OohqW/v5ZN07PRgV/85rUGiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050412;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
+	 X-Source-Args:X-Source-Dir;
+	bh=0YoEEXHfsLHvChBmxuEGwe69DN5TcvY4eTUqP1zrXHM=;
+	b=bxYP+lNX8IiD403UKk6jRxXizp2tyaK96EyHOD68bNu/922vvLj8gdARPQv2MjJRLGsh
+	 BkrlVBtSd9yQNx+WO4ikJbhSKEb/aWG2k78+Piywrrofv/ZxfYVglWJLrxSgWsNDY9eY8
+	 1moF7SiWNRDCJVBV+19ZsN16TXR0G5cIyBJVT4jCk5PWnMUG3DHWZDycWS3AY3Id9VU6J
+	 cqO1ixA/xjK/618VHLZApFuBa7KnowOaamn7saS0SESTKLgcZyGEJJ0gB5GCCGhxuQEEb
+	 8i2cByb5PUXH9q7lHmdKcJanz6DMGbyE/G7s3T8Mm4D+hl887D4lLJOot0zT9m89k0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Payh22E8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.cyber.gouv.fr;
+	spf=pass smtp.mailfrom=oss.cyber.gouv.fr;
+	dkim=pass header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=lNZHdqu6;
+	arc=none smtp.remote-ip=51.159.188.251
+Received: from oss.cyber.gouv.fr (oss.cyber.gouv.fr [51.159.188.251])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C21606A325
-	for <linux-security-module@vger.kernel.org>; Mon, 30 Nov 2026 14:43:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC4F606A33B;
+	Mon, 30 Nov 2026 14:53:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CC4F606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cyber.gouv.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cyber.gouv.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Payh22E8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E9B1F000C1
-	for <linux-security-module@vger.kernel.org>; Mon, 30 Nov 2026 14:43:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049830;
-	bh=jb8+WQcVclXTrpfRfGlQlh7OKRB8q5lohKwZiXeYMYo=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=Payh22E8sh4eBaY8uV46tyxn1JhDPugHyj01pfvYTuZFRT5HHd5C6ASvXHv06JZpF
-	 xlBhvLEA+ZqOKF/Oh5T8FFBtXJVATh2qN+YQpOH5qcPTDcA/DAi9cGJjSdU+7YivIM
-	 T6IPaBAaBrehlo6nsxPZ3AhKWBiTG1VaSGLmHOn7VqpzmffO4huKB6UWUNFmizWIpi
-	 iQGzhTmwkJ1JZYz+ygeF8FqvuEQlSB66YNNgiTO2V60fynbFLqvlPQ5Hss5vl9+jJ2
-	 PvC47g/RrQkm6HxENYjwhn2OK75H6qe+iI8hb9p1EyZP+PDBW7GpJFQr046I5586y4
-	 qSMUfcGAuHbMw==
-Message-ID: <sashiko-outbox-241420@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] landlock: Do not hold exec_update_lock across the
- TSYNC wait
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261130143603.512171-1-mic@digikod.net>
-References: <20261130143603.512171-1-mic@digikod.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 14:43:49 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=lNZHdqu6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=oss.cyber.gouv.fr; s=default; h=Message-Id:Date:References:In-Reply-To:Cc:
+	To:From:Subject:Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:
+	Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=0YoEEXHfsLHvChBmxuEGwe69DN5TcvY4eTUqP1zrXHM=; b=lNZHdqu69vI9evGp5meb0eG3mB
+	hnZkoWbhshk4uYZSviifncv7syTqLB1rj9QLNiTiRTCRoVaXHUJ8LDuh4Z/bhIHvbt2uKa+chUwKE
+	GeNJPbfcrZYtV4ag4s6C46c6L4LOrb6U6oYFerG0RUa1drHUdAzRbg1HZ9QOBNptzEZCI3rbcLBmt
+	J1/eSBMdiy5MFnhCUfvjFJp1YotbVtMJxsMoHhx/lxdwJ6JMG1NjkYuMdJvoKRO1F0atf6nOzyrOu
+	gGEpNs20GNXvtxb+I37yiCiNfIuUfFsKSyrDx6fL5O9g2bfjUwjZQwrFMMbFKs8haINIYFoF6GL6/
+	7wrUjV9Q==;
+Received: from laubervilliers-658-1-215-187.w90-63.abo.wanadoo.fr ([90.63.246.187]:16800 helo=archlinux.local)
+	by pf-012.whm.fr-par.scw.cloud with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <nicolas.bouchinet@oss.cyber.gouv.fr>)
+	id 1xY2ku-0000000FHdz-3g2Y;
+	Mon, 30 Nov 2026 15:53:24 +0100
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,31 +61,61 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 6/8] lockdown: bound the status string with
+ scnprintf
+From: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+To: Cai Xinchen <caixinchen1@huawei.com>
+Cc: nicolas.bouchinet@oss.cyber.gouv.fr, xiujianfeng@huawei.com, 
+ paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, shuah@kernel.org, 
+ kalevi@kolttonen.fi, maguicai@kylinos.cn, 
+ linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, lujialin4@huawei.com
+In-Reply-To: <20261130082914.129495-7-caixinchen1@huawei.com>
+References: <20261130082914.129495-1-caixinchen1@huawei.com>
+ <20261130082914.129495-7-caixinchen1@huawei.com>
+Date: Mon, 30 Nov 2026 15:53:11 +0100
+Message-Id: <179605039106.14142.2551196304504378729.b4-review@b4>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1027;
+ i=nicolas.bouchinet@oss.cyber.gouv.fr; h=from:subject:message-id;
+ bh=LL9Vx25+zYg8XX179UI2TPhYbtOux3c58Mngx8qWF38=;
+ b=owGbwMvMwCU2peIRu9mVXWKMp9WSGLJ5e+85mSn6K7rN6BIufXh9hcaR3vCSSWd44xo/PatIn
+ vvky8bmjlIWBjEuBlkxRZZNbuf6ZucqP3L53XYQZg4rE8gQBi5OAZjIlteMDK9eMwa0dS3y3bL5
+ 7lzu/StaY64HpT3l2nvSWP/w7LPfGtwY/goUX/v5Yy3ftZ2nt390nZCZoatYGv/71HHfw6pSe0O
+ M85gA
+X-Developer-Key: i=nicolas.bouchinet@oss.cyber.gouv.fr; a=openpgp;
+ fpr=FB48DC6D172A3DE30BA94B0DA548BF06BE454ED7
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - pf-012.whm.fr-par.scw.cloud
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - oss.cyber.gouv.fr
+X-Get-Message-Sender-Via: pf-012.whm.fr-par.scw.cloud: authenticated_id: nicolas.bouchinet@oss.cyber.gouv.fr
+X-Authenticated-Sender: pf-012.whm.fr-par.scw.cloud: nicolas.bouchinet@oss.cyber.gouv.fr
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-> landlock_restrict_sibling_threads() write-locks
-> current->signal->exec_update_lock to serialize TSYNC callers, and holds
-> it until every sibling thread has run its task_work.  This wait is
-> unbounded: TWA_SIGNAL does not wake a TASK_KILLABLE sleeper, so a
-> sibling blocked as a vfork() parent runs it only once its child execs or
-> exits.
->=20
-> Meanwhile, readers of this lock block, mostly in D state:
-> /proc/<pid>/stat, mm_access(), pidfd_getfd(), kcmp(), perf_event_open(),
-> etc.  An unprivileged process can thus stall tools run by other users,
-> including root, such as ps and top.
->=20
-> Only a per-process "TSYNC in progress" marker is needed.  Use an unused
-> signal_struct.flags bit, protected by sighand->siglock, which is held
-> only to set or clear the marker.  A second caller still restarts the
-> [ ... ]
-> Acked-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> Acked-by: G=C3=BCnther Noack <gnoack@google.com>
-> Reviewed-by: Oleg Nesterov <oleg@redhat.com>
-> Fixes: ff88df67dbf7 ("landlock: Serialize TSYNC thread restriction")
-> Signed-off-by: Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
+On Mon, 30 Nov 2026 16:29:12 +0800, Cai Xinchen <caixinchen1@huawei.com> wrote:
+> Use scnprintf() instead of sprintf() when composing the lockdown status
+> string in lockdown_read().  The current set of levels fits well within the
+> status buffer, but sprintf() provides no protection if more or longer
+> labels are added later.  scnprintf() makes the buffer bounds explicit.
+> 
+> Store the level label strings in named arrays and point the matching
+> lockdown_reasons[] entries at them.  Their sizes are compile-time
+> constants, so the status buffer itself can be sized for the string it
+> holds: all three level labels with their trailing spaces, the
+> brackets around the active one, and the terminating NUL.  Whichever
+> level is active, the string has the same length.  The label sizeof()
+> values include their own NULs, so only three more bytes are needed.
+> 
+> [...]
 
-Sashiko has reviewed this patch and found no issues.
+Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130143603.5121=
-71-1-mic@digikod.net?part=3D1
+-- 
+Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
