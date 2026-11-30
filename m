@@ -1,82 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001250;
-	b=MGrPyaGb319Pacacggqa3hBZvaELAPD3CScYYLJAYO9zmXxZfsQ9XxxQuQBoflTNlP5p
-	 kjDh5j+IUcXn8DrwMJcP8HVH8saj6oNr56HBXWPlP51rCV5XD2WBvkKDQDPhJHtzDHeqv
-	 MuxHET7TYwHso0weYZ+3uWWeHJv/IS53FLwU/sfFY4yymUP4AgVlgNvL+gTj/hSTZNGl8
-	 xYPwvnnUVvxrHeNHB32iCoxAgrD7yizfwkeuEMHjRoy5Uv5g4LyhDIcKBmid5NNXNBcOV
-	 9T/QgCi/nR4050hiuepqWOIyFqw8zOOce3Hr7kPZr0CD4bASiuDiw8CpRncpm/jifTQ==
+	t=1796002463;
+	b=vvlzGFDa0DBrgulDQpvBiRPq9cNut2Nr3pGzfShjMJbIFA98jKDMcY1xSXABFYvQ/W29
+	 262OOUTkbOBxf+3BWPfYQ+/7uY36xM5BbZ3/J66tiWKaRzRrVQ7QhlE0fj08SH228yhZc
+	 gGRXirebr6HKkeVw2dztFB7dH8PzGStqPjsxImueGRE1AXtNdubRnPRAhMLzuY8OrftsS
+	 KiXCLvQ9ONHm7EH4y88mRVDt/gjl4pEQ8Uj9PF9p3zP/BmoHs0XshRtN+Tv9LpZZUSPTe
+	 3iGLg5KP+bvCxRdH9u4Cp5am4niYUjITZU9PSjKjnRzpYglfVtnWyI6kQwEL7eVVZTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002463;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NRc2nuUtY44K7ipw4JplCjw1ZacrqzAE+F2kQ+Z0/u0=;
-	b=rP7B7nWU5AOTTzqF4n3CS4dubzP+nh94dxa6As66yjuwgRW1j8voSSd2KA+g3J81f9hA
-	 Y/D0tZZ4LdjIx7Zn1nEPF2xQn4tvugL+FV+hhwJIzl1o3kc8e4DvxOdyLhhiQWsW5xhbB
-	 OeACc3aucfbH9XdUxi+kaWcrKiZ+vEaLULP2sQUsqGxnxoloG5cBXYpA2jMzjfhNewFiT
-	 JbgSVyPTxoK256V0aP0cEedKa3gl+1cNiW9Uh/nQP7x8lDWVRxQq/7gPpfDBEEdtqZySy
-	 MxXAFxHArxKllXHCfkY7eZnl7uDJQpHwtJHaKyghPItSetUyzxfPMF6ZQMLc14JunLg==
+	bh=8XDQRKofvYnIuzDE9r6+QPnl1uR379mj6LaRdV3Et1s=;
+	b=EXfctJ1BynPqm2GRAe35XJjOVXpZ8jDsaGnk+kOfH+t3vpwJsFFCw5t5JozcOPxpklAM
+	 VhUJCkmtdiqZUieWTuK2gYFkAMNphFTLP1Pu8OWGnpGaFhHExpRqYJtFcMrWsQtVReey5
+	 a2ce6RrjmcrDpQor+ZHBZH+Oe9WYZym1TGP0Jzz4l7Z38SnO5W+ELmS6/edBgBtkrQNia
+	 KsQvY/oLjTvLyheVLcLuOUqWl7E9cgrUGsx4TOMMjiCeQ9nNSIn4SVrgzaX0l0NVg7aO0
+	 40l8hJbE/dLWQQqK+K3CgMhvukK60FP2SXf0QfLaL0eMgSKURwffIcC6g2ISP4+JflQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TisrLYeR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW90xlaV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DCCFA606A31C;
-	Mon, 30 Nov 2026 01:14:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8DDEE606A31C;
+	Mon, 30 Nov 2026 01:34:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TisrLYeR
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 64A661F00899;
-	Mon, 30 Nov 2026 01:14:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW90xlaV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6A6641F000C1;
+	Mon, 30 Nov 2026 01:34:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796001250;
-	bh=NRc2nuUtY44K7ipw4JplCjw1ZacrqzAE+F2kQ+Z0/u0=;
+	s=k20260515; t=1796002463;
+	bh=8XDQRKofvYnIuzDE9r6+QPnl1uR379mj6LaRdV3Et1s=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TisrLYeRM3dC9iE1lzvdxUsHNaO7yZinXQ9x+n5MRJdrfi7O5wZU35dlT3/oCM614
-	 zVHtYNbpFZWUU2in7sDMxwgduYJIwNYX2DWPE4joiyaEywluLeedkAB5/sfgh4GF4c
-	 TuDv1vA9glc/js43eodAi7/pjGbYRaQgdb8j9aC2fBWFS9AixfaJweg7Y94SbzaThN
-	 TC4Yhod5vAoAs8MStLMm/N7P/o0HwPx2QViS36MhU1Y5dlEuVrXXXyy3UJZ7JgwZ9z
-	 o6Lr/DnKUq4o260ty2A8aY8eGIu/VF7ioeoUTQU8VrTnKDacYL8e8uSQ1TguZULt2H
-	 OHX/NkiZVRGnw==
-Date: Mon, 30 Nov 2026 03:14:06 +0200
+	b=fW90xlaVyN+rXlamS4dWQmJb3odi0cL+rHTqlnEuVGfm8T5OSH31bbfAgRhU3Cf+t
+	 MQQT0RV5Rk2DogNVLEnRcvLXU16s1JKVLC+DF1L1twvNhjnyYzzZDo1qcTxV4ROC/3
+	 3VSuvDWo7FKWilqS00Ys2oE1i+gFpH3nk4c+oQ2qkWrph8S9LvZl8kDNLJXTAjjS/d
+	 8XkB3kJOtHyhtvEep5t8rY55QcW1NEG7mOV4VTnIWik0v19XHvT7H6yDEXTpWwFjHI
+	 lrtHFPCJH7Slz4bJML0uRMWUbTtlQbfw0niVWs1gNCk0pupZI0FnrM0/w6p+67ILbW
+	 3wJlQQaw1etzA==
+Date: Mon, 30 Nov 2026 03:34:19 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
 	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
-Message-ID: <awzN3mJnVJWckleF@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
- <20261129232320.GC2118@sol>
- <awzLfoBjOrymaUmx@kernel.org>
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <awzSm7-0rV-fR9bx@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -88,83 +88,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <awzLfoBjOrymaUmx@kernel.org>
+In-Reply-To: <20261128235808.2369970-29-jarkko@kernel.org>
 
-On Mon, Nov 30, 2026 at 03:04:03AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 03:23:20PM -0800, Eric Biggers wrote:
-> > On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
-> > > OVERVIEW
-> > > ========
-> > > 
-> > > Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> > > (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
-> > > (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
-> > > key_type_trusted. In addition, extend TPMKey support to derive a
-> > > transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
-> > > hierarchy handles (such as TPM2_RH_OWNER).
-> > > 
-> > > This allows provisioning an asymmetric key whose private portion stays
-> > > sealed to the TPM rather than sitting in plaintext on disk or in kernel
-> > > memory, while letting privileged setup load the blob into a keyring and
-> > > grant signing or decryption access via KEYCTL_PKEY_* without exposing
-> > > /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
-> > > UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
-> > > can have its X.509 certificate enrolled into MokList while its private
-> > > key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
-> > > network daemons such as iwd can similarly authenticate with TPM-bound
-> > > client keys.
-> > 
-> > Though patch 2 is nice, the feature patches 8-18 seem to add a lot of
-> > unprivileged attack surface.  Unprivileged processes will be able to do
-> > add_key("trusted", ...), then KEYCTL_PKEY_* to do expensive TPM
-> > operations or attack the new ASN.1 and TPMT_PUBLIC parsers.
+On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> Verify the userland_open() control object, namespace sharing,
+> mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> and userns_set_idmap() uAPI and security invariants across privileged,
+> unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
 > 
-> I don't mind restricting these. It's just that I neither found any cap
-> check from the pre-existing trusted keys either. Except in pcrlock().
-> 
-> > 
-> > At the very least CONFIG_TRUSTED_KEYS_ASYMMETRIC needs to be default n,
-> > just like CONFIG_ASYMMETRIC_KEY_PKEY.
-> 
-> I'm open to that but I don't think that the wider problem is just
-> asymmetric keys.
-> 
-> > 
-> > But the motivation (over using the existing /dev/tpm*) seems suspect.
-> > Is anyone actually planning to use this, and if so, why?  And why does
-> > the entire flow including add_key() need to be usable by an unprivileged
-> > user, and even support things like public key operations that do not
-> > need the TPM at all?
-> 
-> I do see benefits for daemons that use keyring for certificate logins
-> and MOK keys. Remains to be seen and however it is, it is fine by me.
-> This is still very reusable code.
-> 
-> Uninvestigated and possibly wrong but it is at least within odds that
-> tpm2-sessions and lockdown-hibernate could be bended also to use trusted
-> key instances instead of ad-hoc protocol code.
-> 
-> Patch 1 and 2 can be applied regardless of how this goes.
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-This one cherry-picked would be really nice too:
 
-    KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than MIN_KEY_SIZE
+At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
 
-    tpm2_unseal_cmd() rejects unsealed payloads shorter than MIN_KEY_SIZE (32
-    bytes) with -EFAULT even when loading an ASN.1 TPMKey (OID_TPMSealedData,
-    2.23.133.10.1.5) blob.
+	$ make
+	  make help                 Show this help
+	  make list                 List available defconfigs
+	  make download             Prime the download cache
+	  make sdk                  Build and cache SDK toolchains
+	  make configure            Force <BOARD> configuration
+	  make savedefconfig        Save minimal <BOARD> defconfig
+	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+	  make ssh                  Open an SSH session to <BOARD>
+	  make burn                 Write existing image to DEVICE (does not build)
+	  make clean                Remove build artifacts
+	  make clean-sdk            Remove cached SDK toolchains
+	  make lint                 Run linters
 
-    While kernel-generated trusted keys ("new <keylen>") and legacy old_format
-    blobs are at least 32 bytes long, external TPM2 tools allow sealing any
-    non-empty payload up to 128 bytes.
+"userland" target builds a a hybrid ISO containing a bootc/composefs
+based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+and Podman. My kernel testing suite has developed into  a Silverblue'ish
+environment because I needed something like that for testing lockdown
+hibernate patches.
 
-    Keep MIN_KEY_SIZE for legacy old_format blobs and accept 1..MAX_KEY_SIZE
-    bytes for ASN.1 TPMKey sealed blobs.
+Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+BOARD=tpmdd_amd64" running the kselftest:
 
-    Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+	TAP version 13
+	1..1
+	kselftest: Running tests in userland
+	# timeout set to 45
+	# selftests: userland: test_smoke.sh
+	# TAP version 13
+	# 1..17
+	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+	# ok 5 UserlandUapiTest.test_create_flags
+	# ok 6 UserlandUapiTest.test_get_nsfd
+	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+	# ok 13 UserlandUapiTest.test_share_nsfd
+	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+	# ok 15 UserlandUapiTest.test_userns_set_idmap
+	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+	ok 1 selftests: userland: test_smoke.sh
+	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
 
-Makes user space tooling compatible across the board. Or I actually
-would use this. I only now realized that it should be probably like 
-patch number 3.
+Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+
+Generally I plan to make it model based stochastic test with seed
+printed at start so that failures can be replayed.
+
+I've used model based testing lately very successfully in my Landstrip
+stateless parametric agent sandbox (compatible with Anthtropic's policy
+format): https://github.com/landstrip/landstrip
+
+It feels like right way to go so that the syscall interface can be
+actually stressed.
 
 Br, Jarkko
