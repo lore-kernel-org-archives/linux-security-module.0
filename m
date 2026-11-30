@@ -1,85 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022094;
-	b=k3ZHVSPuUKlzM6ED1OWF6+gS/aNrhYGhxwlOLCPxJN8MQxa5XK7rpdWvUinCEo9C5WVF
-	 Ry0jiGBEnkbcFJSBiuECYn/NYRt5weNw2YcTKWQ3YuT2p1BTrcVlgTC1wYqTzTTbBfUI3
-	 TMK2vtlxftfPCXrLsgtHVnYm0HpdxFtx3goLuCGpuXzXqPZ8/6O81bpNUfnA24wT4XMHF
-	 zhz15OtufZTDLlGhJbSHwVndP6RPS/BGnuvPJC8dCnHSmoYY0s2Gl0dEC6whdJqFDEikw
-	 u7LZiM6w2vzLkgLv+4EuJ8qXS7jFcL2FrXiOhUvjKD2sqTOewCl8yQLt2pb4BO2axOA==
+	t=1796023186;
+	b=nFi228wFUlMbrdK7iVLUPd97k6YQLxSrRrfPsXQm9XIx7uxOVSUXEGN1F2t9A73T9mYP
+	 0WpDhrOBKPWaaM6wihF8STJtNi/ZIlKXQWQS+/JCs2cTbqhO2GH2mk85GP57yHaP4O1x4
+	 lhSiX9pFlwgAoWW+o+2dNQOLvGwgwbECoW30mb8HToEgvJ0KFlj5DtaPCFt9D2WbO1PwS
+	 lD/8TBTb0jNAdsaZowus44CD89k+a6mUARw2BUnGLbJVYCWrCMDwTtkg0KVaUz4Hp3eOl
+	 QG1R+ZbSTygI2qvkjBuqIv0v/U0iHah8Ic095iy7IWM1xuKUgKMn29j5XPEHW1Gca3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022094;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ARUbyOW6oDdqHU2Am5c0RFGp7MqPYOgntEFcH1qv1Yw=;
-	b=E0chqKawBftDWdY5VboJNu15wuVlef0bcvcqfrxmcvKMeTP2lJxYSTv5I5JriNvPbS+H
-	 d3IRSMHRzzjW6BOrlfe8I3iRYwqVXoO0z928G6zvYWO/g9tzqbbEr0ehHXZ6HAuyv/wTg
-	 BU3W1BIxEhyQ62Jc5FGpT/nV2n6PpvZk/F4P/7euIsZg3qeVq5+mHdHVKRf4dDymMo6O7
-	 pRzJtrqsOb5Po0wTIZLmju0rvehQVPpFwcrVWFdZCy+WW7l5KpjaLzR2p816nVjOxnpf8
-	 9vrGNg46HmVuf+25PzsUtW5uDvrFhNL+z2Uw/TFiKDZqalxiJhWwOd9/E5IepFBTGgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023186;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=WVTjusthUtUConniueOOXuJ+SucljDxqKbJCtOdb4gQ=;
+	b=EJ6tqXwFtgZJTWn4x7FGyEkto4ifylul4u4kx8y3GPE1DaSj6Bd5I7TTqIgtGAJ52rAc
+	 Ed1G7rQxJr+OwZYiG9uh0/Yxd/dUpxOPBa3iPoQfUWqkYy2C/lOnpwdragD14T5U/sbuL
+	 5jBfjHndia8FIW8LpaMlG5YR29z/fI9kk27gBVdRW154UOXPyNg4VX8VOP7AOvBUKn8bC
+	 5PzRptnfKUsU/1gHVoq85oXqUYUQ1dgXDggu3WuHIiKcYFhzuXrzcbQn/4CZARpmn39ef
+	 0b9cTpp0rrBaXlI+IDzNxQxUg4zdCizo9RjZcuNtgA/rtoMWt8ZmT7iuINLFqyXa6SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhK8fkn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="aBl/U8QV";
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4CC49606A31C;
-	Mon, 30 Nov 2026 07:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1469A606A325;
+	Mon, 30 Nov 2026 07:19:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1469A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhK8fkn
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 04F4D1F00897;
-	Mon, 30 Nov 2026 07:01:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796022093;
-	bh=ARUbyOW6oDdqHU2Am5c0RFGp7MqPYOgntEFcH1qv1Yw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XNhK8fknodkDoaWHtAWMGTItoqk+iQFMoqsmWDgo+W3ZvtiZRlxJOS7aSY/7qdynm
-	 RsEkDvyrPkkni4CK0wNz6Auat3YDshdAMx3R43cJXuB/St02BDpqnqy9QQhoWpr0l4
-	 XaLUwL5hhrJ6QaWObuQWTkbOHI9khxsqI/Q38nG67Atrfjbq63jENyaWWR0iv6D0X3
-	 iAD9DYlFnmg4rWhKg0BKNYvJYJQ4cuWbzwt50oAYw2Vntka/bfwQWaZ1mFB2vdPy+F
-	 qoslJXYaKj/1z7TGD0X8h3Y6iZAPmu8SXl7+1tpqpjEY5P3oEXmk9ATxJPDE24aEy4
-	 dDuUckzaaZWHg==
-Date: Mon, 30 Nov 2026 09:01:29 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw0fSTHHo9vMYyEH@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=aBl/U8QV
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=WVTjusthUtUConniueOOXuJ+SucljDxqKbJCtOdb4gQ=;
+	b=aBl/U8QVhCOXR1EPBx1xX8plax+2DeoaxWK9BEHVcD09YsW04wEkt7e4ZyvwQYY4DEFrZXjTQ
+	TLYV+I1SAvtjJAJPYy5r2bxHHPyGTG4B5T7dS0w/q6vkNknSquLVLSrKX0cE7BwchwWGPO6mZFh
+	TCkanAXyzRJCfYEERUCBvdE=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jdFks6KLMzRhVC;
+	Mon, 30 Nov 2026 15:19:17 +0800 (CST)
+Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
+	by mail.maildlp.com (Postfix) with ESMTPS id 7480F4057F;
+	Mon, 30 Nov 2026 15:19:39 +0800 (CST)
+Received: from [10.67.110.140] (10.67.110.140) by
+ whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 30 Nov 2026 15:19:38 +0800
+Message-ID: <be0d3732-6c95-4503-b79e-5e4698f86182@huawei.com>
+Date: Mon, 30 Nov 2026 15:19:36 +0800
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -89,124 +62,63 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw0cgk4LT71qxZj1@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 8/8] selftests/lsm: add lockdown securityfs test
+To: Guicai Ma <maguicai@kylinos.cn>, <nicolas.bouchinet@oss.cyber.gouv.fr>,
+	<xiujianfeng@huawei.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
+	<serge@hallyn.com>, <shuah@kernel.org>, <kalevi@kolttonen.fi>
+CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
+	<lujialin4@huawei.com>
+References: <20261126131315.1256553-1-caixinchen1@huawei.com>
+ <20261126131315.1256553-9-caixinchen1@huawei.com>
+ <20261127021029.2562038-1-maguicai@kylinos.cn>
+Content-Language: en-US
+From: Cai Xinchen <caixinchen1@huawei.com>
+In-Reply-To: <20261127021029.2562038-1-maguicai@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ whupemk100010.china.huawei.com (7.152.184.41)
 
-On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > Verify the userland_open() control object, namespace sharing,
-> > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > 
-> > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > 
-> > > 
-> > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > 
-> > > 	$ make
-> > > 	  make help                 Show this help
-> > > 	  make list                 List available defconfigs
-> > > 	  make download             Prime the download cache
-> > > 	  make sdk                  Build and cache SDK toolchains
-> > > 	  make configure            Force <BOARD> configuration
-> > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > 	  make clean                Remove build artifacts
-> > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > 	  make lint                 Run linters
-> > > 
-> > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > environment because I needed something like that for testing lockdown
-> > > hibernate patches.
-> > > 
-> > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > BOARD=tpmdd_amd64" running the kselftest:
-> > > 
-> > > 	TAP version 13
-> > > 	1..1
-> > > 	kselftest: Running tests in userland
-> > > 	# timeout set to 45
-> > > 	# selftests: userland: test_smoke.sh
-> > > 	# TAP version 13
-> > > 	# 1..17
-> > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > 	ok 1 selftests: userland: test_smoke.sh
-> > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > 
-> > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > 
-> > > Generally I plan to make it model based stochastic test with seed
-> > > printed at start so that failures can be replayed.
-> > > 
-> > > I've used model based testing lately very successfully in my Landstrip
-> > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > format): https://github.com/landstrip/landstrip
-> > > 
-> > > It feels like right way to go so that the syscall interface can be
-> > > actually stressed.
-> > 
-> > It's also "crypto-ready" architecture. I.e. given that entities are
-> > inspired by confidential computing workloads, there's a clean staging
-> > phase, and that provides integration points for having cryptograhic
-> > measurement, if that is ever wanted. Obviously, that would be still
-> > non-trivial problem but architecture is doing best effort on helping
-> > to resolve it.
-> 
-> This could be useful actually in lockdown-hibernate. It could have
-> more zeroing host OS state mode as long as boostrap can decrypt
-> the container after powering up back from S4.
-> 
-> Unconsidered idea, and partly off-topic but had to write this down
-> as lockdown-hibernate is active review process.
-> 
-> I.e., possibly in addition to PCR 5 trampoline, it should have
-> "container mode".
+Thanks for your review.
 
-In container-S4-wakeup the same trampoline would be used but I'm
-thinking could you only sign a critical portion of the RAM and
-forget rest and wake up rest of the state from a container.
+I will change $(call RUN_TESTS, lockdown_test) to $(call RUN_TESTS, 
+$(OUTPUT)/lockdown_test) in v4. And I will add CAP_DAC_OVERRIDE check 
+for non-root user and allow non-root user check read-format in v4.
 
-Might be a bad idea but highlights how important it would be for a
-container abstraction to be relatively opaque object so that other
-things like authentication and power management have also room for
-consideration.
+Thanks for your tests.
 
-I think where the design is going wrong all the time is to consider this
-as Linux namespaces feature while container is actually more like "soft
-arch" and the feature that I've been doing can be imagined as "soft
-kexec".
-
-Br, Jarkko
+On 11/27/2026 10:10 AM, Guicai Ma wrote:
+> On Thu, Nov 26, 2026 at 09:13:15PM +0800, Cai Xinchen wrote:
+>> +run_lockdown_test: all
+>> +	$(call RUN_TESTS, lockdown_test)
+> As Sashiko noted, out-of-tree builds fail here because the binary lives
+> under $(OUTPUT).  Running with OUTPUT= set produces:
+>
+>    # Warning: file lockdown_test is missing!
+>    not ok 1 selftests: lsm: lockdown_test
+>
+> Using $(OUTPUT)/lockdown_test here works both in-tree and out-of-tree.
+>
+>> +	if (geteuid() != 0)
+>> +		SKIP(return, "requires root");
+>> +	if (status_writable())
+>> +		SKIP(return, "cannot open %s for writing: %s",
+>> +		     LOCKDOWN_PATH, strerror(errno));
+> Having both checks in FIXTURE_SETUP() makes non-root runs skip
+> read_format as well, leaving the 0644 / open(O_WRONLY) EACCES behavior
+> documented in 7/8 uncovered.  Moving the write/root gate out of
+> read_format (or adding an unprivileged open() check) would cover that
+> part of the ABI too.
+>
+> I also ran the lockdown_test binary under QEMU/KVM on arm64 (mainline
+> 9437ee8b6cf6 with this series applied, KASAN + lockdep,
+> CONFIG_SECURITY_LOCKDOWN_LSM=y).  Under lsm=lockdown, uid 65534 skipped
+> all 5 cases, while root runs passed none -> integrity (5/5),
+> integrity -> confidentiality (5/5), and confidentiality (4 pass, 1 skip
+> on upgrade).  Booting with lsm=yama skipped all 5 cases on ENOENT, with
+> no KASAN or lockdep warnings.
+>
+> Thanks,
+> Guicai Ma
