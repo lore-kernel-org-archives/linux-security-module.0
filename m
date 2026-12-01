@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094674;
-	b=lkTwp+mcBBbXyDeqWvpKtSBWjsZy9yMSAQ0qWnGkPEMeG8mP947MAQGGEVdjFCLhIQln
-	 CbKwl9Fp6wW5Tcl4znlrodA+Y0K8KIcUAshtPMHnuVnnHynJOwb0LumKOw3fZngQ9ZzQG
-	 k3mGlitAyf/7l/jdm5JjID4im0ZNpMkQFoLzovmkXFZzeQZCGeloHnVi0UlOsboXs5MnZ
-	 HloJYlJVwahOpj/RbNNjz0wefK6WHLI7UN3z8eqmYrcvUWduw3P3S2AaZJwkbmX4iXjPn
-	 7FlR7NbBO3j4C+e0AULrTxXX8GXguQmjvzmZ7vSlEkPdC0ZiQr/9b7kvXDCeWglET/Q==
+	t=1796094681;
+	b=PcZp4wV4+SmyEN0QtQf8GVCcTU4rzvOn4nxx/7feMAZQUB52yu83lSZBUj5FRZsLw6yB
+	 MM0dFvFJVhmlsnrwDhdB1ZnHop4TQ5/nuFMJnWYOdL0vR40xPdKLfa0EY5fJnxCUPbV8K
+	 fBxhdMXWny1BW2Ez0ytZCx1aj8Rb7OT/+zSC5ByRH5U1V8J5fWZWfaokAw4m/doOTiwqu
+	 1Jz4N/3j0rgDOruxnQ5Or1vJFs9MsavuBiOi3ABtXlyKDeBxCc50DedzJEAK2zqH3omlp
+	 f4G91XruifUwoBdEJ53eULfDwH5Jkiz96LRZ+MRNU2Dplk1qvOu3EjsCju74oI70VPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094681;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HpMpOTJbeA8Fm3zBRtj4LWDBXmpYlDVM/4qwTWTUTh8=;
-	b=BgL8lyRwBlCtQ72B+rxH2V1iayusrOegv0ZjmvfSxCd/5LBV6r/1LZNAh6QHbiSgELaj
-	 Od7LuVgsGtPTA8Got7bDxHSRRkPE1v4+dVXkJoG5F/RUUqIYWWUPQme0kHG+RbzAZ0vCL
-	 0oyT25Dzp2dogjFZsmE/8v35ukzNY4LN40jAvKBZaoQ5b8yo+v1qpQMo1gJPRNvc2rXGB
-	 /ZE9d9JG6RaQli+CkrUKr2EL5ehE4pKxZqgY+C1gCDR5Bmur3arkEaiBe7YN6cciBjHV2
-	 YrwU6sL1EMRc7tnSQd6msSNnQfJcSsKsCxN9DGh6rMi1z01qY09q23Q3dzDCdxgOEew==
+	bh=E5knFnxX67hxcB6CawMXQ36Qz5FyF29gTVT6sfNb1Vg=;
+	b=bYLcKg+1aC5ZJScgTvlEAd7EaXK4/uY3OSqoV4+3QkOb1Oc2Mqfrx0aISnl6IqfbMQwS
+	 hjnuX6v6O2bmvBpLKRvLQ+Rb8zP8FCch2i3r1Qhs7sNlYASSsiuk2AtH6jU/zlFfC8FA8
+	 xjfqucCJLVam7NokKUEjwGuLTO5aZS7848UWg5LfKBjVfP2J1UJJwRJoYqHe4OjVnpet8
+	 Ow26OaaaGF6NE2MyKspTSGOwuiBSZa0KuiZfligURbGASeRSdCExr2SeIDnDosLkWYPFl
+	 GFrY9l1jvWgN0CDPgqqieiNPa+zWTYgm19/AwJcjYyLkMUwX3b876wvzqylZ9ngr0vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNiiWZEM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyHWNUzM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 976BE606A31A;
-	Tue,  1 Dec 2026 03:11:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AA8D4606A68D;
+	Tue,  1 Dec 2026 03:11:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNiiWZEM
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 22E461F00897;
-	Tue,  1 Dec 2026 03:11:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lyHWNUzM
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 709BD1F0093A;
+	Tue,  1 Dec 2026 03:11:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094672;
-	bh=HpMpOTJbeA8Fm3zBRtj4LWDBXmpYlDVM/4qwTWTUTh8=;
+	s=k20260515; t=1796094681;
+	bh=E5knFnxX67hxcB6CawMXQ36Qz5FyF29gTVT6sfNb1Vg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KNiiWZEMCGJrY4Fh1aqXmn075tolCo8yQp+0pajCj4tP469PhEPNdAVo/p/ZKSoSA
-	 c0PlVk7aHzarn9PQds0aZ7GTpLquxwXCz+CwA+7syoPySVt/nl0ivumFrFYNigIgVB
-	 3sSTE8skaNLZjGJ03BB+SvchSANY4vhuYuiAiaMHENunzx8X2VMqtXbNlGn5aJ/xob
-	 XtSJZr06GXYZCcWbkDf+Jbzr+bOsDIZrA0RXfLFSf/M3ydtPLXcJ+8o2i/OKMp11A4
-	 ZFhCvalo8MRYt5AMaeZrkVQO3gAynxCkX3dU6jfJl2fgIt3lKja8Lj4LGR99GMBWNB
-	 0dA9nNlcY/+qQ==
+	b=lyHWNUzMhlGVE4/d8zQf0cRkuio8tiYEq9hI16iVAGN3N+qkuiraItsNmrQTkktKl
+	 OuFXF1AM2xcSvFVA/WuNGgwuB815y0vonG3VFMmUl1FWicmY9V1N+fS2tp6bUF7H+Q
+	 akdXJohB0FN9eEN4i9zhD6yAgwE8X6DjArQ8KyW2bfheIV3psYuWLDXmhaz3EHlYZZ
+	 7RRAbtvxrC9Ab9ieV08RLEvqMGa6Y91f1FrTKrKAD7ks0PskJTe5Q1U3ghldadrT88
+	 WLl+GihXfhnm4adujPVq5QEkAY2cI1vDGX7Q09hfnR63zihrEIiEIIY/1IpQSbMo0i
+	 bY0GjBHpXJEFg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 11/29] nsproxy: Expose create_new_namespaces()
-Date: Tue,  1 Dec 2026 05:09:43 +0200
-Message-ID: <20261201031002.593830-12-jarkko@kernel.org>
+Subject: [RFC PATCH v9 13/29] nsexec: Track init lifecycle via copy_process() and pid_namespace
+Date: Tue,  1 Dec 2026 05:09:45 +0200
+Message-ID: <20261201031002.593830-14-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,60 +134,195 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-create_new_namespaces() is currently static to kernel/nsproxy.c,
-preventing callers outside kernel/nsproxy.c from constructing a child
-nsproxy without mutating a task.
+An nsexec needs to record its init thread group's PID when bootstrapped
+and capture its exit status and UID once all processes in the nsexec
+have terminated, without serializing normal fork() and exit() paths
+inside the nsexec.
 
-Expose create_new_namespaces() in <linux/nsproxy.h> so nsexec_open()
-can allocate a detached namespace set from current.
+Commit the bootstrap child reaper and bind pid_ns->nsexec in
+nsexec_copy() after copy_process() attaches PIDs and drops
+tasklist_lock, and invoke nsexec_exit() from zap_pid_ns_processes()
+after the nsexec's PID namespace has killed and reaped all member
+tasks.
 
 Co-developed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/nsproxy.h | 4 ++++
- kernel/nsproxy.c        | 6 +++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ include/linux/nsexec.h        | 15 +++++++++++++
+ include/linux/pid_namespace.h |  4 ++++
+ kernel/fork.c                 |  4 ++++
+ kernel/nsexec.c               | 41 +++++++++++++++++++++++++++++++++++
+ kernel/pid_namespace.c        |  2 ++
+ 5 files changed, 66 insertions(+)
 
-diff --git a/include/linux/nsproxy.h b/include/linux/nsproxy.h
-index dc2447f5f092..d611c40cb4ce 100644
---- a/include/linux/nsproxy.h
-+++ b/include/linux/nsproxy.h
-@@ -12,6 +12,7 @@ struct ipc_namespace;
- struct pid_namespace;
- struct cgroup_namespace;
- struct fs_struct;
-+struct user_namespace;
+diff --git a/include/linux/nsexec.h b/include/linux/nsexec.h
+index 9ebab74cbed4..443561072578 100644
+--- a/include/linux/nsexec.h
++++ b/include/linux/nsexec.h
+@@ -9,6 +9,7 @@
  
- /*
-  * A structure to contain pointers to all per-process
-@@ -92,6 +93,9 @@ static inline struct cred *nsset_cred(struct nsset *set)
-  *
-  */
+ #include <linux/refcount.h>
+ #include <linux/spinlock.h>
++#include <linux/uidgid.h>
+ #include <linux/wait.h>
+ #include <uapi/linux/nsexec.h>
  
-+struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
-+				      struct user_namespace *user_ns,
-+				      struct fs_struct *new_fs);
- int copy_namespaces(u64 flags, struct task_struct *tsk);
- void switch_cred_namespaces(const struct cred *old, const struct cred *new);
- void exit_nsproxy_namespaces(struct task_struct *tsk);
-diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 2dcf105e8ee2..3c4161515c3c 100644
---- a/kernel/nsproxy.c
-+++ b/kernel/nsproxy.c
-@@ -85,9 +85,9 @@ void deactivate_nsproxy(struct nsproxy *ns)
-  * Return the newly created nsproxy.  Do not attach this to the task,
-  * leave it to the caller to do proper locking and attach it to task.
-  */
--static struct nsproxy *create_new_namespaces(u64 flags,
--	struct task_struct *tsk, struct user_namespace *user_ns,
--	struct fs_struct *new_fs)
-+struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
-+				      struct user_namespace *user_ns,
-+				      struct fs_struct *new_fs)
+@@ -17,6 +18,8 @@
+ struct file;
+ struct nsproxy;
+ struct pid;
++struct pid_namespace;
++struct task_struct;
+ struct user_namespace;
+ 
+ /**
+@@ -60,6 +63,7 @@ struct nsexec {
+ 	struct user_namespace	*user_ns;
+ 	struct nsproxy		*ns;
+ 	struct pid		*init_pid;
++	kuid_t			init_uid;
+ 	spinlock_t		lock;		/* Guards nsexec lifecycle state */
+ 	wait_queue_head_t	waitq;
+ 	unsigned int		flags;
+@@ -69,6 +73,8 @@ struct nsexec {
+ #ifdef CONFIG_NSEXEC
+ void nsexec_put(struct nsexec *c);
+ bool nsexec_is_file(struct file *file);
++void nsexec_copy(struct pid *pid, struct nsexec *nsexec);
++void nsexec_exit(struct pid_namespace *pid_ns, struct task_struct *tsk);
+ #else
+ static inline void nsexec_put(struct nsexec *c)
  {
- 	struct nsproxy *new_nsp;
- 	int err;
+@@ -78,6 +84,15 @@ static inline bool nsexec_is_file(struct file *file)
+ {
+ 	return false;
+ }
++
++static inline void nsexec_copy(struct pid *pid, struct nsexec *nsexec)
++{
++}
++
++static inline void nsexec_exit(struct pid_namespace *pid_ns,
++				struct task_struct *tsk)
++{
++}
+ #endif /* CONFIG_NSEXEC */
+ 
+ #endif /* _LINUX_NSEXEC_H */
+diff --git a/include/linux/pid_namespace.h b/include/linux/pid_namespace.h
+index b20baaa7e62b..c62a5dc68c78 100644
+--- a/include/linux/pid_namespace.h
++++ b/include/linux/pid_namespace.h
+@@ -15,6 +15,7 @@
+ #define MAX_PID_NS_LEVEL 32
+ 
+ struct fs_pin;
++struct nsexec;
+ 
+ #if defined(CONFIG_SYSCTL) && defined(CONFIG_MEMFD_CREATE)
+ /* modes for vm.memfd_noexec sysctl */
+@@ -45,6 +46,9 @@ struct pid_namespace {
+ 	struct user_namespace *user_ns;
+ 	struct ucounts *ucounts;
+ 	int reboot;	/* group exit code if this pidns was rebooted */
++#ifdef CONFIG_NSEXEC
++	struct nsexec *nsexec;
++#endif
+ 	struct ns_common ns;
+ 	struct work_struct	work;
+ } __randomize_layout;
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 77d6c8fc38c6..83c2f87aaf75 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -83,6 +83,7 @@
+ #include <linux/fs_struct.h>
+ #include <linux/magic.h>
+ #include <linux/perf_event.h>
++#include <linux/nsexec.h>
+ #include <linux/posix-timers.h>
+ #include <linux/user-return-notifier.h>
+ #include <linux/oom.h>
+@@ -2584,6 +2585,9 @@ __latent_entropy struct task_struct *copy_process(
+ 	syscall_tracepoint_update(p);
+ 	write_unlock_irq(&tasklist_lock);
+ 
++	if (likely(p->pid) && thread_group_leader(p))
++		nsexec_copy(pid, NULL);
++
+ 	if (pidfile)
+ 		fd_install(pidfd, pidfile);
+ 
+diff --git a/kernel/nsexec.c b/kernel/nsexec.c
+index 299f42cd7292..b9fc8fdf9b5c 100644
+--- a/kernel/nsexec.c
++++ b/kernel/nsexec.c
+@@ -93,3 +93,44 @@ bool nsexec_is_file(struct file *file)
+ {
+ 	return file->f_op == &nsexec_fops;
+ }
++
++void nsexec_copy(struct pid *pid, struct nsexec *c)
++{
++	if (likely(!c || !is_child_reaper(pid)))
++		return;
++
++	scoped_guard(spinlock, &c->lock) {
++		if (c->state != NSEXEC_FORKING)
++			return;
++		refcount_inc(&c->usage);
++		ns_of_pid(pid)->nsexec = c;
++		WRITE_ONCE(c->init_pid, get_pid(pid));
++		WRITE_ONCE(c->state, NSEXEC_RUNNING);
++	}
++}
++
++void nsexec_exit(struct pid_namespace *pid_ns, struct task_struct *tsk)
++{
++	struct nsexec *c = pid_ns->nsexec;
++	struct task_struct *leader;
++	kuid_t uid;
++	int status;
++
++	if (!c)
++		return;
++
++	leader = tsk->group_leader;
++	uid = task_uid(leader);
++	status = (tsk->signal->flags & SIGNAL_GROUP_EXIT) ?
++		 tsk->signal->group_exit_code : leader->exit_code;
++
++	scoped_guard(spinlock, &c->lock) {
++		c->exit_code = status;
++		c->init_uid = uid;
++		WRITE_ONCE(c->state, NSEXEC_DEAD);
++	}
++
++	pid_ns->nsexec = NULL;
++	__wake_up(&c->waitq, TASK_NORMAL, 0, poll_to_key(EPOLLHUP));
++	nsexec_put(c);
++}
+diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
+index 127a5fd23e70..6b71d194e534 100644
+--- a/kernel/pid_namespace.c
++++ b/kernel/pid_namespace.c
+@@ -24,6 +24,7 @@
+ #include <linux/sched/signal.h>
+ #include <linux/idr.h>
+ #include <linux/nstree.h>
++#include <linux/nsexec.h>
+ #include <uapi/linux/wait.h>
+ #include "pid_sysctl.h"
+ 
+@@ -280,6 +281,7 @@ void zap_pid_ns_processes(struct pid_namespace *pid_ns)
+ 		current->signal->group_exit_code = pid_ns->reboot;
+ 
+ 	acct_exit_ns(pid_ns);
++	nsexec_exit(pid_ns, me);
+ 	return;
+ }
+ 
 -- 
 2.47.3
 
