@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131913;
-	b=ZnpZo3kpVEx0CFNDZ0mnCgtH2UeLzdm5kJdFem6UxL4t6AmoFN3YQ9jpK8oZlRH1lrBK
-	 QYE/oj2EpAkTsXpRLFAwTSCOgaSMmmhs0A6MNtGyJOOePv6VxOYvxs/ufjCQi22YZckM8
-	 l3fznEdg3OeSC1IHwFxm/mFN8ivNge3jV4qh+Bmnx01PljKBLW+Y2rzset4us21wNjyaj
-	 t8MT7tzbb9cVPASSbg6+dKn1F9Etu80Nt6swaEHvKtYrWg4s9CxGTEi5WAiF9vnGymPcd
-	 MB7CDk+hLCNiiXCtn3cmW1c2LpQ+Pv8Plm6Oq/N7zbTtBpm0kY+jvVK7AJ32m8cxCTw==
+	t=1796138463;
+	b=IjWykXpIfXvVP+G+x75G3oKnfa4SSYeimghhQL3dCdx0n9uY9V1rwGEMX5aLyOdk0WY1
+	 HXpWl9SHdmewZ6yBXwzENPmHOTkMVD5FPbr4IOrk4nI5hBXmLbJfo7BYbl4CEAG/LUWFk
+	 W0TeVSEWOtM/m8iIxRFfUZlZyovIWY+jR1q8gedADLsSLFtiJ9I3kJbTlJ2+blbxZSycg
+	 BixAzIBLe9JsJEsceqF3T6MKkToWYECIfcypz/rWOeXVrWYU8bcbvlbQ19fnWS34OADIQ
+	 GC6M3OMKVmgA/B4GfgxuLa8pH6IXLYHTBbyO/y/vjDEwjE7E3L0wkaH3NVecGXciyRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131913;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ORvUaCFseXClAewX3DbMotyUg77liYxiObFj5HTpeYw=;
-	b=PeQRz3Jhki2xBer6IZbAAhyIdal1r0M2OuMcL6BLofeoLi/K5M8d7HxnbxdUbLvHxUy4
-	 KGXySya5peQLAIGAta9oh1wcZzMkhdeS6Gja8/i3Uf5Rz/iMVjMynl3Z48X0pKuyHoBjf
-	 46wXEaGxYdvj2WJ39hkfXEcOhsK1bX9qS8+Hrt8wB3s9BduVaW/oYH174ENA4Bh7iv0YL
-	 J5fwPeProLIOaRchtkNsPYhAbR7MivZ66UN+8Vzp3BUZH+O/s1+WrvXLUXwkfccIWHoUe
-	 JvPbrY2vz0R46dreqFsF3Iz6Yz2FjCDn8hD3GpiDjxXUcjrO6CaKAQsSoIvZTk6ikMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138463;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=majpTt+IcV65Kn3ekh/MFsNmwr21KjrB/iiqft6T8LE=;
+	b=U0fWsfKtX6XUHGfaHv9uzA6bbxdGFkvQcmABIjUKvjBjGmvo6ORTLf9xQUURPQ6fEZBj
+	 KCcK2l3Q7NaCjB11ks0xhVvn9UrZgyu1NCzrsQurHvN1qdrkICzvIPmI/sve/HHtAeVTJ
+	 OeAWq6R3Wlnv4CoxMfIpCEqU5xG/KVRjUDdregfdOJXNhNzjvKom38qIkNM8LHayN2reb
+	 gXjr13AW2A7b3D1mSxHYaSbeW0tVA6iF6OCCYd208mpVllKGT7nMnon5Ng/rsUoTi+cH5
+	 0aTj1/oTBTdjTwcS84Le+d1hALdaQSsExNv2fKhXpNvzjtb5v9LUvsDEgxTQ0njlpeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Y9eoXRxy;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5421B606A31A;
-	Tue,  1 Dec 2026 13:31:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5421B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9jKBPCC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA17606A320;
+	Tue,  1 Dec 2026 15:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Y9eoXRxy
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C7D0D152B;
-	Tue,  1 Dec 2026 05:31:49 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E75943F7D8;
-	Tue,  1 Dec 2026 05:31:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796131912; bh=790/pNF4rFRU2qhD6Pzb5Psq09kpLF0fWT15zooqBHg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Y9eoXRxyndLlIbOK3SpeJU717f/YHLToVf2Dq4yfGSoefdgCQVFCEgSM9vzdawx4o
-	 /Lgwd28MaebqTNHNDbeoLZ6Yml44i9S/z7t+yW0iK09ozkEJdr4FiTWDb/CiO+oSc+
-	 LFr7gbZipEnyWLyPAQPJKWR6leraxb8Guc7RBvmE=
-Date: Tue, 1 Dec 2026 13:31:46 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-acpi@vger.kernel.org,
-	acpica-devel@lists.linux.dev,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Suzuki Poulose <suzuki.poulose@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sami Mujawar <sami.mujawar@arm.com>, thuth@redhat.com,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>,
-	Jiri Pirko <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <shuah@kernel.org>, Len Brown <lenb@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH RFC v3 7/8] attestation: providers: introduce CCA Guest
- attestation provider
-Message-ID: <aw7MQsqblpjwrYhZ@e129823.arm.com>
-References: <20261127-arm_cca_mr-v3-0-df3230afce8f@arm.com>
- <20261127-arm_cca_mr-v3-7-df3230afce8f@arm.com>
- <yq5abj755g1o.fsf@kernel.org>
- <aw7HFiB-fgaf69_R@e129823.arm.com>
- <20261201132430.GD1856591@ziepe.ca>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9jKBPCC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C7441F00897;
+	Tue,  1 Dec 2026 15:20:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796138462;
+	bh=majpTt+IcV65Kn3ekh/MFsNmwr21KjrB/iiqft6T8LE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=l9jKBPCCM+xHYz1Sf+bU8GaUXc80a8Ua3fVXn5w/EI3yX+wzMvVcxmaPUqA2Q/jWb
+	 tl4Zm4eV4gVrlxZs5l1my9oZN5lIHSXuzHUGdzM7flHuc1fSF92hieIA088OXwCfqu
+	 6s36szVT2DsZEDbrro0fcPhIUGB+5wvjrvtXrrZPRh7xfNrSu8yX+MWoqxJcRR47wC
+	 4lZljNF25c5pYY+iRy73UenBR9zUYKU8oEDq+vzO0YGtdjtSIksSiYTmzMUhfRIrsI
+	 2ckEjr0leYdILWzY6qI7Xx8Z8OD/Btsvqx6Da6QziQm/49ihtHi/Uo3aQzpBYMxqDf
+	 WH2EQHSLIaW+Q==
+Date: Tue, 1 Dec 2026 15:20:47 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
+	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v2 0/8] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <aw7kfyJGeLQft7Hj@gremlin>
+References: <cover.1793718940.git.chris@chrisdown.name>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -83,29 +82,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201132430.GD1856591@ziepe.ca>
+In-Reply-To: <cover.1793718940.git.chris@chrisdown.name>
 
-On Tue, Dec 01, 2026 at 09:24:30AM -0400, Jason Gunthorpe wrote:
-> On Tue, Dec 01, 2026 at 01:09:42PM +0000, Yeoreum Yun wrote:
-> > > Could you make the above a helper that can be called from
-> > > arm-cca-guest.ko instead of making it an SMCCC driver?
-> > 
-> > So IIUC, Do you want to move the abovce not under driver/attestation
-> > but under driver/virt/coco/arm-cca-guest while keep one smccc device?
-> 
-> He is suggesting to just use function calls instead of creating more
-> struct devices, but I rather like your solution and think it works
-> better overall..
-> 
-> But you don't need to do this once my other series lands since you
-> will just extend the existing arm guest attestation driver for MR. It
-> isn't a new driver.
+Hi Chris,
 
-Yeap. I saw your series. once Jiri's patch and your patch merged.
-Let me post next version.
+Thanks for all this. Sorry for not replying sooner.
 
-Thanks!
+I know you have largely done things in reply to my review, but just given my
+workload this cycle + us being in firefighting mode ([0]) I think this will have
+to wait until next cycle unfortunately.
 
--- 
-Sincerely,
-Yeoreum Yun
+(My inbox is a disaster zone that I am trying to regain control of...)
+
+[0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
+
+--
+Cheers, Lorenzo
