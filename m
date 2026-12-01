@@ -1,113 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153393;
-	b=L8MnBXrS75vyqEd3hyxI/jZpXrI3OLPZXVas2AE7TaKpiwQ2b0SlzLHB6Mj8mfgvurlf
-	 gcItHd8yVW89HKKP3o/Ni74XUkcnSRLQofLTAzJcVqVF818wfP3cmPlMTgLV6EqROW2Qo
-	 u3i+yY+KxbuO4zrE/GSpPwXnAvTg/3F9GD9dumlpGO/Zd2FQcLFnKYOGa3Efdfpc714HE
-	 nU+S5A4QmyvSnEPSvRFp+t6tr4tzI7mrbwJ4XMy6k62mWgvJbCGBz1bi17sVdIdhA6ooh
-	 V7LLaEsRK7caNjZU4twiT7+/KllMmWjw9Mb2X8B4ahAhcS/LHXyILNErqWzwB2erFUw==
+	t=1796153915;
+	b=BuAqsvdZKTDI1wNT08wcVCYmqua9TWJ1ESHJjilFSYoTw3rkANMmyDCCTbdXuLY2ufPY
+	 sLtoCi4OhJ2aAKmg4ObcuAqO8OI+YcJv5eGx957loVgno0bi2ho0gtpV4TPYhuJSiPcDy
+	 vf7qfbNk7r798aJNroV1AbFXLc+eY4J8cYYWcrcfLbRrN15CueDd+Qk7yXWjs6hzfxeOv
+	 BFrDE5Sfs2j2EmayOF6UBZd2QOvqP+8DrMIpOVc2MZoOJGQktY9erTbTawPGpIcSFLU+1
+	 cHfVY/3FoDlYXxUlmHTumX8bdXH6A4nQj2umZMtPvPpJheGd1AiEm5tMVBhglFwPBwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153393;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KJrcDNy9lf99MCMp3Vg7r+Q2gCjYwF2jExXylRFNa78=;
-	b=CJNVaU1e3D1RD8VzGFmlVshKD43JcW3NVgy/9e4lURxW+9nTrlLQf2hrps+na4wJVsrk
-	 ggBCnVUz2mu+kkBfKTmyDYyyq+sWZwSmSXi12BjTHfbyYYrBepCYfVpFeONC1oB7eLL4s
-	 yrHq5ho0qNcw8u0GbvXJRujqDvP99VWkhxGI+5Pzu2eDyDengqZP622BKgvByy/NBOCDP
-	 yxeEVN/lION7EpYyzkie4s7i2ml99BiHnId+CHat2/f+eP5SYwt2VOOpneg3MQTez6mvq
-	 uDWu5kRZiTSJtlJCMIggxXLic3X2EQ3S/o/zz4Np8qDjSSy6ANjj+tyihy7ZWcoqiqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153915;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Infomaniak-Routing;
+	bh=duP4uSdTNDfnW5sUwWrpI387+IIgmna69fdUoCATdNM=;
+	b=Le6fb2D7aSzRchWpPJ2+HilzOzHpgf0/WPTq1ks1oFthEIXlpn6uxYPNLTw1VOK8PGNN
+	 sOYCSu70XtU/FjNNWg6KYJsT1GNbF1bRh+EksjKzuhAbnuOZjY6wS+hxzuqTJupdr+1Y4
+	 mo/M434UqpaslRIRw6YtHgcTGUguL8LHMnjswG0mQ8qIMY77+5WSTnCHnN8RiK1Odr2Ju
+	 lEXiPVQZxmaG14piusJArcxGEyjLfXVpWdddL2NhbLw957prx0TML9p7slnhBs0TQR3J2
+	 /Cfy3xx/SEIyoOLOuhfFHuKETa68BJmXyZnjJQtiVR60lo+1GiZxABAQn6J48fBzAPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIOGfXSv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=XEAdbaVd;
+	arc=none smtp.remote-ip=45.157.188.11
+Received: from smtp-bc0b.mail.infomaniak.ch (smtp-bc0b.mail.infomaniak.ch [45.157.188.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2EE3C606A320;
-	Tue,  1 Dec 2026 19:29:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53660606A69B
+	for <linux-security-module@vger.kernel.org>; Tue,  1 Dec 2026 19:38:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53660606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIOGfXSv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 435A31F00893;
-	Tue,  1 Dec 2026 19:29:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153393;
-	bh=KJrcDNy9lf99MCMp3Vg7r+Q2gCjYwF2jExXylRFNa78=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nIOGfXSvxbAr+KJUQtHdmNpfYtwtzzcwguAq9P0p5A2x5PGrxvokqmRntRRXjat92
-	 CKbHtye0kyWJRbtxnl51vwNrrfKXN2/3Iav2JIBHULNrEBXjbddcdXwvLkeL/VlnNb
-	 /Xbn/uYDAuDkrcf/Y1lo0q0mXjK/6fJxs3m0HXexpmAtm09AGfipNWeERr5qI9olSh
-	 6irfUDORffcFzptgsxAh4WJDqEHZhKUqh4c1mRKh8AntuTgAXRDKf7zATfRjdpyfQY
-	 MDYurt2iLLszomJqV9wz0+Okyh9+37r4EjiO72l/srTiHCILbTGpJ8MbPQDolPuMfI
-	 ED9TCcojKnR6g==
-Date: Tue, 1 Dec 2026 21:29:49 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=XEAdbaVd
+Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
+	by smtp-4-3000 (Postfix) with ESMTPS id 4jfB5D1151zVwJ;
+	Tue,  1 Dec 2026 20:38:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796153903;
+	bh=duP4uSdTNDfnW5sUwWrpI387+IIgmna69fdUoCATdNM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=XEAdbaVdrcGEsVOnVeDmMFthPset+MYMf8ftwt6QLwvdyA+GCZGE3u2NjzsI0l9er
+	 OTYcINAfw6LD42WBXkV+PJOHA1rennDa7mUEs1KWJzDewl/n8R6foMF9iSHmZneQte
+	 hE7ygJdyORNbKWzcj1aV563EdTO22Vdp4N0fkqKo=
+Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jfB5B6fPQzpRX;
+	Tue,  1 Dec 2026 20:38:22 +0100 (CET)
+From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Jonathan Corbet <corbet@lwn.net>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
 	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 28/29] selftests/nsexec: Add nsexec test suite
-Message-ID: <aw8gLX1GWGqcUI7h@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-29-jarkko@kernel.org>
+	Shawn Shao <shawnq1@163.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH] landlock: Clarify namespace and capability permission boundaries
+Date: Tue,  1 Dec 2026 20:38:13 +0100
+Message-ID: <20261201193814.760891-1-mic@digikod.net>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -117,48 +68,117 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201031002.593830-29-jarkko@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Infomaniak-Routing: alpha
 
-On Tue, Dec 01, 2026 at 05:10:00AM +0200, Jarkko Sakkinen wrote:
-> Add a model-based stochastic kselftest suite for nsexec_open(),
-> NSEXEC_GET_NSFD, NSEXEC_SHARE_NSFD, waitid(P_NSEXEC),
-> pidfd_send_signal(), userns_set_idmap(), FSCONFIG_SET_NSEXEC,
-> MOVE_MOUNT_T_MNTNS, CLONE_INTO_NSEXEC, and Landlock namespace
-> mediation.
-> 
-> Drive lifecycle, ID-mapping, mount-tree, multi-cell supervisor, and
-> Landlock scenarios from a seeded choice stream against a reference uAPI
-> oracle. Each case is a pure function of the seed, scenario, and case
-> index, and shrinking is bounded by attempt count, so NSEXEC_SEED and
-> NSEXEC_CASE replay both a failure and its minimal trace.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+A report [1] interpreted opening a reference to an existing namespace as
+an operation covered by LANDLOCK_PERMISSION_NAMESPACE_USE.  The current
+wording invites that reading, but a namespace reference identifies a
+target without authorizing reassociation or capability exercise.
 
-I'm dropping this if there ever will be a new patch version (no need
-for new for the time being, it's as good as it gets for PoC).
+Distinguish namespace creation and reassociation from opening existing
+namespaces.  Describe capability exercise as an independent check so
+readers can tell how the two permissions limit reachable kernel code.
 
-What I'm doing now instead is a separate project called ucellsd. It's a
-daemon with libucells + seccomp_unotify runner. ucellsd traps directly
-Cells kernel uAPI and offloads the syscalls to the daemon.
+Cc: Günther Noack <gnoack@google.com>
+Cc: Shawn Shao <shawnq1@163.com>
+Link: https://patch.msgid.link/179566442733.1993761.8053687674090289362@163.com [1]
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
+---
+ Documentation/userspace-api/landlock.rst | 54 +++++++++++-------------
+ 1 file changed, 24 insertions(+), 30 deletions(-)
 
-The daemon provides both stock kernel and nsexec code paths for the
-sake of enabling tri-comparative testing.
+diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+index 7cc5fde48262..174826793040 100644
+--- a/Documentation/userspace-api/landlock.rst
++++ b/Documentation/userspace-api/landlock.rst
+@@ -8,7 +8,7 @@ Landlock: unprivileged access control
+ =====================================
+ 
+ :Author: Mickaël Salaün
+-:Date: November 2026
++:Date: December 2026
+ 
+ The goal of Landlock is to enable restriction of ambient rights (e.g. global
+ filesystem or network access) for a set of processes.  Because Landlock
+@@ -525,25 +525,23 @@ rights (``handled_access_*``) or cross-domain scopes (``scoped``), per-category
+ permissions constrain the sandboxed process's own use of these enums; members
+ not allowed by a rule are denied by default.
+ 
+-``LANDLOCK_PERMISSION_NAMESPACE_USE`` gates *acquisition of access* to
+-namespaces: creation via :manpage:`unshare(2)` / :manpage:`clone(2)`
+-/ :manpage:`clone3(2)`, entry via :manpage:`setns(2)`, and fd-reference
+-acquisition via :manpage:`open_tree(2)` / :manpage:`fsmount(2)`.  Namespaces
+-the process is already a member of when the domain is enforced are implicitly
+-allowed (the process could not continue running otherwise); rules describe
+-which new namespace types the process may acquire.
++``LANDLOCK_PERMISSION_NAMESPACE_USE`` restricts which namespace types a
++process may create or reassociate with.  It covers creation even when the
++caller does not join the new namespace, but does not restrict opening an
++existing namespace.  Enforcing this permission does not revoke existing
++namespace membership.
++
+ ``LANDLOCK_PERMISSION_CAPABILITY_USE`` gates the exercise of capabilities
+ after the domain is enforced, regardless
+ of how the capability was obtained (inherited credentials, ``CLONE_NEWUSER``
+-grant, ``setuid``/file-cap-bearing :manpage:`execve(2)`, etc.).  Configuring
+-both together restricts what privileges are available *and* the namespaces in
+-which they take effect, which matters because user namespace creation has no
+-capability check and grants all capabilities within the new namespace: gating
+-only one of the two leaves a kernel attack-surface widening path open.  When a
+-domain handles both permissions, an operation is allowed only if each
+-independently allows it: :manpage:`unshare(2)` with ``CLONE_NEWNET`` then
+-requires both a rule allowing ``CLONE_NEWNET`` and a rule allowing
+-``CAP_SYS_ADMIN``.
++grant, ``setuid``/file-cap-bearing :manpage:`execve(2)`, etc.).
++
++Together, the namespace and capability permissions limit reachable kernel code
++by restricting namespace creation and reassociation separately from capability
++exercise.  An operation must be allowed by every handled permission that
++applies to it.  For example, when both of these permissions are handled,
++:manpage:`unshare(2)` with ``CLONE_NEWNET`` requires rules allowing both
++``CLONE_NEWNET`` and ``CAP_SYS_ADMIN``.
+ 
+ ``LANDLOCK_PERMISSION_CAPABILITY_USE`` complements :manpage:`prctl(2)`
+ ``PR_SET_NO_NEW_PRIVS`` but does not replace it.  ``PR_SET_NO_NEW_PRIVS``
+@@ -579,25 +577,21 @@ effect, so a rule compiled against future kernel headers loads without error on
+ older kernels.  Future kernels gain new members denied by default until a rule
+ explicitly allows them.
+ 
+-The single ``LANDLOCK_PERMISSION_NAMESPACE_USE`` bit gates every kernel path
+-that grants the calling process access to a namespace of the controlled types,
+-whether by becoming a member of the namespace or by holding a file descriptor
+-that references it.  The covered syscall paths are:
+-
+-* :manpage:`unshare(2)` with ``CLONE_NEW*``: the caller becomes a member of a
+-  newly-created namespace.
+-* :manpage:`clone(2)` (or :manpage:`clone3(2)`) with ``CLONE_NEW*``: the
+-  child becomes a member of a newly-created namespace.
+-* :manpage:`setns(2)`: the caller becomes a member of an existing namespace
+-  referenced by file descriptor.
++Examples of covered namespace creation and reassociation operations include:
++
++* :manpage:`unshare(2)` with ``CLONE_NEW*``: creates namespaces for the caller.
++* :manpage:`clone(2)` (or :manpage:`clone3(2)`) with ``CLONE_NEW*``: creates
++  namespaces for the child.
++* :manpage:`setns(2)`: requests reassociation with one or more existing
++  namespaces.
+ * :manpage:`open_tree(2)` with ``OPEN_TREE_NAMESPACE``: the caller obtains a
+   file descriptor referring to a newly-created mount namespace.
+ * :manpage:`open_tree(2)` with ``OPEN_TREE_CLONE``: the caller obtains a file
+-  descriptor referring to a newly-created anonymous mount namespace.
++  descriptor for a detached mount in a new anonymous mount namespace.
+ * :manpage:`fsmount(2)` with ``FSMOUNT_NAMESPACE``: the caller obtains a file
+   descriptor referring to a newly-created mount namespace.
+ * :manpage:`fsmount(2)` (default): the caller obtains a file descriptor
+-  referring to a newly-created anonymous mount namespace.
++  for a detached mount in a new anonymous mount namespace.
+ 
+ Anonymous mount namespaces (created by ``open_tree(OPEN_TREE_CLONE)`` and the
+ default :manpage:`fsmount(2)`) are intentionally covered by the bit even though
 
-This way can leave this patch set as it is while at the same time having
-tools for testing issues reported for Cells patch set against my
-implementation.
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1
 
-The other option is to let this just rot, which would be viable if I had
-to take extra length maintaining this but with the new daemon I can
-gradually improve with a low effort.
-
-For the sake of full transparency I'll also write down the lore links of
-addressed issues and add them to the next version of this patch set;
-just in case if there would be a next version.
-
-It's an asymmetric advantage but on fair grounds as it inherits from the
-author-chosen complexity and fluidity properties.
-
-Br, Jarkko
