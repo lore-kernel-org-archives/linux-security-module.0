@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139261;
-	b=apfgU4h4U9tgAJY+I6XSiQ54Sb2rVTb5mWfaY6mVwMYDC3KFBNRQlXGzkHs/dV1wlwxJ
-	 mJf4x9ERer0TaXnut1lnmChwSLzAyD7N4R2a12XcjrV6JI0D9Cxp6CNJ4T4hHhaAKmBxN
-	 zEdwDSyX7BHhV+2966QLrKrnrSAvNLvqDr2R/FIr/nJq+7VMMtORba2FngMorFj4BVQei
-	 XB+jsv4mrmzjrvP/py3RPEFcT449c/FiirWCJAIVQ7/0Br0ncBpzBhSAjPdNb1usDNoU2
-	 QqOdKhTEs0ogroaaaALy/SJhoTRac7mXg9iCNylyLxNO2CEP4cWCTz7kIOq74Zq8txg==
+	t=1796147974;
+	b=BvTUBTIPqEm71PFg6rF+fxNHK/27JjumArGaTGHF/XFovMqHkVjFZKdEPM55hE4VcPcl
+	 Uqd0BtbpzMGFuNvsFReEsF75zvVQKY2Nt4+TYlo0ayO2IzGzMCiyg2UWoTe5An6ODpHeA
+	 NzBzpK/0f4/6WOXQ4tS/uST1RUaFRJ5/S2KhqrKskpzzbUu2XdmA6AhWvItLCoemRvT4w
+	 nUScLgjMLoAvytfS4y8Sf2Djb7tBzEcJmU+VK0czMYijKa3HiCI10anqoTiFGfQA9+Bwr
+	 kmDnv5L9FD/PNjQ6ma1hTO0QYSVCXFGI100T+QM03eCpMDGlq0CAjzmxor05Za1/iMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139261;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Y1FjqEJHLFQeqheW5nWgtAaWDjbO3NxsChBy48NVu2g=;
-	b=OozY9i9ybn6wnUE9QOJrQVEcs1e8HzIiarf/CoggtsJR4Wi8pQwZHdUcY58D8MiHudWK
-	 iTMUNIpIDZvvzRDzYoYuXkAeIwojmaur5kt1DlHOuD/u944Mkr2eAGvj55Nut55ePe7XW
-	 GsixbKwS0YlBUelhzmgfiQsPERfNkUmEmVdUNKC1JnbrH730A9DtCy/kc2kC5MK9EbDlE
-	 IFu/zIeQZLpUNFXgldlVQrB2BgM8UmheP2SPzlk6ASJjKPgQntO8pck+lJiasth0PCDgq
-	 Zbx57+RPjW45bOclYjbzArSyNaX+HjPTuPh9laYkoIbfcdttpMHrCEXwRe8nEezJ9qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147974;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=FgC0eyH0zoeLjaKMvU8t1feq6/sVpiNzBzKSxjXRHOc=;
+	b=0GydeieuNrFfDLQ4FNKn2Z8Tsgf9VdRzMiaqMblEddoh2f9jkEghReiTYDJpMkg9yTL3
+	 Mxl5073amUnYYlGGiTWzuzxGWLltSIAN0NHhKp9ST0ZkmM8N5WoNuU/05CtqaZLrqqgWv
+	 dnvRvTqHJa5oN2A/P5ioMgukpSGR37ekhfi0Vhjwvi3nces6UqCQ7wfCvuKTOVKsgWsfj
+	 kX/riAO9rW3T0DehUZ73xL+ZiRULQTdVRHa06t4TSmPp8/arHRhcZiki+Z8/PhlG2kc0m
+	 RU5N3oiVOeuVJJausW0ErjIzrfrazaWiF8dZslGcrzzrWl68RxiNjtTv5GHZXdHKavQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDt7FzKi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDEXlqO1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF19606A327
-	for <linux-security-module@vger.kernel.org>; Tue,  1 Dec 2026 15:34:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FAE606A31A;
+	Tue,  1 Dec 2026 17:59:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDt7FzKi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C2F41F00937
-	for <linux-security-module@vger.kernel.org>; Tue,  1 Dec 2026 15:34:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDEXlqO1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B75921F00893;
+	Tue,  1 Dec 2026 17:59:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139260;
-	bh=Y1FjqEJHLFQeqheW5nWgtAaWDjbO3NxsChBy48NVu2g=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=hDt7FzKiaJBOFdlwpyWd4CtDQmrM8axRxdxgUwwUeIuAAyz5mtY4J5MCcOkJ0Dwnd
-	 4SypkIjfLE1V/jOg+ryMWpU4YHDsxUlURcmcU9GUICpCSlgZhCiWDTdhYmQGoOVxIT
-	 4WGCxA4gIxSVGkIlbDbCeUY0irJmpyo8RXUHp3cU3/uj//QiYAK9i05NISDpsHiAbP
-	 GwwE7es+aRcq0vve4ZTwS9wJaaHu091m57fWFMFKlqm8ONKot6gAQFMr88zs8+XSC2
-	 vzyC8Gwr8DJ+Jni+CZFVgKsUNHeKgFLQ6edCbBpiYxdg/1dQhKHRo/Jhjb4t3aHK7f
-	 bN9L6AY+AMqsg==
-Message-ID: <sashiko-outbox-243579@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] apparmor: don't take chroot root refs in
- d_namespace_path()
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261201-apparmor-chroot-rel-v1-1-f075c3d7db40@gmail.com>
-References: <20261201-apparmor-chroot-rel-v1-1-f075c3d7db40@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 15:34:20 +0000
+	s=k20260515; t=1796147973;
+	bh=FgC0eyH0zoeLjaKMvU8t1feq6/sVpiNzBzKSxjXRHOc=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=hDEXlqO1lC3ZlXcMP+MPbVnZY2aqgwmG48BFPCVe1BcC8XE/uh4Q4tpHdgA4KsryB
+	 xqv4uFGJ6+x8Y/ODoUhBQIlHvi7p5tWZVICaC1tE4PcGe8E7bnJy/FHT+ymRVqQlda
+	 CP39rfH7NgtyypusyhEYXmipm+K67z9umXLxqIYBqi2f1xccGrPqfzIQa2BYV5uG4q
+	 ezQxvAsKmTpudyjsFlwe5pdsfXJMv2p47jBkTWZGXD/6vjEKOnrFyJoKgG2EQzRITv
+	 6oFubLTfrmRZokNYELxQziJ3aXv3k1mGZmEjP+pJSOvtCYNK4qCqfNZaYfNsoJat0U
+	 +GoA9b7YnOxxA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE84A380821E;
+	Tue,  1 Dec 2026 17:59:33 +0000 (UTC)
+Subject: Re: [GIT PULL] selinux/selinux-pr-20261130
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <13945934a668581f5cbe71802d2ffbb2@paul-moore.com>
+References: <13945934a668581f5cbe71802d2ffbb2@paul-moore.com>
+X-PR-Tracked-List-Id: <selinux.vger.kernel.org>
+X-PR-Tracked-Message-Id: <13945934a668581f5cbe71802d2ffbb2@paul-moore.com>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux.git tags/selinux-pr-20261130
+X-PR-Tracked-Commit-Id: ccdf17db1bca87a0a8cce47d51a3cb21290b8536
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: f3d1ce2b6ac3398b0fb33a58402f1ab20a95e0a9
+Message-Id: <179614797229.911788.1605739114072222854.pr-tracker-bot@kernel.org>
+Date: Tue, 01 Dec 2026 17:59:32 +0000
+To: Paul Moore <paul@paul-moore.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, selinux@vger.kernel.org, linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,21 +68,15 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> The unix peer checks call aa_path_perm() under unix_state_lock().
-> For a chroot_relative profile, d_namespace_path() then does
-> get_fs_root() and path_put(), and dput() may sleep.
->=20
-> Snapshot the root under RCU and fs->seq, as d_path() does.
-> __d_path() only compares against the root.
->=20
-> Fixes: c05e705812d1 ("apparmor: add fine grained af_unix mediation")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+The pull request you sent on Mon, 30 Nov 2026 17:29:37 -0500:
 
-Sashiko has reviewed this patch and found no issues.
+> https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux.git tags/selinux-pr-20261130
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-apparmor-c=
-hroot-rel-v1-1-f075c3d7db40@gmail.com?part=3D1
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/f3d1ce2b6ac3398b0fb33a58402f1ab20a95e0a9
+
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
