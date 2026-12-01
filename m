@@ -1,114 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154208;
-	b=HvvHo56+BuzKjmQRpwRsaLiwhaRPyLZaZzqeJ56tYZWt6/S5a7vr8VzLJK+MpZYz1Kbm
-	 MhPc4Cne/ksCMfmaJZ8x3pdylS/zy8IdR6Q/s/RpMkU7VBZrxQTyJjTvURk0kgjdrR04e
-	 hlel6z+LxqvzOLoYuXX0hFJAx7sr/a6xHaDFvTGtz/cZUsO/IbdW9W5Q8fIIMPny/FORM
-	 g5TLC/Drl4OwDJz8Jt0E7BhB5yPgLK7Lcbq5FoGTsw4oE1+/J4dl0DgYRiPSCXJIRcDFx
-	 lmRtUpHM+HZbRCoJBfUjA+tjPCZdTRVD2KI0cXoVdQOGgNxgn5nF+kh86hdOYj6RtkQ==
+	t=1796154216;
+	b=hz0H75fdBkUdgjlFD8XMhB/hdu0mWoObyPi1x4pmtmqdLKl6j45THpWcvRXPM/zoyW1P
+	 Gbk7zjEVlrwAzJA58Cmi6U6wwrpAUmDZh77H3xunTek+S2sLO6AZgBwoJHo7gxAQ3Rudv
+	 rvOizFOLuB8L1QpYTqKHBA+tMRHFYZJPCenpVmrtyw/ANZlqwfz/+JdWgwW1ibagDGksw
+	 Up5rXt8h/heqDb6VgA683D2FIlP+/JvWGzKALElhKVfF0Q9z5Xk4dRAOHJuMi0BHJ+1b5
+	 EV4aAzbhx9G/+2Ep7cKdJz6WMB9hhJ8kSNlvEo69LUOd1sCTb8Tw9aWtgvUArkTtrWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154208;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JW68l1/5MVOhPxBDlZ9oEshxbkYxqyrFGPb/psZAvio=;
-	b=dgCcqMAukJBkHIkNK8FuZve0+wiCrUuGNODgZ0ebiG3iZQY5vmpVY/A4S1E9ZI1jfR7t
-	 AZHGJwjVIWPQJeAmsjdW9KhVvdKR6GhTCIf7y0YjuMCkzWaOwd4GCpQ6PDPsoA5zFumVx
-	 +6yVvamrhmoTTWTacq34B39aSnc4uA1UCjTmqVb7yDmhfvGgD7ArZh1OyGM4HQoXfKjlV
-	 IYedG2Cxc1YJWxdR4hIvD6+0dGjF9GUpKB615iKa0w35anfzq5XBDelnJ5UhudPw1Zrbu
-	 9B4YwyGm+uhqGP6qhc6qB7CO5u869JNWnzJcPzlXPMSQPC6zVFXjCcDdVak5KC+dF4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154216;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=PSQuZ4MuG2En2rnd/00G+Ed6owqRf/1V9kgAYrKpTiw=;
+	b=ro4EY5TxuFuR+9QAOJum24ZmlVkv4wLEbb2qIjrLwReELfcj3Q+5T4I93UMdTE9ZmDyt
+	 edxqPnfOz1FXtEYTaXcfsKOF7PetCHH2nkkDgQa77MlL+r+xltJsJQsEOTZtGcADYLKBj
+	 smldohVVdaN4ZmRPCgXDbXfXcYrQEj07BnLdHL+KQItN8VPj6KOY58sE6iyziX1c45PXf
+	 EawBTjD0ZtYRpXw+t3gKBIOMAXA5YN0b9BzRxwKHLbEC5F8GU6Txgl9TwL+1hiPgfpcmH
+	 hgEq6UQ+lHxHj1sdGaziu5mcBY3C60931OH6gF0ZDCSc2i8eKIbz5q9i89BvHNMQJBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ci7T5sfP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xx+CJFxi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AAA93606A325;
-	Tue,  1 Dec 2026 19:43:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86383606A333
+	for <linux-security-module@vger.kernel.org>; Tue,  1 Dec 2026 19:43:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ci7T5sfP
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9CE4E1F00893;
-	Tue,  1 Dec 2026 19:43:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xx+CJFxi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 456511F00925
+	for <linux-security-module@vger.kernel.org>; Tue,  1 Dec 2026 19:43:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154208;
-	bh=JW68l1/5MVOhPxBDlZ9oEshxbkYxqyrFGPb/psZAvio=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ci7T5sfPTa6llATWE1224ipHnnJrclApYSznYAkJx/ZTTW63pyOypgTNDRLTvxiHa
-	 OONghuVcG4HYI0iM2wIfpJWdVKpKC3bJpCI7JG//bTMMfYZrcimNvEvyEZpXqVGNCD
-	 sq9XdZhS0Nh/OY0dWHxztRb+a1tuJ0uTOAs/yxIuSaLRyPKbpcVR/j3QvgnkPX0PcM
-	 mrCOe/qKGNrsWDVsQw0Jh9pU833Fj660ku4NYOBYmPq9eLQrpW5AxXAXj1ia+5DA2O
-	 wb0v3VI8fplxOgAt2veLOAHQ9WZKHfXPokWv0EOUkaSkMqnn5pzJA+fEgCDBFGZFnC
-	 MCjO0YEyxxa1Q==
-Date: Tue, 1 Dec 2026 21:43:24 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 28/29] selftests/nsexec: Add nsexec test suite
-Message-ID: <aw8jXJlRe0KG2NAp@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-29-jarkko@kernel.org>
- <aw8gLX1GWGqcUI7h@kernel.org>
+	s=k20260515; t=1796154216;
+	bh=PSQuZ4MuG2En2rnd/00G+Ed6owqRf/1V9kgAYrKpTiw=;
+	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
+	b=Xx+CJFxiltE1aWwCbFV9aDFg43Vkg7bqn9cf222Jm38bZ0mplDOL1PiFBN49hAIaw
+	 VWm8BvHuM8N7koUXZa7xEJV7z9PU/kMAV3cF7H77/yu3A4FryE6SyeOuUXOa9iOcrl
+	 WL0GM7VuBVnTENzmV4J/hIeNb2uNUPsS/kEmrJBRZodVTpaSH1M0cr1RzDF/vKsMYP
+	 zMzxpa+zquyLHCsZCi6RP+wRchK9LuPJjLX6gJv82cFnJZPB1egGHIj4IWR1BDVIEw
+	 v3p1QD4nMcbULcMzJ/iLqg5Wb5ZFFx+x0uq7mmRMnUPPqRs79Kv7sF3G1dcmu9f4nC
+	 ba/q2bEQrd8MQ==
+Message-ID: <sashiko-outbox-244101@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] landlock: Clarify namespace and capability permission
+ boundaries
+Reply-To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org
+In-Reply-To: <20261201193814.760891-1-mic@digikod.net>
+References: <20261201193814.760891-1-mic@digikod.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 19:43:35 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -117,56 +58,97 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw8gLX1GWGqcUI7h@kernel.org>
 
-On Tue, Dec 01, 2026 at 09:29:53PM +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 01, 2026 at 05:10:00AM +0200, Jarkko Sakkinen wrote:
-> > Add a model-based stochastic kselftest suite for nsexec_open(),
-> > NSEXEC_GET_NSFD, NSEXEC_SHARE_NSFD, waitid(P_NSEXEC),
-> > pidfd_send_signal(), userns_set_idmap(), FSCONFIG_SET_NSEXEC,
-> > MOVE_MOUNT_T_MNTNS, CLONE_INTO_NSEXEC, and Landlock namespace
-> > mediation.
-> > 
-> > Drive lifecycle, ID-mapping, mount-tree, multi-cell supervisor, and
-> > Landlock scenarios from a seeded choice stream against a reference uAPI
-> > oracle. Each case is a pure function of the seed, scenario, and case
-> > index, and shrinking is bounded by attempt count, so NSEXEC_SEED and
-> > NSEXEC_CASE replay both a failure and its minimal trace.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> 
-> I'm dropping this if there ever will be a new patch version (no need
-> for new for the time being, it's as good as it gets for PoC).
-> 
-> What I'm doing now instead is a separate project called ucellsd. It's a
-> daemon with libucells + seccomp_unotify runner. ucellsd traps directly
-> Cells kernel uAPI and offloads the syscalls to the daemon.
-> 
-> The daemon provides both stock kernel and nsexec code paths for the
-> sake of enabling tri-comparative testing.
-> 
-> This way can leave this patch set as it is while at the same time having
-> tools for testing issues reported for Cells patch set against my
-> implementation.
-> 
-> The other option is to let this just rot, which would be viable if I had
-> to take extra length maintaining this but with the new daemon I can
-> gradually improve with a low effort.
-> 
-> For the sake of full transparency I'll also write down the lore links of
-> addressed issues and add them to the next version of this patch set;
-> just in case if there would be a next version.
-> 
-> It's an asymmetric advantage but on fair grounds as it inherits from the
-> author-chosen complexity and fluidity properties.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] landlock: incomplete update of namespace fd-reference wording in
+  docs
+--
 
-I'll also add Cells in-kernel backend. Then it can six-comparative
-testing, which useful even in the case that Cells for whatever reasons
-is the way to go.
+commit b0c0c94c5196be874090a6228b828116a0227e60
+Author: Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
 
-I.e, you can compare Cells against Cells.
+landlock: Clarify namespace and capability permission boundaries
 
-Br, Jarkko
+This commit rewords the capability and namespace restrictions section in
+Documentation/userspace-api/landlock.rst to clarify that
+LANDLOCK_PERMISSION_NAMESPACE_USE covers namespace creation and
+reassociation rather than opening existing namespaces, and describes
+capability exercise as an independent check.
+
+Link: https://patch.msgid.link/179566442733.1993761.8053687674090289362@163=
+.com [1]
+
+> diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/use=
+rspace-api/landlock.rst
+> index 7cc5fde482623..1748267930408 100644
+> --- a/Documentation/userspace-api/landlock.rst
+> +++ b/Documentation/userspace-api/landlock.rst
+
+[ ... ]
+
+> @@ -525,25 +525,23 @@ rights (``handled_access_*``) or cross-domain scope=
+s (``scoped``), per-category
+>  permissions constrain the sandboxed process's own use of these enums; me=
+mbers
+>  not allowed by a rule are denied by default.
+> =20
+> -``LANDLOCK_PERMISSION_NAMESPACE_USE`` gates *acquisition of access* to
+> -namespaces: creation via :manpage:`unshare(2)` / :manpage:`clone(2)`
+> -/ :manpage:`clone3(2)`, entry via :manpage:`setns(2)`, and fd-reference
+> -acquisition via :manpage:`open_tree(2)` / :manpage:`fsmount(2)`.  Namesp=
+aces
+> -the process is already a member of when the domain is enforced are impli=
+citly
+> -allowed (the process could not continue running otherwise); rules descri=
+be
+> -which new namespace types the process may acquire.
+> +``LANDLOCK_PERMISSION_NAMESPACE_USE`` restricts which namespace types a
+> +process may create or reassociate with.  It covers creation even when the
+> +caller does not join the new namespace, but does not restrict opening an
+> +existing namespace.  Enforcing this permission does not revoke existing
+> +namespace membership.
+
+[Severity: Low]
+Should the other occurrences of the "fd-reference acquisition" phrasing in
+this document and in the UAPI header kernel-doc (which is included into
+this guide) be updated to match?
+
+In Documentation/userspace-api/landlock.rst under "Creating a new ruleset":
+
+  For namespace access-control, we can add rules that allow using specific
+  namespace types (see :manpage:`namespaces(7)` for the list of ``CLONE_NEW=
+*``
+  values): creating them via :manpage:`unshare(2)` / :manpage:`clone(2)` /
+  :manpage:`clone3(2)`, joining them via :manpage:`setns(2)`, or acquiring =
+an fd
+  reference via :manpage:`open_tree(2)` / :manpage:`fsmount(2)`.
+
+In Documentation/userspace-api/landlock.rst under "Namespace (ABI < 12)":
+
+  Starting with the Landlock ABI version 12, it is possible to restrict nam=
+espace
+  use (see :manpage:`namespaces(7)`) across creation (:manpage:`unshare(2)`,
+  :manpage:`clone(2)`, :manpage:`clone3(2)`), entry (:manpage:`setns(2)`), =
+and
+  fd-reference acquisition (:manpage:`open_tree(2)`, :manpage:`fsmount(2)`)=
+ with
+  the new ``LANDLOCK_PERMISSION_NAMESPACE_USE`` permission flag and
+  ``LANDLOCK_RULE_NAMESPACE`` rule type.
+
+And in include/uapi/linux/landlock.h:
+
+   * - %LANDLOCK_PERMISSION_NAMESPACE_USE: Restrict the use of specific nam=
+espace
+   *   types: creation (:manpage:`unshare(2)`, :manpage:`clone(2)`,
+   *   :manpage:`clone3(2)`), joining (:manpage:`setns(2)`), and acquiring =
+an fd
+   *   reference (:manpage:`open_tree(2)`, :manpage:`fsmount(2)`).
+
+Leaving those three passages unchanged keeps the old distinction between
+creation and fd-reference acquisition in the same rendered userspace API
+guide.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201193814.7608=
+91-1-mic@digikod.net?part=3D1
