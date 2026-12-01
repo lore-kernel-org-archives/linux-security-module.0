@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130589;
-	b=qlZXB6yV587okf9VxtE/SY0aZK0hO+vURviQmuDhc31wiyr0gGKr3d5cjIKqM7K9nFwK
-	 f/bwy3ltRsuy/67jd0lU0nM5GxtrvezcRhkLyPgWtQFWwulNhT9PJlf0zWpmN6npuBYsz
-	 3qcyR4XBiJp+qbz2Kr26mF7px4khasJ9sROg0I5bhz8rPlp8tS0YjnwCG9U/xoUuAi2Qb
-	 a3wwjQGlbsDwiUnXxZ2VEeO1PeEntXfeDT/cJYkt8v5egT8djHqgxpenX1YdRNriLw0dP
-	 f3oAFQkvTXBJveI6NeaaWdQDO2kkC8QUzFswYIp4Nb7rmgew3hL04p32dIT7jYjH96w==
+	t=1796131473;
+	b=oGyyA0lsbHx85uAroEkA7AAACbg+zrdbJDnbaHfpQWiBH/r224Vq4zZCBDrByIEeE99v
+	 N8l8tInWXx/+W/oXu4Njy0A+jw9pitVcntdHv1mdiAUtsWv4gAvKYbABD0hZbJaIct583
+	 jdVHtZZhIOFpfxjbm+7f/I730CxsmSp0e5y8kwX7DQrQSKOM/Aq9G/XjPqsxVJdEbqfGw
+	 SFIdyYefGJxZcGb3ewrirq0m/my04AxbZTmhRiOvqxEZM0rttHwU+07362xgsc4TRBPtN
+	 +2CiOyTnYfkUg75oMSl2XsRFkq6+qmGI4Es32dRvqvJhj8iHenpT2Gi59xMhw0TVkEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130589;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=DC4a5w2Z2HPHOKjOlxORLX/Q56jmd9GS8p5L15BGEgE=;
-	b=U66m/5E3VMuDfm6LB7h8dTwDRhBNl5/BKXCIrwx38OLumXSYv6N8yWHX4zs8l8Tb7+u1
-	 KpCTrXfAmQWBI4mRAlVkT9vlTkdFo6u/0OFNeiaXgF1PkCldd2N5aU8BmcXMx05kTBiz6
-	 3mFoaKKE6TaSnwvTF7L3TXJIhh5M3XON9IJTYAYIbkWw+Cd9tBwIi4H6drzb/I02V6TPd
-	 ATr0pcW+gYH9DeD3Aaj2JNCH4J3g6ltQXw4d8Ax+EZUXDfkgWbtP6xJHSh75GXSDwkpv1
-	 kyGTIilMuW4wMF440+hxsG+ICEJGD43USMzXGRvCQOG2E5i8WyumArahoxdNMRGuVdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131473;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
+	b=Rdgh7C7tIRa82rHclUSR0gjFKa3FAg3pzeq/8jTznXbrN8rlZgqyi+nHXf+pO601Du9s
+	 /3nWYumlUN5i1uWEf9q2CelE149SdSuC7xXcAKTWm+f6VwXz3zgQmqziTZiMLpvCTBHdF
+	 g0RTzwq6MXfumwGl2xNhrzRqmChi09lP3gKxtk7ikEjww9WVh+DIo2V51XylbDulL5akj
+	 NZnXsYBjP+TyqTm7i2oUrOIihc2Bxb6q67bsY84FhbB8jAY9Zbw8dWYXE/Xvyuz5V6+e9
+	 /RRZtZXadWSgwa0q/YRnfPV8+Mu17gqxEf600Tas9xrBlSYFPw7qvYPuUDb093GRCFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="Mdvp8C/z";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2787606A31A;
-	Tue,  1 Dec 2026 13:09:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2787606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=GR4U+Bae;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04748606A325
+	for <linux-security-module@vger.kernel.org>; Tue,  1 Dec 2026 13:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04748606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Mdvp8C/z
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 32BD0152B;
-	Tue,  1 Dec 2026 05:09:45 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 54F423F7D8;
-	Tue,  1 Dec 2026 05:09:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796130588; bh=nedqgT3IpP6JTwCIca23Lsxz0hFXjakAv15QZXvgwMg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Mdvp8C/zt9D8IIRKv7LMqvX8az4INlszPUXMlozHl+VrsU6Byk7gWgIGMadqxyCbg
-	 KJ5ghjV9F5LhImuA+ZG3HhAlaBTMFPt2IviV6mFM3IKoIzlDl8pbp/Vea+/UH4xUz/
-	 OokzVqBLSi/pc6+lvJ5qlXLkPF4mvFDA24/QnTLg=
-Date: Tue, 1 Dec 2026 13:09:42 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=GR4U+Bae
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-9495c633eb5so663016185a.1
+        for <linux-security-module@vger.kernel.org>; Tue, 01 Dec 2026 05:24:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796131472; x=1796736272; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
+        b=GR4U+BaePDaabNS4hO99tAfufjfEadpfJcMHQUWq/oqoT+uH2te/qXddRUBTTwyIOh
+         TuvNEs9KodpgdLq43rTirVRtokePju7mv4qeCbm199Bg+wotESEJgc/YEl5IRuGCX9WX
+         42nNC1VQqpvOK5BQOMk9l/+RfP2m0JPQpb3ttnOLxy5+qSYvOnp8JIjzgt14CurETnP2
+         WZ9FlhLKeq9hFdgV0+Cx1oIC8TEk5dAZvmd6XW1YNAIDyFaDIl8qjdDZztLhs5FmH9Sf
+         xgXrqBtLMRbNz9FBxb4qog9jakDmuYW1QsKGWs6Dt1hx8d1wAIqaoat9Y6caH5I2/eQv
+         3FjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796131472; x=1796736272;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
+        b=HSKsvI3utW8D0NUauJdg/KxQNAJ2XPf9xWf7KvC802BQH8RmG6szrFv0hDb+cz9g57
+         CO/RT6RAdgJgdWdrrryZDhJFAaxSllwMTIKbgf5hfVIn8teT1HyPhwKsdfg1YzyR34h0
+         HMxuHja3SUDUqZ7L4Isb82I0UHruBO0x/9g/KJsbG+AHMAMjSYJqZrP7cU2PqS0OOE3o
+         CwHVzUf5vUGLfW4Fa6w0KyY2RybJUaQ2OWJquofQNIBM//k0yeya5mLI7brIWWtib5aQ
+         782Hlq3uNj0bpGMk+17uPGtF2c3FPb6oL53oxTCfCsMDuO1EESVwcWRjjbvcCUyp6zjA
+         OJLg==
+X-Forwarded-Encrypted: i=1; AL+hErHQV3zyVDAscXBYFUSmcv/wMdbY1ip4n89kpch4hFbgG2b+k1C9zlcRJ6i7R3TLrjEtiJ7vDpQgaUhEHzVv6UC8gdnuEVw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+bSfpFgNDoO2R7yIEiO8lS/aZUm3xWrsJ0XjKX/5/wu2jgBnfO
+	hfafANnNTbQ35OJTE4xaMWSbDlEBmWSm5yHBPCJTzBcdEJ0ouqqLHXflBUfHgaQa6Nk=
+X-Gm-Gg: AZFdTZdmOb6dCtdOZTZjdxhW8jcggyxYkktmSbv6bUevLKV8VFFv93s9Db3XKV+DaIk
+	/NtccvAaVv2zfiU7W33mqQtc67mQL+LjEb3Ax0Fy9W7vieoeZNXiZPGPUvY6fosbYVkDkIJz4RI
+	CM55X/EcTHP+G8s29BRXq6zHckZlzwfX2mReOy6grBk1Ip1UHBsFPnDgdLQRkWaMDm7ukVgv5yT
+	gCOnwqzMkj2WzJ3bGMkt8UnOuOUEIyAG4Egy5PDxt445W2OT7RyrdGmIxCRuO6SEH+KM6dmC1zG
+	xwFz9lmtWniXzCszdjo7l5XBwTbOgu+sp7r/mRW0RRZd6qtav1r92IJEC0GgJVGdZ8m5Cc+kp0t
+	TCK+2l/uoTV58p9YH7fdO9GC1piKJ3QfNmHweUqlZ+D6K3gjxgaZSQhRZq6z1C7i5npXmG+C8Ds
+	0sKd/mdRGZkHwyUsdzBnV8RLza3M/RW4um/oVjLf3rSJAPGYG1yMe/3e0953pVu0zH8nSJGnwOJ
+	9QhZP/UvZqChcMAPWUChR9/bs21ADfu3xmRb3sqAYLkjVGRTWWReFqXvEINKrnsr9m4xoLSKPtW
+	0nN4BQ==
+X-Received: by 2002:a05:620a:29c5:b0:93f:2f37:2e5f with SMTP id af79cd13be357-949ba9e35b0mr6696002185a.30.1796131471871;
+        Tue, 01 Dec 2026 05:24:31 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a09477acfsm1592752885a.32.2026.12.01.05.24.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:24:31 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYNqQ-00000000nGO-2rq5;
+	Tue, 01 Dec 2026 09:24:30 -0400
+Date: Tue, 1 Dec 2026 09:24:30 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Will Deacon <will@kernel.org>,
 	Suzuki Poulose <suzuki.poulose@arm.com>,
 	Steven Price <steven.price@arm.com>,
 	Sami Mujawar <sami.mujawar@arm.com>, thuth@redhat.com,
@@ -64,10 +106,11 @@ Cc: Yeoreum Yun <yeoreum.yun@arm.com>, linux-arm-kernel@lists.infradead.org,
 	Mark Brown <broonie@kernel.org>
 Subject: Re: [PATCH RFC v3 7/8] attestation: providers: introduce CCA Guest
  attestation provider
-Message-ID: <aw7HFiB-fgaf69_R@e129823.arm.com>
+Message-ID: <20261201132430.GD1856591@ziepe.ca>
 References: <20261127-arm_cca_mr-v3-0-df3230afce8f@arm.com>
  <20261127-arm_cca_mr-v3-7-df3230afce8f@arm.com>
  <yq5abj755g1o.fsf@kernel.org>
+ <aw7HFiB-fgaf69_R@e129823.arm.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -79,118 +122,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <yq5abj755g1o.fsf@kernel.org>
+In-Reply-To: <aw7HFiB-fgaf69_R@e129823.arm.com>
 
-Hi Aneesh,
+On Tue, Dec 01, 2026 at 01:09:42PM +0000, Yeoreum Yun wrote:
+> > Could you make the above a helper that can be called from
+> > arm-cca-guest.ko instead of making it an SMCCC driver?
+> 
+> So IIUC, Do you want to move the abovce not under driver/attestation
+> but under driver/virt/coco/arm-cca-guest while keep one smccc device?
 
-> Yeoreum Yun <yeoreum.yun@arm.com> writes:
-> 
-> > Introduce CCA Realm Guest attestation provider for retrieving:
-> >
-> >   - RIM, REM0-REM3 measurement registers.
-> >   - CCA attestation token
-> >   - CCEL event log
-> >
-> > used for CCA Realm Guest attestation.
-> >
-> > Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
-> > ---
-> >  drivers/attestation/Kconfig               |  10 +
-> >  drivers/attestation/Makefile              |   5 +
-> >  drivers/attestation/providers/cca_guest.c | 582 ++++++++++++++++++++++++++++++
-> >  3 files changed, 597 insertions(+)
-> >
-> 
->  [ ... 507 lines skipped ... ] 
-> 
-> > +static int cca_guest_attest_drv_probe(struct arm_smccc_device *sdev)
-> > +{
-> > +	int ret, objects_count = 0;
-> > +	unsigned long lower, upper, digest_size;
-> > +	long max_token_size;
-> > +	void *eventlog;
-> > +	size_t eventlog_size;
-> > +	struct cca_guest_attestation *cca_guest_att;
-> > +	int ccel_obj_idx = 0;
-> > +
-> > +	ret = rsi_request_version(RSI_ABI_VERSION, &lower, &upper);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	ret = cca_guest_hash_init(&digest_size);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	max_token_size = cca_guest_get_max_token_size();
-> > +	if (max_token_size <= 0)
-> > +		return -EINVAL;
-> > +
-> > +	eventlog = cca_guest_ccel_init(&eventlog_size);
-> > +	if (IS_ERR(eventlog))
-> > +		return PTR_ERR(eventlog);
-> > +
-> > +	pr_info("CCA Realm guest RSI version %lu.%lu\n",
-> > +		RSI_ABI_VERSION_GET_MAJOR(RSI_ABI_VERSION),
-> > +		RSI_ABI_VERSION_GET_MINOR(RSI_ABI_VERSION));
-> > +	pr_info("Maximum Attestation token size: 0x%lx\n", max_token_size);
-> > +	pr_info("Eventlog Size: 0x%zx\n", eventlog_size);
-> > +
-> > +	cca_guest_attestation_evidence_objects[objects_count++].max_length = max_token_size;
-> > +
-> > +	if (eventlog && eventlog_size > 0) {
-> > +		ccel_obj_idx = objects_count;
-> > +		cca_guest_attestation_evidence_objects[objects_count++].max_length = eventlog_size;
-> > +	}
-> > +
-> > +	if (WARN_ON_ONCE(objects_count > ARRAY_SIZE(cca_guest_attestation_evidence_objects)))
-> > +		return -EINVAL;
-> > +
-> > +	cca_guest_attestation_evidence_caps.objects_count = objects_count;
-> > +
-> > +	cca_guest_att = attestation_alloc(&sdev->dev,
-> > +					  &cca_guest_attestation_provider,
-> > +					  &ctlv_attestation_cca_guest_family,
-> > +					  struct cca_guest_attestation, att);
-> > +	if (IS_ERR(cca_guest_att)) {
-> > +		ret = PTR_ERR(cca_guest_att);
-> > +		goto free_eventlog;
-> > +	}
-> > +
-> > +	cca_guest_att->version = RSI_ABI_VERSION;
-> > +	cca_guest_att->digest_size = digest_size;
-> > +	cca_guest_att->max_token_size = max_token_size;
-> > +	cca_guest_att->ccel_obj_idx = ccel_obj_idx;
-> > +	cca_guest_att->ccel_eventlog = eventlog;
-> > +	cca_guest_att->ccel_eventlog_size = eventlog_size;
-> > +	INIT_WORK(&cca_guest_att->state_work, cca_guest_state_workfn);
-> > +
-> > +	ret = attestation_register(&cca_guest_att->att);
-> > +	if (ret) {
-> > +		attestation_put(&cca_guest_att->att);
-> > +		goto free_eventlog;
-> > +	}
-> > +
-> > +	dev_set_drvdata(&sdev->dev, cca_guest_att);
-> > +
-> > +	pr_info("CCA Realm Guest attestation ctlvdev is registered\n");
-> > +
-> > +	return 0;
-> > +
-> > +free_eventlog:
-> > +	if (eventlog)
-> > +		kvfree(eventlog);
-> > +	return ret;
-> > +}
-> > +
-> 
-> 
-> Could you make the above a helper that can be called from
-> arm-cca-guest.ko instead of making it an SMCCC driver?
->
+He is suggesting to just use function calls instead of creating more
+struct devices, but I rather like your solution and think it works
+better overall..
 
-So IIUC, Do you want to move the abovce not under driver/attestation
-but under driver/virt/coco/arm-cca-guest while keep one smccc device?
+But you don't need to do this once my other series lands since you
+will just extend the existing arm guest attestation driver for MR. It
+isn't a new driver.
 
--- 
-Sincerely,
-Yeoreum Yun
+Jason
