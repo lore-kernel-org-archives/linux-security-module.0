@@ -1,55 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211815;
-	b=sDCrxS/ymSGQB1gLoluFo2eRPAwHMnyqnRU9fAcaKD36tfxNGmjk77i0ivJHtndTY1Kn
-	 im7+1JrJZBz7EKbiYndxT2ljsWPOACBOgcjfFK/9JllEXWDGgwSKZuR+W/5BXOwnkSWUK
-	 krQ2F6Z6Rg2dhFSujeYtG3TfzwFtfQrftrTjmczWxEKLkWXvw6OXCiO8YLlOewbyMD/z2
-	 vU3FQSXD8T/2Rco9HTLQDqZ6Exe+HyXSRqKUSuYqSOhV/H4vHVgS3czoicUj1g64xQQAB
-	 d79kFD9gy4oQ/fjMIAVmEffHHoSHgWQ5cH/IiAPPdNkMmOsUnuT9WD5ki9EYGxNc8SA==
+	t=1796212280;
+	b=jwQUBEG3ajrIr721ZNdTAIbBkg7FWA48Sr9Yq/xrIBoGa/5MdawqVNW0eNQs0t1Caius
+	 epHuJa9trQLXO4NTSSKSuDRTb+5czkiRELG+jsus+8B27Qjo8HUSczfRBW943G5o6TGFD
+	 WwYCkE2jWY1mPOATZr1NYiLUI4jKPn7wLifgW+z0ajN045eltIq8/CNwIzbzfZzt6MKKx
+	 /2K8RFcPKPQe66VEjIxwzgvQqSzM9TVwuYuiRbbF/MObJu6eT/LFkLbiyaqb1b2QJ2yCj
+	 QsYKgiJSyH+VASuOs8bUUyeQxZyIimCPcKjYP5samB6SN4SoRuz6QkXGmkdOZVSxFAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211815;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nagims29h4nAcRCNzr0LCPSdTWPDggFCPraL+La+GiA=;
-	b=Yh82+X/A6B+XHRnb2VsL1fFhIx35SwsL8/1by+kNKqcIeq//8zPxBCuR4mpULcpiQ6Ii
-	 Yt9+okdmOqYiNfhO797VcrmLH8CaHUBcvYAaIgMd5E6T6WMUGGjwK1KEFlrIZh/pM3H5T
-	 l7X/UQvBHLH2Gwy9SLhjMv45wsHZOhpYj9hrwkCXOZsoww5mjqVvOahIx6k1GkgdwkRNc
-	 y0KJoO/sUOr3efIcPubM+mvstitfpL9+rFjpNqUotOrkVfcu7yXtAaDb4dDRLrkrTdy6X
-	 q+99NqTL6zkJzQcBVMGS4z1p0TK/e81kBn6S9qq5VBONFVscS2bLXsc0XHUIs/fXuRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212280;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Subject:From:To:
+	 Cc:Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=EQ/o9ohGcVnBDHiMsRqVs5rBhe3zGA+mHMBmPus61GY=;
+	b=MPKPQ4J1DRUNzfzy90xR+JTn6/B83DXJinevI4aBvxw6sL4jTymt1U9BmgnM/O17BMxY
+	 NcMMbyrEY8ajYbJB2A77bsu88wbHKdonnEdWpOvA9odgP4iDSttJFt5fEJaDMzr2rLUDi
+	 m9Z627XLlxgo/U2ti/l5FH46O+Yg99fZj45yOWPfdurnxClN0kvY6Yp2WiktdfCIOIJVU
+	 WYxgzBVaaajh0bUyRQJczM4yZKpIHggF+Qgh5yQWy03G5+2FzZq+NB5DDRs/m3hlqaoQm
+	 k4YpjwssrV4VkX601FK1ZiXXCWtdiN9ouV4izYD5wF2rSJT8BRrYBS7Cn2FctTDZiVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0dIIPXk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.46
+Received: from frasgout13.his.huawei.com (frasgout13.his.huawei.com [14.137.139.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1362F606A32F
-	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 11:43:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0dIIPXk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D7231F000C1
-	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 11:43:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211814;
-	bh=Nagims29h4nAcRCNzr0LCPSdTWPDggFCPraL+La+GiA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=g0dIIPXkwLhJfK20nhuE7BaRW3zeFm0aP3+mOH6zSjv7DgWCf6vAihGRMezrINolf
-	 M3QxEr5kPk3CFhPtrDZCKrq81YIsqfEZ2LWp8F8kJ50QufzjCYxJFfi/djMJ9Huzc+
-	 H4bGQ8yG+b3T68+gKbZTz0/MzfRhvB9t8NMxKDvyJRNUMzL0CkwJ9ejhEh6KHpY2/m
-	 R+dMuaM/Lusc6wPMB5BffaqujvmKFW9TObWM+y/yoOKkDMFBflRIL2pLP9nES4MuEW
-	 ghGAppLmY+jB73WkLE2lGMuI5jXINIF1LCNG2c1L/2fvyJJBMs8CD8LZltJjbOSM0x
-	 wBTZgNNQCeDRw==
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-943e8d35f74so1250360485a.0
-        for <linux-security-module@vger.kernel.org>; Wed, 02 Dec 2026 03:43:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFnhbe1ySo7swiwmAQsT8DmlEIcNd5Zw7dM4Vvu8sc7CMuufdUcltPwHIGjEBkT1rXULI7BdjAXLd/n4SC0DwQxSfb4/vY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+CeRgroTm4igMH5qo/bwHdlltPb9eEEQhSXZ3cyAeou31i+2JN
-	XHiEIA3F/zBrl01APcTZ7pBPyALm5u1jG4hD7AHYGLBhgKwf/lybq3sp015jWBeCAirNp/kDpZS
-	+ZNNDYBg9sNs2A1Vcw8feAZpXyidx5l0=
-X-Received: by 2002:a05:620a:4008:b0:949:72f0:cc12 with SMTP id
- af79cd13be357-949baa151a2mr7850242585a.64.1796211813113; Wed, 02 Dec 2026
- 03:43:33 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AAC1606A31A;
+	Wed,  2 Dec 2026 11:51:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AAC1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.196])
+	by frasgout13.his.huawei.com (SkyGuard) with ESMTPS id 4jfbfd46YgzpV3g;
+	Wed,  2 Dec 2026 19:50:17 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.218])
+	by mail.maildlp.com (Postfix) with ESMTP id E5C3740491;
+	Wed,  2 Dec 2026 19:51:10 +0800 (CST)
+Received: from [10.204.63.22] (unknown [10.204.63.22])
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0C2v00nBhBruEQ+AA--.31538S2;
+	Wed, 02 Dec 2026 12:51:10 +0100 (CET)
+Message-ID: <1024afa694b93e2dd91d6cb31daa7ced05e79d57.camel@huaweicloud.com>
+Subject: Re: [PATCH] ima: free the rule label list in ima_free_rule()
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+To: Cong Nguyen <congnt264@gmail.com>, Mimi Zohar <zohar@linux.ibm.com>, 
+ Roberto Sassu <roberto.sassu@huawei.com>
+Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
+	 <eric.snowberg@oracle.com>, linux-integrity@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 02 Dec 2026 12:50:59 +0100
+In-Reply-To: <20261127072927.172066-1-congnt264@gmail.com>
+References: <20261127072927.172066-1-congnt264@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1 
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,74 +63,59 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org> <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
-In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 2 Dec 2026 19:43:08 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wK_1_pGm4zvYdjdeEBODWXhh_5qBZaPhrhQ_rfKZCOLg@mail.gmail.com>
-X-Gm-Features: Aa3M54o6vCWVVrYfsG9uTpE5r5haNavKKUJmr64OeEiIUJR_fWbVbSAIu3nYYRg
-Message-ID: <CAGsJ_4wK_1_pGm4zvYdjdeEBODWXhh_5qBZaPhrhQ_rfKZCOLg@mail.gmail.com>
-Subject: Re: [PATCH v2 05/11] fs/coredump: convert vma_dump_size() to use vma_flags_t
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, 
-	SJ Park <sj@kernel.org>, Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Oleg Nesterov <oleg@redhat.com>, John Johansen <john.johansen@canonical.com>, 
-	Georgia Garcia <georgia.garcia@canonical.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
-	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
-	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
-	kvm@vger.kernel.org, damon@lists.linux.dev, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID:2hC2B0C2v00nBhBruEQ+AA--.31538S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Jr48Kw4UAF4DCr18Cr4kWFg_yoWktFXEk3
+	Z5Zr1xJw43Xrn3Aay0vFZ3GrZ3Wrs0yr1FgFyFgwn3Za47Zwn8W3WxXFn3XrWUJrZrXF4Y
+	93sxW34akrnIqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E6xAIw20E
+	Y4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwV
+	A0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcVCY1x02
+	67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r1j6r4UM28EF7xvwVC2z280aVCY1x0267
+	AKxVW8JVW8Jr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2
+	j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7x
+	kEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxG
+	rwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4
+	vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IY
+	x2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26c
+	xKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAF
+	wI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07UK2NtUUUUU=
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQABDWsPjU5hegAAsx
 
-On Wed, Nov 25, 2026 at 1:10=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.o=
-rg> wrote:
->
-> Replace use of the legacy vm_flags_t flags with vma_flags_t values when
-> determining how much of a VMA to dump.
->
-> The flags copied into struct core_vma_metadata remain legacy flags as the=
-y
-> are consumed by the binfmt handlers.
->
-> No functional change intended.
->
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Reviewed-by: Lance Yang <lance.yang@linux.dev>
+On Fri, 2026-11-27 at 14:29 +0700, Cong Nguyen wrote:
+> ima_parse_rule() allocates entry->label as an option list, like
+> entry->keyrings, but ima_free_rule() only frees entry->keyrings. The labe=
+l
+> list is leaked when a rule is freed, for example when a policy write
+> containing "label=3D" is rejected.
+>=20
+> Free entry->label next to the keyrings list.
+>=20
+> Fixes: 47d76a484050 ("IMA: limit critical data measurement based on a lab=
+el")
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+
+Reviewed-by: Roberto Sassu <roberto.sassu@huawei.com>
+
+Thanks
+
+Roberto
+
 > ---
->  fs/coredump.c | 16 ++++++++--------
->  1 file changed, 8 insertions(+), 8 deletions(-)
+>  security/integrity/ima/ima_policy.c | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/security/integrity/ima/ima_policy.c b/security/integrity/ima=
+/ima_policy.c
+> index 2dc1d93aa768..c3c4faa99f5f 100644
+> --- a/security/integrity/ima/ima_policy.c
+> +++ b/security/integrity/ima/ima_policy.c
+> @@ -410,6 +410,7 @@ static void ima_free_rule(struct ima_rule_entry *entr=
+y)
+>  	kfree(entry->fsname);
+>  	kfree(entry->fs_subtype);
+>  	ima_free_rule_opt_list(entry->keyrings);
+> +	ima_free_rule_opt_list(entry->label);
+>  	ima_lsm_free_rule(entry);
+>  	kfree(entry);
+>  }
 
-Reviewed-by: Barry Song <baohua@kernel.org>
