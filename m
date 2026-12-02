@@ -1,93 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195798;
-	b=HOLiZ5MtoVXbwj7aOUMSxL/fXVYNsu8g52DZdqcctWKFIQ1hMPnPjT/W+Y0NTlMlZ/2N
-	 VEsNj+2Ha/BM0zmsCdLaP0DaI6a5cm0XEkLZOgaD4Oywgn1sW2JrNrZs2DspTpnipaUFL
-	 kMusp2DWpV8XzoLoUsU59JWJx0mAaAbbr0osAA6VgZACjdAF7uxo4+bm4JLw7CbZwKQyI
-	 DQPHacrhfuEvR19CRvNDVSeXYrspt73t+GWGk+Vju6eRi0MMLSe3QWJcw2FGqnU0pHqWr
-	 r2QpCgqY7/RU+qSE0bY5jWF0e89cs4JkFUVI2x5C7g6AwCpZxsg1mx6dpZlYTE4Iyyg==
+	t=1796201817;
+	b=1xmhuWx5xjchuQ/3LZSqRcPAnuRafN95JCEB+6/qaJMVkSuXkl/JSgTCVhDoUowyZ7G5
+	 dcf4WxFZWPdY5cPAFyHJ2aOKefHvmB3LocTQaJcQay1SxVg3B2kHgSomamdZHR3dvc0Op
+	 kzBFG1YVEmlTSSPLdl/pNIVhQZTC638LUSgzqpBpF5lu1LpclAABGya0Y6x092r6kB6b4
+	 c0w2yq4+M3nw3uya0EZN+HC1o+1QPuUOp7Qz+r14M3j0u1cHxpFiXLT0X3pOEZ9fSewz7
+	 CZeOTXc21vyIE8qA/E+bysJI+ul8/nUQ0/l52HW4oViZG3FwIHV0gKZ8Lk484EawGjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195798;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=M3bV9m2HMGmaCwO2iKbHIS6yi+cpxYoMn1NsouoZxXQ=;
-	b=IDWa78CW5RZMDXA31D4XdF3kHeO2UjM+6YmUTOuO8WWmdFjpsj4uwSeAdMiWMpENGjZG
-	 +Xur/vU7FPqGG8s5UspCm1B5iZ5y0MtpQ1bcFACwMRkYkyGVFZk0k/0oLdzT0yg3al85i
-	 ohwbG+IfSLCE4YuKYV1jzYEwhVqgb7Kk4CelOt/GiiB8i027bOzO1ph2QKFU4v9kDS0cO
-	 h7EbbSbLFCmf3DTfn2Lmz/QshULsUWNR9FJFKayBoaz6WT1tDafsQ586Gzgu0LSqTZvs0
-	 P/RdmVokQjJ8iqliFM8w5Gh/ZB7FBGthAaOtsybV8ls2BK4lU8XataFtySXaafGh89A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201817;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EFqi8zUEYOBDhw1LW/q65ZlXnaWk/rCtcg24n3k5y08=;
+	b=1itpIUi8WuLbPqKGhLnSE1oBNWy6eiOEyRmFzYxeF5UH/9Nd06jHb+c/8i5rD4Tfd/Ty
+	 ev9iDSFlSYf8itCF3RlvuMf7rZk3V4CSjOY/0MKkUkkZ30VYpvi0MhdjO+/Vqillxcw0T
+	 3r+2t9af16za4tvej8ozwU4HQbsbxlldVkGgKFMO84dHq1vGY48fdFDtNebNBdVdJG4HK
+	 9GZ3bqgi8umsvnf/16RzoC94hkjE9SOxhO06blVhEvffeNZ/Ues5RxMPKVeRo7VUFuy8G
+	 NW+AG5X/BqNMl6xsSwgMLb7LSn4jyWe43mMt7kf2+/ElTFiUIadrWY5WgNtPPXwqgqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="b3/3mqY5";
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w;
+	arc=none smtp.remote-ip=91.218.175.198
+Received: from mta0.migadu.com (out-198.mta0.migadu.com [91.218.175.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBEF60A2604
-	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 07:16:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFBEF60A2604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4006D606A33E
+	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 08:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4006D606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b3/3mqY5
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so130431175e9.2
-        for <linux-security-module@vger.kernel.org>; Tue, 01 Dec 2026 23:16:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796195796; x=1796800596; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M3bV9m2HMGmaCwO2iKbHIS6yi+cpxYoMn1NsouoZxXQ=;
-        b=b3/3mqY5TUI2IOPezLqxBDZoSANFBemfTHMZMd4gyuq5pSlbdBXMlkBfjCdUbeK89Y
-         NdKKsE07Anf0yAJGYNrttTMwP27Zz/o7YnvJNR/YxpsgKX34/o87F+B439q3BhtjO1yi
-         EGiQgBuG6NbldREOScFUfnTN49HDkhWU08WDMCGEVYeuB6StKZudVsYYF6vnwuulquPP
-         UfopCyTAMxsUPfgNebKJ/7SFc6E+yU4lpKtCfUEEouNhXs6GHxnqxtISRMSb2nRsnwcZ
-         41jsgIN0Bse37NbKkvDZc5m6WnrAg+RCF48VJygTET1ctBqDV740Xt2WFpjoK9XAOBFA
-         H5EQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796195796; x=1796800596;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M3bV9m2HMGmaCwO2iKbHIS6yi+cpxYoMn1NsouoZxXQ=;
-        b=TbSxvcNlxKGGJmIIkMhJc8ryRy8tknxdtZWn47p/jt0CSLh/+UJW4P/yTmPbuvx/8N
-         lEbKSE3LAe5cwo5b0tbby+BXm7pxJN/2M3ucFhd9DXFaH1lzlBvjhKGVUjoP9iLZ/pGH
-         YvgJiXTqlLGNZwxsp6y/91TKZVpYrPt9fGXZc8yNt5tsar8phXycuU97Mbxt9YTBDNd+
-         cD8GzfeqH5wlM/DX2m3Zv7pc0owXNOjFUQNWbsAPa5eLMaWsvOO9WFEtWhxU4l47/gXj
-         GN/7WKFoHtAS8F15LsXbSnR1n3HdGNqsGjJ6+qyavOnoSPv5P3gkcq9GfV7JB5uNguYW
-         QFtg==
-X-Gm-Message-State: APuU4Z+BcRkympKZw2wfG3BvC43c2vjQGhN4dVDR6KRiutC2lnu0mZMD
-	4BCb4NWjckSehsz9gFOa+qMiRPCba0n2KGtWTb66NMdViMpPM4k59X+K
-X-Gm-Gg: AZFdTZdffVYTVvAFGQqAvkVul0jPtvVMT3UJbU4lx9q9HefESdooPJmjaV84WxRGE0V
-	6QSNNcJWMSibYADt5bgHiNt2H1juJYaFdmNzxS7Ga2f4aFS7oa+qFCwjz26EvkyljMKw52qcII8
-	LDrF3s6oSJog69vAUqZ4AdaaoD5nizTg+7GeiQ1/e1MqPEn09IccPaZMnDfggYIF6lTk5VEA8DQ
-	vlEkMHQSWnj+kJHln57LVzRGzu+RqP78mVx4TrJSC+DssNp689d2G0NkuGt9sI7MOndzl1TLgA5
-	65JcrCNdWsSjByXJmCSiLq1Qyr3bYX4Q1S/lf1oyyXAFxkjzRt42a+h+L4IuPaV5WRqB+XMIi1/
-	OOrxDNtqxZJr2LpxixqH3bPhZH2ugaFazToOispObeMPRlBfGNap2yB7ntsN+dvQ4LA5/Bms2WM
-	MeFHRRvPGrkRgRd5SNkVpTMVDgOU0J1Tz9URw4cOzPLnPvFu/YC0OMsGq70qBoTCusPpo+bt0gI
-	LCgeyvzxwmn7b0EMfFYGnNPGedFAbmrwWoStgv+KzBUFrhjekigD7esaxuM7ZFGzb2vdDw2Lebq
-	wuB66EkrVVhQ7Oz+ysv5qWg5eE+A0kVX2Pb7CyIvo8Wl+vuE8/cNdOCHuo5NSPKty/LSOAbM6V/
-	lQQCwyVUENxVwrnnYetbSsx51OIMFIzvWOcFcnUkp9mDKrBumg+me
-X-Received: by 2002:a05:600d:4:b0:4bb:8898:a591 with SMTP id 5b1f17b1804b1-4bb8898a596mr713251915e9.15.1796195796039;
-        Tue, 01 Dec 2026 23:16:36 -0800 (PST)
-Received: from DESKTOP-IR7J1S9.localdomain ([41.111.247.111])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm741639395e9.0.2026.12.01.23.16.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:16:35 -0800 (PST)
-From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
-To: paul@paul-moore.com
-Cc: linux-security-module@vger.kernel.org,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] lsm: don't call d_path() when current->fs is NULL
-Date: Wed,  2 Dec 2026 08:16:35 +0100
-Message-ID: <20261202071635.297-1-drifabdelmalekmohamedsaid@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <481c20b898f003247763475ef417c321@paul-moore.com>
-References: <481c20b898f003247763475ef417c321@paul-moore.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w
+X-Envelope-To: linux-security-module@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5HG6WME14fsPnA9rhLNXbSGz2oLDpXzNuaf98+3YOaE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796201813; v=1; x=1796806613;
+ b=XGPEaE+wwoctbtZI2ImwLEBg2zc6Ph5UttCqTenHkdD0dOaCkI1d575X2a6jdOfF7ZqGopGo
+ 4sD9jDn43EFJePpx3/QEsDTez1bjVhZNWbocXg8WFROFBFOXsh7vTrujTbPqq6pb2xBEnCPaAoa
+ vk1smd/MO+fc1BdKmn1MlURE=
+X-Envelope-To: linux-security-module@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bccf2a15e139ae63;
+	Wed, 02 Dec 2026 08:56:52 +0000
+X-Mizu-Trace-ID: bccf2a15e139ae63
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f1deab93-4259-402b-869b-50cedb555e2f@linux.dev>
+Date: Wed, 2 Dec 2026 16:56:34 +0800
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -97,41 +58,194 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/15] sched: introduce for_each_process_rculock and
+ for_each_thread_rculock
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@suse.com>,
+ "Paul E. McKenney" <paulmck@kernel.org>, Steven Rostedt
+ <rostedt@goodmis.org>, Josh Poimboeuf <jpoimboe@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ Oleg Nesterov <oleg@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ye Liu <liuye@kylinos.cn>
+Cc: David Hildenbrand <david@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, =?UTF-8?Q?G=C3=BCnther_Noack?=
+ <gnoack3000@gmail.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ SJ Park <sj@kernel.org>, Gregory Price <gourry@gourry.net>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+ rcu@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-security-module@vger.kernel.org,
+ rientjes@google.com, shakeel.butt@linux.dev, xu.xin16@zte.com.cn,
+ chengming.zhou@linux.dev, will@kernel.org, boqun@kernel.org,
+ frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+ josh@joshtriplett.org, urezki@gmail.com, juri.lelli@redhat.com,
+ vincent.guittot@linaro.org, tony.luck@intel.com, reinette.chatre@intel.com,
+ x86@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+ pavel@kernel.org, lance.yang@linux.dev, mhiramat@kernel.org,
+ pmladek@suse.com, longman@redhat.com, mathieu.desnoyers@efficios.com,
+ jiangshanlai@gmail.com, qiang.zhang@linux.dev, dietmar.eggemann@arm.com,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, mark.rutland@arm.com, Dave.Martin@arm.com,
+ james.morse@arm.com, babu.moger@amd.com
+References: <20260921092101.89285-1-ye.liu@linux.dev>
+ <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
+Content-Language: en-US
+From: Ye Liu <ye.liu@linux.dev>
+In-Reply-To: <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello Paul,
-Thanks for the reply,
+Hi Peter,
+                                                    
+Friendly ping on this series (v4, 15 patches), posted on Sep 21.
+                            
+Per your earlier request, the combined kernel/ patch has been split
+into per-subsystem patches. The only pieces that still need sched-tree
+attention are:                                    
+                                   
+  - patch 1: introduce for_each_process_rculock() / for_each_thread_rculock()
+    in include/linux/sched/signal.h
+  - patch 10: convert kernel/sched/ iterators        
+                                      
+Everything else has been reviewed by its respective subsystem
+maintainers/reviewers, e.g.:
+                                                        
+  - Reviewed-by: Oleg Nesterov <oleg@redhat.com>   (mm, kernel, rcu, lib)
+  - Reviewed-by: Paul E. McKenney <paulmck@kernel.org>   (rcu)
+  - Acked-by: Steven Rostedt <rostedt@goodmis.org>   (tracing/fgraph, unwind)
+  - Reviewed-by: Günther Noack <gnoack3000@gmail.com>   (landlock)
+  - Acked-by: Michal Hocko <mhocko@suse.com>,
+    David Hildenbrand <david@kernel.org>,
+    Miaohe Lin <linmiaohe@huawei.com>   (mm)
 
->  static void audit_log_lsm_path(ab, inode, path)
->  {
->    if (current->fs)
->      audit_log_d_path(...);
->    else if (inode)
->      audit_log_lsm_inode(ab, inode)
->    else
->      audit_log_format(ab, " path=?");
->  }
+Could you please take a look at patches 1 and 10 when you get a
+chance? No rush.
 
-I got your intention in your v1's reply, but i think that changes the current behaviour,
-if current->fs is not NULL, then this would only log path, without inode, whereas current
-code for example here:
 
-case LSM_AUDIT_DATA_PATH: {
-        struct inode *inode;
+在 2026/10/12 16:22, Ye Liu 写道:
+> Hi, Peter
+> 
+> Friendly ping on this series, posted three weeks ago. You previously
+> requested splitting the combined kernel/ conversion into per-subsystem
+> patches, which has been done in v4.
+> No rush — just want to make sure this is on your radar.
+> 
+> Thanks,
+> Ye Liu
+> 
+> 在 2026/9/21 17:20, Ye Liu 写道:
+>> From: Ye Liu <liuye@kylinos.cn>
+>>
+>> Introduce for_each_process_rculock(), for_each_thread_rculock() and
+>> for_each_process_thread_rculock() macros that combine the existing
+>> iteration macros with scoped_guard(rcu), so that the RCU read lock
+>> is automatically acquired before iteration and released when the
+>> loop exits — including via break, goto, or return.
+>>
+>> The rest of the series converts manual rcu_read_lock()/
+>> rcu_read_unlock() and guard(rcu)() pairs across mm/, kernel/, fs/,
+>> lib/ and security/ to use the new macros.
+>>
+>> Suggested by Michal Hocko for the oom_kill path [2].
+>>
+>> Signed-off-by: Ye Liu <liuye@kylinos.cn>
+>>
+>> ---
+>> Changes since v3 [4]:
+>>   - Fix patch 5 (cpu/hotplug): title and commit message incorrectly
+>>     said "thread iterator" and "for_each_thread_rculock" while the
+>>     code converts for_each_process() to for_each_process_rculock().
+>>
+>> Note: Patches 4, 11, and 13 received automated reviews from sashiko-bot
+>> in the v3 thread [4] that were verified as false positives:
+>>
+>>   - Patch 4: claimed the folio lock is dropped before collect_procs(),
+>>     leading to a NULL deref on folio->mapping; the lock is held in all
+>>     call paths.
+>>   - Patch 11: claimed mixing goto/scope-based cleanup in
+>>     alloc_retstack_tasklist(); the goto free label handles memory
+>>     cleanup, not lock management.
+>>   - Patch 13: claimed mixing goto/scope-based cleanup in
+>>     __set_oom_adj(); goto err_unlock manages oom_adj_mutex while
+>>     scoped_guard(rcu) manages the RCU read lock — different resources.
+>>
+>> Changes since v2 [3]:
+>>   - Split the kernel/ patch into per-subsystem patches, as the
+>>     combined patch could not be applied (Peter Zijlstra, Steven
+>>     Rostedt).
+>>   - Move changelog below the --- separator so it is excluded from
+>>     the commit message (Lorenzo Stoakes).
+>>   - Indent loop body in macro definitions to show scoped_guard
+>>     scope (Lorenzo Stoakes).
+>>
+>> Changes since v1 [1]:
+>>   - Rename macros from *_rcu to *_rculock, as suggested by Steven
+>>     Rostedt and acked by Thomas Gleixner, to avoid confusion with
+>>     existing *_rcu() list iterators that expect the caller to hold
+>>     the RCU read lock.
+>>   - Improve the comment on for_each_process_thread_rculock() to
+>>     document that 'break' only exits the inner loop and 'goto' is
+>>     needed to exit both loops (Thomas Gleixner).
+>>   - Rename the stale 'unlock:' label to 'out:' in hung_task.c, as
+>>     noted by Günther Noack.
+>>   - Clarify in patch 4 that page_pgoff() is safe outside the RCU
+>>     read-side critical section (SJ Park).
+>>   - CC all relevant maintainers on every patch (Lorenzo Stoakes).
+>>   - Drop the mm: prefix from patch 1, as the macros are in
+>>     include/linux/sched/signal.h (Michal Hocko).
+>>
+>> [1] https://lore.kernel.org/all/20260904083001.553587-1-ye.liu@linux.dev/
+>> [2] https://lore.kernel.org/all/20260813092933.562028-1-ye.liu@linux.dev/
+>> [3] https://lore.kernel.org/all/20260907081334.1152889-1-ye.liu@linux.dev/
+>> [4] https://lore.kernel.org/all/20260911075800.491472-1-ye.liu@linux.dev/
+>>
+>> Ye Liu (15):
+>>   sched: introduce for_each_process_rculock and for_each_thread_rculock
+>>   mm/oom_kill: convert process/thread iterators to for_each_*_rculock
+>>   mm/ksm: convert process iterator to for_each_process_rculock
+>>   mm/memory-failure: convert process iterator to
+>>     for_each_process_rculock
+>>   cpu/hotplug: convert process iterator to for_each_process_rculock
+>>   freezer: convert thread iterator to for_each_thread_rculock
+>>   hung_task: convert process/thread iterators to for_each_*_rculock
+>>   locking/lockdep: convert process/thread iterators to
+>>     for_each_*_rculock
+>>   rcu: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   sched: convert process/thread iterators to for_each_*_rculock
+>>   tracing/fgraph: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   unwind: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   fs: convert process/thread iterators to for_each_*_rculock
+>>   lib: convert process iterator to for_each_process_rculock
+>>   security/landlock: convert thread iterator to for_each_thread_rculock
+>>
+>>  fs/proc/base.c               |  4 +---
+>>  fs/resctrl/rdtgroup.c        |  8 ++------
+>>  include/linux/sched/signal.h | 26 ++++++++++++++++++++++++++
+>>  kernel/cpu.c                 |  4 +---
+>>  kernel/freezer.c             |  4 +---
+>>  kernel/hung_task.c           | 11 ++++-------
+>>  kernel/locking/lockdep.c     |  4 +---
+>>  kernel/rcu/update.c          |  4 +---
+>>  kernel/sched/core.c          |  3 +--
+>>  kernel/sched/debug.c         |  4 +---
+>>  kernel/trace/fgraph.c        |  8 ++------
+>>  kernel/unwind/deferred.c     |  3 +--
+>>  lib/is_single_threaded.c     |  5 +----
+>>  mm/ksm.c                     |  4 +---
+>>  mm/memory-failure.c          | 16 ++++------------
+>>  mm/oom_kill.c                | 20 +++++---------------
+>>  security/landlock/tsync.c    |  8 ++------
+>>  17 files changed, 55 insertions(+), 81 deletions(-)
+>>
+>> --
+>> 2.25.1
+> 
 
-        audit_log_d_path(ab, " path=", &a->u.path);
+-- 
+Thanks,
+Ye Liu
 
-        inode = d_backing_inode(a->u.path.dentry);
-        if (inode) {
-                audit_log_format(ab, " dev=");
-                audit_log_untrustedstring(ab, inode->i_sb->s_id);
-                audit_log_format(ab, " ino=%llu", inode->i_ino);
-        }
-        break;
-}
-
-if path is logged, and most probably also inode, and your suggested change only logs one of them,
-Is that intentional, or am i not getting something right?
-In either case, i would happily send v3 with suggested change.
-
-Cordially,
