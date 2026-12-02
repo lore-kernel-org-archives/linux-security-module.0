@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233840;
-	b=HRSM0mfgNLsa56R7CqL/It9CIE3hdXKSumykRrI56FN6/TblSCbc2Fyks+pT00WMcuPq
-	 0HVGbHxb7uOFZOzRKFo51NCxuecZga+V14HdUvdd2v2QdcPg2BtYN7IIxUNbD3xxlGbxu
-	 Cd4LNiahYsfn3dKL5JZ0o3jWbs6rDRIxe0erJGxpQAfRAPmmwsDuRQbbqN1RK+32UmlrN
-	 mV1B37X9gaBZ+s+JlUHWmU2gpK7jlaQ/oBetUGgYQIHzMgTCijBR8bPMWwnD9UcgiyfJ3
-	 byEWstOS81L08utGrvZxN0QsMmBExyl7Kw+lRue5wIGuFcXCmFiYrsaiHjuRWReVBEg==
+	t=1796234666;
+	b=BC+BM6R+59pAFM7l0a9lMMQlhZ52CvVDp/iPoJf4rqobaZ5jLrP98gL6YaVKeHu91sJa
+	 y/Hlopp9XpCnn8DDSb2he9+Usfo3qwgkDiy5yJZ+c0IX8FdsXoIB/JdPx/pZ6qrj1rBw3
+	 clPkHEm3g3dnOSe289IoRozkOtrvjWHCfGNfpaiI8oNYZ1Wgj6drmL+lUTBemz/iGhSi7
+	 t3SVECc3gt6u3sH0duLOrLHBKEUO03HrchZW6n2NkADzHlMqzBb1NmqWprTNZ3juUpHmE
+	 SCNj/+CuiQlkh+/2vPIpU7uq6RO/ZrEJ6a+Tw6v3RYP22GdAO4L0RSjkHZjD+umbXww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233840;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=h372tpiXqdiqQ7XXvukgcmdhXBtatCR7YbVBlxPZn4A=;
-	b=5VOBgZtDUaOJ7ajWFFf4w8p6eQwQXU7p67liQxKmFKm639zdAVHQ7FlQE4mO0v+bmceM
-	 OpQyDSQ7GF88e0do6LwStWZDgix+gDWtDNmtmDuzItprOEIAQJLWlto8a9SH6bKHw0yFp
-	 MEnp85i2gHU0bw9f6B+lp+5cKsU9W9vrr3upw2+NxBsn5UqdBZe9lSosKeuUiMmkAbamg
-	 pqaQJMP72L8mpXyspDbV6EPTyGVH6ld4dGxAcWyFqAeP3PNgka9aBzu5h+XqF4SSmrfj8
-	 AMOT0qLfBu3c1KOVfxx4ebD3X+KEv6nxyv1T45F9+g8UMXd7X+1XHGh0ha+Kh0aJxAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234666;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=mzfqW3MZnSghReH9ZJgpKr2KbZm6ksElhnXk/8+W1WQ=;
+	b=B/fAEhBVcBSapdM3VLXaojP0yr+NguDJUGjKIhnBeV3ODZV915Z3jIGpWCwRkO8vuAJz
+	 mxVUv4J3diWr1rA7Nx6R0zyIv8EdoAE+6BgEGkzWT0g5GCd/EMm0UIc07C+ragb/Y7tK3
+	 Rglpap5K1sn7KzQ4Um4CJ6VK6qLKfxjWIfxrLiY+hbFg2H8EdFBNakGV/Xjsb0nGOd3rq
+	 3Q67kunKhzhKEZMgYAEERcy6TI7qj0JlWxZyoLhdBTsxkKli4Wicp4+o7x1kAypzleOIn
+	 khHw3omAzxYOJZ1kjxLlqFl/Sm3qCHJakSgW76fval4TqNXW1yQ+KcVn47g6LBL41Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FE+PHT+p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MoLuCXXO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB8A9606A322
-	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 17:50:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280FD606A322;
+	Wed,  2 Dec 2026 18:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FE+PHT+p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E1ED1F000C1
-	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 17:50:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MoLuCXXO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 028F71F000C1;
+	Wed,  2 Dec 2026 18:04:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796233840;
-	bh=h372tpiXqdiqQ7XXvukgcmdhXBtatCR7YbVBlxPZn4A=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=FE+PHT+pbAXr6N1u1AG5/XX/9Lou+rq2OcbXm1vkobpt+9QxxenG9UCm8IEKeO+DW
-	 dGVMNneOn4sHgah1iLBprV417/Mgz4tKiryr2wn7RBVHBNSvy826uQn66cSdwuqX1W
-	 ekIATjX5d24aooegkEnX10Ho7A7w+5pPxXKhINSZBtwkdFeYk0L9PjBA7gunYwtsvQ
-	 5AtT032MM64locAgThKCZjElyerqfrHGFHE204v3IGd2/QWdOxfQbJFIZEUS15bLMX
-	 cYtspd4iJzF8qwAc5KhNWgAdEXiabw4CxptRwrpsQETsu1/YeJKpOkj1ETb3ZafmzS
-	 MDVfkkxKoxTtA==
-Message-ID: <sashiko-outbox-246392@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] apparmor: return 0 from unpack_tag_headers() on
- success
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261202174721.3676225-1-congnt264@gmail.com>
-References: <20261202174721.3676225-1-congnt264@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 17:50:40 +0000
+	s=k20260515; t=1796234666;
+	bh=mzfqW3MZnSghReH9ZJgpKr2KbZm6ksElhnXk/8+W1WQ=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=MoLuCXXOkNEcLjwnouUUQOa5bfAC9GW/FgwVbbYtunoO7kiDoYfDNTCwP36N8gYXB
+	 rC3KsQpTh/C4SiXDz5gdH63qwuu1p8Xn2Mip9So7UvDsztOt5uyXC9y0HduEgzuPM/
+	 dSzm+Qli1bAUpzHVmB8jVDliGPqfgKvUgqGWC3tAJ9R82MHl51B92P6iqacC7X7fYZ
+	 otPtb3e/a/xlWCHUQ4ucOX9IuH3PHlzHVkSRW9Z9X9M9D1BytpSfWhhmRHKywOK6mS
+	 ocE850H1w0bsCOOv4YcnT+JjoNYe12juA4n5zqlxw4RWwol5QXKF8DCwq8QHJ2hmn4
+	 VS2alORtVA5XA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EBB133808236;
+	Wed,  2 Dec 2026 18:04:25 +0000 (UTC)
+Subject: Re: [GIT PULL] KEYS: changes for v7.4-rc6
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <aw-gkqV7KjfxbXNx@kernel.org>
+References: <aw-gkqV7KjfxbXNx@kernel.org>
+X-PR-Tracked-List-Id: <keyrings.vger.kernel.org>
+X-PR-Tracked-Message-Id: <aw-gkqV7KjfxbXNx@kernel.org>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git tags/keys-v7.4-rc6
+X-PR-Tracked-Commit-Id: fd7e96c6c90bb18c9b23f2bbfbbde4d89ac6d88a
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 305f5f74b6933d33fdefc217c4b9a8021098b515
+Message-Id: <179623466447.2105562.6936515460974054130.pr-tracker-bot@kernel.org>
+Date: Wed, 02 Dec 2026 18:04:24 +0000
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, David Howells <dhowells@redhat.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, Mimi Zohar <zohar@linux.ibm.com>, Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org, linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,25 +68,15 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 
-> unpack_tag_headers() returns int, where 0 means success and a negative
-> errno means failure, like unpack_strs_table() and unpack_tagsets() which
-> unpack_tags() calls next to it. On success it returns true, which is 1.
->=20
-> unpack_tags() tests the result with "if (error)", so a successfully
-> unpacked "hdrs" array is treated as a failure: unpack_tags() destroys the
-> tags, rewinds e->pos and returns 1. Its caller, unpack_pdb(), only checks
-> for "< 0", so it carries on with the tags section unconsumed and the
-> profile then fails to unpack with -EPROTO.
->=20
-> Return 0 on success.
->=20
-> Cc: stable@vger.kernel.org
-> Fixes: 3d28e2397af7 ("apparmor: add support loading per permission taggin=
-g")
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+The pull request you sent on Wed, 2 Dec 2026 06:37:38 +0200:
 
-Sashiko has reviewed this patch and found no issues.
+> git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git tags/keys-v7.4-rc6
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202174721.3676=
-225-1-congnt264@gmail.com?part=3D1
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/305f5f74b6933d33fdefc217c4b9a8021098b515
+
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
