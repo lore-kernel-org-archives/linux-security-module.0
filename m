@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201817;
-	b=1xmhuWx5xjchuQ/3LZSqRcPAnuRafN95JCEB+6/qaJMVkSuXkl/JSgTCVhDoUowyZ7G5
-	 dcf4WxFZWPdY5cPAFyHJ2aOKefHvmB3LocTQaJcQay1SxVg3B2kHgSomamdZHR3dvc0Op
-	 kzBFG1YVEmlTSSPLdl/pNIVhQZTC638LUSgzqpBpF5lu1LpclAABGya0Y6x092r6kB6b4
-	 c0w2yq4+M3nw3uya0EZN+HC1o+1QPuUOp7Qz+r14M3j0u1cHxpFiXLT0X3pOEZ9fSewz7
-	 CZeOTXc21vyIE8qA/E+bysJI+ul8/nUQ0/l52HW4oViZG3FwIHV0gKZ8Lk484EawGjA==
+	t=1796202597;
+	b=Oegs7ecoysfFPcRqlvg6hhHDixb7o53IVM9lsdFd4gNK4IBTQ2n6qNRqIGbWoz2DTYxN
+	 o9Mqn0J+XGdXPeMBtVbaJgfzVdt/q0R+tcptK1HChs28vDpzbiuU3T8EEgD9tWQkLkBZ5
+	 1bzi781XDQibuDVRKQ2PbatU7zCZGgoD2As6mKdTekqHI4oUOe6TNgJisfvNESiM6+t3e
+	 cV+IgjqOBzaIvABBwRhw1BnBR1QjqU8q991nc1zaCYp73/5uXjPR3Jl2yIsHg1frTdgwm
+	 uLozS3A+xIIxcjsSD4KB+bHcRH49juuBg1YOVSJHGUUiCHztm4TO42PEk/SCkt65Lqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201817;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EFqi8zUEYOBDhw1LW/q65ZlXnaWk/rCtcg24n3k5y08=;
-	b=1itpIUi8WuLbPqKGhLnSE1oBNWy6eiOEyRmFzYxeF5UH/9Nd06jHb+c/8i5rD4Tfd/Ty
-	 ev9iDSFlSYf8itCF3RlvuMf7rZk3V4CSjOY/0MKkUkkZ30VYpvi0MhdjO+/Vqillxcw0T
-	 3r+2t9af16za4tvej8ozwU4HQbsbxlldVkGgKFMO84dHq1vGY48fdFDtNebNBdVdJG4HK
-	 9GZ3bqgi8umsvnf/16RzoC94hkjE9SOxhO06blVhEvffeNZ/Ues5RxMPKVeRo7VUFuy8G
-	 NW+AG5X/BqNMl6xsSwgMLb7LSn4jyWe43mMt7kf2+/ElTFiUIadrWY5WgNtPPXwqgqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202597;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hI6XMw1rvir1SdfamyklBV3EmOY0xTPZqD7xqKN3aDM=;
+	b=tWrXudnci3uZNr4EzBqiv11kPXEdsuE/Moq+acOhus925HA5XuPvFhEKYTaipGkzqSYZ
+	 d+ksFvjP+GMh/z6DO8+uzTpk6Ez24ne4dld/Oont3csOdg18xr/MYLGazJCg0SNFBP+dh
+	 kInIzPYfAB54LzbzXzp52cNvhWrwukHq3FrmvgLo2KZ9ZzXTNWLSzLhVE0vC3+v6vBnjK
+	 O/u3MGC1nwm0CrkmZ8kSH07LmFFimnWu9B1wxHTxZxed8QHIRqkHsmtJ7EAJchaOo8q2h
+	 iSr+m/iz2FSt2PsLgrrJ5rsiOxX7SwInsZG8HmruOxtLHIgoU4DCiLrZjHPufK9S6PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w;
-	arc=none smtp.remote-ip=91.218.175.198
-Received: from mta0.migadu.com (out-198.mta0.migadu.com [91.218.175.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4006D606A33E
-	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 08:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4006D606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w
-X-Envelope-To: linux-security-module@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5HG6WME14fsPnA9rhLNXbSGz2oLDpXzNuaf98+3YOaE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796201813; v=1; x=1796806613;
- b=XGPEaE+wwoctbtZI2ImwLEBg2zc6Ph5UttCqTenHkdD0dOaCkI1d575X2a6jdOfF7ZqGopGo
- 4sD9jDn43EFJePpx3/QEsDTez1bjVhZNWbocXg8WFROFBFOXsh7vTrujTbPqq6pb2xBEnCPaAoa
- vk1smd/MO+fc1BdKmn1MlURE=
-X-Envelope-To: linux-security-module@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bccf2a15e139ae63;
-	Wed, 02 Dec 2026 08:56:52 +0000
-X-Mizu-Trace-ID: bccf2a15e139ae63
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f1deab93-4259-402b-869b-50cedb555e2f@linux.dev>
-Date: Wed, 2 Dec 2026 16:56:34 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92193606A323;
+	Wed,  2 Dec 2026 09:09:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92193606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 1f02316eee3011f19a56ed5b684f684d-20261202
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:a6b5dbe9-b8dc-4ccd-a813-115672fdc177,IP:10,
+	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:a6b5dbe9-b8dc-4ccd-a813-115672fdc177,IP:10,UR
+	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
+	elease,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:5f702cc07252cf0c43a4a515af586fa8,BulkI
+	D:261202170951PBGOC1UT,BulkQuantity:0,SF:17|19|64|66|78|80|81|82|83|102|12
+	7|153|841|850|865|898|915,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,Fil
+	e:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,D
+	KR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 1f02316eee3011f19a56ed5b684f684d-20261202
+X-User: maguicai@kylinos.cn
+Received: from localhost.localdomain [(106.47.122.227)] by mailgw.kylinos.cn
+	(envelope-from <maguicai@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 73241452; Wed, 02 Dec 2026 17:09:47 +0800
+From: Guicai Ma <maguicai@kylinos.cn>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] apparmor: don't take chroot root refs in d_namespace_path()
+Date: Wed,  2 Dec 2026 17:09:44 +0800
+Message-ID: <20261202090944.1097278-1-maguicai@kylinos.cn>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201-apparmor-chroot-rel-v1-1-f075c3d7db40@gmail.com>
+References: <20261201-apparmor-chroot-rel-v1-1-f075c3d7db40@gmail.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,194 +79,39 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/15] sched: introduce for_each_process_rculock and
- for_each_thread_rculock
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@suse.com>,
- "Paul E. McKenney" <paulmck@kernel.org>, Steven Rostedt
- <rostedt@goodmis.org>, Josh Poimboeuf <jpoimboe@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- Oleg Nesterov <oleg@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ye Liu <liuye@kylinos.cn>
-Cc: David Hildenbrand <david@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>, =?UTF-8?Q?G=C3=BCnther_Noack?=
- <gnoack3000@gmail.com>, Lorenzo Stoakes <ljs@kernel.org>,
- SJ Park <sj@kernel.org>, Gregory Price <gourry@gourry.net>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
- rcu@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-security-module@vger.kernel.org,
- rientjes@google.com, shakeel.butt@linux.dev, xu.xin16@zte.com.cn,
- chengming.zhou@linux.dev, will@kernel.org, boqun@kernel.org,
- frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
- josh@joshtriplett.org, urezki@gmail.com, juri.lelli@redhat.com,
- vincent.guittot@linaro.org, tony.luck@intel.com, reinette.chatre@intel.com,
- x86@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- pavel@kernel.org, lance.yang@linux.dev, mhiramat@kernel.org,
- pmladek@suse.com, longman@redhat.com, mathieu.desnoyers@efficios.com,
- jiangshanlai@gmail.com, qiang.zhang@linux.dev, dietmar.eggemann@arm.com,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, mark.rutland@arm.com, Dave.Martin@arm.com,
- james.morse@arm.com, babu.moger@amd.com
-References: <20260921092101.89285-1-ye.liu@linux.dev>
- <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
-Content-Language: en-US
-From: Ye Liu <ye.liu@linux.dev>
-In-Reply-To: <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Peter,
-                                                    
-Friendly ping on this series (v4, 15 patches), posted on Sep 21.
-                            
-Per your earlier request, the combined kernel/ patch has been split
-into per-subsystem patches. The only pieces that still need sched-tree
-attention are:                                    
-                                   
-  - patch 1: introduce for_each_process_rculock() / for_each_thread_rculock()
-    in include/linux/sched/signal.h
-  - patch 10: convert kernel/sched/ iterators        
-                                      
-Everything else has been reviewed by its respective subsystem
-maintainers/reviewers, e.g.:
-                                                        
-  - Reviewed-by: Oleg Nesterov <oleg@redhat.com>   (mm, kernel, rcu, lib)
-  - Reviewed-by: Paul E. McKenney <paulmck@kernel.org>   (rcu)
-  - Acked-by: Steven Rostedt <rostedt@goodmis.org>   (tracing/fgraph, unwind)
-  - Reviewed-by: Günther Noack <gnoack3000@gmail.com>   (landlock)
-  - Acked-by: Michal Hocko <mhocko@suse.com>,
-    David Hildenbrand <david@kernel.org>,
-    Miaohe Lin <linmiaohe@huawei.com>   (mm)
+On Tue, Dec 01, 2026 at 03:27:26PM +0000, Arun Iyengar wrote:
+>  	/* resolve paths relative to chroot?*/
+>  	if (flags & PATH_CHROOT_REL) {
+> +		struct fs_struct *fs = current->fs;
+>  		struct path root;
+> -		get_fs_root(current->fs, &root);
+> +		unsigned int seq;
+> +
+> +		rcu_read_lock();
+> +		do {
+> +			seq = read_seqbegin(&fs->seq);
+> +			root = fs->root;
+> +		} while (read_seqretry(&fs->seq, seq));
+>  		res = __d_path(path, &root, buf, buflen);
+> -		path_put(&root);
+> +		rcu_read_unlock();
+>  	} else {
 
-Could you please take a look at patches 1 and 10 when you get a
-chance? No rush.
+Checked the rest of unix_fs_perm() -> aa_path_perm() -> aa_audit_file()
+with your unix peer checks patch applied as well, and I don't see any
+other sleeping calls left under unix_state_lock().
 
+Nit: security/apparmor/path.c only gets rcu_read_lock() transitively,
+so adding <linux/rcupdate.h> would be nice if you respin.
 
-在 2026/10/12 16:22, Ye Liu 写道:
-> Hi, Peter
-> 
-> Friendly ping on this series, posted three weeks ago. You previously
-> requested splitting the combined kernel/ conversion into per-subsystem
-> patches, which has been done in v4.
-> No rush — just want to make sure this is on your radar.
-> 
-> Thanks,
-> Ye Liu
-> 
-> 在 2026/9/21 17:20, Ye Liu 写道:
->> From: Ye Liu <liuye@kylinos.cn>
->>
->> Introduce for_each_process_rculock(), for_each_thread_rculock() and
->> for_each_process_thread_rculock() macros that combine the existing
->> iteration macros with scoped_guard(rcu), so that the RCU read lock
->> is automatically acquired before iteration and released when the
->> loop exits — including via break, goto, or return.
->>
->> The rest of the series converts manual rcu_read_lock()/
->> rcu_read_unlock() and guard(rcu)() pairs across mm/, kernel/, fs/,
->> lib/ and security/ to use the new macros.
->>
->> Suggested by Michal Hocko for the oom_kill path [2].
->>
->> Signed-off-by: Ye Liu <liuye@kylinos.cn>
->>
->> ---
->> Changes since v3 [4]:
->>   - Fix patch 5 (cpu/hotplug): title and commit message incorrectly
->>     said "thread iterator" and "for_each_thread_rculock" while the
->>     code converts for_each_process() to for_each_process_rculock().
->>
->> Note: Patches 4, 11, and 13 received automated reviews from sashiko-bot
->> in the v3 thread [4] that were verified as false positives:
->>
->>   - Patch 4: claimed the folio lock is dropped before collect_procs(),
->>     leading to a NULL deref on folio->mapping; the lock is held in all
->>     call paths.
->>   - Patch 11: claimed mixing goto/scope-based cleanup in
->>     alloc_retstack_tasklist(); the goto free label handles memory
->>     cleanup, not lock management.
->>   - Patch 13: claimed mixing goto/scope-based cleanup in
->>     __set_oom_adj(); goto err_unlock manages oom_adj_mutex while
->>     scoped_guard(rcu) manages the RCU read lock — different resources.
->>
->> Changes since v2 [3]:
->>   - Split the kernel/ patch into per-subsystem patches, as the
->>     combined patch could not be applied (Peter Zijlstra, Steven
->>     Rostedt).
->>   - Move changelog below the --- separator so it is excluded from
->>     the commit message (Lorenzo Stoakes).
->>   - Indent loop body in macro definitions to show scoped_guard
->>     scope (Lorenzo Stoakes).
->>
->> Changes since v1 [1]:
->>   - Rename macros from *_rcu to *_rculock, as suggested by Steven
->>     Rostedt and acked by Thomas Gleixner, to avoid confusion with
->>     existing *_rcu() list iterators that expect the caller to hold
->>     the RCU read lock.
->>   - Improve the comment on for_each_process_thread_rculock() to
->>     document that 'break' only exits the inner loop and 'goto' is
->>     needed to exit both loops (Thomas Gleixner).
->>   - Rename the stale 'unlock:' label to 'out:' in hung_task.c, as
->>     noted by Günther Noack.
->>   - Clarify in patch 4 that page_pgoff() is safe outside the RCU
->>     read-side critical section (SJ Park).
->>   - CC all relevant maintainers on every patch (Lorenzo Stoakes).
->>   - Drop the mm: prefix from patch 1, as the macros are in
->>     include/linux/sched/signal.h (Michal Hocko).
->>
->> [1] https://lore.kernel.org/all/20260904083001.553587-1-ye.liu@linux.dev/
->> [2] https://lore.kernel.org/all/20260813092933.562028-1-ye.liu@linux.dev/
->> [3] https://lore.kernel.org/all/20260907081334.1152889-1-ye.liu@linux.dev/
->> [4] https://lore.kernel.org/all/20260911075800.491472-1-ye.liu@linux.dev/
->>
->> Ye Liu (15):
->>   sched: introduce for_each_process_rculock and for_each_thread_rculock
->>   mm/oom_kill: convert process/thread iterators to for_each_*_rculock
->>   mm/ksm: convert process iterator to for_each_process_rculock
->>   mm/memory-failure: convert process iterator to
->>     for_each_process_rculock
->>   cpu/hotplug: convert process iterator to for_each_process_rculock
->>   freezer: convert thread iterator to for_each_thread_rculock
->>   hung_task: convert process/thread iterators to for_each_*_rculock
->>   locking/lockdep: convert process/thread iterators to
->>     for_each_*_rculock
->>   rcu: convert process/thread iterator to
->>     for_each_process_thread_rculock
->>   sched: convert process/thread iterators to for_each_*_rculock
->>   tracing/fgraph: convert process/thread iterator to
->>     for_each_process_thread_rculock
->>   unwind: convert process/thread iterator to
->>     for_each_process_thread_rculock
->>   fs: convert process/thread iterators to for_each_*_rculock
->>   lib: convert process iterator to for_each_process_rculock
->>   security/landlock: convert thread iterator to for_each_thread_rculock
->>
->>  fs/proc/base.c               |  4 +---
->>  fs/resctrl/rdtgroup.c        |  8 ++------
->>  include/linux/sched/signal.h | 26 ++++++++++++++++++++++++++
->>  kernel/cpu.c                 |  4 +---
->>  kernel/freezer.c             |  4 +---
->>  kernel/hung_task.c           | 11 ++++-------
->>  kernel/locking/lockdep.c     |  4 +---
->>  kernel/rcu/update.c          |  4 +---
->>  kernel/sched/core.c          |  3 +--
->>  kernel/sched/debug.c         |  4 +---
->>  kernel/trace/fgraph.c        |  8 ++------
->>  kernel/unwind/deferred.c     |  3 +--
->>  lib/is_single_threaded.c     |  5 +----
->>  mm/ksm.c                     |  4 +---
->>  mm/memory-failure.c          | 16 ++++------------
->>  mm/oom_kill.c                | 20 +++++---------------
->>  security/landlock/tsync.c    |  8 ++------
->>  17 files changed, 55 insertions(+), 81 deletions(-)
->>
->> --
->> 2.25.1
-> 
+Tested on v7.4-rc5 (arm64 KVM, KASAN + lockdep + DEBUG_ATOMIC_SLEEP +
+PROVE_RCU + UBSAN) on top of that patch, using a chroot_relative
+profile over AF_UNIX stream and dgram sockets with concurrent chroot()
+churn. Without this patch I hit the dput() sleeping-in-atomic splat via
+both apparmor_unix_stream_connect() and apparmor_unix_may_send(). With
+it applied, both run clean.
 
--- 
-Thanks,
-Ye Liu
-
+Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
