@@ -1,54 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209282;
-	b=LtXe2skJFGOPtjQ6tyUvRMiBklnayJVBbgNjv6WIkxxMcJme3jH7tuNKGm6VekFRXYzR
-	 G6jfgNpPJjgymS9W4+AMfNKoXjuGNrd9yJngLoPIcw3/1nxKXMBmx1q+Nx9U7IXEhr+VE
-	 pp45edffkrU2J2s+JGwEMfhljhfSe9OdnkTKdutZ/cFhnZQAHFrTDxZzJUS46AUfsIn61
-	 YJ3a7Zomq8yjXRKP0OfE4f0SOiqTw2FgW5vU8gQIaBSJW2+IMr18Q7rYlxH4IOYba53VG
-	 ij0EjTTa9/xOMUk2sVwPrhr4rpyxzgvF40f7gc42i7Z9GldxUuE9+85uHjgP3JwQ+fg==
+	t=1796209334;
+	b=LfvHxm0MTGSz5ATAzqcmDFQK9g5rgaPgGHHRCBFCMN+Ce1QaQDk3I72kmkEkjFNz52bD
+	 J/L6vYuV0hloeh+OZsGm+u1JNR24LZcQpZi2yhHaTHRTEqi0e8A0gYc+9Vl+LHTYj/5A3
+	 wLR6bW5QCDNqzuKEgFI6zlsltsrXUbYUAFRsG5v7FTMRS7XwCAowSdt5ejV3PYu6FM48H
+	 msrci3Sq1VIwYyAZH3Lmq0V/48p4zq7J55iIgRtYBGnEAE8JNni0q2SKzwkdh45jkmuBF
+	 oDgpaPkew5sJjntId/q1UMu1u+mY9DYaGSL5NUw9ybcMcazjjRDShfR+c8hqqrKyg8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209282;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VLpNnRhOaU35DnjM6psttnJ6ikX1dXNlVXjcAIU/QmI=;
-	b=eJsdjMDGtSBqEu33I/2oIYMEZ7GtuTm9JjbcQHACOXrsFllWUfX0cY2x+ITwiDzhz6hb
-	 qOS1GFO1xOvD7phWKlfCHVruGZmpH0schoLtr2smh4uPYtlt+pyvk8noiNA6Q+ZY7JF4i
-	 ww36OphROeYb1YRVBU1pbR97z3uprpq58bbwcR95uxJTxKGUPSpRfO6Thbm8swqFSkdea
-	 b9ZoiFhpws0NuYNshFsqTC5XXUJowumoucMBVP0IeLTVs8i6bE/jhCenHSHN5ymeVSCX4
-	 Di9SU9NVsPapA3FMZNPAysMiD2/LlqyOfAV300V88bEAeOhnVCV/B+QAT8p43PSNWJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209334;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
+	b=KH8VwG2krAQKWNggE5D8edF6sbV2nJ5gLVeGiNZ8NdphNGcbHPnINd2/7pX0L1JiqUMY
+	 7Bsg43TgIPVxpuodCAIoHpiOMKwC0Esa/tRJhNWShO1IVBUv0ZZUH5I2IOo0kGRo9WONa
+	 IOQuCtH12fg6jx837DK5/QHJYtS4kHi3aJuosXjS9hvgQRHXOR7ro0TH81HOKNc5a8Rdp
+	 xdzttZm2xh50BiuHSyom0vWxYEAwkdue0JuYUmF6jMe6iOPAxPffk1/26ig+WljkUnV7q
+	 DzhVmUsZfC1kda2c3Ain3mp7YOjH9kP1bnFbByN0d8NCgZknuTzq5w/F9oCQOkBxG9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFgwCaPO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK+Bhps8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6910D606A31A
-	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 11:01:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451FC606A31A;
+	Wed,  2 Dec 2026 11:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFgwCaPO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94F8A1F0092C
-	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 11:01:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK+Bhps8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26F71F00919;
+	Wed,  2 Dec 2026 11:01:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796209281;
-	bh=VLpNnRhOaU35DnjM6psttnJ6ikX1dXNlVXjcAIU/QmI=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=IFgwCaPOlUqxiHbkOB6BwbbD7UNP9bsO/i3Qu9eNkxxkg4WK7GdUj1mZ2k2pmITYH
-	 usQpK1OZGiJgp713X2Tm0zTLChpNpF+8z0jy9t1c4nxo8+97y86nDw9GwZ07j+/HDg
-	 c72I5Do99yqQhBAa0YNyJyQ6V8g9J7Gn0uA4GK4T+ap1+xgRXVk0VAKugBwERxvRgw
-	 1X6hVfzV7WSA9cIoR5Foz4n/OlaiO9e6R80eRtKKOpQUMPsZ2cytq13oobfNY1YsgQ
-	 PbEcGsRh/nhFrQ+9v2bgygBkY5dGX8zMMUo1Jv/73q0VsuVXR/3N86aKrMbXL+uYLN
-	 JByy9ZVaOO8XQ==
-Message-ID: <sashiko-outbox-245548@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ima: Fix out-of-bounds read in ima_read_policy()
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261202105724.3056284-1-roberto.sassu@huaweicloud.com>
-References: <20261202105724.3056284-1-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 11:01:21 +0000
+	s=k20260515; t=1796209333;
+	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oK+Bhps8N28HY3+9/kzZ6tIwXLbtyJIX9fQFobK/9IE4PVslFk5WaLBJqjVMGkrmn
+	 jJP6xoWAq0WTCyVrq98buSDEKiaeeWo6Q5rhHtoIWW0ak0elBZYu11bJt/b+QLOfHA
+	 QnJBx2X0xamRnSWNCyIYacaDAe2i4lZM73Wk1y3+VEx6HhTwoOwt38bUz+Xx2EanPE
+	 OsrYmvb1cMC9D72LaeSKiakMLcch3ICyfkJC3HGRgTUvqYY8qJTKqHKCnyKKuQR6wf
+	 X+DYPnzJJeTbSVqep7syBdHgX8JqYN8VCvVJ4z+BgZs9TzF+avQ9G43NI2+PmV0yy0
+	 aUsxO3wnJ3mMw==
+Date: Wed, 2 Dec 2026 12:01:52 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, SJ Park <sj@kernel.org>, 
+	Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	John Johansen <john.johansen@canonical.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
+	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
+	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
+	damon@lists.linux.dev, linux-trace-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 05/11] fs/coredump: convert vma_dump_size() to use
+ vma_flags_t
+Message-ID: <20261202-buche-abtropfen-uhrwerk-c21869630581@brauner>
+References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org>
+ <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -57,30 +94,22 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
 
-> From: Roberto Sassu <roberto.sassu@huawei.com>
->=20
-> ima_read_policy() reads the policy file with kernel_read_file_from_path()
-> and splits it into rules with strsep(). However, the buffer allocated by
-> kernel_read_file_from_path() is exactly the size of the file and is not
-> NUL-terminated. If the policy file does not end with a newline, strsep()
-> scans past the end of the buffer while looking for the next separator. If
-> the file size is a multiple of PAGE_SIZE, the scan reaches the vmalloc
-> guard page and the kernel oopses.
->=20
-> To avoid the problem, reject the read policy if does not end with a newli=
-ne
-> or the NUL terminator.
->=20
-> Fixes: 7429b092811f ("ima: load policy using path")
-> Reported-by: Fabrice Derepas <fabrice.derepas@canonical.com>
-> Closes: https://lore.kernel.org/linux-integrity/20260814085443.1211989-1-=
-fabrice.derepas@canonical.com/
-> Suggested-by: Mimi Zohar <zohar@linux.ibm.com>
-> Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
+On Tue, Nov 24, 2026 at 05:07:57PM +0000, Lorenzo Stoakes (ARM) wrote:
+> Replace use of the legacy vm_flags_t flags with vma_flags_t values when
+> determining how much of a VMA to dump.
+> 
+> The flags copied into struct core_vma_metadata remain legacy flags as they
+> are consumed by the binfmt handlers.
+> 
+> No functional change intended.
+> 
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
+> ---
 
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202105724.3056=
-284-1-roberto.sassu@huaweicloud.com?part=3D1
+Reviewed-by: Christian Brauner <brauner@kernel.org>
