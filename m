@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796170158;
-	b=5aAX08LI8rHRAYDspQIIJ9eoRChPSxt30dzRDHi49ZtP9Dmnmi/KBNE5X1f2vp6RPrQN
-	 ceXqIvVaoJU5qjmpJJCuHgOqT+jPBrY902d9m/OqUdLGbN2YaOTLbDn4z0YjxxDbc89V1
-	 YDETcp+4lSuN+N7b5Cqb5sFtpofLTCG4oqk+imeAi3aWRKCFP32OEPkOZ6+vlAXWib0Jl
-	 6Ju5WzSNHgp9aiCza7scX//DrWBjAdMLue89rfVDfpvJ2xmmWqTFwqcX+j/c6j3PfxX71
-	 wDAXenlE0Ia+vuDzXxY+Pg/4dOWXr7OQWyklkvc3RbvranSag1iHeDy4u+rYfh5bNFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170158;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-	b=YhB1uLYnb81tq2TZk0nPPD2def4nZiZi9v/YP2tjP4hgmkNLoo7Ke7F2gBzXvl8t9KcW
-	 DsCWse4bUkcKtMJabPEpFmMUS2/iAdXb8UucQ5sU+6uG3Fi+uHuHF8YgDcK4wf3zSlDzf
-	 fHYEn2AO3do1axi8uQ/4hQJ8h75FVw1W9cSg4d3RhD7mlsCIdkQUgZptMdtotb82idGSS
-	 GVSCo/uWqNoKiAkVuaNiVrAZx9i6KZQEyHrOFmDLGoR+JX7sP8UZr5G7FI/D39kCU4TRS
-	 DejLle2EHFuhFcyGfW6ZuP9ZtPKXilTrlKIanZeQjDmM3t/xt9IUxAKIDSwLU5Ty2qw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=APMG7U5t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.95.83.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796170479;
+	b=q4QXanpUYRIARq3x1emZiPIeMCaGWSkvCcRbsZ6WFE2AqWieH6GtVJGo4GHq8en71XgR
+	 LLOinCsKupUrDrPFomPDt6Eel0moNuv1ssaMdcxzlAt7+pk4/Yd+4C5XOBeRgHhAEGZrW
+	 bSTzuNpfutEvjOKW99aURf/V/YV+pNJziZve78qkjZa9y7y05zl8OH9gid84KbvsL4iN+
+	 awAhCVq3T00pnHqn+2QkCNq7TYS5A6mIzq1NzKmtUabbVnn2SCyxEsWIaWlN+lEP8bamB
+	 yCbWDStc4eNJVgkLWDo7zMldvAQ2k37w4xZ4G8fDGBP2NWTiiYkkS8+8/3OE6AMdiVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170479;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Transfer-Encoding:
+	 X-Listid:MIME-Version:List-Unsubscribe-Post:List-Unsubscribe:
+	 X-Ip-Auth:From:To:Subject:Message-ID:Date:Content-Type;
+	bh=6z+b802Bf4Tfv479IVh0m7JrfD56jcZrwWhAAJyJGlc=;
+	b=Np24M5GtDpavKcBOJKgGvmKCe/HJWp8YT8y4b5s4ma7JixKTzazbTzf+abOaLK0HZfWx
+	 n1+xKYfhTcnNaWhBCd2Azfc5MpylQdOAo9SesperExrkuAdCQ2bQ8uRbli0FhRqhtThWS
+	 g8AH+f+Y+N13msCyghBc/WUOupnJwxpNwnLaaRcVmudeJcOhTTlHx9ZFkbRLru+QZC/rn
+	 8SaOOY780goyb6MkK56QcdobQcySBoLnaolZ1FNs1ipkjCiGnlK4WhVD5Ko/1EvKyxxO7
+	 Y4nCD6jO8hY96iqV3oddx5c8Fp+4QMA5VKuF0RpXQFuxpNTuCrH/Aujr78NkFe7/5Cg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=fc-seminar-online.jp;
+	spf=pass smtp.mailfrom=blh4.eipalloc-08f975c60c40e6c35.mailmsg.net;
+	dkim=pass header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=Ol3jKPBe;
+	arc=none smtp.remote-ip=54.95.83.9
+Received: from blh4.eipalloc-08f975c60c40e6c35.mailmsg.net (blh4.eipalloc-08f975c60c40e6c35.mailmsg.net [54.95.83.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762F2606A31A
-	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 00:09:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 762F2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05606606A31A
+	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 00:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05606606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=fc-seminar-online.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blh4.eipalloc-08f975c60c40e6c35.mailmsg.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=APMG7U5t
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cded697ba49so2201086a12.1
-        for <linux-security-module@vger.kernel.org>; Tue, 01 Dec 2026 16:09:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796170157; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RQXZDTMWf9tylsFKnZ4VbcW/V+HnlgZYGKLSdyB2KuOQg/EXyEJuaIu9uwgBXo2A9G
-         9U0xVN6ubfQ4t0GbR7SLI6Wffj3jdtXEQPS+767EixrEsVmn/YBBh12SlGDgfjPg2QLM
-         RFbVEFDf8eYlyDQTOL/2wbi74Akh+BeL6D1ZXFD52Unh66WMZBzEe+3Yyegtq4kla9iG
-         sne2zpo6aUKNZjroFpgft5SoV/f79Qe/PB7ToHdikj7eHsiWpp279krQY7aa6iRvxd1U
-         7vU9+5BRf8sfP3kDh6QZwcpVxrPQqV6BBt/O54nE1/h+bM+x/eXjCWCVT0nzusqI9d2D
-         Ttqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-        fh=jtpiujz7ds7TPvybO0Tosto/ZVcvuuzaX3LBwtBe2yE=;
-        b=rFTghOys/HlqRxskUvR0joOPMPDLJSCBSn2osYRYz33fhQOVdXOj0CsNJh5i7mIHjU
-         pfTeHMdUKq6bGyYLIL0kEUjEgNtZDdzxX/v8xCYWJenGz2bSrMZvY2vtB43vNRiQ+H6J
-         e9EFAeZq+G4W0Xus2HzI+tAKX+gmIyMPiahcCTbp0vG08Wr+QcshCgrTPbLD2HUw415F
-         DJ4nUlJcPqzuJcyPibdsWJuWcotlvjhr5nreQ65utu3+AEWL2dzuFaZv/SlpYNokeTEH
-         xODA6EpbLG2kHRUqRqvafUIAs+P7/CZmkoFpzmnVC4QlVkngRn9oWkhg0hL23/jDrNyU
-         yYEA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796170157; x=1796774957; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-        b=APMG7U5ttnU1ETjmeXf5nQpYW4dhpbwXi1hqYuiR/Su1c7RqVr4cjxGUiTjvJJWSQ8
-         UxlsDuHB3CwwWf0clAgHqnyx1gFgEfwCEFdbXxaieehuU9kRva+mWg9baVMLyvnr4x4q
-         rCul4Z35jc9SScWtVHdAzRUjpqe4AoJDFhLet/4hNrWqYQqNQKGLXjd/gmhEpbEzJgyP
-         mzCV+tofcgrlqnqIxXdTFmMVPec3mhlyqhvWBKH357CGDCp4jI0qOD90yokLVScD32Km
-         WZLgOJRnP6KjBoFeVptZRm6PidfJoi8AKZFMBRKwXnpyN4MMFkurkoewYZcgZX66dEcU
-         WEUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170157; x=1796774957;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-        b=MZSyz1Yo8MQgeVWUjFJq8DKMhk/PuC67lSVsmw5NQ7c3LU3QsaNz+biksQgurRSQk7
-         GguaZX2ZYFLbCJpw9zZEdapBfy+4KV/UXEUiE9e0UggB2U9280yvoeUElS7KjYjn0DBL
-         ZAZW+qQDuu2ZORagUYPQ/qR9XPaxNEJaJRlhwWPVgnBdiFTszvvchOkLWAPvahgegQNk
-         6SdQOKPRSZC68c9bHs2dq/uK0h7jqre5D76yn/eFXHg9w4Hn72bVtPEGPNxfgOJstXQW
-         qZkw+Q9aAgffyLPMdDCbHztlnU6A0dwmgh4nQwN+nEhkjk48yvXsBUNE/pEjp/SavKmp
-         0TkA==
-X-Forwarded-Encrypted: i=1; AL+hErEjKEHT3l5lWc8xrKdM80ER+VX4FLhDuL4wr0QZM0LQPlpIRwuaqsC22Ux31UboqciylcsCqYEgOMVLOkMkUtlaizcLyvc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CFXBXF2EluBK8KtzWPdRPJTLYFNKWZrdI1YFXJmW/lqQN4s6w
-	z1BQfcF6haNvVmCOrQnKt0uGKDKSTTulcdlkXaP20ayvmT8h7Nzu3DA91fqcb5P5h6HYIaRR/G2
-	U3XZJDFK7jG3Jz1thxf96RKGkk09X998bPOoC9rEa
-X-Gm-Gg: AZFdTZdCRczcT9EA8GbvF74fowtdc/aRL3U2L5OARFg3hJagUqKWMV3QnWfqKRsgt95
-	nPJW7h4EQhbG2nNDPA6VG2jM/tbhXbXzEm9fXYSx//wata8VCZ0Lr6GE5Hcw17VJYs8f8ezuSd/
-	13XtHwboaCZrBvz9gsVmZNTZ1rd86cHvxfHPSACK4crkfD/98Iy8PsgRKI/VLI+KNzD5vM48Km6
-	PPPFQukzRBUWdKSADvpJuCfQp0QSv+2QDQh8pqWdaeBb3wjyfxWxsh0x34Tb4vKfcFs2McCjvL9
-	3F/yUzUlo1xwk5B7yku76yuOD6T0NHONo5XT2AuOPMLs+3Of9H35iaXC9+1suMNCJPEYvEa84aE
-	jT4hWo8r2U9ZKUv9ybeE86A/IhFLIeWwBMWFsOdXPtWJ9ZLf3ePhobdvGHQYDSjEF2uPOluupbU
-	lSNmizanpbrCfr9w==
-X-Received: by 2002:a17:90b:4b85:b0:3b0:96b4:ceb7 with SMTP id
- 98e67ed59e1d1-3b41c7c2384mr39523306a91.8.1796170156684; Tue, 01 Dec 2026
- 16:09:16 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=Ol3jKPBe
+Received: by blh4.eipalloc-08f975c60c40e6c35.mailmsg.net (ESMTPstandard, from userid 0)
+	id 4jfJCr23d5z1k; Wed,  2 Dec 2026 00:14:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
+ h=Content-Type: Date: Message-ID: Subject: To: From: List-Unsubscribe:
+ List-Unsubscribe-Post: MIME-Version: Content-Transfer-Encoding: from:
+ sender: sender: reply-to: reply-to: subject: date: message-id: to: cc: cc:
+ bcc: bcc: mime-version: content-type: content-transfer-encoding:
+ content-id: content-id: content-description: content-description:
+ resent-date: resent-date: resent-from: resent-from: resent-sender:
+ resent-sender: resent-to: resent-to: resent-cc: resent-cc:
+ resent-message-id: resent-message-id: in-reply-to: in-reply-to:
+ references: references: list-id: list-id: list-help: list-help:
+ list-unsubscribe: list-unsubscribe-post: list-subscribe: list-subscribe:
+ list-post: list-post: list-owner: list-owner: list-archive: list-archive;
+ q=dns/txt; s=tps-dkim; t=1796169808; x=1796198608;
+ bh=6z+b802Bf4Tfv479IVh0m7JrfD56jcZrwWhAAJyJGlc=;
+ b=Ol3jKPBe/QKWawuftcq8LU++XzMHR7OqFc+e7BYwQJ+yr+qO2POGACU/+MBlxauci7zIlWzYZ
+ +jcAn+5z85RYA5cHYmWLvwlPyM6khbVIVqHTh6AI9YRAW+Rd8b2NLMGf6tUnKlDvPC+XWHMOibI
+ ZfksVd+K5acC7wPLSxQ2qjBv0wyI19MSTFIQ4WwxvdZgWzbk6/Ee2EwhHCux4yRboabbIke7FZN
+ z0jjRftEd8wb+9IKR+d1fQTq+Oo/WS2uBJwIEHLdi5Sv2ntMji+mpu3XlVx9cCfRuTrrTxJtGCL
+ BbxXFvxxQ2GQK2pklNL2YYhTZEhSC8intwQrWWV5B4gw==
+Content-Transfer-Encoding: base64
+X-Listid: Publication-a9b3a66d55024042ade06f37418ed2a0
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -105,85 +65,70 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124-work-exec-update_lock-v1-11-e489035395b8@kernel.org> <cd715ed46deb14d0a7becc6defb029b6862024758c2392d1cd203e806446fdca@mail.kernel.org>
-In-Reply-To: <cd715ed46deb14d0a7becc6defb029b6862024758c2392d1cd203e806446fdca@mail.kernel.org>
-From: Paul Moore <paul@paul-moore.com>
-Date: Tue, 1 Dec 2026 19:09:05 -0500
-X-Gm-Features: Aa3M54qyPay8QCCB4uzKqa9VeProNDBx1Y_Jb57-rotGOC3Czujre5K1kYLbi_A
-Message-ID: <CAHC9VhRzqXoZfVV63Feag1h6qG+m69+HHXV_8DKbXP29OP+mkw@mail.gmail.com>
-Subject: Re: [PATCH RFC 11/19] selinux: revalidate inherited files before
- taking exec_update_lock
-To: brauner@kernel.org
-Cc: bot+bpf-ci@kernel.org, jannh@google.com, torvalds@linux-foundation.org, 
-	linux-fsdevel@vger.kernel.org, acme@kernel.org, 
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
-	selinux@vger.kernel.org, kees@kernel.org, linux-mm@kvack.org, 
-	linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
-	david@kernel.org, stable@vger.kernel.org, ast@kernel.org, andrii@kernel.org, 
-	daniel@iogearbox.net, martin.lau@kernel.org, eddyz87@gmail.com, 
-	yonghong.song@linux.dev, mason@kernel.org, ihor.solodrai@linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Ip-Auth:
+ 51fu89334n7dc6254897c7fc823a2913a13xe47cee05c5cai998dcadl-07642c0836de
+From: =?UTF-8?B?5bCx5Yq056e76KGM5pSv5o+05LqL5qWtIOiqrA==?=
+ =?UTF-8?B?5piO5Lya?= <info@fc-seminar-online.jp>
+To: linux-security-module@vger.kernel.org
+Subject: =?UTF-8?B?6Zqc5a6z6ICF44Gu5bCx5Yq044KS5pSv5o+044CC?=
+ =?UTF-8?B?5paw6KaP6ZaL5qWt44OR44O844OI44OK44O85Yuf?= =?UTF-8?B?6ZuG?=
+Message-ID: <2a4con9GO2IQxp7zLPrgvh-1796169777721@fc-seminar-online.jp>
+Date: Wed, 02 Dec 2026 00:02:57 +0000
+Content-Type: text/plain; charset=utf-8
 
-On Tue, Nov 24, 2026 at 6:49=E2=80=AFPM <bot+bpf-ci@kernel.org> wrote:
->
-> > selinux: revalidate inherited files before taking exec_update_lock
->
-> TL;DR: Moving flush_unauthorized_files() earlier changes the comm logged =
-in
-> SELinux AVC denials to the pre-exec name instead of the new program's; as=
-ks
-> whether that is intended and, if so, to note it in the commit message.
->
-> > diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> > --- a/security/selinux/hooks.c
-> > +++ b/security/selinux/hooks.c
->
-> [ ... ]
->
-> > +/*
-> > + * Close files for which the new task SID is not authorized. Called be=
-fore
-> > + * exec_update_lock is taken as closing files may block in the filesys=
-tem.
-> > + */
-> > +static void selinux_bprm_revalidate_files(const struct linux_binprm *b=
-prm)
-> > +{
-> > +     const struct cred_security_struct *new_crsec =3D selinux_cred(bpr=
-m->cred);
-> > +
-> > +     if (new_crsec->sid =3D=3D new_crsec->osid)
-> > +             return;
-> > +
-> > +     flush_unauthorized_files(bprm->cred, current->files);
-> > +}
->
-> Moving this call changes what the resulting AVC denial records contain.
-> Denials from flush_unauthorized_files() go through match_file() ->
-> file_has_perm() -> avc_has_perm() and are formatted by
-> dump_common_audit_data(), which logs the program name from current->comm:
->
->     audit_log_format(ab, " pid=3D%d comm=3D", task_tgid_nr(current));
->     audit_log_untrustedstring(ab, get_task_comm(comm, current));
->
-> Previously this ran from selinux_bprm_committing_creds() in
-> begin_new_exec(), after __set_task_comm(me, kbasename(bprm->filename), tr=
-ue),
-> so the record carried the new program's comm together with the new
-> scontext.
->
-> The new hook is called right after close_cloexec_files(), well before
-> __set_task_comm(), so a denial for a revoked fd or controlling tty now
-> reports the pre-exec comm (for a fork+exec, the parent's name such as "sh=
-")
-> while scontext is already the new domain.
-
-While the "comm=3D" field in the audit record isn't a perfect tool, in
-practice it proves to be rather useful and changing this behavior will
-likely confuse users and admins.  We really need to make sure that
-current->comm is set to the new value prior to calling into the new
-LSM hook.
-
---=20
-paul-moore.com
+44CACuOAgOW6leWgheOBhOekvuS8mumcgOimgeOBqOOAgeWFrOeahOe1puS7mOOBq+WfuuOBpeOB
+jwrjgIDlronlrprnmoTlj47nm4rjg6Ljg4fjg6vjgpLjgoLjgaQK44CACuOAgOWOmuWKtOecgeio
+seiqjeWPryDjgIzlsLHlirTnp7vooYzmlK/mj7TjgI3kuovmpa3jga4K44CA5paw6KaP6ZaL5qWt
+44OR44O844OI44OK44O844KS5Yuf6ZuG44GX44Gm44GE44G+44GZ44CCCuOAgArjgIAK44CA4peH
+77yR44Ko44Oq44Ki77yR5LyB5qWt5qeY6ZmQ5a6a44Gu44Ko44Oq44Ki44OR44O844OI44OK44O8
+5Yi244Go44Gq44KK44G+44GZ4peHCgrjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDj
+gJzli5/pm4bjgqjjg6rjgqLjgJwK44CA44CA44CA5YyX5rW36YGT77yP6Z2S5qOu55yM77yP5bKp
+5omL55yM77yP5a6u5Z+O55yM77yP56eL55Sw55yM77yP5bGx5b2i55yM77yP56aP5bO255yMCuOA
+gOOAgOOAgOiMqOWfjuecjO+8j+agg+acqOecjO+8j+e+pOmmrOecjO+8j+WfvOeOieecjO+8j+WN
+g+iRieecjO+8j+adseS6rOmDve+8j+elnuWliOW3nQoK44CA44CA44CA5paw5r2f55yM77yP5a+M
+5bGx55yM77yP55+z5bed55yM77yP56aP5LqV55yM77yP5bGx5qKo55yM77yP6ZW36YeO55yM77yP
+6Z2Z5bKh55yM77yP5oSb55+l55yMCgrjgIDjgIDjgIDkuInph43nnIzvvI/mu4vos4DnnIzvvI/k
+uqzpg73lupzvvI/lpKfpmKrlupzvvI/lhbXluqvnnIzvvI/lkozmrYzlsbEK44CA44CA44CA6bOl
+5Y+W55yM77yP5bO25qC555yM77yP5bKh5bGx55yM77yP5bqD5bO255yM77yP5bGx5Y+j55yMCgrj
+gIDjgIDjgIDlvrPls7bnnIzvvI/pppnlt53nnIzvvI/mhJvlqpvnnIzvvI/pq5jnn6XnnIwK44CA
+44CA44CA56aP5bKh55yM77yP5L2Q6LOA55yM77yP6ZW35bSO55yM77yP54aK5pys55yM77yP5aSn
+5YiG55yM77yP5a6u5bSO55yM77yP6bm/5YWQ5bO277yP5rKW57iE55yMCuOAgArilI/ilIHilIHi
+lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
+lIHilIHilIHilIHilIHilIHilIEK4pSDIOWOmuWKtOecgeioseiqjeWPr+S6i+alreOAgO+8oDEy
+LzExKOmHkSkgWm9vbemWi+WCrArilJfilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
+lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIEK44CACuOA
+gOOAgOOAgOOAgOOAgCAgICDiiJLjgIDvvJHjgqjjg6rjgqLvvJHkvIHmpa0g6ZmQ5a6a44CA4oiS
+CuOAgArjgIDjgIDjgIDjgIDjgIDjgIDlpKfkurrjga7nmbrpgZTpmpzlrrPjga7lg43jgY/jgpLm
+lK/mj7TjgZnjgosK44CAIOWwseWKtOenu+ihjOaUr+aPtOS6i+alreOAjOODh+OCo+ODvOOCreOD
+o+ODquOCoiBJVOOCqOOCreOCueODkeODvOODiOOAjQrjgIAK44CA44CA44CA44CA44CA44CAIOaW
+sOimj+mWi+alreODkeODvOODiOODiuODvOWLn+mbhuiqrOaYjuS8mgrjgIDjgIDjgIDjgIDjgIBo
+dHRwczovL2RlY29ib2NvLWZjLmpwL2RjYXJlZXItaXQvCgrjgIDjgIDjgIDjgIDjgIDjgIDjgIDj
+gIAg44CA44CA4oCVIOaPkOS+myDigJUK44CA44CA44CA44CA44CA44CAIOOAgOODh+OCs+ODnOOC
+s+ODmeODvOOCueagquW8j+S8muekvgrjgIAKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQrjgIAK44CACuOAgOOBhOOBpOOCguOBiuS4luip
+seOBq+OBquOCiuOBvuOBmeOAggrjgIDjgIAK44CA5Y6a5Yq055yB6KqN5Y+v44Gu44CM5bCx5Yq0
+56e76KGM5pSv5o+05LqL5qWt44CN44GuCuOAgOaWsOimj+mWi+alreODkeODvOODiOODiuODvOOC
+kuWLn+mbhuOBmeOCiwrjgIAK44CA44Kq44Oz44Op44Kk44Oz6Kqs5piO5Lya44Gu44GU5qGI5YaF
+44Gr44Gk44GN44GU6YCj57Wh5beu44GX5LiK44GS44G+44GX44Gf44CCCuOAgArjgIAK44CA5pys
+5LqL5qWt44Gv44CB5YWs55qE57Wm5LuY44Gr5Z+644Gl44GP5a6J5a6a55qE44Gq5Y+O55uK44Oi
+44OH44Or44GoCuOAgOekvuS8mumcgOimgeOBruaLoeWkp+OBqOWItuW6puOBruaUr+OBiOOBq+OC
+iOOCiuOAgQrjgIDmma/msJflpInli5Xjga7lvbHpn7/jgpLlj5fjgZHjgavjgY/jgYTjgajjgZXj
+gozjgabjgYTjgb7jgZnjgIIK44CACuOAgArjgIDnibnliKXjgarmpa3nlYzntYzpqJPjga/kuI3o
+poHjgafjgIHmnKrntYzpqJPjgYvjgonjgafjgoLlronlv4PjgZfjgaYK44CA44K544K/44O844OI
+44GE44Gf44Gg44GR44KL44K144Od44O844OI5L2T5Yi244KS44GU55So5oSP44GX44Gm44GK44KK
+44G+44GZ44CCCgrjgIDoqbPntLDjga/jgZPjgaHjgonvvJ7jgIBodHRwczovL2RlY29ib2NvLWZj
+LmpwL2RjYXJlZXItaXQvCuOAgArjgIAK44CA5Lit6ZW35pyf44Gn6IWw44KS5o2u44GI44Gm5Y+W
+44KK57WE44KB44KL44CB5paw44Gf44Gq44OT44K444ON44K544KS44GK5o6i44GX44Gu5pa544Gv
+CuOAgOOBnOOBsuOBk+OBruapn+S8muOBq+OCquODs+ODqeOCpOODs+iqrOaYjuS8muOCkuOBlOim
+luiBtOOBj+OBoOOBleOBhOOAggrjgIAK4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
+4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
+4pSBCuOAgOWwseWKtOenu+ihjOaUr+aPtOS6i+alreOAgEZD6Kqs5piO5Lya5LqL5YuZ5bGACuOA
+gOmbu+ipse+8mjAxMjAtODg5LTg1OQrjgIDkvY/miYDvvJrmnbHkuqzpg73kuK3lpK7ljLrpioDl
+uqc3LTEzLTYK4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV
+4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCVCuOAgOacrOODoeOD
+vOODq+OBruOBlOS4jeimgeOBquaWueOBq+OBr+Wkp+WkieOBlOi/t+aDkeOCkuOBiuOBi+OBkeOB
+hOOBn+OBl+OBvuOBl+OBn+OAggrjgIDkuIvoqJjjgqLjg4njg6zjgrnjgojjgorjgIHjgYrmiYvn
+tprjgY3jgpLjgYrpoZjjgYTjgYTjgZ/jgZfjgb7jgZnjgIIK44CA4pSX44CAaHR0cHM6Ly9kZWNv
+Ym9jby1mYy5qcC9tYWlsLwrilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
+lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIEK
