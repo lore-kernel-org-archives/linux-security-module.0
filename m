@@ -1,80 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.38
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164939;
-	b=pbeH0zCIXFp8EnL+aZtbKJhdF4p2cV+WUrc0KcLmLLICS/La7Gmn/VPsPxAB0sd0HiIB
-	 H1yBuhgriq6Mqq1n9Iby1uXK8lyp/E/kJuzcqw5OCQtddrXXyWF/rq1LK3XZTcRXbidk4
-	 0TRzDKK8A4PRAHk8TG8iPaeO+tDj4VGR6KXj2QjbN2n8mu+XV1kEkA6S3Uv/M4fI8Bp9Y
-	 UVs9JXT6PZYWHuax/cQh/UHe9oYEP5U1CbJZY9Aee7tyjsEazQNDhrAfVys1KNlW+yGyN
-	 XlOZrdaCzCQ5nlh450IS8yOSwooMNqjasLHCkkI+TCqZ9X157g3NKooYIgA8LPHLjZg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164939;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=2zMyuNIk2ErGOTFUqy6/297QCnHFPWyuuWSmSLBsMMQ=;
-	b=e9FuyfFjA1lLVhSjzEU/k5ZOIqnl7fb2kWbJoBYPB8AZIp3R/ejQYlbdpEskJ2Ka2c5g
-	 NPn94Usk9iVUwmx0few7EXeVqliJonb3p/9qRSCVlhKxvG0OXl8lu257Rnx2QV67Xu1Dv
-	 5eJY3Y2KpAyPr9pXwufDRPBmVwsT2jpHdkZSHvu6pbuvSxPcLkhRDqKi+o3idB3za5L22
-	 W264Cq2Qc5CsgIWFb61E6KXkoy+6NuciDeTl0o2FrEc/Vx/onlnyIDV6UI6GMOfg2PA9J
-	 3+Bd2HLe5KDg/xXpS01Qr+avSObtlfjxqLRoExYsyty2JOEnSiA/1x0stwroV8dje+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schaufler-ca.com;
-	spf=pass smtp.mailfrom=schaufler-ca.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=dWaDsBaC;
-	arc=none smtp.remote-ip=66.163.187.38
-Received: from sonic308-15.consmr.mail.ne1.yahoo.com (sonic308-15.consmr.mail.ne1.yahoo.com [66.163.187.38])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796170158;
+	b=5aAX08LI8rHRAYDspQIIJ9eoRChPSxt30dzRDHi49ZtP9Dmnmi/KBNE5X1f2vp6RPrQN
+	 ceXqIvVaoJU5qjmpJJCuHgOqT+jPBrY902d9m/OqUdLGbN2YaOTLbDn4z0YjxxDbc89V1
+	 YDETcp+4lSuN+N7b5Cqb5sFtpofLTCG4oqk+imeAi3aWRKCFP32OEPkOZ6+vlAXWib0Jl
+	 6Ju5WzSNHgp9aiCza7scX//DrWBjAdMLue89rfVDfpvJ2xmmWqTFwqcX+j/c6j3PfxX71
+	 wDAXenlE0Ia+vuDzXxY+Pg/4dOWXr7OQWyklkvc3RbvranSag1iHeDy4u+rYfh5bNFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170158;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
+	b=YhB1uLYnb81tq2TZk0nPPD2def4nZiZi9v/YP2tjP4hgmkNLoo7Ke7F2gBzXvl8t9KcW
+	 DsCWse4bUkcKtMJabPEpFmMUS2/iAdXb8UucQ5sU+6uG3Fi+uHuHF8YgDcK4wf3zSlDzf
+	 fHYEn2AO3do1axi8uQ/4hQJ8h75FVw1W9cSg4d3RhD7mlsCIdkQUgZptMdtotb82idGSS
+	 GVSCo/uWqNoKiAkVuaNiVrAZx9i6KZQEyHrOFmDLGoR+JX7sP8UZr5G7FI/D39kCU4TRS
+	 DejLle2EHFuhFcyGfW6ZuP9ZtPKXilTrlKIanZeQjDmM3t/xt9IUxAKIDSwLU5Ty2qw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=APMG7U5t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC5AF606A323
-	for <linux-security-module@vger.kernel.org>; Tue,  1 Dec 2026 22:42:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC5AF606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762F2606A31A
+	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 00:09:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 762F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=dWaDsBaC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796164938; bh=2zMyuNIk2ErGOTFUqy6/297QCnHFPWyuuWSmSLBsMMQ=; h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type; b=dWaDsBaCMyKcaK7CoFI+4oGl5el19XZw0lKRWKAjoIcRr5zBPG4QNBGa4bfyNr18hfD4s6T3qfkZ1CQjkOyngrenXgCPSFugE/U6j58yOQaziDQABqWSgNKC0sOlFJaZh+fyJEozu7GlV/yU5d828rWHDp0ozwbqpqFj0W6VyjtCZ7Hh/fVArv5QP3o2/+NwkR9f5i5nrYhCROGUuyhpKAHdp95MqtUcO1SQJXxgUv6dLB/4t0nVC+hIcMkULuKLzELGZCAipKivPzxOiukKDb/at7NXp9X/f+swp15Cdy9JydeqJ8fRVp2RucSxjjA/JhsQNcZfv2w7OLCg3LMbCg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796164938; bh=87rWGXT2kWQWsY7yvwe48JBkTvUl38iBcOIX2+vKd1V=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=Ew1ag6oJMDd6nRmLuitOpJvhncW7GKcPAyvzJAABVqBWIR+4+KPUWRHsobb3wgQ40U4iBUtm9+uk4p4P3nP5EQxihLqTgcgWLuVaOV1btj+KfgsozfKbFrYBOWzNUgeDGYJenIwT8iLMsJrgC/pEmZWn15K3RRKCcon0Tl3Dzk0h7JbhDSfLQsNhCr3Cw4KUo0SfqnNmyPhb9pDyCjkOqLtx5sbZlahniUAMEfPX8iZV2ebn30IGabUZHIucCoPX3EQ/mxD0ABTJ5N9b0ML4nuxa7FMOqYi2sGsI0AoD19rDrdTajI4gpI9z+aRmTWGNwVwgauL/j12YV2Zvh0JgLA==
-X-YMail-OSG: ypdslZEVM1kUE71fBlJpH6sDpDEBdHQi._b8B9vYPu8twmWbMk_TC_MmzAalp2C
- pQ2Lv5TLaaYSa9c6SYUisIuPB8y_uVfb0S6cZRO12yG2vuP2CbvnEPZBLBJwTxOKRa7D2hGldSg_
- gDbBQBwFDXFWFPcQ72skFBkgTMYijV9yQ9XQ9VEsUMZpK50zd3NnUGHptWMEOsAUfrTu.cb7AgH.
- X_Xu8GavbdhCOWLk_ssb_4rJXMASwWt3.eR38ZiRIhyhfOaxBfI.FVhwG.8FqsjpNcuneWkiivTU
- a3yCfKDGq.3OoCDuBXGuEyQmyMSQdltnHVY26zYHzuexetEIJNRYF10lJtZlnQep1fYW1ew6EO.L
- UzKjAcA4nugNld2PVWtVw.lpRmAalD_Pz8ScJhsH2RFsXExW199OtNlb84VB852ID.2W47I99WTb
- f.5z79Hf54upUYuou15Jl077I5_NIL0z4lC0Vb2FT6GI89hyx6vHSEzZDMyZOEx3Rldmh7iTt1Kv
- S4PhcLS7sENzErZa9jqBaPYcsF0hPzYMNh2DAPEcAUO3FSCxC8wxt7bf8q_HRDU0ZTYWe98_yjn6
- vQ0SuD59J8y4KFMbDPkss7No4.TkZiW0Ii4lulAGe35WMEyjkFPXxa3nu9Osqlhd7L5ngS6nCJAK
- .4DjTff9WVyv2X1HX_C9EipgBG3QoSK4aPCdwvYgwgiqErvwhyF0dIkvhMpvunJXsuTDOec5LxC4
- V0vKAC8m0gHSGKRmbSDsZfYwfJaX1lSnSDlNQDyYgSCK3fcuE3p1vM7I0oxIB9Clg6miGxS2AiM3
- xyv3X0Gb6GpR_STMNZLSO1f2WOJXnQ4MIfuiRJNTVSb7qDjJeoje5uYftDaYMWG85a5gpc2yRiuA
- hFHLHfazLpPqcyoV9MFWW8kifZ9J7b9oQLHnzfNlrVFnXBX8Lpc67tYg1BH0Tmfg9CNxUBpPv6vj
- YpN63ByK4QUjBJ64HJLE_sqEVu4PlWwACpN6GzMsnul0zxgIvvutJyhg0Qa4CsAXcPywhDj2nczZ
- i98KeO2nvx0kVryE0rT8qWcZEmWhxrrayehL0nEf670TlJkwuNjTvHuoq_.RsBDsYL2jlooarli0
- I1_MqsY2._uHqZhmIBe._EWnkv33uqBIx10jIWbtDd0CvQqXu8mM7VWO6S3frcR3qYzJ6XmUtNG7
- mDjUFSsKKDjP_KQHQI9HLh1R3hej5pixbIyCTHreSivJfiUjBb1M31qk4Cj3ZODnhGBBuQv6KYbN
- BC4GDiilZDYzFp3uFJQ7r5NiroGxHbMwnbyn0zR.QEgtRxlV4PyAt5tA1dyxylMlQiRJUrBe4Mzi
- 5oUlLDXWYOr.LffrbLWWZD6TeUwSMj13VH9fo0Vd9b6Xhs3hmDzhDQflk26grhJzfQPhjTzd25uh
- JfgwCCKaGEKJEzpoiZLvOQWSEKFBakabiTiPFgei61QmJwoztKyYGfYQoonrfYwQCJvB_b2ke5JP
- 8p8b9kXKnJdLpJYChtD4yBRnjzJZqlACQEcEk7Hdm_81ZvvDFTiXrSIb4JFslZhDr_gF3t0SyvtM
- T8cNluPnFZSxawhgS9Z_wDxeftx1c5mct_LS6tlMYUwp8nrVB3vy0_B5J6fHY4nDCCdJST_3liqV
- VpLwQnrckxotsq74k3MTtr_feIw77D7u8FdeIdo6iL5E2IWj6syd9ynpz5a3Y7zt3rpN46sR.oPw
- 2r1Ly9l1bqpPWqQNrU7t0LTmliEEqHUFi0jmdTPirEQAtJRAW2YqOMySr98pTVXFO2DDkU3QSlU7
- F5eGhN2Nx0JbpAQQtj1XmQ7v7Ya8yzq2b0Gco3X_gvfBkUCCN1E_CCXXlEjjFYJFYiLsZSW6WPJ7
- PFc0.dktjcLvJ0xyN48jrcFdhKLTdth2CELxvbDMeWRDM4tTjbO0uGnHLtuALu_drDlu_Yfc6sfy
- GyZaWa0vUTObuLF.b75mket38utR1fu1AwjS2oWuonkU31P2eFn0FrxfzAYHMQPTKJwlHUow8BKw
- i2w2BKeXVLT0yvA6pw49hn24wa8MjRB_LmPHrkKVr_CqsacKSq16z0ERjTFEJVuhJ_sWXwOFy_ZK
- mGokxIDihMiUAivGjvdp0Fbn442roGWSwp_x9ao5MkZhZVbGJTVW_nwQJBrwBuI_pwzBlRoygjYx
- NkF5k9JnqojH4fs7ZbonrNqIjGSmgmtrTW5gakMkriok6DwUo3MNB32nywFgmCiTFDq9GQhx8LVM
- D7aEku1VOCYYs_3d.Gt0RI2oeWVTdR6dEreTue0IFXy7vaxPE3.Hr3RdpxF.gUykfLAjkMMXI5Ti
- OoZqsQxeQrghR6_SLjwNp3w--
-X-Sonic-MF: <casey@schaufler-ca.com>
-X-Sonic-ID: 9855f79e-7172-406c-a60d-3dcead3fb672
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic308.consmr.mail.ne1.yahoo.com with HTTP; Tue, 1 Dec 2026 22:42:18 +0000
-Received: by hermes--production-gq1-7c58b65db6-hw9r9 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 6a9dd2a40f012f4387dd5acfb3e86299;
-          Tue, 01 Dec 2026 22:42:14 +0000 (UTC)
-Message-ID: <8122a6f4-237b-4324-af55-980d76a93efb@schaufler-ca.com>
-Date: Tue, 1 Dec 2026 14:42:12 -0800
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=APMG7U5t
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cded697ba49so2201086a12.1
+        for <linux-security-module@vger.kernel.org>; Tue, 01 Dec 2026 16:09:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796170157; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RQXZDTMWf9tylsFKnZ4VbcW/V+HnlgZYGKLSdyB2KuOQg/EXyEJuaIu9uwgBXo2A9G
+         9U0xVN6ubfQ4t0GbR7SLI6Wffj3jdtXEQPS+767EixrEsVmn/YBBh12SlGDgfjPg2QLM
+         RFbVEFDf8eYlyDQTOL/2wbi74Akh+BeL6D1ZXFD52Unh66WMZBzEe+3Yyegtq4kla9iG
+         sne2zpo6aUKNZjroFpgft5SoV/f79Qe/PB7ToHdikj7eHsiWpp279krQY7aa6iRvxd1U
+         7vU9+5BRf8sfP3kDh6QZwcpVxrPQqV6BBt/O54nE1/h+bM+x/eXjCWCVT0nzusqI9d2D
+         Ttqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
+        fh=jtpiujz7ds7TPvybO0Tosto/ZVcvuuzaX3LBwtBe2yE=;
+        b=rFTghOys/HlqRxskUvR0joOPMPDLJSCBSn2osYRYz33fhQOVdXOj0CsNJh5i7mIHjU
+         pfTeHMdUKq6bGyYLIL0kEUjEgNtZDdzxX/v8xCYWJenGz2bSrMZvY2vtB43vNRiQ+H6J
+         e9EFAeZq+G4W0Xus2HzI+tAKX+gmIyMPiahcCTbp0vG08Wr+QcshCgrTPbLD2HUw415F
+         DJ4nUlJcPqzuJcyPibdsWJuWcotlvjhr5nreQ65utu3+AEWL2dzuFaZv/SlpYNokeTEH
+         xODA6EpbLG2kHRUqRqvafUIAs+P7/CZmkoFpzmnVC4QlVkngRn9oWkhg0hL23/jDrNyU
+         yYEA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796170157; x=1796774957; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
+        b=APMG7U5ttnU1ETjmeXf5nQpYW4dhpbwXi1hqYuiR/Su1c7RqVr4cjxGUiTjvJJWSQ8
+         UxlsDuHB3CwwWf0clAgHqnyx1gFgEfwCEFdbXxaieehuU9kRva+mWg9baVMLyvnr4x4q
+         rCul4Z35jc9SScWtVHdAzRUjpqe4AoJDFhLet/4hNrWqYQqNQKGLXjd/gmhEpbEzJgyP
+         mzCV+tofcgrlqnqIxXdTFmMVPec3mhlyqhvWBKH357CGDCp4jI0qOD90yokLVScD32Km
+         WZLgOJRnP6KjBoFeVptZRm6PidfJoi8AKZFMBRKwXnpyN4MMFkurkoewYZcgZX66dEcU
+         WEUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796170157; x=1796774957;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
+        b=MZSyz1Yo8MQgeVWUjFJq8DKMhk/PuC67lSVsmw5NQ7c3LU3QsaNz+biksQgurRSQk7
+         GguaZX2ZYFLbCJpw9zZEdapBfy+4KV/UXEUiE9e0UggB2U9280yvoeUElS7KjYjn0DBL
+         ZAZW+qQDuu2ZORagUYPQ/qR9XPaxNEJaJRlhwWPVgnBdiFTszvvchOkLWAPvahgegQNk
+         6SdQOKPRSZC68c9bHs2dq/uK0h7jqre5D76yn/eFXHg9w4Hn72bVtPEGPNxfgOJstXQW
+         qZkw+Q9aAgffyLPMdDCbHztlnU6A0dwmgh4nQwN+nEhkjk48yvXsBUNE/pEjp/SavKmp
+         0TkA==
+X-Forwarded-Encrypted: i=1; AL+hErEjKEHT3l5lWc8xrKdM80ER+VX4FLhDuL4wr0QZM0LQPlpIRwuaqsC22Ux31UboqciylcsCqYEgOMVLOkMkUtlaizcLyvc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9CFXBXF2EluBK8KtzWPdRPJTLYFNKWZrdI1YFXJmW/lqQN4s6w
+	z1BQfcF6haNvVmCOrQnKt0uGKDKSTTulcdlkXaP20ayvmT8h7Nzu3DA91fqcb5P5h6HYIaRR/G2
+	U3XZJDFK7jG3Jz1thxf96RKGkk09X998bPOoC9rEa
+X-Gm-Gg: AZFdTZdCRczcT9EA8GbvF74fowtdc/aRL3U2L5OARFg3hJagUqKWMV3QnWfqKRsgt95
+	nPJW7h4EQhbG2nNDPA6VG2jM/tbhXbXzEm9fXYSx//wata8VCZ0Lr6GE5Hcw17VJYs8f8ezuSd/
+	13XtHwboaCZrBvz9gsVmZNTZ1rd86cHvxfHPSACK4crkfD/98Iy8PsgRKI/VLI+KNzD5vM48Km6
+	PPPFQukzRBUWdKSADvpJuCfQp0QSv+2QDQh8pqWdaeBb3wjyfxWxsh0x34Tb4vKfcFs2McCjvL9
+	3F/yUzUlo1xwk5B7yku76yuOD6T0NHONo5XT2AuOPMLs+3Of9H35iaXC9+1suMNCJPEYvEa84aE
+	jT4hWo8r2U9ZKUv9ybeE86A/IhFLIeWwBMWFsOdXPtWJ9ZLf3ePhobdvGHQYDSjEF2uPOluupbU
+	lSNmizanpbrCfr9w==
+X-Received: by 2002:a17:90b:4b85:b0:3b0:96b4:ceb7 with SMTP id
+ 98e67ed59e1d1-3b41c7c2384mr39523306a91.8.1796170156684; Tue, 01 Dec 2026
+ 16:09:16 -0800 (PST)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -84,71 +105,85 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] smack: reject relabel-self writes from io_uring workers
-To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
- "Serge E . Hallyn" <serge@hallyn.com>, Rafal Krypa <r.krypa@samsung.com>,
- Zbigniew Jasinski <z.jasinski@samsung.com>,
- linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
- syzbot+fa63184795283ac3f842@syzkaller.appspotmail.com, stable@vger.kernel.org
-References: <20260919035351.88453-1-ngocthang2710.1999@gmail.com>
-Content-Language: en-US
-From: Casey Schaufler <casey@schaufler-ca.com>
-In-Reply-To: <20260919035351.88453-1-ngocthang2710.1999@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+References: <20261124-work-exec-update_lock-v1-11-e489035395b8@kernel.org> <cd715ed46deb14d0a7becc6defb029b6862024758c2392d1cd203e806446fdca@mail.kernel.org>
+In-Reply-To: <cd715ed46deb14d0a7becc6defb029b6862024758c2392d1cd203e806446fdca@mail.kernel.org>
+From: Paul Moore <paul@paul-moore.com>
+Date: Tue, 1 Dec 2026 19:09:05 -0500
+X-Gm-Features: Aa3M54qyPay8QCCB4uzKqa9VeProNDBx1Y_Jb57-rotGOC3Czujre5K1kYLbi_A
+Message-ID: <CAHC9VhRzqXoZfVV63Feag1h6qG+m69+HHXV_8DKbXP29OP+mkw@mail.gmail.com>
+Subject: Re: [PATCH RFC 11/19] selinux: revalidate inherited files before
+ taking exec_update_lock
+To: brauner@kernel.org
+Cc: bot+bpf-ci@kernel.org, jannh@google.com, torvalds@linux-foundation.org, 
+	linux-fsdevel@vger.kernel.org, acme@kernel.org, 
+	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
+	selinux@vger.kernel.org, kees@kernel.org, linux-mm@kvack.org, 
+	linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
+	david@kernel.org, stable@vger.kernel.org, ast@kernel.org, andrii@kernel.org, 
+	daniel@iogearbox.net, martin.lau@kernel.org, eddyz87@gmail.com, 
+	yonghong.song@linux.dev, mason@kernel.org, ihor.solodrai@linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 9/18/2026 8:53 PM, Nguyen Ngoc Thang wrote:
-> smk_write_relabel_self() calls commit_creds() on current. When the write
-> is issued through io_uring it runs on an io-wq worker, and io_uring
-> override_creds()es the submitter's creds when they differ from the
-> worker's. commit_creds() then trips BUG_ON(task->cred != task->real_cred):
+On Tue, Nov 24, 2026 at 6:49=E2=80=AFPM <bot+bpf-ci@kernel.org> wrote:
 >
->   kernel BUG at kernel/cred.c:376!
->   commit_creds
->   smk_write_relabel_self
->   loop_rw_iter
->   io_write
->   io_wq_submit_work
->   io_worker_handle_work
->   io_wq_worker
+> > selinux: revalidate inherited files before taking exec_update_lock
 >
-> Even without the override, committing creds on a worker would relabel
-> the worker rather than the submitting task. Refuse the write from
-> PF_IO_WORKER context.
+> TL;DR: Moving flush_unauthorized_files() earlier changes the comm logged =
+in
+> SELinux AVC denials to the pre-exec name instead of the new program's; as=
+ks
+> whether that is intended and, if so, to note it in the commit message.
 >
-> Fixes: 38416e53936e ("Smack: limited capability for changing process label")
-> Reported-by: syzbot+fa63184795283ac3f842@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=fa63184795283ac3f842
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+> > diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> > --- a/security/selinux/hooks.c
+> > +++ b/security/selinux/hooks.c
+>
+> [ ... ]
+>
+> > +/*
+> > + * Close files for which the new task SID is not authorized. Called be=
+fore
+> > + * exec_update_lock is taken as closing files may block in the filesys=
+tem.
+> > + */
+> > +static void selinux_bprm_revalidate_files(const struct linux_binprm *b=
+prm)
+> > +{
+> > +     const struct cred_security_struct *new_crsec =3D selinux_cred(bpr=
+m->cred);
+> > +
+> > +     if (new_crsec->sid =3D=3D new_crsec->osid)
+> > +             return;
+> > +
+> > +     flush_unauthorized_files(bprm->cred, current->files);
+> > +}
+>
+> Moving this call changes what the resulting AVC denial records contain.
+> Denials from flush_unauthorized_files() go through match_file() ->
+> file_has_perm() -> avc_has_perm() and are formatted by
+> dump_common_audit_data(), which logs the program name from current->comm:
+>
+>     audit_log_format(ab, " pid=3D%d comm=3D", task_tgid_nr(current));
+>     audit_log_untrustedstring(ab, get_task_comm(comm, current));
+>
+> Previously this ran from selinux_bprm_committing_creds() in
+> begin_new_exec(), after __set_task_comm(me, kbasename(bprm->filename), tr=
+ue),
+> so the record carried the new program's comm together with the new
+> scontext.
+>
+> The new hook is called right after close_cloexec_files(), well before
+> __set_task_comm(), so a denial for a revoked fd or controlling tty now
+> reports the pre-exec comm (for a fork+exec, the parent's name such as "sh=
+")
+> while scontext is already the new domain.
 
-Applied to smack-next. Thank you.
+While the "comm=3D" field in the audit record isn't a perfect tool, in
+practice it proves to be rather useful and changing this behavior will
+likely confuse users and admins.  We really need to make sure that
+current->comm is set to the new value prior to calling into the new
+LSM hook.
 
-> ---
-> Reproduced under QEMU (x86, v7.3-rc3 + 00834fcb20d0) with a small io_uring
-> program: async IORING_OP_WRITE to /sys/fs/smackfs/relabel-self to spawn
-> the worker, a direct write() to change the submitter's creds, then a
-> second async write. Before: BUG at kernel/cred.c:376. After: the write
-> fails with -EOPNOTSUPP and the program completes.
->
->  security/smack/smackfs.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/security/smack/smackfs.c b/security/smack/smackfs.c
-> index a72bc7fabea9..0061220e2d00 100644
-> --- a/security/smack/smackfs.c
-> +++ b/security/smack/smackfs.c
-> @@ -2678,6 +2678,10 @@ static ssize_t smk_write_relabel_self(struct file *file, const char __user *buf,
->  	if (!smack_privileged(CAP_MAC_ADMIN))
->  		return -EPERM;
->  
-> +	/* commit_creds() must act on the caller, not an io_uring worker. */
-> +	if (current->flags & PF_IO_WORKER)
-> +		return -EOPNOTSUPP;
-> +
->  	/*
->  	 * No partial write.
->  	 * Enough data must be present.
+--=20
+paul-moore.com
