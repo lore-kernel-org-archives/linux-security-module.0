@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186262;
-	b=miiZO674uEBTmnZ7UGN3FBIBecZ1GgD4XJ8c0YiLOPX0TYwFCDQR/u6CNdRIAwec7EY5
-	 K1n4VUid3fn9AN0nvm/ggpuKlB5SMnpRSc3iNBfWOw+5yIbcNRY+iXseaglHobH7rf9ZL
-	 P3AUYYyTDaLduAYvqK491jFMbewAaCC+itaIi4yizVm9eydvwaNbZB+V/YrJEU17eMbfJ
-	 DXKEpNGUMCXwWlCE3jPRrd9WpbgHNOSI+TGodVHJLytWFIHhsSg1zdLhKzKJIaiZZjNf/
-	 mHbEjIfvYoZu10FZCT2VsswhB0Gy6nKL3KeXxjzNgX8P1DuJzXhh9q6dVcBjWROjaOQ==
+	t=1796195798;
+	b=HOLiZ5MtoVXbwj7aOUMSxL/fXVYNsu8g52DZdqcctWKFIQ1hMPnPjT/W+Y0NTlMlZ/2N
+	 VEsNj+2Ha/BM0zmsCdLaP0DaI6a5cm0XEkLZOgaD4Oywgn1sW2JrNrZs2DspTpnipaUFL
+	 kMusp2DWpV8XzoLoUsU59JWJx0mAaAbbr0osAA6VgZACjdAF7uxo4+bm4JLw7CbZwKQyI
+	 DQPHacrhfuEvR19CRvNDVSeXYrspt73t+GWGk+Vju6eRi0MMLSe3QWJcw2FGqnU0pHqWr
+	 r2QpCgqY7/RU+qSE0bY5jWF0e89cs4JkFUVI2x5C7g6AwCpZxsg1mx6dpZlYTE4Iyyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186262;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:X-Mailer;
-	bh=PD2DIt6REGpmYQ6HcR1q9ieDW5KWH0qdg7pmV/dDnHc=;
-	b=LNLV89ix77c3N+h/IoPZPEcNcRHb96Ve67c7WO07pi7h3io5bQeWusstsRvTjCzHTOnH
-	 bFBWj4Y1MEnXvur1T2JXNAZdRiJgOD6+dz68ovmrTR9HJaQPpO2mgS6+UEOneK5gAXONW
-	 4fGr+Cw9yFpBliPFuDi0QaMHpRfp0CSjaBSsEI5TqiPSc4ZF8nncYx6Vjp5LtYt5FzcMG
-	 LRW5HDePCyVZEBvkSgstyFznF1U9tO5TRmj8A+WZRQ6FrMgwV3Q6lYiHQznCOfyi+CC7O
-	 aF8uIWDKDKe5AMb0o7wUbPN2Fwnr7zQknW/ZdKNhNDllJiAKs5MEphiYEJ+nem0XxTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=M3bV9m2HMGmaCwO2iKbHIS6yi+cpxYoMn1NsouoZxXQ=;
+	b=IDWa78CW5RZMDXA31D4XdF3kHeO2UjM+6YmUTOuO8WWmdFjpsj4uwSeAdMiWMpENGjZG
+	 +Xur/vU7FPqGG8s5UspCm1B5iZ5y0MtpQ1bcFACwMRkYkyGVFZk0k/0oLdzT0yg3al85i
+	 ohwbG+IfSLCE4YuKYV1jzYEwhVqgb7Kk4CelOt/GiiB8i027bOzO1ph2QKFU4v9kDS0cO
+	 h7EbbSbLFCmf3DTfn2Lmz/QshULsUWNR9FJFKayBoaz6WT1tDafsQ586Gzgu0LSqTZvs0
+	 P/RdmVokQjJ8iqliFM8w5Gh/ZB7FBGthAaOtsybV8ls2BK4lU8XataFtySXaafGh89A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cU5Pxyeq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="b3/3mqY5";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DAD6D606A31A;
-	Wed,  2 Dec 2026 04:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBEF60A2604
+	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 07:16:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFBEF60A2604
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cU5Pxyeq
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 06F9E1F000C1;
-	Wed,  2 Dec 2026 04:37:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796186262;
-	bh=PD2DIt6REGpmYQ6HcR1q9ieDW5KWH0qdg7pmV/dDnHc=;
-	h=Date:From:To:Cc:Subject;
-	b=cU5PxyeqprnK9x/tFABF6vLy4QPcqk1hwVFleuGX8LFMWHGuaBC/X0zIDNLXsGg9V
-	 JIBWBmAy3ESg7cXiDkQTTyYBgsEVUWP8G8dnzJty45QM4H/HB+YaSUgarfNRco9NMa
-	 7KGXpl+YUXfvYYPxoy+mbnHyyswh/53XkqmGavd2X6DW+BD8Ww64pWn9Y2H8y9aCAM
-	 +ErYj2PckYnzWRfstvA7QWrcvNTrqmhs2iw5d+2+AmLa5SCHwN3mnoFtUGBBLN/9j+
-	 eJx7ssoNZhFiOzJ6O6fhL3AYdPHF2GRHAXZyMunfPfNzVFxH6tBuxpp0aqQoJQralE
-	 G7DReOoqYx5kQ==
-Date: Wed, 2 Dec 2026 06:37:38 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: David Howells <dhowells@redhat.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [GIT PULL] KEYS: changes for v7.4-rc6
-Message-ID: <aw-gkqV7KjfxbXNx@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b3/3mqY5
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so130431175e9.2
+        for <linux-security-module@vger.kernel.org>; Tue, 01 Dec 2026 23:16:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796195796; x=1796800596; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M3bV9m2HMGmaCwO2iKbHIS6yi+cpxYoMn1NsouoZxXQ=;
+        b=b3/3mqY5TUI2IOPezLqxBDZoSANFBemfTHMZMd4gyuq5pSlbdBXMlkBfjCdUbeK89Y
+         NdKKsE07Anf0yAJGYNrttTMwP27Zz/o7YnvJNR/YxpsgKX34/o87F+B439q3BhtjO1yi
+         EGiQgBuG6NbldREOScFUfnTN49HDkhWU08WDMCGEVYeuB6StKZudVsYYF6vnwuulquPP
+         UfopCyTAMxsUPfgNebKJ/7SFc6E+yU4lpKtCfUEEouNhXs6GHxnqxtISRMSb2nRsnwcZ
+         41jsgIN0Bse37NbKkvDZc5m6WnrAg+RCF48VJygTET1ctBqDV740Xt2WFpjoK9XAOBFA
+         H5EQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796195796; x=1796800596;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M3bV9m2HMGmaCwO2iKbHIS6yi+cpxYoMn1NsouoZxXQ=;
+        b=TbSxvcNlxKGGJmIIkMhJc8ryRy8tknxdtZWn47p/jt0CSLh/+UJW4P/yTmPbuvx/8N
+         lEbKSE3LAe5cwo5b0tbby+BXm7pxJN/2M3ucFhd9DXFaH1lzlBvjhKGVUjoP9iLZ/pGH
+         YvgJiXTqlLGNZwxsp6y/91TKZVpYrPt9fGXZc8yNt5tsar8phXycuU97Mbxt9YTBDNd+
+         cD8GzfeqH5wlM/DX2m3Zv7pc0owXNOjFUQNWbsAPa5eLMaWsvOO9WFEtWhxU4l47/gXj
+         GN/7WKFoHtAS8F15LsXbSnR1n3HdGNqsGjJ6+qyavOnoSPv5P3gkcq9GfV7JB5uNguYW
+         QFtg==
+X-Gm-Message-State: APuU4Z+BcRkympKZw2wfG3BvC43c2vjQGhN4dVDR6KRiutC2lnu0mZMD
+	4BCb4NWjckSehsz9gFOa+qMiRPCba0n2KGtWTb66NMdViMpPM4k59X+K
+X-Gm-Gg: AZFdTZdffVYTVvAFGQqAvkVul0jPtvVMT3UJbU4lx9q9HefESdooPJmjaV84WxRGE0V
+	6QSNNcJWMSibYADt5bgHiNt2H1juJYaFdmNzxS7Ga2f4aFS7oa+qFCwjz26EvkyljMKw52qcII8
+	LDrF3s6oSJog69vAUqZ4AdaaoD5nizTg+7GeiQ1/e1MqPEn09IccPaZMnDfggYIF6lTk5VEA8DQ
+	vlEkMHQSWnj+kJHln57LVzRGzu+RqP78mVx4TrJSC+DssNp689d2G0NkuGt9sI7MOndzl1TLgA5
+	65JcrCNdWsSjByXJmCSiLq1Qyr3bYX4Q1S/lf1oyyXAFxkjzRt42a+h+L4IuPaV5WRqB+XMIi1/
+	OOrxDNtqxZJr2LpxixqH3bPhZH2ugaFazToOispObeMPRlBfGNap2yB7ntsN+dvQ4LA5/Bms2WM
+	MeFHRRvPGrkRgRd5SNkVpTMVDgOU0J1Tz9URw4cOzPLnPvFu/YC0OMsGq70qBoTCusPpo+bt0gI
+	LCgeyvzxwmn7b0EMfFYGnNPGedFAbmrwWoStgv+KzBUFrhjekigD7esaxuM7ZFGzb2vdDw2Lebq
+	wuB66EkrVVhQ7Oz+ysv5qWg5eE+A0kVX2Pb7CyIvo8Wl+vuE8/cNdOCHuo5NSPKty/LSOAbM6V/
+	lQQCwyVUENxVwrnnYetbSsx51OIMFIzvWOcFcnUkp9mDKrBumg+me
+X-Received: by 2002:a05:600d:4:b0:4bb:8898:a591 with SMTP id 5b1f17b1804b1-4bb8898a596mr713251915e9.15.1796195796039;
+        Tue, 01 Dec 2026 23:16:36 -0800 (PST)
+Received: from DESKTOP-IR7J1S9.localdomain ([41.111.247.111])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm741639395e9.0.2026.12.01.23.16.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 23:16:35 -0800 (PST)
+From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+To: paul@paul-moore.com
+Cc: linux-security-module@vger.kernel.org,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] lsm: don't call d_path() when current->fs is NULL
+Date: Wed,  2 Dec 2026 08:16:35 +0100
+Message-ID: <20261202071635.297-1-drifabdelmalekmohamedsaid@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <481c20b898f003247763475ef417c321@paul-moore.com>
+References: <481c20b898f003247763475ef417c321@paul-moore.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -61,61 +97,41 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Mailer: aerc
+Content-Transfer-Encoding: 8bit
 
-The following changes since commit 822ba3a89c7896b26e4beb70e2ebffb881924dfe:
+Hello Paul,
+Thanks for the reply,
 
-  Merge tag 'arm64-fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux (2026-11-27 09:56:00 -0800)
+>  static void audit_log_lsm_path(ab, inode, path)
+>  {
+>    if (current->fs)
+>      audit_log_d_path(...);
+>    else if (inode)
+>      audit_log_lsm_inode(ab, inode)
+>    else
+>      audit_log_format(ab, " path=?");
+>  }
 
-are available in the Git repository at:
+I got your intention in your v1's reply, but i think that changes the current behaviour,
+if current->fs is not NULL, then this would only log path, without inode, whereas current
+code for example here:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git tags/keys-v7.4-rc6
+case LSM_AUDIT_DATA_PATH: {
+        struct inode *inode;
 
-for you to fetch changes up to fd7e96c6c90bb18c9b23f2bbfbbde4d89ac6d88a:
+        audit_log_d_path(ab, " path=", &a->u.path);
 
-  KEYS: Reject keyring creation with overridden credentials (2026-11-29 23:31:38 +0200)
+        inode = d_backing_inode(a->u.path.dentry);
+        if (inode) {
+                audit_log_format(ab, " dev=");
+                audit_log_untrustedstring(ab, inode->i_sb->s_id);
+                audit_log_format(ab, " ino=%llu", inode->i_ino);
+        }
+        break;
+}
 
-----------------------------------------------------------------
-[GIT PULL] KEYS: changes for v7.4-rc6
+if path is logged, and most probably also inode, and your suggested change only logs one of them,
+Is that intentional, or am i not getting something right?
+In either case, i would happily send v3 with suggested change.
 
-The summary of bug fixes in this PR:
-
-1  Synchronize key_instantiate_and_link() and key_reject_and_link() with
-   unregister_key_type() using SRCU, so that a concurrent type removal
-   does not fail on null deref.
-2. Call rcu_barrier() at module exit so that encrypted_rcu_free() and
-   trusted_rcu_free() callbacks queued by ->update() cannot run in freed
-   module memory.
-3. Return user_session directly instead of installing it into the task's
-   credentials on a lookup without KEY_LOOKUP_CREATE, as mutating struct
-   cred, as client subsystem will then end up having a stale struct
-   cred.
-4. Reject KEY_LOOKUP_CREATE with -EPERM when the task runs with
-   overridden credentials, instead of triggering BUG_ON() in
-   commit_creds().
-
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-
-----------------------------------------------------------------
-Guicai Ma (1):
-      KEYS: Protect key instantiation and rejection against type removal
-
-Jarkko Sakkinen (2):
-      KEYS: Return user session keyring on lookup
-      KEYS: Reject keyring creation with overridden credentials
-
-Zhenwen Liang (2):
-      KEYS: encrypted: Wait for RCU callbacks before module unload
-      KEYS: trusted: Wait for RCU callbacks before module unload
-
- Documentation/security/keys/core.rst      |   7 +-
- security/keys/encrypted-keys/encrypted.c  |   1 +
- security/keys/gc.c                        |  13 +++
- security/keys/internal.h                  |   2 +
- security/keys/key.c                       | 160 +++++++++++++++++++++---------
- security/keys/keyctl.c                    |   5 +-
- security/keys/process_keys.c              |  50 +++-------
- security/keys/trusted-keys/trusted_core.c |   1 +
- 8 files changed, 153 insertions(+), 86 deletions(-)
+Cordially,
