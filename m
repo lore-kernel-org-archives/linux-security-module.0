@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225784;
-	b=GNw0JLyDTXO1ZnlyfR/+A/9NLLf7Chrf8X9HVSE77pwjkyOugQWqNlTz9eHDZ4ry8BtW
-	 VpUqiW6x9VMB8/0o0uZsTo39xOIf11WbLxGWSi3/pmcj4vkcqilCx/nFfFuv/9RD6GmdY
-	 NDbbtywktuaMysVZ86cfTiRMTKZSvUEsiQ5m2XhhfMHCd4bzbqRTFfNFSBsVwYIAGeRsJ
-	 zLK3LlNKHSno4956Va29zLFhOwXiwfx24DLhUQ35Zsla1KBNmxmU2O+LJs7YgtvZRsPya
-	 9PG1Av7jkD3PECBf2hwSs10pwlkUD7V8ZMlLRou9gXck8wv3rGhZYXPiktdGWv10bRA==
+	t=1796232891;
+	b=360c3WOi8DtPN3nfscxJIj5woVL6RDyzj/dfF6hiPJochikrycm+envWMcNuZArIJgx3
+	 wJeC7P0gvKTi1vQGXuDfwLcPHZl8KwK4+iechvBneXvpZKvnFf9ICDcwLIwsihgt4Ix7T
+	 nJi4pvNwD8AGCd+aOaBDs8RwniFncm9spg6cslAARNscV3gi92TeyEa8SgN5zMY64qR/V
+	 vEApg/mGqgs/5BJKt89YWLTxIzDbIbix2X+V+/NAo87EvjnJ0RNNMHAJz8va/HhZhT4us
+	 Vc6QeTm20dxHbHiX1INodt3Bkdh3SZpor5/0xnU5FYHoLhQdbIScukYQSaA7Ppf5S/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232891;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=killDRssPL6W2G0zK1muB7Bq1+EY4R49PEwXy9zOQ3s=;
-	b=KSsu4Dx5cxE37QAQS4CxOVFY2tvOb90TqFP0p2pLCZf5HD1LpulMub0mzaL4oWry3Hvg
-	 3UU9njKeN61uH9wgOree8Mg/Iyr2hF+zRJmKLW8G0eVmlXxAizBrgvAcyUweZIC/R97Fb
-	 Dfu/xyTmDNIExlX7WyI5FWkArxHMzdnUvZGFs3rjm29Brc//DgP8K6LEPSwq7v4DSS2e9
-	 +3lH/dplU/m9RbJwtBeT9mnRe6ViaZoz1Wm7tZvizKHiUJYwRYFG1DLHwUtwTvYEY1FHC
-	 X8jIcV2dmUEXIr5agCdPw+I2/QCUSA2WLsGHkUmeJ2pA72WxrvgFzduG6NDi+0EPuSA==
+	bh=te8fnxMCp+a291qKFYchbY1coXeCx5Z9x9gz+Sw3bEA=;
+	b=LIlfTL+CDY4RGfzNo7hdQJ1iN9Cb0u8idT0DSZH1acP4nvsHua2SyK5d2x5vPxBjF76g
+	 8lsjJignP7FPM4qvgd5ibsAWunGrk3dZ4kSFmfb8At8hXCI+jEmiSOG0onsFPh+I/RU+c
+	 90S+3apH1ybBgM2EVruGZbNpcjtWKg2+T9WXUnt3bukiHGOx12DmsSrtHiYuYB7yx0QIs
+	 ekSLySVD8Ad3BbGhoCqxXUtcf1U8Y/5wG/be//uXQJQmCd8bu9bIHiSZGEyYffAy+XNj4
+	 Nd3liLSRK+fGlyyvIF9ltxDtf2VPixIGMg/fKAkP4PF/wRGWkymkPYdaSaEuxrayvlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hallyn.com;
 	spf=(null) smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=yksjCR0s;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=0W5lyRr3;
 	arc=none smtp.remote-ip=178.63.66.53
 Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69735606A31A;
-	Wed,  2 Dec 2026 15:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69735606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29E9606A6A3
+	for <linux-security-module@vger.kernel.org>; Wed,  2 Dec 2026 17:34:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A29E9606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=yksjCR0s
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=0W5lyRr3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1796225780; bh=+gaHxyPXtbIAr6huhefg3T61o5oSP9Hotln6SQcef74=;
+	t=1796232887; bh=BRrBTniozxY3tql7NZEk3tPmyf+wxTevMKF54jUIIp0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=yksjCR0sC7d6HO7tb3oLWdqoOEJ5BTw3N/oexvb5ZXq70voXANUcnIf6WDVRR/jSP
-	 eJcMkg1I2XRkRL8YcDC9MJMcYu/kIpbVFvTFn1mpP4aKknkgnbO56ASBKmL1hkOpNv
-	 ctTdODXzmj76yIWpGPJbuVckBFNP55vekZCbYQNaHDnAxzOS8yiNNbtBVfBpFxQEsU
-	 kJsrjAic5rS+b1zqqtlz/r+IUY2RSE5542r6P62ZUlcoNdEO9HOjKakoCe1+ClWme1
-	 Pl+mHBWPHvXnIzCD5rUQQZUKZTrAaC/EM5H5ZQQVODFPBuYKMk00wVv3StS9KCa/b/
-	 MMYfFrV+VsF5A==
+	b=0W5lyRr372zn2zZXeMouZ9G1GHLB0KrWiLQujpfHWLqFst6OyFqz+djs4X7AwozZ0
+	 t26bt79nrTVmaytHNzwDw4OwDXu/ah3iUHve/islyPHv3DtXCwMfSNJGRg/CP7NnOG
+	 g+4HbXJxmdB5A1aixUs+LdXTDwi+dR3xrOYQYTogl4bVJTd7XcLB25BTVxQyjQXGko
+	 f9iNCSqFzfj77uLBTVSHdRsBa4YlsM8zuKuaTIMb/VWJVyBZtmyV50P7J9h9gq6qkz
+	 sqgPDmX7cEqXMVitoTInadO5lTvH9nLYszILdX4nrkfbcqvi+dSy0E9516/gQ/JfHk
+	 UspiS7TmCaH4g==
 Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id 4195C5BC; Wed,  2 Dec 2026 09:36:20 -0600 (CST)
-Date: Wed, 2 Dec 2026 09:36:20 -0600
+	id 7C86C5BC; Wed,  2 Dec 2026 11:34:47 -0600 (CST)
+Date: Wed, 2 Dec 2026 11:34:47 -0600
 From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Anastasios Papagiannis <tasos.papagiannnis@gmail.com>,
-	linux-security-module@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	paul@paul-moore.com, jmorris@namei.org, viro@zeniv.linux.org.uk,
-	jack@suse.cz, ast@kernel.org, daniel@iogearbox.net,
-	andrii@kernel.org, kpsingh@kernel.org, matt@bobrowski.net,
-	eddyz87@gmail.com
-Subject: Re: [RFC PATCH 0/2] security: Add pre-lookup pathname open check
-Message-ID: <axA69Ju93XRbfvMR@hallyn.com>
-References: <20261120094820.11929-1-tasos.papagiannnis@gmail.com>
- <20261202-funkhaus-bernhardiner-gedreht-d212d37a1254@brauner>
+To: Guicai Ma <maguicai@kylinos.cn>
+Cc: Alejandro Colomar <alx@kernel.org>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH] security: Add missing const
+Message-ID: <axBWt30cKhwOHCQh@hallyn.com>
+References: <41df4fcaea9d5eb41d07ffb4119621fb2f233b79.1795630921.git.alx@kernel.org>
+ <20261126033112.2007696-1-maguicai@kylinos.cn>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -69,50 +67,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-funkhaus-bernhardiner-gedreht-d212d37a1254@brauner>
+In-Reply-To: <20261126033112.2007696-1-maguicai@kylinos.cn>
 
-On Wed, Dec 02, 2026 at 03:35:14PM +0100, Christian Brauner wrote:
-> On Fri, Nov 20, 2026 at 11:48:18AM +0200, Anastasios Papagiannis wrote:
-> > Some security policies need to inspect the original open pathname, for
-> > example to report or block suspected path traversal attempts. A resolved
-> > pathname no longer preserves components such as "..", and requests that
-> > fail lookup may never reach a hook exposing the resolved target.
+On Wed, Nov 25, 2026 at 10:31:12PM -0500, Guicai Ma wrote:
+> The change is correct: after this point split is only read, through
+> pointer subtraction against *ns_name, split++, the strncmp() against
+> "//", and skipn_spaces(), which already takes a const char *.  strnchr()
+> returns a pointer derived from the const fqname, so the qualifier is
+> safe and behaviour is unchanged.
 > 
-> That's really weird. The string doesn't tell you at all what gets
-> opened. The hook only sees the string userspace passed in. Symlink
-> bodies, magic links like /proc/self/fd/N and mount crossings all happen
-> after it ran.
+> Built security/apparmor/lib.o with the patch applied (arm64, W=1): no
+> warnings.
 > 
-> The raw_symlink test illustrates that. The hook sees "./alias", not
-> "target". So a ".." filter is bypassed by a symlink whose target
-> contains "..", and bind mounts make the same file reachable under any
-> number of names.
-> 
-> Whatever the policy infers about where the string leads can also change
-> through a concurrent rename or mount before we walk it.
-> 
-> If you want to keep a lookup from escaping a directory that's
-> RESOLVE_BENEATH or RESOLVE_IN_ROOT. They check ".." during the walk on
-> the actual dentries, fail with -EAGAIN if a rename or mount raced with
-> it and also cover absolute symlinks and magic links.
-> 
-> > BPF LSM programs can inspect these arguments and reject requests before
-> > file creation or truncation.
-> 
-> You can already do that on the object? security_path_mknod() and
-> security_inode_create() run before we create the file and
-> security_file_open() runs before we truncate it.
-> 
-> This also puts an LSM call into path_init() which every lookup goes
-> through and grows struct nameidata for all of them and calls the hook up
-> to 3 times per open: RCU walk, ref-walk, LOOKUP_REVAL. So it also makes
-> LOOKUP_RCU and the -ECHILD retry part of an LSM interface. That VFS
-> guts, so no.
-> 
-> Tetragon already gets the name from its probes and that's fine for
-> observability. I don't want LSM hooks used as a tracing interface for
-> names? That seems very misguided.
+> One note on recipients: get_maintainer.pl also lists John Johansen,
+> Georgia Garcia and apparmor@lists.ubuntu.com for this file, so I have
 
-FWIW, I agree here.  This seems the wrong place to solve this.
+Yup, John and Georgia would be the primary maintainers, in fact.  Thanks.
 
+> added them here.  The posting only reached the LSM side.
+> 
+> Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+
+lgtm too,
+
+Reviewed-by: Serge Hallyn <serge@hallyn.com>
+
+> 
+> Thanks,
+> Guicai Ma
+
+thanks,
 -serge
