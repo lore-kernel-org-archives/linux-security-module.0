@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796310329;
-	b=Atb2sTCCEpdi/rPfPFlCSQjvq5EFxfgjk+9jMkCBthWJyn3ww5FVUrgAtbCYlWlWCHX+
-	 yVQePo+DoEcJsoos0Qeg44nKqY38z2WRoYtTT4QGRdJmris/wkDFx4fMlVxVsePAqOq8m
-	 XJtdS6k2JiySOAdMEdNx+wCRlHP/2kJB3pz6CPZLsbMC9g/FJlyyrfgdbpyyVb8S5cLXr
-	 y+KrlSmMMznDiDif23QbZ3jqvFKpuC9pK0TC96XoEuWkFYRlaoresG4dnWeHpqKluGN2w
-	 MleB2K20hvbtEfCfJrMIl+PLDkFmkWNQPmf4d0zQzDw04i4aqhoqfNgZIAyyz4i1n/Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310329;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/PO3Vf+Fdysxs2mCQYKBrg5HIY31eVHzT2V5D+Rx230=;
-	b=hxIIMs0FEZxnlG1a7oHyTMWz5La+Oqxofg3F8AkTYtwkAASOqJ/oKSi6jNfui6vmb3rz
-	 E72TrCTb9V1EgNeYwZPy/2gOsdFDxlUfDjeKgBXofgNhQtYWRmvUWDV7cTLt0v3pwBv3e
-	 km4Gbg9RBr5IOe3tT6CGiTBWp0PxKNQJWpKxPlmQzkFUWHnmdOE1tLVXZAMNaLBZDzC7d
-	 gsn8vh/tZKUpCLeKFuDJGz2EFkNve9gOYSbC9cFx30bca2ZLKdArLArfvbp5Gln9eJnvn
-	 3QCiP+zeFeg9Wz23Ytpv5UHPiKTigEeydfEXNyLhpXzb2I+Dy/YVjnvcyOlo8kx6vEQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYiXuTGq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796310515;
+	b=hiCZd+SiBFqIrgsRmp5A/TLmSEWDPdmYPOh1xjAjrc98bZJtYxrujwIQVj0A2YgJgr0v
+	 jNav/ODIQyzsKphYK6yVVpLq64aZXCk90FFG28N+QhzZei40h5MA2yj5z2i0Czz5XJK7O
+	 2e91a6PI3aw2EFarcEpnIZFjxQ+eGq+X/oc9O/n3yqhWjvinNGk4EviNbhLjSS2ES6C30
+	 MHxCAz0mh6j2O0mBJJkpBMhKMSkMcHzKvSYqfHGaH4Y9H2f6gYHkKWDKtm7pRYSmD0Bca
+	 at3DliHqZ53JLzrkCWC1SxF7xRs/6BayQsmQ6sXMPBVtG15UeAD7oyeK1bhSVy2EEZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310515;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
+	b=uoyGecYBG0mhmjpnF7jw5ncMY8KC1WkR4MXFKEF8QhOVRMeHXZiIhkq/oZANcKK7kvhI
+	 xXjt9xtIDM1jjidg/K2axMX7TvAwBVe7HDTC/V6BFRWZsTlnc9sJaGud1LyVXWMQaJ/u1
+	 mEAmkkyBsAM662nlXmtLdE/hB9i6ue5AxUC0KgmjFCmcZWAq/JIH2rJ3VxDNEAGcb5zM1
+	 itt8iM7dQIps475Ze279vaxeF4i3h5XR4qNV0els8CuvMDhGxS3R4WhDcXzxg8Ta+TjDN
+	 Go0YE207EbcksR/5FWdMqJn/sexLu5dN6DjB10gZ4UHjwr4H5jCsLlTsK0Eb1OoODWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbpR1a+2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62ED3606A32D
-	for <linux-security-module@vger.kernel.org>; Thu,  3 Dec 2026 15:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62ED3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0139606A32D;
+	Thu,  3 Dec 2026 15:08:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYiXuTGq
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c515369b627so1670149266b.1
-        for <linux-security-module@vger.kernel.org>; Thu, 03 Dec 2026 07:05:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796310328; cv=none;
-        d=google.com; s=arc-20260327;
-        b=p17WsbptftX765bjShWEVTDUszHPCMUPtOaeAJgMUWyDulxkG2tXuLv7AEJnqdubca
-         AdUJ7uhg0i35saDlRQ0XZBls1alNrjjTEYjohWlBxeKYJkhg42D9p+WhwdDJ2JyMOFEK
-         6h2BCa4JoGhVCYVN6Mt54wTZhdwfg6aZq15OuDYwwXRoXeRDQLM5co8NnSVhXD2wJcyt
-         1YfbUkGLwqBK3SvFFGd+WBgyud+XVNufFNzy36UeivyGMYrNV/OrejlVSY8SiwAES7JZ
-         OsQxMcw63rbzPYy6rAG4VYK6UMWF0BiDY3q4O7AJWuMwKRXZNlDptkdCsQWIzc84Xmmb
-         Y0RQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/PO3Vf+Fdysxs2mCQYKBrg5HIY31eVHzT2V5D+Rx230=;
-        fh=pWB8arVu1ogLIzLhwwlXJyuOKeKaRn6oVH+i6jNpd7s=;
-        b=didUXdeMPNzlF/83N1qTeVT4oslY2/MYqi+Z8dj8Ja29Wo8x2K1cFsPxuag1pdPXWG
-         gPnfhAzpaIPZiwy8/yGt/Ew569ePLSu0BODqQGxKIrxB8sWtPDpaR7CsmHMl966K9eSU
-         /Xm7vJ+ap7J6PSEmCoXa8pFwkHKcb7rP9+4Vj/c2p6VkzOl1PdN87Cn4bN2XLkOKJMZq
-         pTnjfosA/jrrkj0hw9uroDPU16U2/02tIMS+xB2+7IUIqWRQgkWxNfAksPWvAe0+wm61
-         ALaGe9bQx94Xf5JCkGU9fVZvO70CFhxUCwnv0xmi90v5CUtFtNbzWopF5+wlx5MfUv3x
-         P6dQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796310328; x=1796915128; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/PO3Vf+Fdysxs2mCQYKBrg5HIY31eVHzT2V5D+Rx230=;
-        b=lYiXuTGq59SkBGFQouG+ChzmhYdY2hG/olV1Ykx2546nsBCMGYQ0O+kwKNAEFHsGBb
-         meOIC24gvZPV35rpiZLvggyRE5MHBHtXGFLck8eAfPJqU+1FgKYlWSqRXcZv1MZ475qk
-         0nTq33j4ESCL2jDuOxBkNAdhMOjZMlogfMJDR5HHwWqtOqUqMRwLzCgtrJX+0rouLVMi
-         u50jTBhDYpRbA0PpJuPjuoNqCy6Z/j6DHaEPoUDWeeEyoSPSuLZFyCYLDn9x8K9b1IAl
-         Dc2XSB2z2De3V2ogVo1o5pFIhYFvDr2VGw/6J4pA5N5lQxCAjf6/31/pXUnnvUJfFQoA
-         Ilkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796310328; x=1796915128;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/PO3Vf+Fdysxs2mCQYKBrg5HIY31eVHzT2V5D+Rx230=;
-        b=STR78atnhO/IpPGzU+3kCsTwLAxTUC6/VaV2In3EFs62oATq64wQB50TAsuTRgnSYn
-         /thndTWgHQvlA8k/ur9lQDxuHjSanrWNTjfN0xl9w3Cn/lmhvOLCoSwIWD7AJPx0+zbR
-         Chql/t/2c+TxX24yz9RdA05zJo6r4Sencb130LFfuaSK6iBlRM95ibzYL5HspBCnse59
-         L6jKx/iuoKjn7sHEP/Joqn8rK0+/U2k0Oc2Zd/Co582CGtotlyPCiLzBmeXSiTGnkXd0
-         shnHuKGBFG3/N/aR6c/xTNMmrik6d3ASsF9HHpJ+79Gv0NlszUhqaFnftPgy3nzb3Q4e
-         hDFQ==
-X-Forwarded-Encrypted: i=1; AL+hErEGZIiQnMFj/JDeb5tEEQTIUZAh9+UvnkjgNtJDNn4Rn2z997Sbgs9ofgs/ILOQlUnn+GbsUOR5MHAWzMVjbp6LLDTou1M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+5BI5//bk3FMXQ3mvGfOAuvNiyE+PSxw+VzWPvQrD+zj8aFJD
-	Vs5z1qyvJAUpepmN8qkVCtuxSveKToBfCt8pso8+LiCfpBdtIGDp1mzZh591cfapSNrC8k6jb8n
-	gnZvKZT0Rnma3QmHlwbKd2w69HiYdE7M=
-X-Gm-Gg: AZFdTZcT94f6gwKYeyVE36lR9up9aXvdz3tRCThWblzz4QsgVYEvFES/J/Nn4SlGtWq
-	ccNJKNOvsXWZGmhROox+v1v8uL382/nYhv0safhPhZ3bJSJKxF9lo8vAckunR9lnAYHq8lYv68Y
-	Wq6FbFCBv4pZcxKUHYFrvgTwUrOb9AaUTfnaV/65wnffL+tDyOWSO52slYOG6EU9n11CReEcf6k
-	OhsFFFy3oQOlW/+WSmAWMCjQc8WJXfnHJgmeMCgKuBjhP01AiKRbHADEmFZTEgVUprLMLkQEu/d
-	btevILti3Tcr3OtMV+2/C9XhzxdO7NXGWh8ihb1d2Bt+pxRwctepCywGDibDJjru3PSJ+G9HuzC
-	wuDduYKPl57/mpi22xbgzuPl2nHSVPGjbiIGTv8Zu0e7F7i9kWcVCrbnA6SRgJpB1mMDWnA==
-X-Received: by 2002:a17:906:1103:b0:c41:1e13:4ba9 with SMTP id
- a640c23a62f3a-c513a52dc83mr2626962366b.6.1796310327468; Thu, 03 Dec 2026
- 07:05:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbpR1a+2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608D11F0089A;
+	Thu,  3 Dec 2026 15:08:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310515;
+	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IbpR1a+2jAAUy1PhGCGsWEzIvHUTd8PGp9nSywm20ogxLmTkuKJcz9t5A0FG+N4Td
+	 uPloTjPpEwKu8aoOvq6xKuP/UCfQaQsyN1D4VY4/m6DCrn96fP5I7TgENlh/xSZsX9
+	 nXsl+lbsvNJYaydp3FNyAO7fg4g0vSxBuOCqYcAYcycL2Cafqq/CB5YTeUvk/VtWLD
+	 b7rU9fkYVG0jinRIhMNyC+VhGvtsA16sBqDiES5zVtcNJp4dwAPrAcarFu+d/zqzod
+	 uj387fH+ApsoS27eWRj/W7qbE2LCIdHkefovO1EgXdl/KPwSBt0hjWNPhf76/toDmQ
+	 gEBx8Y/zncZzg==
+Date: Thu, 3 Dec 2026 15:08:33 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com, "Liam R. Howlett" <liam@infradead.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
+	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, 
+	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Robin Murphy <robin.murphy@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>, 
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>, Johannes Berg <johannes@sipsolutions.net>, 
+	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Jason Xing <kerneljasonxing@gmail.com>, 
+	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>, 
+	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	Niklas Schnelle <schnelle@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev, 
+	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-um@lists.infradead.org, 
+	cgroups@vger.kernel.org
+Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
+ for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
+Message-ID: <axGErSYXcGHW7dTh@thinkstation>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -104,68 +93,114 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203104244.1015716-1-a.s.protopopov@gmail.com>
-In-Reply-To: <20261203104244.1015716-1-a.s.protopopov@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 3 Dec 2026 16:05:15 +0100
-X-Gm-Features: Aa3M54qAMSgJDd6JCBOKrccdwximbfS-t-THwwJ1d0sxpzr_echVwAtlfyrUdn4
-Message-ID: <CAOQ4uxiK4fFWXXjfT00HKX2Ew+ns=MxT8jKGVYwnhz--M-ZFtg@mail.gmail.com>
-Subject: Re: [PATCH] ovl: put the copy-up credentials when the copy_up hook fails
-To: Anton Protopopov <a.s.protopopov@gmail.com>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	Vivek Goyal <vgoyal@redhat.com>, linux-unionfs@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
 
-On Thu, Dec 3, 2026 at 11:31=E2=80=AFAM Anton Protopopov
-<a.s.protopopov@gmail.com> wrote:
->
-> The security_inode_copy_up() function calls the inode_copy_up hook of
-> every LSM in turn and stops at the first error. SELinux and Smack
-> allocate new credentials with prepare_creds() and return them in
-> *new. If an LSM which runs after them fails the hook, for example a
-> BPF LSM program which denies the copy-up, ovl_prepare_copy_up_creds()
-> returns the error and the credentials leak. Nobody puts them: the
-> cleanup of the copy_up_creds class skips error pointers.
->
-> Put the credentials before returning the error. put_cred() accepts
-> NULL, so this is also right when no LSM allocated them.
->
-> Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook =
-for unioned files")
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+Thank you for the all ACKs and reviews, folks!
+
+I feel this is almost ready for mainline but given that we're already
+reaching -rc6 soon I guess it should target v7.6. I will give it a
+couple of weeks and post v3.
+
+-- 
+Cheers,
+Harry / Hyeonggon
+
+On Wed, Nov 25, 2026 at 09:37:01PM +0000, Harry Yoo (Meta) wrote:
+> TL;DR
+> -----
+> 
+> The purpose of this series is to convert existing slab users that
+> specify __GFP_ACCOUNT on allocations to specify SLAB_MAY_ACCOUNT on
+> cache creation, to reduce memory waste for slab metadata with
+> CONFIG_MEMCG=y && CONFIG_MEM_ALLOC_PROFILING=y.
+> 
+> Longer version of the cover letter
+> ----------------------------------
+> 
+> Currently, there are two ways to charge slab objects to memory
+> cgroups: 1) specify SLAB_ACCOUNT during cache creation, or 2) specify
+> __GFP_ACCOUNT on allocation. The latter method made it impossible to
+> assume that certain slab caches are never charged to memory cgroups.
+> 
+> Since commit d4404b0f5b8b ("mm/slab: stop allocating objcg pointers when
+> unnecessary"), slabobj_ext allocates the space for the objcg pointer
+> only for caches with SLAB_MAY_ACCOUNT. However, kmem_cache_create() sets
+> the flag on every cache, because any cache may be used with
+> __GFP_ACCOUNT.
+> 
+> As a result, sizeof(struct obj_cgroup *) bytes are wasted for each
+> unaccounted slab object when both memalloc profiling and memcg are
+> enabled. This is suboptimal when memalloc profiling is used to
+> profile memory allocations on production.
+> 
+> So, let's make memcg charging opt-in and stop wasting memory!
+> 
+> New rule for slab users: a cache must specify SLAB_MAY_ACCOUNT
+> (explicitly or implied by SLAB_ACCOUNT) for its objects to be charged
+> to a memcg. Otherwise __GFP_ACCOUNT is ignored and triggers a warning on
+> debug kernels (CONFIG_DEBUG_VM=y).
+> 
+> The approach is quite straightforward, but converting all caches that
+> may pass __GFP_ACCOUNT without SLAB_ACCOUNT at once is not.
+> As a best-effort approach, I swept the whole tree (with help of an
+> LLM) for paths that pass __GFP_ACCOUNT into slab allocations either
+> directly or indirectly.
+> 
+> While I tried to make sure the sweep is exhaustive, there can be a
+> missing conversion. However that is not a correctness problem:
+> the objects are just no longer charged to memcgs. Patch 13 adds
+> VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
+> missing conversion.
+> 
+> Patch 1 allows passing SLAB_MAY_ACCOUNT to kmem_cache_create(),
+> patches 2-12 specify SLAB_MAY_ACCOUNT for the caches found by
+> the sweep, and patch 14 stops setting SLAB_MAY_ACCOUNT on all caches.
+> 
+> Memory savings and testing
+> --------------------------
+> 
+> On an idle x86 VM with both memalloc profiling and memcg enabled,
+> slabobj_ext memory (the alloc_slab_obj_exts entry in /proc/allocinfo)
+> drops from 1,280KB to 910KB (-29%) after boot. The savings are expected
+> to be larger on real workloads, which allocate far more unaccounted slab
+> objects (8 bytes per unaccounted slab object).
+> 
+> Each tested cache was verified with the warning in patch 13:
+> I confirmed that 1) the warning is triggered without the conversion,
+> and 2) specifying SLAB_MAY_ACCOUNT resolves it. However I could not test
+> io-pgtable_armv7s_l2 and sun50i's pt_pool caches due to lack of the
+> hardware and emulation support. So they are compile-tested only.
+> 
+>   cache                  tested  environment
+>   ---------------------  ------  -----------------------
+>   radix_tree_node        yes     x86
+>   maple_node             yes     x86
+>   buffer_head            yes     x86
+>   skbuff_head_cache      yes     x86
+>   fanotify_*_event       yes     x86
+>   smack_rule             yes     x86
+>   io-pgtable_armv7s_l2   no      compile-tested only
+>   thread_stack           yes     ppc64le (64K pages)
+>   pgd_cache (arm64)      yes     arm64 (64K pages)
+>   PGT_CACHE (powerpc)    yes     ppc64le
+>   PCI_DMA_*_tables       yes     s390x (zPCI + vfio)
+>   hostfs_inode_cache     yes     UML
+>   sun50i pt_pool         no      compile-tested only
+> 
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 > ---
->  fs/overlayfs/copy_up.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
-> index c147ad155b79..6195e5d47174 100644
-> --- a/fs/overlayfs/copy_up.c
-> +++ b/fs/overlayfs/copy_up.c
-> @@ -732,8 +732,10 @@ static const struct cred *ovl_prepare_copy_up_creds(=
-struct dentry *dentry)
->         int err;
->
->         err =3D security_inode_copy_up(dentry, &copy_up_cred);
-> -       if (err < 0)
-> +       if (err < 0) {
-> +               put_cred(copy_up_cred);
->                 return ERR_PTR(err);
-> +       }
->
->         if (!copy_up_cred)
->                 return NULL;
->
-> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-
-Hi Anton,
-
-A fix is already staged, by the LSM maintainer:
-
-https://lore.kernel.org/linux-fsdevel/7695c09e696343176f9d1e1c3a3f4105@paul=
--moore.com/
-
-Thanks,
-Amir.
+> Changes in v2:
+> - Rebased onto the latest slab/for-next.
+> - Collected Acked-by from Jakub and Reviewed-by from Casey. Thanks!
+> - Patch 1
+>   - Resolve "sysfs: cannot create duplicate filename" warning by
+>     encoding SLAB_MAY_ACCOUNT in create_unique_id() (kernel test robot,
+>     Sashiko).
+>   - Define SLAB_MAY_ACCOUNT in tools/include/linux/slab.h to fix
+>     the build of tools/testing/{radix-tree,vma} (Mike, Sashiko).
+> - Swept the tree again on the new base. No new cache needs
+>   SLAB_MAY_ACCOUNT.
+> - Re-tested all the conversions on the new base.
+> - Link to v1: https://patch.msgid.link/20261021-memalloc-prof-dont-waste-slabobj-ext-metadata-v1-0-096800aa3330@kernel.org
