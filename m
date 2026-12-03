@@ -1,55 +1,127 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294468;
-	b=jks81EMqf49S5x6JQ+zd4Gprt4rCJZjuwo6w7CZ70Ww+j2dFUW7QPdS8zyCcTcOZuBPj
-	 n2qh9x9h6MKxaK4qVPv8NYrzBuXI4cPCeNx7EQyNCp7SKDDUrZpxn2+VCB+VscYN4FY23
-	 TOmX/Sl7bzdi8Zme2J2JHxoA0U6Wf6Osj1ZHzS+UzcqNHPY0SShiHBRgoeQ8FuwxFFgxz
-	 znrPiTYcxSO0ptPCUKM7psKbXhDZygTLDNLPARLCogU244/U5czfkq/6zI+gMU/d4DHYA
-	 51fOpYYLPyh/cj+Cm5/QBCP4qAbbrPrE2URV/52I7aUhhdh39bjcAuJ8pp0tPUrKKYA==
+	t=1796300090;
+	b=Ol5YgJ+iupIlZHo/NGjryHEUBAgirCDnBqjttpdq+e+RxaF4jIbwMgiaFFzybI4eY6al
+	 uCO3WwQ8fzEe6j7obPn83EfaOboYB0bTj/yLNLJ1ozXcrqN41QYr3zx8Y48hiSk/9JJBD
+	 ecJZFCHdnX7HkSnTpNdxRTU91bZaaVGzmfcjpiZ9/utumPVafLvj1Kbyx8QTeMCc1uWCl
+	 3EKhPbPTh0vCR9VcriXsWWx/3o1Zg5oO1vwTTMfmpJuzZYdRFSONQYkzTEIgZRKU0HHnk
+	 q886aqNzqXq63i1sArFenxSa9BGVhdxmEset4Q6JvO//Rb+mig49mE0CEiUWhCBeO7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294468;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=kZuQWl5nhx89NA1fCQWSkV0ib+6laevcEhi7J8JLSfg=;
-	b=B5nWF7XWD+2Ir9tDMgX5VgFCOxx12lu3HFVr46JApQ2PicX0pEXJzcHCakrQEscxa8Qt
-	 wagRfwzM6tQzP+Lt1IaY8gD8+7rniovYw7hvX/6SFV6O90NHDWaFed3spXDvUfjDcQbp/
-	 ASYZyA+E1FgEhQmak0S9GKEBmUPqE77RzjUCdxWyg6tMfXTk+kHJzKCX7hCaESx/+Sm1B
-	 QYdxiyVy+CqJ/rOzkP8gUgumwxVL/AYJsH5NBIKz+YUBxmkmPIUvjbfuUxJFwTI0ymD5g
-	 lrQmtELBruoGK/J2W/UpO2IUtSlNFA5DMAZHoKd9zQX1JSub8IfSYtYi7rLMhj8AdZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300090;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
+	b=aReVapAzx1Q1E2EBDTW5BwrkufbwUo59TRymt+rOY5FfdV9h6Rnlvmc4VYvI7+QtfJf7
+	 AYQTb5vMr8YsnhEViSsaarB+LG63jtOtpU0o/qmSiJgSnRuTL8rG4iACHb3YekwOhVjgb
+	 io8lQo//wENstWocEnFVKz/emhN4nLlqZb3l/Q/TJWsCkI3V/X50dNz95sip1n2KcMNGo
+	 fUxiBKxZJkw83FxxV/Mm4sR8LlJFF4AHu4gnowMduDdvu1tlmPvabQNO2NYvGT1GTyJrv
+	 AzvodKi4LstOpmCXTyldNvsiF7UODTqNwwWR+epSeywdp+3uTpWMn400RdEI5SYIx8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1fdU0mK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2EF9606A322
-	for <linux-security-module@vger.kernel.org>; Thu,  3 Dec 2026 10:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EDB606AC3C;
+	Thu,  3 Dec 2026 12:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1fdU0mK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338821F000C1
-	for <linux-security-module@vger.kernel.org>; Thu,  3 Dec 2026 10:41:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C867C1F00899;
+	Thu,  3 Dec 2026 12:14:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796294468;
-	bh=kZuQWl5nhx89NA1fCQWSkV0ib+6laevcEhi7J8JLSfg=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=P1fdU0mKjLRcJttrLFo9PXxKQU+PpCNAWoloHCIpZqwK4+dgdU5YzvfSMg3EL/Eui
-	 LS0NIXXK+8eVHeLUEb9ld6UA2JS9fxjHc10VmUtbiKtGl1isvTmpjwu0X5hC3mDHGA
-	 Cgl+RYeuKf4UDtwmDX0kdqlS68yOUXbCGhEffB+iv9Zj/Gh7RpaFEv0k+aNo6RxBxS
-	 /XAnfsqiJW1fSRC/70OeISQxXyLQCboNp44l1ArpxFLgnOvRqPqYID9GGjQ0Zf8RC7
-	 3xc1MPXgspiuN11gITqqNPOHQr4puC3udeZxK7brTUlcQn9mTC3XNAt5TBATa4zhkQ
-	 G6T9NKiNroTtw==
-Message-ID: <sashiko-outbox-247596@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ovl: put the copy-up credentials when the copy_up hook
- fails
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261203104244.1015716-1-a.s.protopopov@gmail.com>
-References: <20261203104244.1015716-1-a.s.protopopov@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 10:41:07 +0000
+	s=k20260515; t=1796300090;
+	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oGSG9w7D+iHWFb62p4+tsbB7+//alskas6yMUxYhO9yNwB1518jN0Ip80rstTs01L
+	 YppfoHT4s8dNT9aJ4jzw2Ilyc6Z60mXHTnhs8KxzaIfJc9C8qY0c9f1IuojkA/r8Rm
+	 9IfXrmXposY6Xc1CWVCoQkqxeWQfnhmyxVwS1Sb0/TExXe40BQxpt8Uqn799+c//C/
+	 mGEYliORk1wWLkDCDtjKIuuPfAabkScJK8mA9ErAryXiwidhgQYnFek6V08l5l38Zl
+	 rEfVFCe2uh2JuY+0duQKjwIkXQ5nb2tf6CuIVyn1n8wNpDfzr0c5At290bWvMwQ+i1
+	 O+ezW6p9n3vFg==
+Date: Thu, 3 Dec 2026 14:14:45 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Yixun Lan <dlan@kernel.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Russell King <linux@armlinux.org.uk>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Chen Wang <chen.wang@linux.dev>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Gary Yang <gary.yang@cixtech.com>,
+	Fugang Duan <fugang.duan@cixtech.com>,
+	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org,
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+	rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev,
+	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
+	llvm@lists.linux.dev, linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+Message-ID: <20261203121445.GQ31440@unreal>
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+ <aw_jWZ_swp33wzh7@gremlin>
+ <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
+ <axAo7QTXweUmrJry@gremlin>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,24 +130,19 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axAo7QTXweUmrJry@gremlin>
 
-> The security_inode_copy_up() function calls the inode_copy_up hook of
-> every LSM in turn and stops at the first error. SELinux and Smack
-> allocate new credentials with prepare_creds() and return them in
-> *new. If an LSM which runs after them fails the hook, for example a
-> BPF LSM program which denies the copy-up, ovl_prepare_copy_up_creds()
-> returns the error and the credentials leak. Nobody puts them: the
-> cleanup of the copy_up_creds class skips error pointers.
->=20
-> Put the credentials before returning the error. put_cred() accepts
-> NULL, so this is also right when no LSM allocated them.
->=20
-> Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook =
-for unioned files")
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+On Wed, Dec 02, 2026 at 02:20:20PM +0000, Lorenzo Stoakes (ARM) wrote:
+> Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
 
-Sashiko has reviewed this patch and found no issues.
+I didn't expect anything else after that "<... 12 MiB of text ...>" line.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203104244.1015=
-716-1-a.s.protopopov@gmail.com?part=3D1
+Thanks
+
+> 
+> --
+> Cheers, Lorenzo
+> 
