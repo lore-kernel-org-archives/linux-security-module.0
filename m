@@ -1,86 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312874;
-	b=LUn3iigsA0aVEPjCuDJ/gQtotbIzLJ+FmDam4IS1TNfUEZPTybldG0zWVliAwHW8Y7eo
-	 Z0n7AGtt+AIDGTxyXpIUxzTHRubw7TpRWV75un5iq9cGD5/6BkOrFO23pUZV9vw2rXnYS
-	 i35pCIPU96c8K9JD4RoceQis9bKrhnBCnUH/tg74UfMgfNxyd5cgh9d3CDyNaKEmciV+a
-	 Ps64D3fjHi2lU8UKwDA57HZ1cAdvY9Ww3bjtmVUQ92ULwQm6Wr2Dz4YnasC/X0572vKne
-	 dzRurwOAxkFk0CScoo0l82qtoZzyJ6ntKQGbYQSnTXPNcrwgSQt4U1rALOr2dd/cWRQ==
+	t=1796315830;
+	b=nhwULqLPW8B0LyWCa1S9ril3GnrDDcQueZc7F4Cwd8Po8OM33JHi1eFlgavMXFiIU91o
+	 vi2MWLFkHmC6PwS6ulqJxhtAhRk0TuorHRUla+IiIeM5YZJsfdMKkAClBUFgDEMYlcLqS
+	 OvQKkyik0MuTj1icXZn2GNYsav/n7XL+ObWLQLEhKn78cwxu/YUZbEmw4NtXvttQKEmiQ
+	 OR+TQ9meb5Cq1o5QG58zRoZpqecGBcTNw+NbxXyWMtY5+kRDkxPjXo1j+E5ph+EOQEyd2
+	 0gqcnz6SZ83bq+z44/EBOc23anfhUEBykqOwhpEygiL4KLQftYUYsHt9S6mMkMFxnIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312874;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iVqFyx4eEKm5axwDGZ5BFHB9motCDI788uXhTdfQvRM=;
-	b=LvCpiLSOh9YgHvRFBaCzXcgOLfkzjvgRA1ui2zIWC82JLFgjHZomhmYL6vA0MiFT786b
-	 B6zWgfkh8pOMAqIQR2AU89DqWXWoN0wgNGSdkn7n4RooUzr0SDrPnZ93KvnCRekv3r0Cm
-	 qHYO6pqSMSFyjovrSc/mOHdj77KxwIVUvNgS1Om/eRhV1ycdEL7OHmSE5uJKg+gXy5ees
-	 N7FGss671yUnkDoixVAW/pdHgnC6tPI/YwoFiKJNQBGJRUkFQZMjmzmUdJ2/++4n/MdgD
-	 qqkFO5eUCQVgn7ri//iyrH4QVVguRk/FD/FEMfGr/VgS8HmG4ON2BSD19VRBeqN7N8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315830;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hHrGD5JTQhNiyptGQA1prUFPemolxanlD4ujvCprlcA=;
+	b=AqZ3yPcMzXHRCv5MYt0viQg4CtteB7KObmEaM9zeq0s28T8j/cUWHcTMiMrIX9oCQMLI
+	 jSBVWelhvnqbCMPE6VmzHFnuQ1TpbMc0HEc36veat1Kn8S70kHCCojuJwZ1OWZzBNLOgc
+	 OPEwBTnNzYwAaWT0wL8M0A4AJ4gjgCsUdMkJMh9ssQZXZHRe6odBsYlU0Qz6fDR3Hijoq
+	 vYN3+wyGUyU2VVe2Cod0vCmaLeZsyIGj/taAQ+GCOUgFCWpxxXr2oAUV9Qi8sBCbh+fe6
+	 XuZxLTId3rRp+8KIusC/IV3wcWWGKypBkdcvTJBmpTuL8TSHJ/f78yYBtPDpN4MX7yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="pDDcZBE/";
-	arc=none smtp.remote-ip=95.215.58.106
-Received: from mta1.migadu.com (out-106.mta1.migadu.com [95.215.58.106])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSfE2XLE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7490606A330
-	for <linux-security-module@vger.kernel.org>; Thu,  3 Dec 2026 15:47:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7490606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A385606A322;
+	Thu,  3 Dec 2026 16:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pDDcZBE/
-X-Envelope-To: linux-security-module@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=QqlQlGmxu2LmbSPTp+tsr/hojjHy1g55TMpi9cmZi68=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796312871; v=1; x=1796917671;
- b=pDDcZBE/glkqrdCAdO+BFIrrTWE/U9mpDPOAsoOfnUG98WVr71Juuo2r3AkQHQrbdZj+kDBZ
- 22e4pOx/47fQIruHawyGZtn+BnD2D00ATEdxhGhRLUurdP+3F2L4GcNR1S0mQHItq7skvYY54Qx
- tu/iOhDNLtQGcyQh8hSonGqE=
-X-Envelope-To: linux-security-module@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 339cfd8b1d3524c3;
-	Thu, 03 Dec 2026 15:47:50 +0000
-X-Mizu-Trace-ID: 339cfd8b1d3524c3
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 15:47:25 +0000
-From: Hao Li <hao.li@linux.dev>
-To: Harry Yoo <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH slab/for-next v2 14/14] mm/slab: do not set
- SLAB_MAY_ACCOUNT for all caches
-Message-ID: <axGEqynYEexukm46@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-14-7c680f02a734@kernel.org>
- <axF1jxUBKq0Y00tw@fedora>
- <axF7O_lIG4zf9L-9@thinkstation>
- <axF9JUMywglaob8D@fedora>
- <axF_9PFvl-Ypa9dD@thinkstation>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSfE2XLE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18051F00893;
+	Thu,  3 Dec 2026 16:37:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796315830;
+	bh=hHrGD5JTQhNiyptGQA1prUFPemolxanlD4ujvCprlcA=;
+	h=From:To:Cc:Subject:Date;
+	b=aSfE2XLEAH+1s1FG4urGiUXJuWuNl1XpS2Pzut4sVsC9LaFe0uE3BChzPArcHWJ9O
+	 j/GHL50hAGQjMfhgDQ9+jOZM1BFXx/B8Zinoab00U7/dufsNk0gyRtwp/R53enb94f
+	 POrdTJ5mxAmtMYZ0eC+/qBu6kkHFlDRylfjYPn7pb7guFaxxUluEDI8tYblvE3W47S
+	 m8+DbT0DtsHxSUaL2OriU/jWKmz/km/NRjKOAn9BcozmMh+E5jd7z82FSdB4mxtGL5
+	 yUx5HDTfAE+SeyMlAU+w3z1kRl+n0zZPBOfVaoQUkCTNZ5NuBUjpG+NMFlY2KFJsed
+	 WByt+PdYle/oA==
+From: Chris Mason <mason@kernel.org>
+To: bpf@vger.kernel.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	kpsingh@kernel.org,
+	matt@bobrowski.net
+Cc: eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	yatsenko@meta.com,
+	mykyta.yatsenko5@gmail.com,
+	linux-security-module@vger.kernel.org,
+	mason@kernel.org
+Subject: [PATCH bpf] bpf: Destroy inode storage after an RCU grace period
+Date: Thu,  3 Dec 2026 11:37:06 -0500
+Message-ID: <20261203163706.50213-1-mason@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -90,68 +75,200 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axF_9PFvl-Ypa9dD@thinkstation>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 02:46:49PM +0000, Harry Yoo wrote:
-> On Thu, Dec 03, 2026 at 02:36:57PM +0000, Hao Li wrote:
-> > On Thu, Dec 03, 2026 at 02:27:25PM +0000, Harry Yoo wrote:
-> > > On Thu, Dec 03, 2026 at 02:17:21PM +0000, Hao Li wrote:
-> > > > On Wed, Nov 25, 2026 at 09:37:15PM +0000, Harry Yoo (Meta) wrote:
-> > > > > Now that all caches whose objects may be allocated with __GFP_ACCOUNT
-> > > > > specify SLAB_MAY_ACCOUNT (or SLAB_ACCOUNT, which implies it), stop
-> > > > > assuming any cache may be used with __GFP_ACCOUNT. This avoids wasting
-> > > > > the objcg slot in slabobj_ext for caches that are never charged to a
-> > > > > memcg.
-> > > > > 
-> > > > > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> > > > > ---
-> > > > > diff --git a/mm/slab_common.c b/mm/slab_common.c
-> > > > > index 193b5a03bc47..464695504248 100644
-> > > > > --- a/mm/slab_common.c
-> > > > > +++ b/mm/slab_common.c
-> > > > > @@ -367,12 +367,10 @@ struct kmem_cache *__kmem_cache_create_args(const char *name,
-> > > > >  		goto out_unlock;
-> > > > >  	}
-> > > > >  
-> > > > > -	/*
-> > > > > -	 * For now we assume any cache can be used with __GFP_ACCOUNT and thus
-> > > > > -	 * may need to store objcg pointers for objects
-> > > > > -	 */
-> > > > > -	if (!mem_cgroup_kmem_disabled())
-> > > > > +	if (flags & SLAB_ACCOUNT)
-> > > > >  		flags |= SLAB_MAY_ACCOUNT;
-> > > > > +	if (mem_cgroup_kmem_disabled())
-> > > > > +		flags &= ~SLAB_MAY_ACCOUNT;
-> > > > 
-> > > > Btw, say maple_node/sk_buff/... could be merged with cacheX before. After this
-> > > > patch, cacheX loses SLAB_MAY_ACCOUNT while we still set SLAB_MAY_ACCOUNT for
-> > > > maple_node explicitly, so they can't be merged anymore. Not sure if it matters,
-> > > > though.
-> > > 
-> > > Hmm you mean SLAB_ACCOUNT and SLAB_MAY_ACCOUNT should be cleared at
-> > > run-time during merging decision with cgroup.memory=nokmem? 
-> > 
-> > Ah, not really. I mean, assuming kmem is enabled, before this patchset
-> > all caches have SLAB_MAY_ACCOUNT. After applying it, some have the flag and
-> > some don't, so `if ((flags & SLAB_MERGE_SAME) != (s->flags & SLAB_MERGE_SAME))`
-> > in find_mergeable() might not hold anymore.
-> 
-> Ah, I see.
-> This is intentional and benign I think :-)
-> 
-> We don't want to merge cache X and Y when only one of them has
-> SLAB_MAY_ACCOUNT as that'll bloat metadata size.
+BPF inode storage hits a use-after-free on the inode if an RCU path walk
+creates an element after security_inode_free().
 
-Yeah, you're right. I just happened to think of commit 08c78a6d33af ("mm, slab:
-rework KMALLOC_RECLAIM handling of SLUB_TINY"), which drops
-SLAB_RECLAIM_ACCOUNT under slab_tiny so that caches can still be merged. Still,
-memory savings from this patchset should far outweigh the slab merging we lose!
+bpf_local_storage_destroy() expects that BPF programs and syscalls can no
+longer add or delete elements. But bpf_inode_storage_free() calls it from
+security_inode_free(), and an RCU path walk can still run a BPF LSM
+program on that inode until a grace period has passed:
 
-Looks good to me!
-Reviewed-by: Hao Li <hao.li@linux.dev>
+    RCU path walk                       evict()
+    =============                       =======
+    security_inode_permission()
+                                        security_inode_free()
+                                          bpf_inode_storage_free()
+      bpf_inode_storage_get(F_CREATE)
+        storage->owner = inode
+                                        call_rcu(i_callback)
 
+bpf_local_storage_map_free() later dereferences the stale storage->owner.
+
+The fix used here is to destroy the storage from the
+inode_free_security_rcu() hook, and to make the LSM blob its owner.
+
+Fixes: 8ea636848aca ("bpf: Implement bpf_local_storage for inodes")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+This is an AI generated fix, on top of v7.4-rc5.
+
+Mykyta, this conflicts with patch 3 of your inline value series:
+
+  [PATCH bpf-next v2 03/13] bpf: Add bpf_local_storage_delete()
+  https://lore.kernel.org/all/20261123-sls_f1-v2-3-76474de9b052@meta.com/
+
+This patch makes the LSM blob the owner of the storage, but your
+inode_storage_delete() passes the inode as the owner.  I think the two
+will still compile together, but the delete will use the wrong pointer.
+It should check for a NULL blob, and then pass bpf_inode(inode).
+
+That's just from reading the code, I haven't tried them together.
+
+ include/linux/bpf_lsm.h        |  4 ++--
+ kernel/bpf/bpf_inode_storage.c | 40 +++++++++++++++++++---------------
+ security/bpf/hooks.c           |  2 +-
+ 3 files changed, 25 insertions(+), 21 deletions(-)
+
+diff --git a/include/linux/bpf_lsm.h b/include/linux/bpf_lsm.h
+index eb4a38eef87ec..d4148197b2b08 100644
+--- a/include/linux/bpf_lsm.h
++++ b/include/linux/bpf_lsm.h
+@@ -51,7 +51,7 @@ static inline struct bpf_storage_blob *bpf_inode(
+ 
+ extern const struct bpf_func_proto bpf_inode_storage_get_proto;
+ extern const struct bpf_func_proto bpf_inode_storage_delete_proto;
+-void bpf_inode_storage_free(struct inode *inode);
++void bpf_inode_storage_free(void *inode_security);
+ 
+ void bpf_lsm_find_cgroup_shim(const struct bpf_prog *prog, bpf_func_t *bpf_func);
+ 
+@@ -89,7 +89,7 @@ static inline struct bpf_storage_blob *bpf_inode(
+ 	return NULL;
+ }
+ 
+-static inline void bpf_inode_storage_free(struct inode *inode)
++static inline void bpf_inode_storage_free(void *inode_security)
+ {
+ }
+ 
+diff --git a/kernel/bpf/bpf_inode_storage.c b/kernel/bpf/bpf_inode_storage.c
+index f9e81060c1f45..fdae59b25cd34 100644
+--- a/kernel/bpf/bpf_inode_storage.c
++++ b/kernel/bpf/bpf_inode_storage.c
+@@ -20,15 +20,12 @@
+ 
+ DEFINE_BPF_STORAGE_CACHE(inode_cache);
+ 
++/* The owner is the blob: the inode can be freed ahead of it. */
+ static struct bpf_local_storage __rcu **
+ inode_storage_ptr(void *owner)
+ {
+-	struct inode *inode = owner;
+-	struct bpf_storage_blob *bsb;
++	struct bpf_storage_blob *bsb = owner;
+ 
+-	bsb = bpf_inode(inode);
+-	if (!bsb)
+-		return NULL;
+ 	return &bsb->storage;
+ }
+ 
+@@ -53,14 +50,12 @@ static struct bpf_local_storage_data *inode_storage_lookup(struct inode *inode,
+ 	return bpf_local_storage_lookup(inode_storage, smap, cacheit_lockit);
+ }
+ 
+-void bpf_inode_storage_free(struct inode *inode)
++void bpf_inode_storage_free(void *inode_security)
+ {
+ 	struct bpf_local_storage *local_storage;
+ 	struct bpf_storage_blob *bsb;
+ 
+-	bsb = bpf_inode(inode);
+-	if (!bsb)
+-		return;
++	bsb = inode_security + bpf_lsm_blob_sizes.lbs_inode;
+ 
+ 	rcu_read_lock_dont_migrate();
+ 
+@@ -89,14 +84,16 @@ static long bpf_fd_inode_storage_update_elem(struct bpf_map *map, void *key,
+ 					     void *value, u64 map_flags)
+ {
+ 	struct bpf_local_storage_data *sdata;
++	struct bpf_storage_blob *bsb;
+ 	CLASS(fd_raw, f)(*(int *)key);
+ 
+ 	if (fd_empty(f))
+ 		return -EBADF;
+-	if (!inode_storage_ptr(file_inode(fd_file(f))))
++	bsb = bpf_inode(file_inode(fd_file(f)));
++	if (!bsb)
+ 		return -EBADF;
+ 
+-	sdata = bpf_local_storage_update(file_inode(fd_file(f)),
++	sdata = bpf_local_storage_update(bsb,
+ 					 (struct bpf_local_storage_map *)map,
+ 					 value, map_flags, false);
+ 	return PTR_ERR_OR_ZERO(sdata);
+@@ -126,29 +123,35 @@ BPF_CALL_4(bpf_inode_storage_get, struct bpf_map *, map, struct inode *, inode,
+ 	   void *, value, u64, flags)
+ {
+ 	struct bpf_local_storage_data *sdata;
++	struct bpf_storage_blob *bsb;
+ 
+ 	WARN_ON_ONCE(!bpf_rcu_lock_held());
+ 	if (flags & ~(BPF_LOCAL_STORAGE_GET_F_CREATE))
+ 		return (unsigned long)NULL;
+ 
+-	/* explicitly check that the inode_storage_ptr is not
++	if (!inode)
++		return (unsigned long)NULL;
++
++	/* explicitly check that the blob is not
+ 	 * NULL as inode_storage_lookup returns NULL in this case and
+ 	 * bpf_local_storage_update expects the owner to have a
+ 	 * valid storage pointer.
+ 	 */
+-	if (!inode || !inode_storage_ptr(inode))
++	bsb = bpf_inode(inode);
++	if (!bsb)
+ 		return (unsigned long)NULL;
+ 
+ 	sdata = inode_storage_lookup(inode, map, true);
+ 	if (sdata)
+ 		return (unsigned long)sdata->data;
+ 
+-	/* This helper must only called from where the inode is guaranteed
+-	 * to have a refcount and cannot be freed.
++	/* This helper must only be called from places where the lifetime of the
++	 * inode is guaranteed. Either by being refcounted or by being protected
++	 * by an RCU read-side critical section.
+ 	 */
+ 	if (flags & BPF_LOCAL_STORAGE_GET_F_CREATE) {
+ 		sdata = bpf_local_storage_update(
+-			inode, (struct bpf_local_storage_map *)map, value,
++			bsb, (struct bpf_local_storage_map *)map, value,
+ 			BPF_NOEXIST, false);
+ 		return IS_ERR(sdata) ? (unsigned long)NULL :
+ 					     (unsigned long)sdata->data;
+@@ -164,8 +167,9 @@ BPF_CALL_2(bpf_inode_storage_delete,
+ 	if (!inode)
+ 		return -EINVAL;
+ 
+-	/* This helper must only called from where the inode is guaranteed
+-	 * to have a refcount and cannot be freed.
++	/* This helper must only be called from places where the lifetime of the
++	 * inode is guaranteed. Either by being refcounted or by being protected
++	 * by an RCU read-side critical section.
+ 	 */
+ 	return inode_storage_delete(inode, map);
+ }
+diff --git a/security/bpf/hooks.c b/security/bpf/hooks.c
+index 8f8c3de3035f0..e4b5c9599130d 100644
+--- a/security/bpf/hooks.c
++++ b/security/bpf/hooks.c
+@@ -14,7 +14,7 @@ static struct security_hook_list bpf_lsm_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(NAME, bpf_lsm_##NAME),
+ 	#include <linux/lsm_hook_defs.h>
+ 	#undef LSM_HOOK
+-	LSM_HOOK_INIT(inode_free_security, bpf_inode_storage_free),
++	LSM_HOOK_INIT(inode_free_security_rcu, bpf_inode_storage_free),
+ };
+ 
+ static const struct lsm_id bpf_lsmid = {
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-Thanks,
-Hao
+2.55.0
+
