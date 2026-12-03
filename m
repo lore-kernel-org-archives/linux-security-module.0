@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309986;
-	b=UBY2FyoSCtsfldmgS+vbusVoUhZfVBA5RtOV5F6xiacNOGA6duHUOe3fI2Xz/a9PwJHl
-	 XrcLYERKKdOpmy6rM8aR1VCEs1eSElCK3lRuZnDyq6kzbZw4bZmQfdj9QkaH1gqV6LuK+
-	 qJaVGUzVUsVPOiILsUNbphJdAHsNILVVn1Use2v20f1n9hUP40vnAOY0zA9zKS9haPqmy
-	 b5ww6vF6gkWPD1QFvX6Zw9R/EBujOI3YXYWWaZfGpm5hZnzkX5N48Kfrm4UbFoLMT3eqz
-	 c9N+9Pd8FueFcj+r4RNolewGUiSzovHrrq6tivXovtKOYwWrhagqGLbILA2vTEOaIQw==
+	t=1796310041;
+	b=lO/hdJuKhs6jrTIHv2wouC1lI6v7eSQKZ5G6DdMyzYrWy2L0CpPTxRwyTZOS2DTnGyia
+	 f8Qw7JiOIAmjlIfxFqIl7g+YisuWjeg69cmkgihaI1os7gg423bPoWfX5+RhoQT3kIOqP
+	 RLGwH7MT80p38JDvENBg1/j0IX9q4ccCBZfwelxAZGxtVW6CjkXqCG74ith73xcmsgs/3
+	 IJDqbOw64XKkvrgfLIrH8hkkGiIWIbFnHoibKPuVJu/kxLb6XYrYCC93tR9N/wJWoKYO/
+	 Pb0kWpNP7zspElAHmQuBMFCPHCG+Ur1O1MdWPDSG64MjP+EJJ0trg3Y0SL3zfEcr+Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310041;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O+BSQ46pDNZReNaoNtHL3l7WF6sV5jSBXmuZ4cRdsMk=;
-	b=1qgk5nb9WlgGOpYEh6I/vWjXZY74hM95Xa/QkSkjSomJwnKLXNGaaezBr89/r24CSENH
-	 XZrpfTCRQd2ESzoqiFbmIyJvsg8IXMU+vWJS8W+Jx+jfSgM9u1I/PrrC8NRDpF86N40w7
-	 8wWdLW2EURQ+c8bFn9BPEhy6kXQmk3JwA9GSlf30ub7AtgmRcRuOs6hiTrsSbMr4i+7co
-	 SYboJb0fr5mwlKfxP2L3HnrALd59W0BthJ88GheKb6AWU7TBFIZ0uB83wZRZxk+HW0VM+
-	 X10MPXd20GIyskemmTaC5PK+SvpfhUOozlefNSw5vSvpZCzlbvroqz2gtz001E7QWCQ==
+	bh=jRQATDvTtzT7vRg87orGDwrUhnC02dLg0/D9TYRWRwk=;
+	b=vUPCs/yt6WFxY75dLh9zpLa2bXHnwkAge2s4CKHS/rX3ZDB5g74QhwXqr4qe5I2x7au8
+	 jv9/4etwgr8aWaEJDJJh24qSA8vGpWolWYS6zCOyX6Jg3m7gFrM2GUwbz2Ayj6xV/R1uY
+	 xGyM3JJBIy53KRHPVxbkq/T4b9vQENW+S3wEp+P16bjPix3gnGGYkLbCcdMhYptsZw7Zi
+	 x1C6R//OtPHKWc+QgICJX+glWgfaxLqRVGsh/5SOg+lU/kFJONGpzKY8z2Bvn0wiG7q1/
+	 qvdIVUKWpNyc5MHxnhlH+ox/pCqA5wbZ3ObxRqWyrXXC/xcK5Q+R2yryQBs/QVeuKng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DeQC0YHj;
-	arc=none smtp.remote-ip=91.218.175.182
-Received: from mta0.migadu.com (out-182.mta0.migadu.com [91.218.175.182])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=txB1CSoa;
+	arc=none smtp.remote-ip=91.218.175.218
+Received: from mta0.migadu.com (out-218.mta0.migadu.com [91.218.175.218])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4292E606B24A
-	for <linux-security-module@vger.kernel.org>; Thu,  3 Dec 2026 14:59:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4292E606B24A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8126072C6E
+	for <linux-security-module@vger.kernel.org>; Thu,  3 Dec 2026 15:00:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F8126072C6E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DeQC0YHj
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=txB1CSoa
 X-Envelope-To: linux-security-module@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=UsvN0CWndLfXub6WiKrw6fj6Mx8EguCcg6kc0msuWMU=;
+DKIM-Signature: a=rsa-sha256; bh=AC/uyxytAGkOIejkJl5QnKG+bcfmt4CB6pLRoCbuB5g=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796309984; v=1; x=1796914784;
- b=DeQC0YHjGwzFfRpwejVrxJPuVAdHPBRvDukhpaELlrni3fB2k7TdMFoaTk0q0z9wQiZYaRYI
- jaON8XVqmPVB3dpl+TX7xjucg3Hp0fl5mui5bxY3pbSgwuXE57QmRoVdTjbAVrFchwyPJRW12nY
- Ig3bKNIN7AALy0e9W7vXaD5s=
+ t=1796310038; v=1; x=1796914838;
+ b=txB1CSoaVdoOP2UPlQztkW2SvYILba/UHStl3E6SUi8ifwugnt+W3sPKKpvwqBw2eJL3cNcJ
+ 2LRPIRqVfhi+BmK5kuEg321gSFKuet8bp5Yi7dwfBm88oqcmx/sQmTcFWEjzKR7//ANHx0sKifx
+ cFHiDl6uK9HdxxZRE06ze/js=
 X-Envelope-To: linux-security-module@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f03cd6c6397f5486;
-	Thu, 03 Dec 2026 14:59:43 +0000
-X-Mizu-Trace-ID: f03cd6c6397f5486
+Received: by smtp.migadu.com with ESMTPS id 3d21167791563ecd;
+	Thu, 03 Dec 2026 15:00:24 +0000
+X-Mizu-Trace-ID: 3d21167791563ecd
 X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:59:00 +0000
+Date: Thu, 3 Dec 2026 15:00:01 +0000
 From: Hao Li <hao.li@linux.dev>
 To: "Harry Yoo (Meta)" <harry@kernel.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>, 
@@ -71,17 +71,12 @@ Cc: Vlastimil Babka <vbabka@kernel.org>,
 	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
 	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
 	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Niklas Schnelle <schnelle@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-s390@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev
-Subject: Re: [PATCH slab/for-next v2 09/14] iommu: specify SLAB_MAY_ACCOUNT
- for slab-backed page table caches
-Message-ID: <axGDcx3Bo45HapJW@fedora>
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
+Subject: Re: [PATCH slab/for-next v2 10/14] fanotify: specify
+ SLAB_MAY_ACCOUNT for event caches
+Message-ID: <axGD5HWicb03RJ4K@fedora>
 References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-9-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-10-7c680f02a734@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -93,42 +88,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-9-7c680f02a734@kernel.org>
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-10-7c680f02a734@kernel.org>
 
-On Wed, Nov 25, 2026 at 09:37:10PM +0000, Harry Yoo (Meta) wrote:
-> vfio, iommufd and vhost-vdpa call iommu_map() with GFP_KERNEL_ACCOUNT
-> and the gfp is passed down to the drivers' page table allocations.
-> Specify SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
-> __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
+On Wed, Nov 25, 2026 at 09:37:11PM +0000, Harry Yoo (Meta) wrote:
+> fanotify events are allocated with GFP_KERNEL_ACCOUNT and charged to
+> the memcg of the listener. Specify SLAB_MAY_ACCOUNT when the object
+> may be charged to a memcg. __GFP_ACCOUNT without SLAB_MAY_ACCOUNT
+> will not be allowed.
 > 
-> Paths:
->   VFIO_IOMMU_MAP_DMA -> iommu_map(GFP_KERNEL_ACCOUNT)
->     -> s390_iommu_map_pages() -> dma_walk_cpu_trans()
->     -> kmem_cache_alloc(dma_{region,page}_table_cache)
->   iommu_map(GFP_KERNEL_ACCOUNT) -> arm_v7s_map_pages()
->     -> __arm_v7s_alloc_table() -> kmem_cache_zalloc(data->l2_tables)
->   iommu_map(GFP_KERNEL_ACCOUNT) -> sun50i_iommu_map()
->     -> sun50i_dte_get_page_table() -> kmem_cache_zalloc(iommu->pt_pool)
+> Path: fsnotify() -> fanotify_handle_event()
+>   -> fanotify_alloc_event(GFP_KERNEL_ACCOUNT)
+>   -> kmem_cache_alloc(fanotify_{fid,path,perm,mnt}_event_cachep)
 > 
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>
-> Cc: Niklas Schnelle <schnelle@linux.ibm.com>
-> Cc: Matthew Rosato <mjrosato@linux.ibm.com>
-> Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-> Cc: Chen-Yu Tsai <wens@kernel.org>
-> Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
-> Cc: Samuel Holland <samuel@sholland.org>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: iommu@lists.linux.dev
-> Cc: linux-s390@vger.kernel.org
-> Cc: linux-sunxi@lists.linux.dev
+> Cc: Jan Kara <jack@suse.cz>
+> Cc: Amir Goldstein <amir73il@gmail.com>
+> Cc: linux-fsdevel@vger.kernel.org
 > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 > ---
->  drivers/iommu/io-pgtable-arm-v7s.c | 2 +-
->  drivers/iommu/s390-iommu.c         | 4 ++--
->  drivers/iommu/sun50i-iommu.c       | 3 ++-
->  3 files changed, 5 insertions(+), 4 deletions(-)
+>  fs/notify/fanotify/fanotify_user.c | 10 ++++++----
+>  1 file changed, 6 insertions(+), 4 deletions(-)
 
 Looks good to me.
 Reviewed-by: Hao Li <hao.li@linux.dev>
