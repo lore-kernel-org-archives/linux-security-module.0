@@ -1,127 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300090;
-	b=Ol5YgJ+iupIlZHo/NGjryHEUBAgirCDnBqjttpdq+e+RxaF4jIbwMgiaFFzybI4eY6al
-	 uCO3WwQ8fzEe6j7obPn83EfaOboYB0bTj/yLNLJ1ozXcrqN41QYr3zx8Y48hiSk/9JJBD
-	 ecJZFCHdnX7HkSnTpNdxRTU91bZaaVGzmfcjpiZ9/utumPVafLvj1Kbyx8QTeMCc1uWCl
-	 3EKhPbPTh0vCR9VcriXsWWx/3o1Zg5oO1vwTTMfmpJuzZYdRFSONQYkzTEIgZRKU0HHnk
-	 q886aqNzqXq63i1sArFenxSa9BGVhdxmEset4Q6JvO//Rb+mig49mE0CEiUWhCBeO7w==
+	t=1796300399;
+	b=RrIHOYTqG2xH0fGNqtPHDuzvIS61Dk02BWOQZLfoWU5JCzhVKP4k9vX27iOFCeXprlQL
+	 Ad3D0Jj0HsfEDlHzKwU0jy+VrhvK9pVUAjq775P2onk5suCgxq8oCPSpvZWZ+rPuhoYUZ
+	 eM1LgRX27m13xVMhQU7FclUzVS7AStcitln964Qzx1wdKLAYmvpx+0Xv3jWmc/9z9R2Ml
+	 NhmuzdEszRbPuYp5Gfhh1PGDsjbcZ7QWzyNbTaNcgVXvLGA3h0CJ9a8Y0927RBF8ec3GM
+	 zv0B1dmQwzeljTPOenYVMankyhJ/DLWuUeoB+XYzT1PHFaJz9ms8pbWpLEyEFJxE2dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300090;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
-	b=aReVapAzx1Q1E2EBDTW5BwrkufbwUo59TRymt+rOY5FfdV9h6Rnlvmc4VYvI7+QtfJf7
-	 AYQTb5vMr8YsnhEViSsaarB+LG63jtOtpU0o/qmSiJgSnRuTL8rG4iACHb3YekwOhVjgb
-	 io8lQo//wENstWocEnFVKz/emhN4nLlqZb3l/Q/TJWsCkI3V/X50dNz95sip1n2KcMNGo
-	 fUxiBKxZJkw83FxxV/Mm4sR8LlJFF4AHu4gnowMduDdvu1tlmPvabQNO2NYvGT1GTyJrv
-	 AzvodKi4LstOpmCXTyldNvsiF7UODTqNwwWR+epSeywdp+3uTpWMn400RdEI5SYIx8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300399;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=RK9nGcfgnYKDEqvc1cegffb19USKUM6AchCzENK6AqE=;
+	b=2VKWON0lXRLBh1nNbnestZwzis3wwuNtWbgWaMBUXH3BCc4BIgbBKcg/ErxkaglBakME
+	 YLJYA3g5q5y7oOOcJOg8EbK6ZDZG1LPMRJUWsQmvyYnRxL+jtVRlmaOJcZSptpEhUdoIK
+	 l7U4h6LiK2mX+8S6v2tGKMxWtW66SYGgOaYJaytKccSOjLwmi91XhJGBuasttB4iP//MC
+	 eFfaqSp0SxvGKMsK6Gmotst6gEd3vkX3IROWugZM5ID0iqMP/UbjQIij3KCvXr9SyfXDV
+	 JnZdyy9c6HocfXDhsxbuEmtKWMsvGbFkHA314+KcevZ7Z/FMaxrObGfNEVSL0yCqbUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apa9eX8n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EDB606AC3C;
-	Thu,  3 Dec 2026 12:14:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4F7FD606A32C;
+	Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C867C1F00899;
-	Thu,  3 Dec 2026 12:14:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apa9eX8n
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 101F71F0089C;
+	Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300090;
-	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oGSG9w7D+iHWFb62p4+tsbB7+//alskas6yMUxYhO9yNwB1518jN0Ip80rstTs01L
-	 YppfoHT4s8dNT9aJ4jzw2Ilyc6Z60mXHTnhs8KxzaIfJc9C8qY0c9f1IuojkA/r8Rm
-	 9IfXrmXposY6Xc1CWVCoQkqxeWQfnhmyxVwS1Sb0/TExXe40BQxpt8Uqn799+c//C/
-	 mGEYliORk1wWLkDCDtjKIuuPfAabkScJK8mA9ErAryXiwidhgQYnFek6V08l5l38Zl
-	 rEfVFCe2uh2JuY+0duQKjwIkXQ5nb2tf6CuIVyn1n8wNpDfzr0c5At290bWvMwQ+i1
-	 O+ezW6p9n3vFg==
-Date: Thu, 3 Dec 2026 14:14:45 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Yixun Lan <dlan@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Russell King <linux@armlinux.org.uk>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Chen Wang <chen.wang@linux.dev>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Gary Yang <gary.yang@cixtech.com>,
-	Fugang Duan <fugang.duan@cixtech.com>,
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
-	rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev,
-	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org,
-	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
-	llvm@lists.linux.dev, linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-Message-ID: <20261203121445.GQ31440@unreal>
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
- <aw_jWZ_swp33wzh7@gremlin>
- <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
- <axAo7QTXweUmrJry@gremlin>
+	s=k20260515; t=1796300398;
+	bh=RK9nGcfgnYKDEqvc1cegffb19USKUM6AchCzENK6AqE=;
+	h=From:To:Cc:Subject:Date;
+	b=apa9eX8nN1rzzwCp82T7Xln9AFGEPlllU0IxKyNW3FH3A7s2kTBQOnKgaxJHgcnL8
+	 np6Bg9qaN4d3q86VwByXqrUh3+lQ7vk8IVtxcZ3ggxZskmN9YNBjZrYCb83OUlTGH3
+	 4tV2TBT5Q6WW/f9wfIlaVdGX8EmzX84f/6gTW/agc1IL3ZgF01XMGg1OcP7rtHUzZt
+	 lnreQjQuP6JuBEDOqd3dquJkrxqVKrAVsu7ke89f2m4ACmicNNke0nZFMZ2ExtOcTq
+	 jD3R+YIG1mc3os/F5iEtWCLWQLUP4z/rymJUbS7RFa3kV7RMex6VCL/KlJdPnh375u
+	 M0iq7WYQ0zUQQ==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-bugs@googlegroups.com, Krystian Kaniewski <krystianmkaniewski@gmail.com>, "Christian Brauner" <brauner@kernel.org>, "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>, "James Morris" <jmorris@namei.org>, <linux-fsdevel@vger.kernel.org>, <linux-integrity@vger.kernel.org>, <linux-security-module@vger.kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Mimi Zohar" <zohar@linux.ibm.com>
+Cc: eric.snowberg@oracle.com, jack@suse.cz, syzbot@lists.linux.dev
+Subject: [PATCH] ima: annotate iint->mutex per filesystem type and stacking depth
+Message-ID: <4281b2df-1f40-4c78-ae36-c5f1b05df7ee@mail.kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -131,18 +53,104 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axAo7QTXweUmrJry@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Thu,  3 Dec 2026 12:19:58 +0000 (UTC)
 
-On Wed, Dec 02, 2026 at 02:20:20PM +0000, Lorenzo Stoakes (ARM) wrote:
-> Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 
-I didn't expect anything else after that "<... 12 MiB of text ...>" line.
+ima_iint_lockdep_annotate() currently assigns a global lockdep class
+ima_iint_mutex_key[depth] indexed solely by inode->i_sb->s_stack_depth.
+Consequently, all non-stacked filesystems (s_stack_depth == 0) share the
+same lockdep class for iint->mutex, allowing lockdep to falsely bridge lock
+dependencies across unrelated filesystems.
 
-Thanks
+With a custom IMA FILE_CHECK policy measuring files across filesystems,
+lockdep observes a false circular dependency cycle between overlayfs, ext4,
+and sysfs: overlayfs directory creation links ovl_i_mutex_dir_key to ext4
+sb_writers, opening an ext4 file with O_TRUNC links sb_writers to
+ima_iint_mutex_key[0] in process_measurement(), opening /sys/power/resume
+with O_RDWR links the same ima_iint_mutex_key[0] to kernfs of->mutex via
+integrity_kernel_read(), and writing an overlayfs path to /sys/power/resume
+acquires ovl_i_mutex_dir_key while holding of->mutex in resume_store().
 
-> 
-> --
-> Cheers, Lorenzo
-> 
+Fix this by adding per-filesystem-type lockdep keys
+i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1] (guarded by CONFIG_IMA) to
+struct file_system_type and updating ima_iint_lockdep_annotate() to set the
+class of iint->mutex to &sb->s_type->i_ima_iint_key[depth]. This isolates
+iint->mutex across unrelated filesystems, breaks the false cycle between
+ext4 and sysfs, and preserves distinct lockdep classes for each stacking
+layer (including nested overlayfs and pseudo-filesystems with s_stack_depth
+== FILESYSTEM_MAX_STACK_DEPTH).
+
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+da1d15f707a556f6e48c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=da1d15f707a556f6e48c
+Link: https://syzkaller.appspot.com/ai_job?id=f0feaef1-2d84-47cc-908f-143543aa7da9
+Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+
+---
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 5b3a100ab..8fd02c303 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -2323,6 +2323,9 @@ struct file_system_type {
+ 	struct lock_class_key i_mutex_key;
+ 	struct lock_class_key invalidate_lock_key;
+ 	struct lock_class_key i_mutex_dir_key;
++#ifdef CONFIG_IMA
++	struct lock_class_key i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1];
++#endif
+ 
+ 	struct lock_class_key d_lookup_key;
+ };
+diff --git a/security/integrity/ima/ima_iint.c b/security/integrity/ima/ima_iint.c
+index 00b249101..9372a2eec 100644
+--- a/security/integrity/ima/ima_iint.c
++++ b/security/integrity/ima/ima_iint.c
+@@ -32,26 +32,26 @@ struct ima_iint_cache *ima_iint_find(struct inode *inode)
+ 	return ima_inode_get_iint(inode);
+ }
+ 
+-#define IMA_MAX_NESTING (FILESYSTEM_MAX_STACK_DEPTH + 1)
+-
+ /*
+- * It is not clear that IMA should be nested at all, but as long is it measures
+- * files both on overlayfs and on underlying fs, we need to annotate the iint
+- * mutex to avoid lockdep false positives related to IMA + overlayfs.
+- * See ovl_lockdep_annotate_inode_mutex_key() for more details.
++ * Annotate the iint mutex per filesystem type and stacking depth to avoid
++ * lockdep false positives across unrelated filesystems as well as between
++ * stacked filesystems (e.g. overlayfs, including nested overlayfs) and their
++ * underlying filesystems.
++ * See lockdep_annotate_inode_mutex_key() and
++ * ovl_lockdep_annotate_inode_mutex_key() for more details.
+  */
+ static inline void ima_iint_lockdep_annotate(struct ima_iint_cache *iint,
+ 					     struct inode *inode)
+ {
+ #ifdef CONFIG_LOCKDEP
+-	static struct lock_class_key ima_iint_mutex_key[IMA_MAX_NESTING];
+-
+-	int depth = inode->i_sb->s_stack_depth;
++	struct super_block *sb = inode->i_sb;
++	struct file_system_type *type = sb->s_type;
++	int depth = sb->s_stack_depth;
+ 
+-	if (WARN_ON_ONCE(depth < 0 || depth >= IMA_MAX_NESTING))
++	if (WARN_ON_ONCE(depth < 0 || depth > FILESYSTEM_MAX_STACK_DEPTH))
+ 		depth = 0;
+ 
+-	lockdep_set_class(&iint->mutex, &ima_iint_mutex_key[depth]);
++	lockdep_set_class(&iint->mutex, &type->i_ima_iint_key[depth]);
+ #endif
+ }
+ 
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+The person who has signed off on the patch is responsible for
+addressing comments.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
