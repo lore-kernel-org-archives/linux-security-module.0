@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.168
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325770;
-	b=U4gt/Uq1O5ogEe+F2KI5HcwzzksG9DL86em6SfAg8ydP/Stxu7wkYb4P5CMsDrgFfAcb
-	 xf5JEmBms+VXCo5E9BGN9cb+LBQW42PaXRbMyJeMLqsfgB3psCdGqnCwzMD/pZTe/FVxD
-	 pBK+78dzqjo4rAZWMjdbS2QW5SIkKW/OkXCWijJ9bYiZgw2yWcd6XmWpzqK74FYDsiEqz
-	 qFUPUHYnknaP9lfCgv6H7316o8CPX2sahF4XU/kRAffJkkybvIGqEHpbP8YRRRMSnT10P
-	 IQYRYCP8wQ3WU4q4hB93HCBlCReW5YzwWXWL7MpX1D5DIrq5w1O1dJBI9jtABioX2Fw==
+	t=1796329093;
+	b=Ehg3JTJDNTwGngWOA2eOeD7ATUNqhntdwOxj/NsWCBPfd+Dva7p6BjXkj+8TSQMydao9
+	 bU183OLmJOP6dS8KielbgGfNgHL5UCrrC8rLFm/jyB+SFwuDES/Ji7ilWkyJptJd85QjV
+	 4IaeXZ9QJC9L2anzh6FyK381N1gu+F1Hhq7zm7X2fPjnrGYxtBQzh70O4CDvEhqbrTE8c
+	 noinL1sUz3Sjmk7OatK7Fy1DFytrpx7PhzUxCO6tROdYjo+UzqQ2xSobAVSLwEb8Mg1/s
+	 1wRZ/MPwNxVDOY6cWa3VWapm7Mvz9CFdQDGBkHDteXufdpllj52L+0S7gHKa8mWAZUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325770;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Infomaniak-Routing;
-	bh=UyO89WKC1Qd7pc0brh8+qzLbcSHiQHj1wy0L4TM3CEw=;
-	b=e6Rqjqg8v+QkD0MN3ueHfSAA9LkkQgJ/inmMws6WN9rio3zcgMg3Kd1VH15H62Zr8awK
-	 xh3ud0ESNWC19AvZAeh6tAE3evF9nA0UYxYTUc0r7VwCZwbXS9PtLS6ilxE8au5dq2nQa
-	 WPcAHxA75gO2P+lGwj/de3q8ZjHpinpbdlWzq4p/D95HrhMwCt/NZcop32ofT3bTrNk3k
-	 1I60ZSsN0JWHs2RZxCnhvxxBZ0ttKRtjrRL6CjJi9xKJYCGmJmA/ZzDSs1rf1O5eBaSNo
-	 inkIPkRJfHoc0FiRdlfctojQOmIss5RmG0PrkCEyIfF+x1gRUfXVqBVz7KMRdCkSQkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329093;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kHdOQZVz+Sb2H9f0nXCzcJKBpEy3BFShG64+qEjGuAU=;
+	b=lrfW+rNtHfF67VAzPWJ6gJCNlgZiznSHznQy1A2NnIkmzR+acB/PbUL8AA7Kd30U8HsI
+	 wniWptJwD8Pnui03MsBGU6/G7eElVopWaCesRCZAPzO6Hh2J1BzptBkm0lfvi7NDQMPw9
+	 zSUeWjDFdTuuJx1oJYv3PxfLapUbe6uawK+zkeKPjv3wRZiPpnRvYqY1VgCN+IJd0NwTU
+	 7c9KH/eaRVAnGvGv4JTBr41GPV1Q5A7vD2zTGKXQDdA1WDIRgM6c19b2CLMtaFIXGy1cQ
+	 peUq2dvISdsbeHTxDDOeJAPGLjK51px1HPev8BkPk4gzpPbB3TSt/uz+VM8PiFJpDjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=yjE36+cu;
-	arc=none smtp.remote-ip=84.16.66.168
-Received: from smtp-42a8.mail.infomaniak.ch (smtp-42a8.mail.infomaniak.ch [84.16.66.168])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn5Lsjsv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B1A606A688
-	for <linux-security-module@vger.kernel.org>; Thu,  3 Dec 2026 19:22:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04B1A606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1040606A322;
+	Thu,  3 Dec 2026 20:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=yjE36+cu
-Received: from smtp-3-0001.mail.infomaniak.ch (unknown [IPv6:2001:1600:4:17::246c])
-	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgPf62D5bz9SQ;
-	Thu,  3 Dec 2026 20:22:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796325758;
-	bh=UyO89WKC1Qd7pc0brh8+qzLbcSHiQHj1wy0L4TM3CEw=;
-	h=From:To:Cc:Subject:Date:From;
-	b=yjE36+cuI6W8u9UOSusY7TqArvqPQQ5coOe2yjoAK+EC3rxxuEEVZsGEMBeTeUFHX
-	 ciG/IfG3TWfn4I45EsMbj+Hn65RH5Du9PWV5ADfz62BMwBIWzD20h/+omOJKIxs7R4
-	 3gPgMdv9I9x70/Wl2vB9rlQnBrUhc20QVfAJsknY=
-Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgPf52PL9z658;
-	Thu,  3 Dec 2026 20:22:37 +0100 (CET)
-From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Christian Brauner <brauner@kernel.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Lee Seong Hyeon <ihopenre@gmail.com>,
-	Oleg Nesterov <oleg@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [GIT PULL] Landlock fixes for v7.4-rc6
-Date: Thu,  3 Dec 2026 20:22:23 +0100
-Message-ID: <20261203192223.1259240-1-mic@digikod.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rn5Lsjsv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507631F000C2;
+	Thu,  3 Dec 2026 20:18:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796329093;
+	bh=kHdOQZVz+Sb2H9f0nXCzcJKBpEy3BFShG64+qEjGuAU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Rn5LsjsvuzNVZ8RR+wJW/fdHxM/+V+eSknHQC2kS4lOJ/Q4QK3Lr+mLzbMoE7IZ7v
+	 IrYHIYBFMMYVJkNL8eFjIQdW0YMU5o3pZWbdx+g6yFLty84wbsF+aIQJBZHZ5KOkyk
+	 tKxEl8hrpt6xaJ2z12/Qoew0labz2ypON88VbmvbMngkYmzjLjuOMkcs9WGTz9TqH4
+	 WHzAFl+JYKI4ulyai5JO08rF1oYJGgBbWRak1oTLb5QEHd0mG0fXTFw1xlASsr6Tgn
+	 XJUDtZP7zDH2kbVN8+me0urolnpq/oy6IcU3rEHRw5cOcJ7HV2fixYySEqDmijZWZY
+	 Z/BPK6y62x8+A==
+Date: Thu, 3 Dec 2026 14:18:09 -0600
+From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Jann Horn <jannh@google.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	linux-fsdevel@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
+	selinux@vger.kernel.org, Kees Cook <kees@kernel.org>,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH RFC 01/19] proc: copy namespace link after dropping
+ exec_update_lock
+Message-ID: <axHOgQJTg7DwhmjU@shallyn-amd>
+References: <20261124-work-exec-update_lock-v1-0-e489035395b8@kernel.org>
+ <20261124-work-exec-update_lock-v1-1-e489035395b8@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -66,46 +65,92 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Infomaniak-Routing: alpha
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-work-exec-update_lock-v1-1-e489035395b8@kernel.org>
 
-Hi,
+On Tue, Nov 24, 2026 at 11:58:24PM +0100, Christian Brauner wrote:
+> proc_ns_readlink() copies the name of the namespace to userspace under
+> exec_update_lock. If that faults the lock is held for as long as the
+> fault takes. With a buffer in a mapping of a file on a FUSE filesystem
+> or in a range registered with userfaultfd it's the caller who decides
+> how long that is:
+> 
+>   locks held by ns-reader/230:
+>    #0: (&sig->exec_update_lock){++++}-{4:4}, at: proc_ns_readlink+0x180/0x340
+> 
+> In the meantime an exec of the task waits for exec_update_lock past the
+> point of no return. And everyone else who needs the exec_update_lock of
+> the task queues up behind the exec. So a read of /proc/<pid>/stat hangs
+> as well:
+> 
+>   task:exec-task       state:D pid:229
+>   Call Trace:
+>    __schedule+0x1691/0x4b00
+>    schedule+0xe0/0x2e0
+>    schedule_preempt_disabled+0x11/0x20
+>    rwsem_down_write_slowpath+0x472/0x1820
+>    down_write_killable+0x1ba/0x240
+>    begin_new_exec+0xa4b/0x2df0
+>    load_elf_binary+0x340/0x4af0
+>    bprm_execve+0x772/0x1400
+>    do_execveat_common.isra.0+0x3d9/0x540
+>    __x64_sys_execve+0x8c/0xc0
+>    do_syscall_64+0x110/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+>   task:stat-reader     state:D pid:231
+>   Call Trace:
+>    __schedule+0x1691/0x4b00
+>    schedule+0xe0/0x2e0
+>    schedule_preempt_disabled+0x11/0x20
+>    rwsem_down_read_slowpath+0x5cc/0x10c0
+>    down_read_killable+0xf1/0x5f0
+>    do_task_stat+0x13b/0x2870
+>    proc_single_show+0x110/0x1d0
+>    seq_read_iter+0x2e4/0x1280
+>    seq_read+0x29b/0x550
+>    vfs_read+0x171/0xb20
+>    ksys_read+0x111/0x250
+>    do_syscall_64+0x110/0x600
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> All it takes is being allowed to read the namespace links of the task.
+> 
+> The name is formatted into a buffer on the stack anyway. So drop the
+> lock before it's copied out.
+> 
+> Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-This fixes a Landlock issue where TSYNC could hold exec_update_lock
-indefinitely while waiting for sibling threads.  A per-process flag now
-serializes TSYNC calls instead.
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
 
-Please pull these changes for v7.4-rc6 .  This commit merges cleanly
-with your master branch.  Kernel changes have been tested in the latest
-linux-next releases.
-
-Test coverage for security/landlock is 91.9% of 2911 lines according to
-LLVM 23, and it was 91.8% of 2894 lines before this PR.
-
-Regards,
- Mickaël
-
---
-The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
-
-  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/mic/linux.git tags/landlock-7.4-rc6
-
-for you to fetch changes up to e39d4badb631f2b1fe6dafd4e988cd2da81a6b9b:
-
-  landlock: Do not hold exec_update_lock across the TSYNC wait (2026-11-30 15:39:10 +0100)
-
-----------------------------------------------------------------
-Landlock fixes for v7.4-rc6
-
-----------------------------------------------------------------
-Mickaël Salaün (1):
-      landlock: Do not hold exec_update_lock across the TSYNC wait
-
- include/linux/sched/signal.h |   1 +
- security/landlock/tsync.c    | 140 +++++++++++++++++++++++++++++++++++++++----
- 2 files changed, 128 insertions(+), 13 deletions(-)
+> ---
+>  fs/proc/namespaces.c | 7 +++----
+>  1 file changed, 3 insertions(+), 4 deletions(-)
+> 
+> diff --git a/fs/proc/namespaces.c b/fs/proc/namespaces.c
+> index ea6ec61a0430b..4c91ccbed21ef 100644
+> --- a/fs/proc/namespaces.c
+> +++ b/fs/proc/namespaces.c
+> @@ -92,12 +92,11 @@ static int proc_ns_readlink(struct dentry *dentry, char __user *buffer, int bufl
+>  		goto out_put_task;
+>  
+>  	res = -EACCES;
+> -	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS)) {
+> +	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS))
+>  		res = ns_get_name(name, sizeof(name), task, ns_ops);
+> -		if (res >= 0)
+> -			res = readlink_copy(buffer, buflen, name, strlen(name));
+> -	}
+>  	up_read(&task->signal->exec_update_lock);
+> +	if (res >= 0)
+> +		res = readlink_copy(buffer, buflen, name, strlen(name));
+>  out_put_task:
+>  	put_task_struct(task);
+>  	return res;
+> 
+> -- 
+> 2.53.0
+> 
