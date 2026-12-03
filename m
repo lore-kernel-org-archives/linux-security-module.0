@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309597;
-	b=ZrDUM3QNqKCVyNoz//GgAI7dmp3+GemzewNWcP4FJqVxY5EFq+eGzugs9KAxy1jlyFah
-	 fJ9bfiMOIjN58sw/tJsFRTiPHF8CabFdV9HacFwC8DkYpC+6ZTpDdrAeeB9XPARSWLZrG
-	 57HMdyiB4nC2Oqd6NO6mn6UDuaERtJ44cHx1Se1crPY6tAp8yWSvBzfhsMu3rmgbcVMWy
-	 HySFsCkdCCepMyixH3Q47CUL9MpI7AhCYYwKJG1LSiyp4HIYWzMELewNirV9S6V2OIi0l
-	 4WUlc4qTGIfUk9Dek9f8+k4waWZn+VrnQd1lcrbNUQ9UqzbiFZWfyuVcbvLYAPR+S6w==
+	t=1796309665;
+	b=BDPDfoY+NiQxqy5yUICcBUPoZo9uSplZdkSgrmrWBbQB55aWXExsDC0eZdfeSB1Q+eeU
+	 bM+WqfunI0/f33hXUumSjfershnfhpzkKHUBcHNZ5rFYOM1j5B7JSNpOlBmYIr8E52ycw
+	 hzAHf+D+Cy61/kEuhN0wl4HfUDc+XNX3QyqTPIRx4FsDOognmqCQ20l96fi5TvGNVSl4t
+	 yJ2lHCqIrnOeiBZQ01OGDY29gH93SXevfMkYSkyV0uTVf01UDlixAwVPQyqVtJCBcryNj
+	 hAGiituOXOuD2HkpAt3O9pFG0l+JnBGVIl6WWyN0qtuNi4xT48rpRakgyMOMCmiYvig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309665;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9v8EMtu8jBkUAoaeqXJ63gXlI1IZSmufVKEckeePWZQ=;
-	b=DaIgJXTnfzF+LEtMOYXMXxKrvAdwdXLG12hVxep/Y7jUy/NJ77MijLGHdWg8lR8z0iwz
-	 x5K1aFTXOxBb/GCpCaxORtt+E2j+UkKdpFqKmsbMJc80OTiB1aYfVhgzj+H1yZXRu2Gcx
-	 Z7Dl6rQPCDwlsTfjWkwz7P9yjbwnOM1Ga3Jumpwh2OLcy1sVRrxLzMqfgiPI+schGqO4X
-	 i4VQK3aoqLVSTuX/+8G+4jXedBq84j9/Y/BK+QYWaNPR6TkDK1a9VqJk6iapm3jkC41Zv
-	 J+LMUqaDUW3VpVq9p8tJIbU4OBLOmdjqhXBqrPrap+fZxeS58DmZ6oz//36v4d7JB8Q==
+	bh=vr+TtZJgfVmeIhXaLogqILLBoPcEPlzoj9fxq4BzxU8=;
+	b=i/Anh7ayRojjWhPR8hAVXDYSrAMzxYPkvCueMJts8q4rmtTlGMkV6IKgcBfcFPoUamKf
+	 20bbkFVVQZBbo2LmivbFROojiTcIVZ++g5LchMPo77L3E3wjcqvnW03m8nf4HQV94mM1j
+	 Q9VeBtMVa7rn3XfzpDedz3nfquIb6kpeKggcQxf52sUXSwkcCcvI+KUy+m4bsBZXnIRUq
+	 oZgqY+t4lyy2fs5FcmagwGX3oA0kSSzd+B47yG0UxzAiFCjYhDLoLcKPXCRz6FaprJs88
+	 72eb1IlICF3m2puCImA/SUpoEjuHU7tXdlgtlEqzLhzfABT+ppauYW/ESttcbQvhdfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=khTctLpk;
-	arc=none smtp.remote-ip=95.215.58.69
-Received: from mta1.migadu.com (out-69.mta1.migadu.com [95.215.58.69])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XlE+oefo;
+	arc=none smtp.remote-ip=95.215.58.92
+Received: from mta1.migadu.com (out-92.mta1.migadu.com [95.215.58.92])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58313606A32C
-	for <linux-security-module@vger.kernel.org>; Thu,  3 Dec 2026 14:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58313606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8724A606A334
+	for <linux-security-module@vger.kernel.org>; Thu,  3 Dec 2026 14:54:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8724A606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=khTctLpk
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XlE+oefo
 X-Envelope-To: linux-security-module@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+AYfajkq7KsowZ4CxT6663gQqK/vM8QvpXb/YbjL448=;
+DKIM-Signature: a=rsa-sha256; bh=iwCUXFDxQLBnDBnEd5fjt8hGs5mZYn7dX3009oDR0Xc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796309594; v=1; x=1796914394;
- b=khTctLpk2nAklpCa4ECb3tNvPErNv4rg/v6IUk9W5A1jLQy4/tke5PzxmjGBTBdQeVpMitxQ
- USJtd1z5Vt1wwOHLKgAxfIU2KJaXOIdL43h8Kt47x97CUExvmBqaN6GLIXkSApTuE+oAQ40I4sn
- 4eeM2y8NEVRbMeUgBxY9xwt4=
+ t=1796309662; v=1; x=1796914462;
+ b=XlE+oefo76xGVjyt8GZTxEP3yiXheoP13flppAaQrzvDp7WVDDDj4VAn89bBI6jDHZw4EbDp
+ e9D5jiYVJjaPxhzPxW0gaY7vmEzKeAjJjESkLj3ZVldTdPbKz5Wrk6/Ny8FNNAVv4K29yKgwIvg
+ CQy6IENCjNo8cxMc+bRnngNc=
 X-Envelope-To: linux-security-module@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 38fd0f71d864afd8;
-	Thu, 03 Dec 2026 14:53:13 +0000
-X-Mizu-Trace-ID: 38fd0f71d864afd8
+Received: by smtp.migadu.com with ESMTPS id 2d3019dcc0b60f67;
+	Thu, 03 Dec 2026 14:54:22 +0000
+X-Mizu-Trace-ID: 2d3019dcc0b60f67
 X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:52:41 +0000
+Date: Thu, 3 Dec 2026 14:53:47 +0000
 From: Hao Li <hao.li@linux.dev>
 To: "Harry Yoo (Meta)" <harry@kernel.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>, 
@@ -72,16 +72,12 @@ Cc: Vlastimil Babka <vbabka@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
 	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
 	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Ingo Molnar <mingo@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: Re: [PATCH slab/for-next v2 06/14] kernel/fork: specify
- SLAB_MAY_ACCOUNT for thread_stack cache
-Message-ID: <axGBroEFmXUjOtgN@fedora>
+	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH slab/for-next v2 07/14] arm64/mm: specify
+ SLAB_MAY_ACCOUNT for pgd_cache
+Message-ID: <axGCYYL4G7x3jnQz@fedora>
 References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-6-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-7-7c680f02a734@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -93,38 +89,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-6-7c680f02a734@kernel.org>
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-7-7c680f02a734@kernel.org>
 
-On Wed, Nov 25, 2026 at 09:37:07PM +0000, Harry Yoo (Meta) wrote:
-> When THREAD_SIZE < PAGE_SIZE, thread stacks are allocated from a slab
-> cache with THREADINFO_GFP, which includes __GFP_ACCOUNT. Specify
+On Wed, Nov 25, 2026 at 09:37:08PM +0000, Harry Yoo (Meta) wrote:
+> When PGD_SIZE != PAGE_SIZE, user PGDs are allocated from pgd_cache
+> with GFP_PGTABLE_USER, which includes __GFP_ACCOUNT. Specify
 > SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
 > __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
 > 
-> Path (e.g. ppc64le, 64K pages, !VMAP_STACK): copy_process()
->   -> dup_task_struct() -> alloc_thread_stack_node()
->   -> kmem_cache_alloc_node(thread_stack_cache, THREADINFO_GFP)
+> Path (e.g. 64K pages): copy_process() -> mm_init() -> pgd_alloc()
+>   -> kmem_cache_alloc(pgd_cache, GFP_PGTABLE_USER)
 > 
-> Cc: Kees Cook <kees@kernel.org>
-> Cc: David Hildenbrand <david@kernel.org>
-> Cc: Lorenzo Stoakes <ljs@kernel.org>
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Cc: Michal Hocko <mhocko@suse.com>
-> Cc: Ingo Molnar <mingo@redhat.com>
-> Cc: Peter Zijlstra <peterz@infradead.org>
-> Cc: Juri Lelli <juri.lelli@redhat.com>
-> Cc: Vincent Guittot <vincent.guittot@linaro.org>
-> Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
-> Cc: Steven Rostedt <rostedt@goodmis.org>
-> Cc: Ben Segall <bsegall@google.com>
-> Cc: Mel Gorman <mgorman@suse.de>
-> Cc: Valentin Schneider <vschneid@redhat.com>
-> Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+> Cc: Catalin Marinas <catalin.marinas@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Mark Rutland <mark.rutland@arm.com>
+> Cc: Anshuman Khandual <anshuman.khandual@arm.com>
+> Cc: linux-arm-kernel@lists.infradead.org
 > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 > ---
->  kernel/fork.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+>  arch/arm64/mm/pgd.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
 
 Looks good to me.
