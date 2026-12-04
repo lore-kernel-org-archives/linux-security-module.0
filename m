@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410276;
-	b=qk3yiDK7pdYh52SiZ4YujJDCS3ZSJYuS2qtad0DOyvrHwAH118flhhqo33v9vQiR2RwF
-	 t1W9dtW9pV1Wwnwy0GpReE8bjBitlVrkKQkLs8pVAW/RlozX6q54dpd6S7/U4lfOcnDD2
-	 I54NeZNryBvWX1QJ8zf9Lej/SR8OZ7vwm0RxoObFqMdakC9WwgxGBpcw6XgV1GuxcdDtz
-	 EFpYGb2P7pUBcQeURfyvPcA80gwD4NEkJA34XOuo6b8u7yV+kEcdJcbEbSF3lCD+gXCWm
-	 Wje7oyPmLuKdu7NeVYzlpv+n+zI43HfmaqoMgMYTcZB2+klC22rPAglcxN8beoTaQrg==
+	t=1796410292;
+	b=YAe42Go8KdabSRYNLpJ4h2/GlX42NS7hziF9JeIyl/aaKclPLkdSTn/1090ZVmKFiHht
+	 Ybr8UBf5QJ9d1tuYPClpyljfOh4vUXU+aesQ2gq0xhIcbJ1iWKJ+PViTW2RsKMXtFz7ag
+	 RThBtHfsiJkwQNv7RD238bPUNv/zm/Ni1fxm/MyyJa1c6PWB1wfMtSYVDWfYqXjHWWRtM
+	 SeTc7B0RWuw93LrxjB7lCYGE0ivOHRpVCoLxUJ7ZsEziw6Doty1WXvlY1/kPl7U9hBLZ6
+	 6EzveXyk7IEpoaDqRMnuBIH0nXw9dlwwjUBdPS9CfyHz+ChZ1iQn2IW2h1Sfu8WS1Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410276;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BHxG5YFNtnid9qIxd8SBhxatlhJP1Rr7jw0lfnb9a5g=;
-	b=b4SX9XJieB/Y3PLtXv2oWmrMBg0g6e67XMp6orZrzYZMaPGhHHNZfnCqVUU4KQh17sHv
-	 fUNzWB/wLNcmOmFgwilYTTWF2Fb7lV4Ig9YfdTRHeiKBzmwpQUGAoM1fh2M6K+qZw4KuN
-	 cwN47I1YV3els4k4xvJnI8uRhJRQp1qqPkbVBscXOeFx2KC5aV3NECtOshWmFnh1UP2Go
-	 cV9f1COg/3mEOjFEFsTRKDXCgTPH7LfUMxWZqi1T6J0n/tTaQXTViIUp7umbRzx3JvbLr
-	 KYWHqJcDlzXcwfXCEZihbBAkWSbAR85a/txt2AqgnNgNlBZwB8Kf/5rYHddJyxGeOSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410292;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
+	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
+	 To:X-Mailer;
+	bh=+sdtuj2H5fEM/tU1uJhBHWtACZg9Ssk1WQ41y2/SPxk=;
+	b=Iobc1aEQSNqpdraL3mhg9neeb/N5QryplgxAwfvrJyEdrCKboDOOPMx9jXci0ytJmld+
+	 9DhkVGGxgk8M1dC7xGWs2lFpYBLqwi9ISipSihhomHAvKoyJM5amKRWUdiSJjTeaGJ8RF
+	 isa/MTVNFrjTLBxAkxcH/+dXEPbahZwW6Mc5y9A2UZ+l4Arce524ch8aZNAJoqk+y89dU
+	 huMz5MIwU0/UpKoojueHCef4W2WZL5deW+THtBVjx8tTOxd4EWWYZrxLQ14leyN3PTI3s
+	 WiiXqDzs2YNlXDvPK2CB3A80FPdUqtf6rWijjafKt+vh6FCTWWYxbZ6wlw8uzz8AJ2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sVA6G3wt;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M;
+	arc=none smtp.remote-ip=91.218.175.133
+Received: from mta0.migadu.com (out-133.mta0.migadu.com [91.218.175.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E41606A32C
-	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 18:51:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44E41606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27C4606A330
+	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 18:51:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F27C4606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sVA6G3wt
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33fb4680717so383697eec.1
-        for <linux-security-module@vger.kernel.org>; Fri, 04 Dec 2026 10:51:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796410275; x=1797015075; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BHxG5YFNtnid9qIxd8SBhxatlhJP1Rr7jw0lfnb9a5g=;
-        b=sVA6G3wtdVhks53XDqZloXbIrRv2QirEx3/FYEdmMzykiNyNCQvxSlhdJ3usnBliuZ
-         09UHyxn7YRyiCcMAvJ3jtKvk0iZeLWlVNJxRPj1KhW7qjTvypckTmWE/OYSlTWcO1XdQ
-         bobGhu2qCUXKF0LhoMBgLT4kuUTlX16EsWc81q1V2efZ1Jwand3mQ/8XN40MuKMMRl/x
-         qO4DhdI9Pk1Vbw4viMIWJZpxEmDvsjAgJuxx6BgWhUg+bnXy/LA0ZkPsOUV99IhpICBg
-         MDLzLLeh/epJqLNrzVVdk1FEicZ7MF55hOBMiXpm0fG3u1Rdno3mL38Uw0dG0eYG8fEP
-         XZew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796410275; x=1797015075;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BHxG5YFNtnid9qIxd8SBhxatlhJP1Rr7jw0lfnb9a5g=;
-        b=1RtVm00nET04DeI64ctWtQ+YdMOuozVF7LJvsHSTeB28sRQMqev5hWB9+KGiUG8JvZ
-         JMJVtK0R9vqLm7u/pI9INoE3ymtKrhdUufWr6gkuZTy9gHYf8TPvNz5CBN3jIv/f/p7K
-         vNQ8jfWUTXaqdNDYcFwlUbasqGlrhmLAzcMpY6BqeYKf45fv3sPrefs2JL0ZdNweNLrH
-         zSNg/4l7Rcq5pXAqRcJckQ0mJrfQsEh2xuRvMrbPYtpHF0wzcBRoE64lLU8325FDNEMx
-         hRfbWmJQz3o6cesjzQCJZJTJ/1b/g1pDi2x1r/Iy5g6GShxWA044816fcrnWHLN+bcQj
-         pKdg==
-X-Forwarded-Encrypted: i=1; AL+hErF+AuW1TNXpB/HvpENyLhHWYUPxgIekBR5t8tUkdAcD2AnemxqkKz+HXqBpCsH0RewsBR+RN03ygJFJRYip4dJwHqLTEFc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2dURoIsfvw1PI3zlHQbtjyQsBhf6TbwtcuP8vteI/79pqtRbX
-	ssuNnIlgM7TGz0PSa9yXrr9JZSDbgaPl0m3GoQfIZRVEv3p1RkxWGfbl
-X-Gm-Gg: AZFdTZe2GIxTJx6gM5aw2MfYL8l+PU1Dke57nVtfr0aEHy+2hPcvvp7L9xyAHXd1P4Q
-	JIZBhWa6oC0v+XzcKYjS6EPTkyymCARwYDFESxLFJBmJL5ZbA+ZdC/xVu9R97WVnzhk0ygJTMQV
-	yxIBW0qWRY/dotv1b4fKJVxzYg/ZP8vm+vXgMF86mXYuEyxS5Zqi70VqUbRNJ9oR7kW1MHLflBi
-	0RPL7Vsy60wBYswyzaaT3Ka3CfsGufWG6Ftp0aS6pfMMsrbL+Dona8XbRFfpYaO1gweL6a+Q2Xa
-	pNHhdmaAD2txgMFHuDEHuOYVN6Jp6Lr1PUq2KtpbcxN6VZwx4+oDM2CDg8ZOjnsMicKA+NIGspQ
-	9zgO4S0dn4OsBMpHXgtd8hiAoo56nQRoTiovHAG//t40GL57TqnpsLSxzoEb6SUptLWjuzY8eQn
-	H7nsjBgc/c+P1LipmuKNHpO2wcUBhhAD8phPoUyswF9wJy6xBjHoHA3p8aSgKK7HHzWw1TTBRqX
-	ReH7y/+qbIe6Z70zt5Nu8Slvmo9IzGUIBb/gba4m/EjWHKIym5MwVc7WMe12I4eZgYT+ggMa6pQ
-	to2RPGa2qY4hcmk1I+G4ATAY1YLHg0Nc875CrE+Sw/4rXi9z0aFgJ9ELemqSPrKiUw4=
-X-Received: by 2002:a05:693c:63cf:b0:387:4b50:f0e7 with SMTP id 5a478bee46e88-3875217d870mr2527075eec.32.1796410275294;
-        Fri, 04 Dec 2026 10:51:15 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207adecsm11182413eec.3.2026.12.04.10.51.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:51:14 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Casey Schaufler <casey@schaufler-ca.com>
-Cc: Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E . Hallyn" <serge@hallyn.com>,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] smack: Hold rcu_read_lock() for the IPv6 host label lookups
-Date: Fri,  4 Dec 2026 10:51:12 -0800
-Message-Id: <20261204185112.1687982-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M
+X-Envelope-To: linux-security-module@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PJNEmn32tA59nRqLOEdvZZrPudSNoM7wQov/sGO9vfc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796410289; v=1; x=1797015089;
+ b=hxOa0J0MZdfVOrycJx0ejo7FK65c2WpCNsMdFG24lBzY6nUbzB2BLOH6lsSVvqxrBbJOazJn
+ UgwjJxVkncqKmnbXeTtiyCaXSlAjzW3iZEbEbPC4dnahPNUOwt0BSzuHH2+6/GQtPkhop2Q9mdu
+ X0GpXbdvcIcFKafxoleX2IjE=
+X-Envelope-To: linux-security-module@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id c914a38758e8f9c5;
+	Fri, 04 Dec 2026 18:51:28 +0000
+X-Mizu-Trace-ID: c914a38758e8f9c5
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Aditya Garg <aditya.garg@linux.dev>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -98,119 +58,85 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
+Date: Sat, 5 Dec 2026 00:21:14 +0530
+Message-Id: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
+References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+ Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>,
+ =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+In-Reply-To: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+X-Mailer: iPad Mail (24B156)
 
-smack_ipv6host_label() walks smk_net6addr_list with
-list_for_each_entry_rcu(), and its comment says that the caller must
-hold the RCU read lock. The IPv4 lookups do this: smk_ipv4_check() and
-smack_inet_conn_request() take rcu_read_lock() around
-smack_ipv4host_label(). The IPv6 lookups in process context do not:
-smack_socket_connect() and smack_socket_sendmsg() call it directly with
-SMACK_IPV6_SECMARK_LABELING, and smk_ipv6_port_check() calls it from the
-same two hooks with SMACK_IPV6_PORT_LABELING. Only the receive path,
-smack_socket_sock_rcv_skb(), runs inside an RCU read-side section.
 
-smk_write_net6addr() adds entries with list_add_rcu() while these
-lookups run. Entries and labels are never freed, so this is not a
-use-after-free. But the walk is outside any reader section, and with
-CONFIG_PROVE_RCU_LIST an IPv6 connect() warns:
 
-  WARNING: suspicious RCU usage
-  security/smack/smack_lsm.c:2590 RCU-list traversed in non-reader section!!
-  ...
-  Call Trace:
-   lockdep_rcu_suspicious+0x11a/0x160
-   smack_ipv6host_label+0x71/0x110
-   smk_ipv6_port_check+0x63/0x530
-   security_socket_connect+0x27/0x60
-   __sys_connect+0xc0/0x140
+> On 4 Dec 2026, at 10:45=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
+el.com> wrote:
+>=20
+> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
+>>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+>>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
+>=20
+> ...
+>=20
+>>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+>>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+>>>> +        return -ENODEV;
+>>>=20
+>>> This is a hack. And it's even indented wrongly.
+>>=20
+>> Do you have a better idea to avoid using duplicate devices?
+>=20
+> The commit message is poorly written to advice anything.
+> It's unclear why we have duplicate drivers for the same ACPI HID to begin w=
+ith.
+> Can MAC case be enumerated differently? When the SMS driver is not compile=
+d
+> this one is still in use, why is it not a problem? So, there are many unas=
+wered
+> questions...
 
-Take rcu_read_lock() around the lookups. The returned smack_known is
-never freed, so it can be used after the unlock, as
-smack_inet_conn_request() already does.
+On Macs you can get battery and adapter stats using both ACPI and SMC. The S=
+MC reported values are more reliable so we developed a driver for that. But i=
+f we use that driver, Linux thinks there are 2 batteries, one from ACPI and o=
+ther from SMC. So we need to disable it from ACPI.
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
+One way is to simply check is the device is a Mac and disable ACPI permanent=
+ly. Other way is check if SMC is compiled or not. If not, fall back to ACPI s=
+o that we don't loose battery.
 
-Fixes: 21abb1ec414c ("Smack: IPv6 host labeling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
-
-Notes:
-    This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). smack_lsm.o builds without warnings in both the
-    SMACK_IPV6_PORT_LABELING and SMACK_IPV6_SECMARK_LABELING variants.
-    Booted next-20261116 in QEMU with CONFIG_PROVE_RCU_LIST and
-    lsm=landlock,lockdown,yama,smack. Without the patch, sshd's IPv6
-    connect() at boot gives the warning above. With the patch, a UDP
-    connect() to 2001:db8::1 gives no warning, and /proc/lockdep_stats
-    still shows debug_locks: 1 afterwards. The SECMARK and sendmsg() paths
-    were compiled but not run.
-    
-    The same kernel also warns at three other Smack list walks that this
-    patch does not touch: smk_copy_rules() from smack_cred_prepare(),
-    smk_access_entry() from smk_tskacc(), and smk_find_entry() from
-    smack_sb_eat_lsm_opts(). Those lists are also never freed. I left them
-    out to keep this patch to the IPv6 lookups that the comment covers.
-
- security/smack/smack_lsm.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/security/smack/smack_lsm.c b/security/smack/smack_lsm.c
-index 2192cdcabfe2..ab124cd3a843 100644
---- a/security/smack/smack_lsm.c
-+++ b/security/smack/smack_lsm.c
-@@ -2861,6 +2861,7 @@ static int smk_ipv6_port_check(struct sock *sk, struct sockaddr_in6 *address,
- 	unsigned short port;
- 	struct smack_known *object;
- 
-+	rcu_read_lock();
- 	if (act == SMK_RECEIVING) {
- 		skp = smack_ipv6host_label(address);
- 		object = ssp->smk_in;
-@@ -2868,6 +2869,7 @@ static int smk_ipv6_port_check(struct sock *sk, struct sockaddr_in6 *address,
- 		skp = ssp->smk_out;
- 		object = smack_ipv6host_label(address);
- 	}
-+	rcu_read_unlock();
- 
- 	/*
- 	 * The other end is a single label host.
-@@ -3095,8 +3097,11 @@ static int smack_socket_connect(struct socket *sock, struct sockaddr *sap,
- 
- 		if (addrlen < SIN6_LEN_RFC2133)
- 			return 0;
--		if (__is_defined(SMACK_IPV6_SECMARK_LABELING))
-+		if (__is_defined(SMACK_IPV6_SECMARK_LABELING)) {
-+			rcu_read_lock();
- 			rsp = smack_ipv6host_label(sip);
-+			rcu_read_unlock();
-+		}
- 		if (rsp != NULL) {
- 			struct socket_smack *ssp = smack_sock(sock->sk);
- 
-@@ -4078,7 +4083,9 @@ static int smack_socket_sendmsg(struct socket *sock, struct msghdr *msg,
- 		    sap->sin6_family != AF_INET6)
- 			return -EINVAL;
- #ifdef SMACK_IPV6_SECMARK_LABELING
-+		rcu_read_lock();
- 		rsp = smack_ipv6host_label(sap);
-+		rcu_read_unlock();
- 		if (rsp != NULL)
- 			rc = smk_ipv6_check(ssp->smk_out, rsp, sap,
- 						SMK_CONNECTING);
--- 
-2.25.1
-
+I understand the issue with commit messages. The author's native language is=
+n't English so he is unable to communicate properly and thus is using AI to w=
+rite the messages. I'll try and help him here.=
