@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410292;
-	b=YAe42Go8KdabSRYNLpJ4h2/GlX42NS7hziF9JeIyl/aaKclPLkdSTn/1090ZVmKFiHht
-	 Ybr8UBf5QJ9d1tuYPClpyljfOh4vUXU+aesQ2gq0xhIcbJ1iWKJ+PViTW2RsKMXtFz7ag
-	 RThBtHfsiJkwQNv7RD238bPUNv/zm/Ni1fxm/MyyJa1c6PWB1wfMtSYVDWfYqXjHWWRtM
-	 SeTc7B0RWuw93LrxjB7lCYGE0ivOHRpVCoLxUJ7ZsEziw6Doty1WXvlY1/kPl7U9hBLZ6
-	 6EzveXyk7IEpoaDqRMnuBIH0nXw9dlwwjUBdPS9CfyHz+ChZ1iQn2IW2h1Sfu8WS1Jg==
+	t=1796412424;
+	b=RZZ1LWByPn+/Sf0jvNSyrSNk5NCljidZO/I7Ds7mOX70xo9tRpDj0fnZCo4ZcOVMaVJk
+	 ZInuOMqNFAmcz1wgEy9PHkDg3zBcBS5xNFe+rriavWbPL7+7MrvKFvcxyLFpNIV/EkhhY
+	 sB1Wj0plT3mTQoS2jPdySqRe0mxEQuybJa7b3gIPGtixJ4zTNEtFCwA+HdAZtdkkZJMrA
+	 msh5IW7+yJ61vmiqq/cVWzjdWcT0PT4MbAAlaSg9rRQjaPfCSpRwm+RjQeZtYvDRjyPox
+	 wOlp24mfpzfxQpF0bCOIhOibZ6b1G7tnzM1RfjvcCS84v8uQI/iqxDqsbKwkfiaraMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410292;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
-	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
-	 To:X-Mailer;
-	bh=+sdtuj2H5fEM/tU1uJhBHWtACZg9Ssk1WQ41y2/SPxk=;
-	b=Iobc1aEQSNqpdraL3mhg9neeb/N5QryplgxAwfvrJyEdrCKboDOOPMx9jXci0ytJmld+
-	 9DhkVGGxgk8M1dC7xGWs2lFpYBLqwi9ISipSihhomHAvKoyJM5amKRWUdiSJjTeaGJ8RF
-	 isa/MTVNFrjTLBxAkxcH/+dXEPbahZwW6Mc5y9A2UZ+l4Arce524ch8aZNAJoqk+y89dU
-	 huMz5MIwU0/UpKoojueHCef4W2WZL5deW+THtBVjx8tTOxd4EWWYZrxLQ14leyN3PTI3s
-	 WiiXqDzs2YNlXDvPK2CB3A80FPdUqtf6rWijjafKt+vh6FCTWWYxbZ6wlw8uzz8AJ2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796412424;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=notSUSuvTRipS70F2s7rFeDHuleHyGCpu5Ag++nH1g0=;
+	b=Ry3NU4PIsxUf8E4TBTIHQ1RTK2KFXW4NWVTZO0AcEhcuAfOO9f09rjy+qKrXFMpZcjLl
+	 TH5CNOV2FzsnXGI4EEzJNNRG4S2hhcqQC6wc0QijRyT6rulzN3Q1dTKvFtSu+GwxCmLAC
+	 DhDcXZSjgurUZSP8D98ibtr38bABa1xoQ9fPad61m+aRo3qZArDtFf1UMRE9yPE7T4IZy
+	 HKdvjb4Ltuqcynz4pUwY/nF6eLuC4OUFNO4suXyb8wqjmqFrgysr3dl3TSbyubxHaXuUO
+	 z8XY0uTjeoYdRlsVl6V7i18BqkLRN17uYXue0eqGUvWKrN1iV/MPj9j3fnkIdBbj9Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M;
-	arc=none smtp.remote-ip=91.218.175.133
-Received: from mta0.migadu.com (out-133.mta0.migadu.com [91.218.175.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFDsxMv1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27C4606A330
-	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 18:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F27C4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E821606A322
+	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 19:27:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M
-X-Envelope-To: linux-security-module@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PJNEmn32tA59nRqLOEdvZZrPudSNoM7wQov/sGO9vfc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796410289; v=1; x=1797015089;
- b=hxOa0J0MZdfVOrycJx0ejo7FK65c2WpCNsMdFG24lBzY6nUbzB2BLOH6lsSVvqxrBbJOazJn
- UgwjJxVkncqKmnbXeTtiyCaXSlAjzW3iZEbEbPC4dnahPNUOwt0BSzuHH2+6/GQtPkhop2Q9mdu
- X0GpXbdvcIcFKafxoleX2IjE=
-X-Envelope-To: linux-security-module@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id c914a38758e8f9c5;
-	Fri, 04 Dec 2026 18:51:28 +0000
-X-Mizu-Trace-ID: c914a38758e8f9c5
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFDsxMv1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D94D91F0093B
+	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 19:27:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796412423;
+	bh=notSUSuvTRipS70F2s7rFeDHuleHyGCpu5Ag++nH1g0=;
+	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
+	b=XFDsxMv1wPpHRkWPWbYdO2i8gKCTElM+2T1jaJ4CSi1SZCayaeA1HvpJRt17PHAd/
+	 Gi9Twp9KPuaX9tohOPi8nR+CQW2qWS0+K6OCxdiRKB03+KZDJ81d2h3+JMXuwG7hCX
+	 RzCCiB1W3/1HAi5GqhfTeg/B/R54vkCBG/BGFiTB2pq2ock3MulHhyV26SGt2VSXrW
+	 1iMeXwUfMXIVNS+95XLkBQ+fW3qmTDv5o8NQU17K/eCJZwPxperRTB8rr+/CZdbpJO
+	 pNCif7Tr8A72Ii6jwmKHCAFr+Khiw6QZRcQTOeuC4Ssb1cga8avnVoPAaZPkAapapz
+	 CaU1BdsL1TrUQ==
+Message-ID: <sashiko-outbox-250538@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] smack: Hold rcu_read_lock() for the IPv6 host label
+ lookups
+Reply-To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org
+In-Reply-To: <20261204185112.1687982-1-praneethb2002@gmail.com>
+References: <20261204185112.1687982-1-praneethb2002@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-From: Aditya Garg <aditya.garg@linux.dev>
+Date: Fri, 04 Dec 2026 19:27:03 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,85 +58,65 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
-Date: Sat, 5 Dec 2026 00:21:14 +0530
-Message-Id: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
-References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-In-Reply-To: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-X-Mailer: iPad Mail (24B156)
 
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] smack: missing rcu_read_lock() in smk_find_entry() [1]
+--
 
+commit 9573453fc6b675d33a1f2efa5ab515e7e7d7c7e2
+Author: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
-> On 4 Dec 2026, at 10:45=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
-el.com> wrote:
->=20
-> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
->>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->=20
-> ...
->=20
->>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->>>> +        return -ENODEV;
->>>=20
->>> This is a hack. And it's even indented wrongly.
->>=20
->> Do you have a better idea to avoid using duplicate devices?
->=20
-> The commit message is poorly written to advice anything.
-> It's unclear why we have duplicate drivers for the same ACPI HID to begin w=
-ith.
-> Can MAC case be enumerated differently? When the SMS driver is not compile=
-d
-> this one is still in use, why is it not a problem? So, there are many unas=
-wered
-> questions...
+smack: Hold rcu_read_lock() for the IPv6 host label lookups
 
-On Macs you can get battery and adapter stats using both ACPI and SMC. The S=
-MC reported values are more reliable so we developed a driver for that. But i=
-f we use that driver, Linux thinks there are 2 batteries, one from ACPI and o=
-ther from SMC. So we need to disable it from ACPI.
+This commit wraps process-context calls to smack_ipv6host_label() in
+smk_ipv6_port_check(), smack_socket_connect(), and smack_socket_sendmsg()
+with rcu_read_lock() and rcu_read_unlock().
 
-One way is to simply check is the device is a Mac and disable ACPI permanent=
-ly. Other way is check if SMC is compiled or not. If not, fall back to ACPI s=
-o that we don't loose battery.
+> diff --git a/security/smack/smack_lsm.c b/security/smack/smack_lsm.c
+> index 8e88ac65fd7fc..5329955a71402 100644
+> --- a/security/smack/smack_lsm.c
+> +++ b/security/smack/smack_lsm.c
+> @@ -2855,6 +2855,7 @@ static int smk_ipv6_port_check(struct sock *sk, str=
+uct sockaddr_in6 *address,
+>  	unsigned short port;
+>  	struct smack_known *object;
+> =20
+> +	rcu_read_lock();
+>  	if (act =3D=3D SMK_RECEIVING) {
+>  		skp =3D smack_ipv6host_label(address);
+>  		object =3D ssp->smk_in;
+> @@ -2862,6 +2863,7 @@ static int smk_ipv6_port_check(struct sock *sk, str=
+uct sockaddr_in6 *address,
+>  		skp =3D ssp->smk_out;
+>  		object =3D smack_ipv6host_label(address);
+>  	}
+> +	rcu_read_unlock();
 
-I understand the issue with commit messages. The author's native language is=
-n't English so he is unable to communicate properly and thus is using AI to w=
-rite the messages. I'll try and help him here.=
+[Severity: High]
+This problem wasn't introduced by this patch, but does smk_find_entry()
+have the same missing RCU read lock [1]?
+
+security/smack/smack_access.c:smk_find_entry() {
+	...
+	hlist_for_each_entry_rcu(skp, head, smk_hashed)
+		if (strcmp(skp->smk_known, string) =3D=3D 0)
+			return skp;
+	...
+}
+
+Callers such as smack_secctx_to_secid() in security/smack/smack_lsm.c
+invoke smk_find_entry() without holding rcu_read_lock() or
+smack_known_lock.  smk_import_allocated_label() calls it under
+smack_known_lock, but hlist_for_each_entry_rcu() has no lockdep condition.
+
+With CONFIG_PROVE_RCU_LIST=3Dy, traversing smack_known_hash this way
+triggers the same lockdep warning about an RCU list walked outside a
+reader section.
+
+[1] https://sashiko.dev/#/bug/linux-29d4d0ee-96d6-4850-9369-f2bc7143c107
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204185112.1687=
+982-1-praneethb2002@gmail.com?part=3D1
