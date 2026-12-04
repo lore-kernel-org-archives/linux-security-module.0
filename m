@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.138
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796383177;
-	b=Cx8zx2y1D/8crLY4wMcKPwSoeV6Ke/7dJK6fhH+UjuWPA82HiB6rApVdYL4WrD5Vhmyz
-	 snz1klTXS4DhB/xtw0apj6bcNClRCUaIz9TD34Sad1RhlHFQyrj1SExpFw0eCqYSmh095
-	 R5eOqHa4yoQbJk37rA3eg3JimcAUlmVXXq3KAAv43enEFZyqScnIJLvLDCSHvqakKpO/a
-	 /E7UcMfKBF9PEwn4Jk9Ma2ejiD9scDWoNntBwNcXhB7KlEqEVvnFm+TNZrW/AOqJ7R0TB
-	 WCGy7NHlgKkgRoY8ujpcx/n5qlA0aEoiO0M7gxKwiLN8bTVuEIL1bEpqN6MrIqZCGow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383177;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=JncUoVqcSuHartHeTijrIGrG3IQ3SmEcNWJkStJ/Fxk=;
-	b=wDNSqa8Iny8+Df4BVW0JFHmkGYE+RvVDgBGaD795ZGRPciWWRE/pniVbfbHFFOydrQQf
-	 OiySVMyCVGdcFNERLKq2byS5ooR1ha53zKrSHe4SUqyLX4p8A58Y1THz4s8kw/rBz14aX
-	 HYhS8GOhNAkPOmjgQ+sx69SZZD9MUjd1kM12Usi59yg06XzInvg62SCL1LcfLg73A+OW8
-	 saw5tIVmhzfiPkU+NbZUn/a5aMqhps1wWj1EAnknmXoM0EegQVY3VGhGcNtqxvGC6bjr3
-	 26Qas5kjGChpxisS3pzCqda53kh2OZ+AY5nxSD3S1qg4yQL9s05X0eWFj4ZGxqbyVRQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qCu+MaHZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.138
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796383261;
+	b=M21P3P+hdjiAGAklNz2J4cYRZFy4/wvHjfV/gbXluHlXaRRO1rKor2cSmTJSCYtw++Ez
+	 81ROEEzXaLL9pVsiNrG6rtBCJ8YfuuvNp6LcRDGWHinSxvBImolbIAurPMMazi8JJdvFB
+	 I4l3pboOUCyW3dDKoYPc/UGINvs88BwuhySJpRAjv5QYrfL+rBFgXnaRzEcSKfbbNIaE8
+	 TvXXWW0eFX2QYfnGvygO/oxDe7adWt9voU1s2EMbZJd5nqwLdiImhS7XSWrZ6UzWVk/fc
+	 vNCqApwv/V1GIjQEZIlD1nlf/quzLMGtFeRJPeATueWdrhMhTeLcfZjqSajGNOHpAjg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383261;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=4GtYjiZZqM2W5urW2vzGx8qXptGVDRWHzQx2oVKH460=;
+	b=4G5gRhvDXSh7g9xfDyD1IYNQ7ju8+w6C6L3NGwaiQRQGe9h44IqZn19J0NRbz6hs0MaQ
+	 UcQANPP3z00CtYHpRRXb1r0B0FbC9ouUyltsAS/HN3JBFK5oDwN9NnGRUdKNDYwkgGBhN
+	 /IkcBXwygIRPy1wd/cPFQPJEjpKS5GxXZoiKZJlACugc0S5olyh2dwIdBRW+wBl+2KWp/
+	 keJOgdJacKsjV63fGyuszq2LtB6v6OmM7jff5ugpV8NS8OPs2CJuQVVIp9ZmN3SBaGPP9
+	 KOJBwOYM4rQxEqJB7dtQ2J3vSHQRKzXC/LhwHvNKO2fkK24TGIuv+pu4cAPd9U1A21g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=sTEV8M9w;
+	arc=none smtp.remote-ip=83.166.143.175
+Received: from smtp-8faf.mail.infomaniak.ch (smtp-8faf.mail.infomaniak.ch [83.166.143.175])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6CD1606A32F
-	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 11:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6CD1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D89606A32F
+	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 11:20:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5D89606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qCu+MaHZ
-Received: by mail-oo2-f10.google.com with SMTP id 006d021491bc7-716d85c01f6so160761eaf.0
-        for <linux-security-module@vger.kernel.org>; Fri, 04 Dec 2026 03:19:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796383176; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FJ5DoE+0CciB1PE0LEVXTDdipsOfbc0cIpASih5lQwkFBjtNwCuVfHj5DFBFbgLpwo
-         OpOW7YcYVOAaf5HchcDAGbn2lcSTX42R/TxmY/Qnrq1V8OGx6o98jGdjuMtykuq4PABF
-         qEkNr2nhEhxDkBmVrAyQgzvunonVDDxpVY735i9Eb5B8hhX4ba46FOko3qCo0yzghUAf
-         +CXF1pcAhcgwPUOcT/TqHfFdA2CCe4jlaC7gzfiwNLk86fL4lwLre1D/gjLY17qryU2R
-         oodc4HiTJ6BpW/n6onZflgW6aVQWMDaHMvk6FIBWb8E4qF079dOUxEulSwYPx2yVSgwU
-         295Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=JncUoVqcSuHartHeTijrIGrG3IQ3SmEcNWJkStJ/Fxk=;
-        fh=gTaWMJhO26ew8yNNYkQqdM4WBjuD+UkuRj+nXI5NMzs=;
-        b=Frdjql5cN72LZnLiclfqIDJ6SlnWr35yYKHspUL+NsnciTOUyivy4NSsreQZPnhuVl
-         wlZIhxfsjSDczX+0RtqltIjqer/j4rai76v0108n8WE8NcKQEWY46xj8ZhAfZnHO3tBU
-         KBJmVnf7OGBgAoFqBUNFFoMxdQrghr14/Z4vleBn75V5LLdVYc+9lrSBgSEr4hG0KK2d
-         Vq+09z4sj9ozzpkwuNoqP3597KSxRoSy41Nwley0hdLqGTc1oLFAWyt0LQ/Wvnv8nhMX
-         oDUrEnMZvZNJiWkf+Kt8JiYN7cgC5ydCxMcNKkYhGLkqO7+n5i7nokIhmpF/HUJm/R3G
-         LOdQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796383176; x=1796987976; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JncUoVqcSuHartHeTijrIGrG3IQ3SmEcNWJkStJ/Fxk=;
-        b=qCu+MaHZVyQD6FVlbnhN3LKyPJZUiBhBZu/mUAwH2SACXY41fTKUf/4OdN0SxOwWmw
-         +1bCTYM3MBgTVjD8YiE174pX7qQZIHUkM4857BXOk5fW7idO/vwGGXn9DEuEJ8H58gGc
-         JuErHpRi3D/gayQQPIycM6MOO3gXX9QRdkHNejamZLO4LnDfY2S9YCeeXb+OQ7NZBjPf
-         K0RfO/x5b9zMCBf4hRZO0obAi+2anmpTN+MeU/YT3MH6mjbCX2vri2WVEN2yyDnqf7Ce
-         mpfUUcgFYmqnwCnnWbkuRdwsCeKBOkWfoMpSXs2egNbKo4ntW8tk1TICY2QWzHZTkycG
-         Bdng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383176; x=1796987976;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JncUoVqcSuHartHeTijrIGrG3IQ3SmEcNWJkStJ/Fxk=;
-        b=pRWKMDVTgJYwOE7GciTseY7dehzKyQ5/dDgAY4280V/AS+SScGFAS93DjQLQM3uAAC
-         yHCjGmDhgDTpLzTFD1K2XvfHEEdwKDJXT3XW5Q3jaVmZBRoaYM8mJ7WMdQ//lcag7+zf
-         /VgdrQNToHwikCTrqWsF0J77iZ23MRPxVgaqz6/RuTGe5mlhb/EPMuywWMC7ljEfybXQ
-         7vnvwPDIL975b5+JkPMxL3HNCVRwGab14neod0zOwCzEA+XSMjjLeUT/bUtFH+Dp0T7o
-         uDUwzRDk21qqKybzMk1V222UWXv77b9cHQhMWSHXAK1xL8lWBLI1B1862tGqDCcvpHZS
-         j6Dg==
-X-Forwarded-Encrypted: i=1; AL+hErFVg23o7BBC9v0Z/k+L3XFDTNmf5LWaFD4racDEBpHX3OJYsYGgXsZWK2fdL/d4el25zEj7CbCyIPJ+0/9Dk9jb3M4i+HM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3e/gkSZfsKR0a0KdyhoL8iYDlOE0Kf3woN6qLIV5Qmuw/t1wI
-	+N8BZyuQ74noHNxBx8gok48sarKTmWIcQdubnL7J7yJpTMtVCSPxpgnxpT2E/Whbld2bFOt/PxZ
-	6VcQZcPHHHMXi9ASneRRKr9z/97jvcFg=
-X-Gm-Gg: AZFdTZfHsrnJ0qCEbjPiQy6tAmIK2ApMuK7g5TEj1FdtgmEEaxLqxL7Wq+aEJuIel2Q
-	ModQUPdXHw3KHQpy5ivRr35WEGPA0srDp4W7/fjMBeZyUSHulFqNKJ8QBInbWaaTym9iKgNPjN1
-	8DEXbNxQhuvadMP8QIMghDG42M0xPF9DVYuqcSew9PWg9eD4G09HbUevXSGuoQ29M788/S93pYT
-	KW6epe5/8FJKhwIQuynPkuMkt/rpbHrA8zgFgWfNiEZmr71yhgKRuDpa9aZ+QYHAjWjlueuSChI
-	O/JyBwVvoFpwrzXayQPkGBG2aqJdydYIe0ufYadFeHWoQv/IxvirCbpgRsxLYV2sIhA4OwHNqIE
-	4vUFNIIl9bTXHTgXN3vYuejg2HYpKzyWivxaVHvxpy9FKbamI28eAdoRJCgQo7DRnImch0xBbrq
-	LYEbzp3WEPtODuRT+EOB9y5AAZxRILNGjCvTGSSeZNtUlshkI1/f0YAw==
-X-Received: by 2002:a05:6820:c7ce:b0:71a:f121:3f7b with SMTP id
- 006d021491bc7-71bf208f59cmr942885eaf.68.1796383175699; Fri, 04 Dec 2026
- 03:19:35 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=sTEV8M9w
+Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
+	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgpvm0lWKz3bN;
+	Fri,  4 Dec 2026 12:20:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796383251;
+	bh=4GtYjiZZqM2W5urW2vzGx8qXptGVDRWHzQx2oVKH460=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=sTEV8M9wgXqv7ztAITIAr3LHNKql0VcPTkrN+XoxyLI8SX9cCKwSKDJFOZvaPxj5G
+	 8FY+18e+Jgw9rJyod+xwMOnZ4759amUClmAq9J/Fq3w2vdWLp1gDv5aBDiMOcfilum
+	 Ea2zV21YxWnfEXPjXFVx9RV0KPRLroxEQCL/UTWc=
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgpvk61mdzLNL;
+	Fri,  4 Dec 2026 12:20:50 +0100 (CET)
+Date: Fri, 4 Dec 2026 12:20:50 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Christian Brauner <brauner@kernel.org>, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Lee Seong Hyeon <ihopenre@gmail.com>, 
+	Oleg Nesterov <oleg@redhat.com>, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org
+Subject: Re: [GIT PULL] Landlock fixes for v7.4-rc6
+Message-ID: <20261204.phoo5Ehaicoh@digikod.net>
+References: <20261203192223.1259240-1-mic@digikod.net>
+ <CAHk-=wg23T4sgfm0EjH=TKBmfjJfJ-pLp6-fySwFRxNmPzZNhA@mail.gmail.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -105,35 +66,54 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120085135.40368-1-dennylin0707@gmail.com>
-In-Reply-To: <20261120085135.40368-1-dennylin0707@gmail.com>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Fri, 4 Dec 2026 03:19:24 -0800
-X-Gm-Features: Aa3M54r6VeVDfvytO2QROs50svBbETlt9UIAKY0Tlh3-mYMaQqRVBOHFRYEivLw
-Message-ID: <CAGEkeHcWN-gpMszvS2srcsSN4yVjdP=5S1f1Fhwzt7NLYgyn8w@mail.gmail.com>
-Subject: Re: [PATCH v2] sched/psi: Check CAP_SYS_RESOURCE in the initial user namespace
-To: hannes@cmpxchg.org
-Cc: surenb@google.com, peterz@infradead.org, mingo@redhat.com, 
-	juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, cerasuolodomenico@gmail.com, mic@digikod.net, 
-	gnoack3000@gmail.com, didtldms2525@jnu.ac.kr, 
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHk-=wg23T4sgfm0EjH=TKBmfjJfJ-pLp6-fySwFRxNmPzZNhA@mail.gmail.com>
+X-Infomaniak-Routing: alpha
 
-On Fri, Nov 20, 2026 at 12:51 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
-> Unlike capable(), cap_raised() does not check against the initial user
-> namespace and does not go through the LSM capable hook. A task that
-> creates a user namespace has a full effective set inside it, so an
-> unprivileged user gets privileged triggers on /proc/pressure/* and on
-> delegated cgroup pressure files: windows that are not a multiple of 2s,
-> served by the SCHED_FIFO psimon kthread, which the N*2s rule was meant
-> to keep from unprivileged users.
+On Thu, Dec 03, 2026 at 12:30:05PM -0800, Linus Torvalds wrote:
+> On Thu, 3 Dec 2026 at 11:22, Mickaël Salaün <mic@digikod.net> wrote:
+> >
+> > Please pull these changes for v7.4-rc6 .
+> 
+> No.
+> 
+> I'm not taking some random new core signal flag like this for some
+> random security module. That's against the whole point of having a
+> security layer.
+> 
+> What makes landlock so special here, and why would it need special
+> flags in the signal structure?
 
-Johannes, Suren, gentle ping. This has Micka=C3=ABl's Reviewed-by and
-Tested-by from Micka=C3=ABl and Sieun, and it still applies cleanly to
-tip/sched/core. Could you take a look?
+Landlock needs to serialize TSYNC callers in each thread group without
+holding exec_update_lock across an unbounded wait [1].  seccomp updates
+sibling filter state directly under siglock, with cred_guard_mutex
+against exec.  Landlock's siblings update their own credentials through
+task work [2].  A competing caller must restart, not block, so it can
+run the winner's task work.
 
-Thanks,
-Hungyu
+An unused bit in signal_struct has the right lifetime and doesn't grow
+the structure.  siglock protects the bit, not the wait.
+A Landlock-owned table adds storage, lookup, insertion and removal, plus
+allocation and freeing if entries are heap-backed.
+
+The original RFC also discussed set*id() and capability updates [3];
+neither changes here.  I posted v3 for review [4].  The signal code now
+manages the reservation instead of Landlock setting the bit directly.
+Landlock still handles the restart.  Does this address your concern?
+
+> 
+> And I see another pointless "Link:" that points to the same
+> information that is in the commit message, but none of the discussion
+> that resulted in reviews etc. This is garbage, and I need explanations
+> for why some security module is so special that it wants to modify the
+> signal flags.
+
+The Link pointed to the patch, not the discussion.  Christian's reply
+explains why we need to get off exec_update_lock here [1].
+
+[1] https://patch.msgid.link/20261124-gehisst-modeerscheinung-hermelin-b3e1d5983901@brauner
+[2] https://patch.msgid.link/CAG48ez3MxN524ge_sZeTwL0FEDASaSTb-gm1vPO8UwpijTeHqw@mail.gmail.com
+[3] https://patch.msgid.link/20250310.990b29c809af@gnoack.org
+[4] https://patch.msgid.link/20261204111754.1452982-1-mic@digikod.net
