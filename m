@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404053;
-	b=NUMteVxKZTz+Tye7WQA6s+2rvLxah1EMhHAmJf9m/+P8bNwnGq6N9I1x2ZR8AjwSpg9b
-	 drLu71AqTX4fetOoxhGlxFHXkbHYpkJtsYpU+hFxFAIjjoRJqjaZgBr/zLWN9aDG7VEAP
-	 KNz+KUWyMhmF8IlzzE0oT/F91Pl/RZa3n0agheRAMsViiHe06fKWGAGlrNEwDs4qTvG0u
-	 AZJK3XhSNtzLTjw9mYDuYzjuXOOYBWTCQgD0aXFBhEW9FM2Y10HgH5aBaSGxXgmabcHue
-	 sGaWKbTDuwy9RC6AmDLKoeyqHSU7s4oLQvl5bNsVETkHGAFVJzLLty0O1g045W/NxwA==
+	t=1796404064;
+	b=Te194LP0JQKEP5XAcYQWVWNqvUiOtuUaqYbJoTMseM7bHWArSsL41B8fPeWPp+zfn1xI
+	 6UuKgtVrrAignok0qxP7aM8jn5Bof3c8JWRaKxyiMuPnkngwhWkguxtn/15mGv7ThDsu2
+	 KPZ/m2AyUm1vB6gLb5LSIsQK43Qg7XQrEd0eTKcWrxlbF4sLIc2Wrh5XI0MYubiHgFCOC
+	 mJGuMumlSUQTzOqGJiSDGBGAb990g00Ap9lPf6je6siqW+Bse2xG/y4LqNOBA68olDxOe
+	 zZm04axPtzZHhgwJRgrzyhvQsuvLbnqYWufv8HyFwgAX8fnhsFxgOdukVVIXnn4SKLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404064;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
 	 X-Infomaniak-Routing;
-	bh=vYZZrnJfmJMYWSoIgRg9d03eqebdTaTKZrYFs0YdDPg=;
-	b=w7PVf9vkD1ncSDvYnoLZt4dPzSO6SexAIKpt25sXWrHFBtqTGwy9EJBDdORhh/WDzdzO
-	 9C6mWUZMc5TduYyx1FU2iVp21fiRa53Qw0wcN1Io7Nqmn9qwr7P6ZiCBW0lU8SPWjGbVg
-	 36C6GukJTb8wEZ+PQ8vNwVi5EJBNRdJTvsUBWEgAGXYi1b/WrDzR82mO299AlNxe3wn/K
-	 MbiY6hC2ienCH7ucrIlhbKU207hZ17KIgiQEaXcOUl1XDPVm3xYiEBcxZDHns97Pm3Cgv
-	 UgN3pJreCMNH9+Hj4TxrRmWtzfxrck1YYSe2+BQ9DBInqBPchEgV83uJOX2vAP4RjBg==
+	bh=qXsq1T1Gb7Ph28Hv7WvHNis8r7ggf4HgwmooIMFCqSU=;
+	b=GYnH4aBQfDZACla62YfU8AjCbMQ6T8Rq8IDYOrj+//a49Z7oEAyAe8tWVLI52XU89Vbq
+	 R3F727P/gFZrFuWnRY30vvckVXtaVoR83AHqSPbLwyCuzO6vZbb3oeTuRiKjHzDAZ0Bxr
+	 ia01QJMdUb9K487Kk2OMx/RNW61z54sjA/llEw0ZH4Ci+vdIRdGyRQgeFhLu5l3f9zgL7
+	 v8TbTLlSr7HmtAqIbFDK77qTPrDvDvDZ9ShQuJj9HjRuQmCy6Y8bnS8yMDtkC0rM7VJTS
+	 5VbKNQaG2pReevN7/K0UalOozxz0ueoGXBREKQXRj56ng0+zjTyv4DC+7FXxjaQ6fFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=digikod.net;
 	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=u4ONfnBR;
-	arc=none smtp.remote-ip=83.166.143.175
-Received: from smtp-8faf.mail.infomaniak.ch (smtp-8faf.mail.infomaniak.ch [83.166.143.175])
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=vXtLAHL+;
+	arc=none smtp.remote-ip=83.166.143.172
+Received: from smtp-8fac.mail.infomaniak.ch (smtp-8fac.mail.infomaniak.ch [83.166.143.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6444606A322
-	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 17:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6444606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D48606A32D
+	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 17:07:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12D48606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=u4ONfnBR
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=vXtLAHL+
 Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgybh27xJz12xG;
-	Fri,  4 Dec 2026 18:07:28 +0100 (CET)
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgybr3r71zs66;
+	Fri,  4 Dec 2026 18:07:36 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796404048;
-	bh=vYZZrnJfmJMYWSoIgRg9d03eqebdTaTKZrYFs0YdDPg=;
+	s=20191114; t=1796404056;
+	bh=qXsq1T1Gb7Ph28Hv7WvHNis8r7ggf4HgwmooIMFCqSU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=u4ONfnBR/Ev5ga8QtshoMOtcdscJTA3RNWq6yExQjB90c0fY7SJEJO1EtVVRAHynC
-	 1O424jVHNSjwT6ts+LTr43qA2p/FvkIEDhQSkckP0nF4SnjYE7IR+mdlsZ5bc5yieA
-	 7glx3PKWvugPDuNuxvpZYwlLcU4NG5hB98vDD+XY=
-Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgybg4752zrpq;
-	Fri,  4 Dec 2026 18:07:27 +0100 (CET)
-Date: Fri, 4 Dec 2026 18:07:23 +0100
+	b=vXtLAHL+TTdzpk3G0dyb63JQvF82d6ne6WycjClh3PR6CBkQIn98tgBZoKn/hZb9U
+	 ScOeaT5pVGhwQxrnKKXQ8V46lUL0suwLx64I919i9QrtO0u0CFANnKXeL0LEKIr5aM
+	 mhgHzdSlKzSItT8HQCOBEmKBGny5wi7GlRXyu8pU=
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgybq55jszrFD;
+	Fri,  4 Dec 2026 18:07:35 +0100 (CET)
+Date: Fri, 4 Dec 2026 18:07:35 +0100
 From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
 To: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>
 Cc: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
 	Shuah Khan <shuah@kernel.org>, linux-security-module@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 00/27] landlock: Selftest fixes and cleanups
-Message-ID: <20261204.wie6tei7Ahro@digikod.net>
+Subject: Re: [PATCH v2 11/27] selftests/landlock: Assert helper results that
+ are used afterwards
+Message-ID: <20261204.IeToh1phai9E@digikod.net>
 References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
+ <20261104-selftests-refactor-v2-11-c52f23f7ce33@gmail.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -67,131 +69,94 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
+In-Reply-To: <20261104-selftests-refactor-v2-11-c52f23f7ce33@gmail.com>
 X-Infomaniak-Routing: alpha
 
-Thanks for these fixes.  I'll take patches 1-10 and 13-23 now. I
-clarified the messages for patches 2, 10, and 20 and dropped the Fixes
-tag from 20.  I also closed the audit ioctl FD in 15 and dropped the
-common.h hunk from 23 because it is already upstream.
-
-Patches 11, 12, and 24-27 still need discussion; see my replies on those
-patches. Please include only those six in v3.
-
-
-On Wed, Nov 04, 2026 at 10:08:46PM +0100, Günther Noack wrote:
-> A collection of Landlock Selftest fixes
-> =======================================
+On Wed, Nov 04, 2026 at 10:08:57PM +0100, Günther Noack wrote:
+> Some helpers check a result with EXPECT_*() and then use it:
+> cap_get_proc() in _init_caps() and _change_cap(), and
+> landlock_create_ruleset() in drop_access_rights(), create_domain() and
+> create_fs_domain().  On failure they pass NULL or -1 to the next calls,
+> which then fail with misleading messages.
 > 
-> This patch set is bundled together to be slightly less spammy,
-> but the patches are mostly independent.  The commits are ordered
-> such that the simpler and more orthogonal patches come earlier.
+> Use ASSERT_*() for these checks, as create_scoped_domain() already does.
 > 
-> The patch set is LLM-assisted (and that turned out to be very useful
-> for spotting errors).  Needless to say, I have verified all commits by
-> hand, and reworked them where necessary.
-> 
-> The last few patches are a bit more cross-cutting and probably more
-> prone to merge conflicts, as they correct cases where we have been
-> using EXPECT and ASSERT in the wrong way (details in the commit
-> messages).  I believe that the rationale for each of these is
-> reasonable, but I am happy to discuss.
-> 
-> Motivation
-> ==========
-> 
-> LLMs (and humans ;-)) have an unfortunate tendency to pick up and
-> replicate bad coding style patterns, so I hope that a broader cleanup
-> of the test style will avoid this spreading further.
-> 
-> –Günther
-> 
+> Signed-off-by: Günther Noack <gnoack3000@gmail.com>
 > ---
-> Changes in v2:
-> - Rebased onto master (v7.4-rc1-132-g05441d697f7f).
-> - Dropped the "Assisted-by: LLM" trailers (not required any more).
-> - Applied the same ASSERT/EXPECT rules to the test code that was added
->   in the meantime (cap_test.c and ns_test.c, plus new checks in
->   base_test.c and trace_test.c):
->   - "Assert tracefs_extract_field() results that are used": also the
->     new handled_permissions check in trace.create_ruleset.
->   - "Assert audit initialization in fixture setups": also the
->     cap_audit, ns_audit and ns_proc_open fixtures.
->   - "Assert audit_count_records() before using its result": also in
->     cap_test.c and ns_test.c.
->   - "Use ASSERT for syscall failures before errno checks": also in
->     cap_test.c and ns_test.c.
->   - "Use EXPECT for checks that later steps do not need": also the
->     errno and WEXITSTATUS() checks in cap_test.c and ns_test.c, and the
->     errno check in base_test.c's ruleset_with_unknown_permission.
-> - Dropped the note about depending on Wang Yan's snprintf() fix, which
->   has landed as commit 8e4c736cffdd ("selftests/landlock: Fix snprintf
->   truncation checks in test files").
-> - Link to v1: https://patch.msgid.link/20261008142604.39107-2-gnoack3000@gmail.com
+>  tools/testing/selftests/landlock/common.h                    | 6 +++---
+>  tools/testing/selftests/landlock/ptrace_test.c               | 2 +-
+>  tools/testing/selftests/landlock/scoped_abstract_unix_test.c | 2 +-
+>  3 files changed, 5 insertions(+), 5 deletions(-)
 > 
-> To: Mickaël Salaün <mic@digikod.net>
-> To: Günther Noack <gnoack@google.com>
-> To: Shuah Khan <shuah@kernel.org>
-> Cc: linux-security-module@vger.kernel.org
-> Cc: linux-kselftest@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
+> diff --git a/tools/testing/selftests/landlock/common.h b/tools/testing/selftests/landlock/common.h
+> index 6c2aa913ff11..a662a68bee7b 100644
+> --- a/tools/testing/selftests/landlock/common.h
+> +++ b/tools/testing/selftests/landlock/common.h
+> @@ -55,7 +55,7 @@ static void _init_caps(struct __test_metadata *const _metadata, bool drop_all)
+>  		EXPECT_EQ(0, cap_set_secbits(noroot));
+>  
+>  	cap_p = cap_get_proc();
+> -	EXPECT_NE(NULL, cap_p);
+> +	ASSERT_NE(NULL, cap_p);
+>  	EXPECT_NE(-1, cap_clear(cap_p));
+>  	if (!drop_all) {
+>  		EXPECT_NE(-1, cap_set_flag(cap_p, CAP_PERMITTED,
+> @@ -91,7 +91,7 @@ static void _change_cap(struct __test_metadata *const _metadata,
+>  	cap_t cap_p;
+>  
+>  	cap_p = cap_get_proc();
+> -	EXPECT_NE(NULL, cap_p);
+> +	ASSERT_NE(NULL, cap_p);
+
+If _change_cap() aborts during cleanup_layout(), we never reach
+audit_cleanup(). Could it return an error when cap_get_proc() fails,
+so teardown can still try to clean up audit state?
+
+Also, cap_stacking.two_layers can pass a negative FD to add_cap_rule()
+before checking it. Could you check the FD before adding the rule and
+keep the check for the FS-only branch?
+
+
+>  	EXPECT_NE(-1, cap_set_flag(cap_p, flag, 1, &cap, value));
+>  	EXPECT_NE(-1, cap_set_proc(cap_p))
+>  	{
+> @@ -227,7 +227,7 @@ drop_access_rights(struct __test_metadata *const _metadata,
+>  
+>  	ruleset_fd =
+>  		landlock_create_ruleset(ruleset_attr, sizeof(*ruleset_attr), 0);
+> -	EXPECT_LE(0, ruleset_fd)
+> +	ASSERT_LE(0, ruleset_fd)
+>  	{
+>  		TH_LOG("Failed to create a ruleset: %s", strerror(errno));
+>  	}
+> diff --git a/tools/testing/selftests/landlock/ptrace_test.c b/tools/testing/selftests/landlock/ptrace_test.c
+> index 10371c1830ad..b951889cd6ca 100644
+> --- a/tools/testing/selftests/landlock/ptrace_test.c
+> +++ b/tools/testing/selftests/landlock/ptrace_test.c
+> @@ -37,7 +37,7 @@ static void create_domain(struct __test_metadata *const _metadata)
+>  
+>  	ruleset_fd =
+>  		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
+> -	EXPECT_LE(0, ruleset_fd)
+> +	ASSERT_LE(0, ruleset_fd)
+>  	{
+>  		TH_LOG("Failed to create a ruleset: %s", strerror(errno));
+>  	}
+> diff --git a/tools/testing/selftests/landlock/scoped_abstract_unix_test.c b/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
+> index 5e8224623780..55a1599819c8 100644
+> --- a/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
+> +++ b/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
+> @@ -40,7 +40,7 @@ static void create_fs_domain(struct __test_metadata *const _metadata)
+>  
+>  	ruleset_fd =
+>  		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
+> -	EXPECT_LE(0, ruleset_fd)
+> +	ASSERT_LE(0, ruleset_fd)
+>  	{
+>  		TH_LOG("Failed to create a ruleset: %s", strerror(errno));
+>  	}
 > 
-> ---
-> Günther Noack (27):
->       selftests/landlock: Propagate grandchild failures in unix_scoping
->       selftests/landlock: Propagate EXPECT failures from forked children
->       selftests/landlock: Check the thread result in audit.thread
->       selftests/landlock: Zero-initialize the buffer in inconsistent_attr
->       selftests/landlock: Fix the openat() success check in fs_bench
->       selftests/landlock: Fix the reported clock tick rate in fs_bench
->       selftests/landlock: Fix the ruleset_fd check in empty_or_same_ruleset
->       selftests/landlock: Handle a missing control message in recv_fd()
->       selftests/landlock: Assert tracefs_extract_field() results that are used
->       selftests/landlock: Assert audit initialization in fixture setups
->       selftests/landlock: Assert helper results that are used afterwards
->       selftests/landlock: Assert audit_count_records() before using its result
->       selftests/landlock: Fix memory leak in audit_init_filter_exe()
->       selftests/landlock: Make audit_message large enough for any exe filter
->       selftests/landlock: Close leaked file descriptors
->       selftests/landlock: Check errno for combined VERSION and ERRATA flags
->       selftests/landlock: Fix SIGURG handler setup in scoped_signal_test
->       selftests/landlock: Fix regex_escape() error handling in matches_log_fs_extra()
->       selftests/landlock: Fix off-by-one in regex_escape()
->       selftests/landlock: Fix the snprintf() error check in matches_log_fs_extra()
->       selftests/landlock: Use _exit() in the named_pipe_ioctl child
->       selftests/landlock: Fix messages and comments in helper programs
->       selftests/landlock: Fix stale comments in common.h and audit.h
->       selftests/landlock: Use ASSERT for syscall failures before errno checks
->       selftests/landlock: Assert WIFEXITED() before checking the exit status
->       selftests/landlock: Use EXPECT for closing FDs and stopping threads
->       selftests/landlock: Use EXPECT for checks that later steps do not need
-> 
->  tools/testing/selftests/landlock/audit.h           |   20 +-
->  tools/testing/selftests/landlock/audit_test.c      |   56 +-
->  tools/testing/selftests/landlock/base_test.c       |  192 +--
->  tools/testing/selftests/landlock/cap_test.c        |   70 +-
->  tools/testing/selftests/landlock/common.h          |   32 +-
->  tools/testing/selftests/landlock/fs_bench.c        |    5 +-
->  tools/testing/selftests/landlock/fs_test.c         | 1300 ++++++++++----------
->  tools/testing/selftests/landlock/net_test.c        |   64 +-
->  tools/testing/selftests/landlock/ns_test.c         |  124 +-
->  tools/testing/selftests/landlock/ptrace_test.c     |   44 +-
->  .../selftests/landlock/sandbox-and-launch.c        |    6 +-
->  .../selftests/landlock/scoped_abstract_unix_test.c |   45 +-
->  .../selftests/landlock/scoped_signal_test.c        |   23 +-
->  tools/testing/selftests/landlock/scoped_test.c     |    2 +-
->  tools/testing/selftests/landlock/trace_fs_test.c   |    8 +-
->  tools/testing/selftests/landlock/trace_test.c      |   28 +-
->  tools/testing/selftests/landlock/tsync_test.c      |   22 +-
->  .../testing/selftests/landlock/wait-pipe-sandbox.c |   16 +-
->  tools/testing/selftests/landlock/wait-pipe.c       |    2 +-
->  19 files changed, 1051 insertions(+), 1008 deletions(-)
-> ---
-> base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
-> change-id: 20261104-selftests-refactor-4741be042e4f
-> 
-> Best regards,
-> --  
-> Günther Noack <gnoack3000@gmail.com>
+> -- 
+> 2.56.0
 > 
 > 
