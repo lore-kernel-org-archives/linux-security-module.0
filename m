@@ -1,100 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796385434;
-	b=jJxVV1oIZLkjt+ccxi+5reyC0HlYMLrsxMsxn0w1nspmh4DfDOsH7ico7IDW4r6+ojJw
-	 m9PG8t+vahFIc3ZdFL1pqefXpDeGdu3UKjC7Hf0FDMgql0oNHqcm0eYXPFNyxyaVA3JW6
-	 SVYiySPoiLhvMGE9Ph/nvi/ly1NrOyIulYHZOhYpSdhMXEpAU5DEsIeq3He9/8n6SSEhu
-	 Ctvslm/jaBqh4vOkg6apXiVxn0Ux9CFLcaP5KV7KX/+vU5KPheSpmuqulSXHe1Ua7/6Im
-	 APY9Uw4ejh97U+ubmqWCCcGR/CXp7gvna3Q1T6Gk8pcr3EQcBe4m5Nfw8Kv37+0twDg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385434;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796390307;
+	b=U9OLfKiyh5kDTqPPliyXz7jPrlOmT/a4jlO49kTnz+gWkrTteHsYnYyvDxrHU0ZTIQ7Q
+	 YD4xnAdVTE3Onc3E0QG79xzq/4c7lCE8puQyyq2A9+ETfH0U/0gTD61/DKGORZ9wX3Cio
+	 bcJ1dS1I+5qUkxf2wgFM+/Jc9gkfIOtc8jp9Q00z4l+YosmdbgJPBw2xoDTGsOdeAeMCg
+	 hYqWAOOqyMI05sKwNVGelD6pTVd0cQxvmnTz0HPFzcGOBaI+TNouPFO7FXFSUIG4RLIMh
+	 faYulAsCK2fIN1imkXvyq4JQKRepv840xyvBnuXgntP8uSj/6+mBW744P5HKItFIWNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390307;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bdqDyzhRxsF7XM1/FtyBeLMrNhNhluGPN4lIFUa38+M=;
-	b=HQgj6LSY9k8SF3LuzZi5Iq6mc37p9Wj1BF0n97viEkrnt6VYDipeDiPR1AK3+f39AAMR
-	 ZBfeLWZbx0yx2cEIxwVD54ghHuaYPEcDgfATZD8KqlaWNaoXEaSnB574tgHqz5MUDJVmm
-	 CTLPh03tE7aAj7kNg40c2OMeYnCyGhoXGVqdp09E3APP7jiCz25RYg/AVyu52Vt0xOfg3
-	 Nnj9qN1kyqnfXlJ7xvg2T3UUUfSk5kjnagBPsy0/Cso/RCBgn/bantcFtpCodlLdYTBDj
-	 ifPjkuBYE9dImF9Q/0E9V00SddQol+IyKkgkXz8TnL/sAe6JEqey/X7k53JEg1LUSnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+	b=p50n4MGhsQ67sULizJgcgGymAZvjGy6cxNhTVQRpQQ71HyNxzpAEx+lrXkW88wk9nPR+
+	 ijSVPe4s04hZ9ApMmpgTE8zgAEXbP8Zl9TSf2Y+v2XQ0LnfFJ0JBFr5vOzJd9R+Qyowot
+	 JlQty7Hdxi8Ps0vnT9fBCxew52gVmC8awbwbdkQYIVjTYiz6XRqOb59HlnWpl/PkS1bid
+	 O05noOHC+7w4xp2hRRYKmusF3SEfdMHoX6Jxtn8fkLaDZ56EvdHzDEad8H9Mf2zbItUW5
+	 DMYFuqzBb51dXXDwmpTP0jnS9L4hEBSnZm9ngEHnz2bDMHpvtAvBWncWSPlbKUhmfeA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gmP9eb+5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="H8cyA/oT";
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64B1606A330
-	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 11:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A64B1606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4714B606A32F
+	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 13:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4714B606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gmP9eb+5
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso1168328a12.2
-        for <linux-security-module@vger.kernel.org>; Fri, 04 Dec 2026 03:57:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796385432; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jX1cbKYFds96XSpz8/YHLxEbY4XSleg/eJWPXAxyggm4qWedehuEbJn/rt5kszgPlz
-         hSO75EOgVzH+dZ+zsvLpEGNv+IgFTj+Uw+jT0GdDcNF5AWdFFv0QezwSFzBlL0nKw1KK
-         CSuPLnLTb/4op5zHXY2O/4AOBZVqKVdc53rcyk1U7vji6XCrHan4PVzv02k03KCRWWQY
-         g9CgkxL+tIGAxbFfE9v6V4DMiLbccwau/Ou3SMFmg7bAz27D+SP1WlYOLMbV6FVQWP18
-         x8jAqXptWORiLwdZ2MOok440AGqCSOacLmHPHi8clmGEEHvGcSlwJjKHITLt1gHBDY+v
-         YRVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=bdqDyzhRxsF7XM1/FtyBeLMrNhNhluGPN4lIFUa38+M=;
-        fh=BTiZX97nmqocltaE0gdwJmv5ZiVHumhjv3GOnPAGvyM=;
-        b=qcHrYVxDRTDZzxmajOZX3gcFB+BmybEZEQnFX7RNjUhMsGF6mOU7R75UInJ+QDmWQO
-         djdOUOZiCn0UTytQB5ubI6qxLN3BLseekQC5c7w51iFpZLjvpambkNDQ1fxX6CWTe7tA
-         dOTpoImI2jXQ0QISgX7bL44hIr5PMmk6QrQiZj70GzME/GEWDN/cR0USRFA/QJU3JGlY
-         AjoV1FqWW+6y2W49NYKsn9/Au/yueIYCJjBRUvhGlXUNTODTEf0CtfWN5okGZyhF2Mn9
-         g/Eyz5Si5vuA2WGnwHI1rXQDnx+m2KQDElJ1/mipRhQssC/MM7dmKddbCPs94/wrUhhk
-         AHVg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8cyA/oT
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3866a784546so1314188eec.0
+        for <linux-security-module@vger.kernel.org>; Fri, 04 Dec 2026 05:18:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796385432; x=1796990232; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bdqDyzhRxsF7XM1/FtyBeLMrNhNhluGPN4lIFUa38+M=;
-        b=gmP9eb+5SFON/YGE0wadJlf7qowpYLAjX5dWRLt8ZNaUMmwy9BbAy0JSXx+3omXmFf
-         S9Yx4iXMY94qCktaNVSfyl+wSdSaqq7dtbFQKem/Y3lDkey1xXxPIiJ4/hQvPWfzeQcp
-         oYePHTe9p3/2FlCFvsfLArIIEb+qWI0BMPOdhzdHDfClpKoPk0uROwUFhHUbdnvDsF6k
-         0QBHuZwYH2fnPm9oEsGPYww7x97RCQBCdutybHWwhJlvhy5viYygAiP7Ujw3ZqPd5kP0
-         cjQkrBh1EFQjmmA7ydcCscHiHfBqOe+IDvcLDAcYZQDj/n+6lKbh1AmwsWabjpBcyBBA
-         algQ==
+        d=gmail.com; s=20260707; t=1796390305; x=1796995105; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=H8cyA/oTRvWnA5Dvvo3slNbHvdHCkxUS4u/bvMoQNw9GDJHAi9HcTLh3fn+v27OuC4
+         W/+HAY2qCbkmG0nMAI7gpdewOcdElLzg6fW1beyUOpxurADSP9Vz4IPvC5+1/MfJcJrS
+         bLQTdpun2FwTcO0FzAsg3Z4xQL7ikFAaDazvRAnD8BDtAwFVB7F+5/G0CfFXDLIsNqn7
+         ocSA2VYetB0c2FX/i3K6vpZC4hyLpIBbupdmCQ8zdFwp4IcaBUN5BMMcJmqjU3RjMT54
+         V8wnkiX1EB93qdjQiStihO8Ul2csIKixtNWQAFqTHQ/+599ky4250g0AJ6RTN1hPLciz
+         sxng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796385432; x=1796990232;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bdqDyzhRxsF7XM1/FtyBeLMrNhNhluGPN4lIFUa38+M=;
-        b=BKdLYyWQI7BBmXNG4/hmXW75St+lD2xOeBgE3RTdEWoUA8hEGSpSczQ6JD9wnuN0dF
-         PhgfKIQB/PvSdgi5wU6FqCRqS12kevE5eJOHNKCODjg/+vIvC3Gds+sMnislvsIF5Xln
-         AY+IrQ21zBsz5m9huDsTPsOrXL1h05UI3egykx7GSkiT/x9QiV2sgzvwvQL1QSsqO+jC
-         hlOL3CFUXF4WcNmq2bRVHtiEM016+2q0crT7h8DlaSUZ35vewPYB2Q0JXIrNZpSj0+24
-         IUgRwABe8TmPjzsQsObWHa9e6jYKDP28YQYn/COnlCKR7isJagMz+H+D3j9LGXT/Y17f
-         lWIg==
-X-Gm-Message-State: APuU4Z91lkxEnNDH4sMSFyq7wyPMJkptdFTGEXoKMtKy9i+E8Y9wp2e7
-	aOWBm+e6mhGO5F8WirdV2ZQ8uCR5LOlEJJAlVPgjvV/cmQvwGo6xWPr2ZrABcbWs38Le9KbXDO0
-	HNCvdxasvUmQNsjxeb6wDilzPLaaP7igtB1RB
-X-Gm-Gg: AZFdTZfiwuSw+T3P03PzmHrtwtEcgMDStlvBIZvwOwmT8W6IJjb+t8Xgt24lLsXwsZs
-	zZCVmuJzX1qwvCakNIZkpbzfAviZT7ygJZbIrqbb79lmgnDA5XDqRoMCQy1eEhNrhZMHkSzoqd9
-	6OGivNJnyIzdY38GTP1v1oq6tsimJsKIE0DwuCfMtKFToNN0SB7l+VXVDutCn1ckZG8a7kJA5vJ
-	tDVYD1jzYlZHsH82NbWmf2GwtAnnQ+gTl9E76kF4xxniolv4ERg3ASiPOiIgdaAEUr8pW5llarv
-	ESYzF+dzyfjMc9j3Vmi4+up7mUgZ2ySbIeAsTGazC/GunrtJslwpaxq2EG16ZdunU8p29OFeZED
-	+SXue2y1CQE1KyHMwMFHYEeeyASwCRO/kgbOjngIj+V54BSxZZtB4J5K7TxxJ3QGNGqLqo/K61g
-	8Hob7AKGfyZhtZ1sdHcDIompck40NVmmXwDUQVLoqVoSG0dWVthJTKQ8jbK+xmf9y5k1LFko8=
-X-Received: by 2002:a05:6402:1cc9:b0:6ac:bd53:d29a with SMTP id
- 4fb4d7f45d1cf-6bcc0bf908fmr1100042a12.3.1796385431845; Fri, 04 Dec 2026
- 03:57:11 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796390305; x=1796995105;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=kKTUofzCmY6muSYv295DiKpDnjJcOrxtFtydBz/Z+nSIdyxD97Lqwyq+OX4+NMurtU
+         9bEQ89lqjJzf9LDa7VcpvngzVROg7huHlLd9We4U56OIxVBR/Hu5RAkXl9inrHRTVy7N
+         llUrWopZChhFeTbYqhwiWC4NcJXeEiGEr1bX+IDpUZuG4J4LLlNfK5xnZnYq+T1m3GWE
+         cHJ1CimWMapzAYLnx7IOJxfL606pUA1uh9Hkb4WV1iT14iemQ3Xmtxq2Ump0q+e6SdXn
+         Vi588JrawRQi2+80+oWfFSrs2UYgE81ZAI8pzVfJ3TS7DTObGFmmnGyTHvBiBoK2Vk1r
+         Rqrg==
+X-Forwarded-Encrypted: i=1; AL+hErH8GA0EZhI1FRNEECBRbZhgaxOrq6UjeY4L6V4/MWPX5NsSKeMnJ3UtUt8HD7io8AzMESgbUpxDhXkg4a1z6DqkAp5b/gU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHk59a+IAZCTDwjMt4d4qYR2kBnRnkTc+2TyKDAyQUbGzu1OQvz
+	4v3JKe9BjzqxLGv0DGM0ezJQEXYypNzSfH5SMiwJ7JSqZE3NwtPBMWo=
+X-Gm-Gg: AZFdTZezrP6De1Cg29eT23yBvbNXQ7QOA33S0jboK/7kNASgnBjDVmQ1BnqgoZT2ri3
+	wJTochkQbqYCCeh5JXMsP9YGsO5R4eNl0XpQ0HaQ86wy8nCQiY8+L25R9jq3/Hub6bhQoN84E/F
+	wthzakyHqkMuqAXrRNirhUMNdEAunywYC+PDLfcqjvY6jil62xU+67j027epOBjih/maZ9ScRaM
+	K1/nkOvpXT3ZFXFRnFaqFDNTFRGWn5xYSAOmBhgiPpzju6mqKLSUPT7NA6v/yKZByildMdCP/Un
+	zlSx6MNzh2jHZoxjcdzr+ar0cIg3Bky1O6Xg7J+hzluATfBW8uwC1WNvUOIu6C7sOlgeqGjLIC6
+	QYghcEmtjSBXD1PWNM1fKvVmiWRg7GmMiN/nsmu9H7ze5jsWlSd1TnJAhBLsVo1IiZYuzOGO82g
+	E6Dz0F5xio5DKV0I498vToOfSXozvig6tF1OgpLpkhrvwI+qvvWT06lKiOQ7GsdGT6dk4M+uaCY
+	DObCHLV2m3LKptq116Dn2XFUY3qNbKKM71yIay2bNqARshMJk3cpnYdmt7h9wSc1rWCe8CaL1Zq
+	Cab08WUD+8fzgNTafpC1k56nLk40Ol6ALX197+dirTT5bGmQFv3q2NcYh8tcOg==
+X-Received: by 2002:a05:7301:d819:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-38752173510mr2046130eec.38.1796390305127;
+        Fri, 04 Dec 2026 05:18:25 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:18:24 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 00/14] Add macsmc support for Intel Macs, replacing applesmc
+Date: Fri,  4 Dec 2026 08:12:40 -0500
+Message-ID: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -104,46 +145,117 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204111754.1452982-1-mic@digikod.net>
-In-Reply-To: <20261204111754.1452982-1-mic@digikod.net>
-From: =?UTF-8?B?7J207ISx7ZiE?= <ihopenre@gmail.com>
-Date: Fri, 4 Dec 2026 18:56:55 +0700
-X-Gm-Features: Aa3M54rPl8di6y8JiVGBvPcOm_grqkn5drO9jlS931XdJJYs9gO8oMVw5nKC4fw
-Message-ID: <CANTrAmytMSk7ONs=dLQGgMCbsbJHk91OQQ4E99eKGt0y3fXx1Q@mail.gmail.com>
-Subject: Re: [PATCH v3] landlock: Do not hold exec_update_lock across the
- TSYNC wait
-To: linux-security-module@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Micka=C3=ABl,
+applesmc is very old, and all of its code is lumped into one
+driver. Fan control, sensors, the light sensor, the motion
+sensor and the keyboard backlight in a single file
+with its own way of talking to the SMC. It is hard to extend
+and to support new machines.
 
-I applied v3 on top of mainline 20eef29b7c84 and ran my original
-reproducer again (x86_64, KASAN, 2 CPUs under QEMU/KVM). The uid 1000
-process calls landlock_restrict_self(TSYNC) while a sibling is stuck on
-the parent side of vfork(), and root reads its /proc files during the
-wait.
+This series adds Intel Mac support to the macsmc drivers that
+were written for Apple Silicon (the Asahi implementation).
+The SMC works the same way on both platforms, so we share a
+lot of code with Asahi. Only the way of talking to the SMC
+differs.
 
-Unpatched, /proc/<pid>/stat, io and syscall block in
-down_read_killable() until the vfork child exits. With v3 all of them
-return right away while TSYNC is still waiting, landlock_restrict_self()
-returns 0 once the vfork child exits, and there are no KASAN or WARN
-splats:
+To make that work, patch 1 splits the macsmc driver into a
+common core and a backend. The existing RTKit code moves into
+its own backend. Patch 2 adds an ACPI backend for Intel Macs
+with I/O port, MMIO and interrupt support. After that, each
+function gets its own small driver using the standard kernel
+interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
+instead of one large driver doing everything.
 
-[poc] while TSYNC waits:
-[poc] read /proc/149/stat: returned (exit 0)
-[poc] read /proc/149/io: returned (exit 0)
-[poc] read /proc/149/syscall: returned (exit 0)
-[poc] read /proc/149/status: returned (exit 0)
-[poc] read /proc/149/cmdline: returned (exit 0)
-[poc] landlock_restrict_self returned 0 (ok)
+On Intel Macs these drivers replace applesmc (hwmon, light
+sensor, motion sensor and keyboard backlight) and acpi-sbs
+(battery and adapter). They are mutually exclusive with the
+drivers they replace, so only one is used at a time.
 
-The new landlock_tsync KUnit suite passes too (3/3: marker_free,
-marker_held, cred_sync_irqsave), along with the other Landlock KUnit
-suites.
+The series is organised as follows:
 
-Tested-by: Lee Seong Hyeon <ihopenre@gmail.com>
+  1      Split macsmc into a core and backends
+  2      ACPI backend for Intel Macs
+  3-6    New drivers: watchdog, IIO light and accelerometer,
+         keyboard backlight LED
+  7-9    RTC support for T2 Macs, a T2 detection flag, and
+         disabling the broken ACPI RTCs
+  10-11  Power supply support, replacing acpi-sbs
+  12-13  hwmon support for Intel Macs
+  14     ioctl for userspace access to SMC keys
 
-Thanks,
-Lee Seong Hyeon
+
+Tested-on: MacBookPro16,1 , iMac20,1 , MacBookAir4,2 , MacBookPro12,1 ,
+MacBookPro15,1, MacBookPro9,2, MacBookAir5,2.
+
+Atharva Tiwari (14):
+  treewide: Add backend for macsmc
+  platform/x86: add backend for macsmc in intel macs
+  watchdog: add driver for apple smc
+  iio/light: add new driver for macsmc
+  iio/accel: add driver for apple SMS
+  leds: add support for macsmc kbl
+  rtc: add support for x86 macs in macsmc-rtc
+  treewide: Add a flag to detect the Apple T2 chip
+  treewide: disable other rtc's in t2 macs
+  power/supply: add support for x86 macs in macsmc-power
+  acpi: disable battery and adapter for x86 apple machines
+  hwmon/macsmc: add more types
+  hwmon: add support for x86 macs in macsmc-hwmon
+  mfd/macsmc: add ioctl to access smc keys
+
+ MAINTAINERS                                   |    2 +-
+ arch/x86/kernel/quirks.c                      |   37 +
+ arch/x86/kernel/rtc.c                         |    5 +
+ drivers/acpi/acpi_tad.c                       |    5 +
+ drivers/acpi/sbs.c                            |    5 +-
+ drivers/acpi/x86/utils.c                      |    5 +
+ drivers/gpio/Kconfig                          |    2 +-
+ drivers/gpio/gpio-macsmc.c                    |   13 +-
+ drivers/hwmon/Kconfig                         |    7 +-
+ drivers/hwmon/macsmc-hwmon.c                  | 1152 ++++++++++++++++-
+ drivers/iio/accel/Kconfig                     |   10 +
+ drivers/iio/accel/Makefile                    |    1 +
+ drivers/iio/accel/macsmc-accel.c              |  260 ++++
+ drivers/iio/light/Kconfig                     |   11 +
+ drivers/iio/light/Makefile                    |    1 +
+ drivers/iio/light/macsmc-light.c              |  209 +++
+ drivers/leds/Kconfig                          |   11 +
+ drivers/leds/Makefile                         |    1 +
+ drivers/leds/leds-macsmc.c                    |   91 ++
+ drivers/mfd/Kconfig                           |   15 +-
+ drivers/mfd/Makefile                          |    2 +-
+ drivers/mfd/macsmc-core.c                     |  347 +++++
+ drivers/platform/x86/Kconfig                  |   10 +
+ drivers/platform/x86/Makefile                 |    1 +
+ drivers/platform/x86/macsmc-acpi.c            |  695 ++++++++++
+ drivers/power/reset/Kconfig                   |    2 +-
+ drivers/power/supply/Kconfig                  |    2 +-
+ drivers/power/supply/macsmc-power.c           |  803 +++++++++---
+ drivers/rtc/Kconfig                           |    2 +-
+ drivers/rtc/rtc-cmos.c                        |    5 +
+ drivers/rtc/rtc-macsmc.c                      |  132 +-
+ drivers/soc/apple/Kconfig                     |   14 +
+ drivers/soc/apple/Makefile                    |    2 +
+ .../macsmc.c => soc/apple/macsmc-rtkit.c}     |  185 ++-
+ drivers/watchdog/Kconfig                      |   11 +
+ drivers/watchdog/Makefile                     |    1 +
+ drivers/watchdog/macsmc_wdt.c                 |  158 +++
+ include/linux/mfd/macsmc.h                    |  153 +--
+ include/linux/platform_data/x86/apple.h       |    5 +
+ include/uapi/linux/macsmc.h                   |  119 ++
+ .../platform_certs/keyring_handler.h          |    8 -
+ security/integrity/platform_certs/load_uefi.c |   38 +-
+ 42 files changed, 4090 insertions(+), 448 deletions(-)
+ create mode 100644 drivers/iio/accel/macsmc-accel.c
+ create mode 100644 drivers/iio/light/macsmc-light.c
+ create mode 100644 drivers/leds/leds-macsmc.c
+ create mode 100644 drivers/mfd/macsmc-core.c
+ create mode 100644 drivers/platform/x86/macsmc-acpi.c
+ rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
+ create mode 100644 drivers/watchdog/macsmc_wdt.c
+ create mode 100644 include/uapi/linux/macsmc.h
+
+-- 
+2.55.0
+
