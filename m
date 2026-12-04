@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390619;
-	b=ajK+HLsJ9iEPg8wNixwfRIs3AvGoN8tRKlKVPO3fuBvaDrEzttEzlRzfknw2zChD73wM
-	 xwqzKddC5ct0k2PN/u+9cz99NPf7w0VNYlSkR/OMm8jcuOLdmfTKDFRcHM8M9A1J1zE3N
-	 zXsfAT06Blt0YKrasJ2I0YGrHYkTWoGC6cgFmyqWTl8tJoFQ+++jgXPGqU2FW+VHFXNm1
-	 qctHsXPBKnsykfEbofaFWY1o6KZle8W1bZp7wF+0IeFduTjN4LRwnI01M+27XjL7F5aBR
-	 oMIVQq+8F9jFB0NjGAdN/a0rYhsC88Fi/XYwPkUvHyctO0QqFT/LREESIQud3QNhJog==
+	t=1796390648;
+	b=d9Scl1rZhp058/eTqaJCcEArfQdqPwWA//fy+cG+AW+F0/yWFZZuPrqh6h6jPkywM5W0
+	 IXG1PiAndfJXQWtiiIJlZtcIpd7AhfR0Vit28y2Ztkzmasj+r9gaF5bcnRhko0Gjk9aER
+	 tKFy12CHOXYUfTyJ48mZhuO2cSkfxqjCsg8dJ65Ugvu8NwdqTX4x8v/8LZDdMIKpIwKEf
+	 EIaY7d9FS7oGa5BULEthKDmeZZ8YXisr8TsJJ6h/Z6GjFGNptMQ2PPz27sbip8ZqS0cY9
+	 W9/dQ44bvdN/9OxGHvDwghQxKH8YIczjyDWT9g5HGlm8Bagbn1j9FrxzyDCE+G0Cdmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390648;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IkeFCtwnfhNM5EymTuVBGG3a/MDf9STnKLA05cZaRqM=;
-	b=VtN9jkoFIld5DrROz+I++MjIZvNZ+IEdJQh/LnXVVnSNyu34PKx3Arqa7iMPIe9B54T7
-	 MRkyXCgnlc1bx/NJgFhQWo7T0DIGsT0fwk1I1096mTb+UB8iUJfdupwuvos/RWN7iFKYI
-	 WznV8+Qet0IvHCP9iVBwQo72MiH1TuhGe/ZvBWlqtffD/E/DpcV5bb4VkMCrVKbkP6OHB
-	 EC2h2anlUosWEPYjCcJOZbJwf4lx/Sp3QTB0MaO40Cxp660h84c+5aVOrN54KklTG+rdr
-	 2Jbk8wAA5xeDcEmLovLt6DOu3sPuxnvTdoNqL98QXaPXinPhhRgV6OG13etQ+vJpWfA==
+	bh=U+B8zJt6s2EGqKJFOj8cIhSlDHxM7jc4f2NS4Enwa98=;
+	b=CXHNSYGze+hkrd23tOfNOsu5JyMWezHuTMtFGHZN7kRbJWE2i8sxXcOikzZIn67qcGS9
+	 aLjCgJb4/kNl/dNFvfsjS9Jta0YTfWxG9hBuXbsKGYlwkuPiO5LYPxm9axK4SFyDoy/2z
+	 AVvtweSLohsEH1iSLKtGTroHATDcjy2byDxSkcwY/dh2xjOa1sJhTbmduQY2oPPBk5Wgg
+	 v+nMP/zEyhBmZvT5HnOQ7ME04xRzR1wGCrHfo5hBIASAJZzbZ1VkYnTgwJ+FrKQPwMacL
+	 BvPB+eW3dNR6byutimmsZktGX91VM89D86x2ZUS+MF4IzjWMYpXfDnY0upn7QMiZSKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mulYNQ8p;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZkcOiwf;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E11D606A333
-	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 13:23:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E11D606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD96606A339
+	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 13:24:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FD96606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mulYNQ8p
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38190551625so948461eec.1
-        for <linux-security-module@vger.kernel.org>; Fri, 04 Dec 2026 05:23:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZkcOiwf
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso1286594eec.0
+        for <linux-security-module@vger.kernel.org>; Fri, 04 Dec 2026 05:24:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390618; x=1796995418; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796390647; x=1796995447; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IkeFCtwnfhNM5EymTuVBGG3a/MDf9STnKLA05cZaRqM=;
-        b=mulYNQ8pVOqzVA5Z46vGVjv3SyebkN8yEHCM/h7Mnf+p+AJZZCQt0FrNDOF7ZtGYpx
-         w/f7Bnz1mt1AdnZXFqp9mNWXTTiFdcS14Wt88UGZOcIUu0HZ8RDHLxkySdSWmNISa9Nl
-         7sGNNX6gcI1C2o7qk34dr6pIGHzcEtY+6WOz3SpjK6VzLFUrZX24lWTL7eZ7kRHTlRB3
-         yMjXFVx5Y6n8TN54e4H47suQvqQfFnP+tsw13Q2XzEj8XbBlKvPy7Q9Q2atCL17MMIMR
-         EkBZgtGYBTD4uTzyqGv/SvQFKHAbY9G5Lwg268bJgSV/DxT5xvVx6gfrXQ5E/T+WlZAy
-         6Rjw==
+        bh=U+B8zJt6s2EGqKJFOj8cIhSlDHxM7jc4f2NS4Enwa98=;
+        b=TZkcOiwfpsoFmJKa17fyoftmZqc9E8y6EK6LQrT6PKFt+pmcrHrIZnmbZ++51fzeVN
+         AfiOAKQHAvr3ACxrHifyjgIrfwPXCCszWbqPD9lZCE8TSCuBTdoI4AxnxxklSNuYkvqg
+         1hbPHrINk99L5L3zZhdDo9VHUQwgN654+h6ztCqumF1CtsBr0gQbzOLae3JrUvj84jLb
+         T0EqVvWEIZ8MQYjrbiR/lJBfV8NX3NTAOsCq6w3nslWOkYxU3jeNsAgLtVRokRCzKUS+
+         hVLU/KH6/Dj2W04+QUcmUKZw6GhYVqpsMl5mOoPUjV0i2mmfuRiq9di3WJc7oKXDkzs/
+         l7JA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390618; x=1796995418;
+        d=1e100.net; s=20260707; t=1796390647; x=1796995447;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IkeFCtwnfhNM5EymTuVBGG3a/MDf9STnKLA05cZaRqM=;
-        b=DNIiQSu49zPIZA0n18xmwSr0YvhdtWFikTKcY8RerKU2K/I4vkPse8HGR9wqn+WjSM
-         MhKLOsE7vuYrB7UMMUUQCMbncM89st3b2T6egYZM9uxl6IF5Zv3cN4nTD5I9ZjAvRH5v
-         Z27U3AWmiJlzZgl9ARh4D9cFzOwfxT/7W7pnRvVrooRAj1yax9YGneAQXM1XZgrpNfhm
-         cQcoRdybBJpC7v+lOF5r48QU7tRPP4UXORa1bTfWWr4y5NayXRgCYgNt2Rv57XwAXLCh
-         YSYIzakyvTHeTGJPvmTcL8T2suCYKegmgXMbeejayfNiFUzjlkXelECF01byhP9YZwBR
-         wlNg==
-X-Forwarded-Encrypted: i=1; AL+hErERSqewiz2AMyL+uRc5bvareX9XxpgJNtS33QCcOf38aCeeW2Xo2yFl8gv0KRB8zXQakdTk0wlQB0EO5PvbQuiQJRuGAsU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWPopq8eZlBV/rwYf1ILHDjZ9Fi9ljsA9+cmwqxHmG6hthnt0i
-	d8LjyE0e/8fFxClyH6kAg5Rlef8Oz4xsSVB0O85mF6D7aflnrPv1xwM=
-X-Gm-Gg: AZFdTZevBXBovKvtycOt0JAu91tfSEVx6AnKtFj28YjKzuviBBUE6ZI15JuG5KNcCUk
-	945wZz5yQV0Z7d9NHH5VBkjUHQmJEGjJNY03CQORPBTbivfKizBrpzp6SRVQHd+K7jxrcgYmJer
-	T6qrDQMEPeTNqp9F99Qn5rcXp96RBz2gfsS3M5Q283Ld0EBL9atfMHHqkx5L/7XHkcA4+Ato6/q
-	MgPe+LpnDTOdURxtbInvblyrirk8fx2+D9fZ2PdowSY9RdWKC2VXAW5wGii0ggvl98vN0dGOchq
-	tYB4kG3CGc/SLUXUw10gcpD1pDRI35yBZK+R6YVeRlSFgQ6qu0ULa9odMUOS+SvArhsHOUDUupZ
-	DNohAgyNQdfy5pWSXWtWiH5hNgLuoaZ4NaS7AkrQBDYI8X5YZHuJfjpNiOfbU33sQbkcZzDPocY
-	w5GgpbXA1d9oN5S97qpdUHUZXD5y5EU5OvLNkc7+ccb1dau2qJGxKC7FgiVB4BQRcpuarZLYfsP
-	nhVFXj+Hcn2xR2T5gfGiDiAuVRRrsQ3ZQKNGxrBe10pkIGiB8W9Oj/SuFqAHmZTHmrwX9AFZ7TL
-	XqZc+oka6MvY+g+WW94UWJkpCDyStVR02SzbIV8+XUqptYDCMiF+SuWaCwVhlQ==
-X-Received: by 2002:a05:7300:6d2c:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38751fe24b0mr2770245eec.2.1796390618185;
-        Fri, 04 Dec 2026 05:23:38 -0800 (PST)
+        bh=U+B8zJt6s2EGqKJFOj8cIhSlDHxM7jc4f2NS4Enwa98=;
+        b=xKq4fmNUA1H9NAQjXYFyNca1ZU5G+Lx9nK03fp4IFlMdYhCdu9cLIC4cbl5xKRAoF3
+         CZQtQYcOjFDbFNYUKWbsghXpgomeh5c+HZ3ZgROgPK2cXbO8WYojaHstRMVlV/odKTwX
+         4bA1y92EpRjXUxldiokGCEliPfd0fHt/pwoe8ACraIEuNMR8ltF0mVr4LdpSw6N4uQ0S
+         Rj8iwKWok+e8BTd5X85KNcfn4euQVfyQzO7U43eGY5NCz9kC4m1a3VfKHYTKVlBkspfl
+         q2wMhekNPCHdDA8aUGLxIUQPKbIXURwRBlnfFAVT9KuuSaDggTPMBXQ8X4E7dOM3uBkd
+         y4/g==
+X-Forwarded-Encrypted: i=1; AL+hErEIR4yp908fj3OqbLuw9sudb39xGzuwOKmx7x+xq+QTVZfG2sle2zWis4s9edNJSBmxp6bhpYxaOodrSWJQXcEQGRndwSU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6YDC49nNFrCwmFRh3nW5XqgovW2fbrbMuXPgTxRMl98gJwxNm
+	HZ98V3h51CPDLVdMWKC6LjsnlI76rdFSKWuXr2BbMpaFIODogFFLn6c=
+X-Gm-Gg: AZFdTZe5FVrLTgJ5XU97+dXPB604xQYK/nT2EG2PEv3ddygjoABIHR1fjC9LVM2ERe0
+	IqmWFFGZ+oS5XXqxT+iGLyTAOYchvjxVtHTJe1k4UFQYf2Q5RBbHUw8QEmgK1uXdXkPA83v01z/
+	abdUSEnOTWHCllt1g79WRLE4wJrOMOk4LslyAij4pL33VF1csqVxzemoKfrggxUDdDtiZQCZKN5
+	nyXWLNDfVC2FarmUwwrvCv0SwHBlBRRkVviZ/Vhgs46IktQ/5yKlMWUt8NbtgcK4HXw9rFZ+TQ9
+	5Hg8/HteTidf7cpzmiFzrDFDbGqAAYR413YY46f6gbYdXb/jDhzLG4r+nvB+3U1D5XIIC31gElB
+	R4yOd9Z4dMPYGWXQQqntCydFn3cmoUpVCqTdWcxLpc/sc2XxGXLpAcCPk8N0D1fC0s9dlb6uIB6
+	0aQBMNa4yukVosxSsxNL3/fR/BtidMq2tFC0F2nQLNPymh6BpP7RbRXFew9k/lFKnX65kLcIdFy
+	l0/ZSKbm5CXEtFo71qP5edkvMpc5tCZMFSMJr6Tb53ILv5V/gEdIR4m8dd5ZfxHODKrIl481Dh6
+	R5neLVUGxLdsj80BpsOTWJbWkKezUVcv2Vr8hUbtJpnqdMg1R209Hkc8yx/NwRs=
+X-Received: by 2002:a05:693c:83dc:10b0:386:c3ab:ab7d with SMTP id 5a478bee46e88-38751fe20abmr2126645eec.3.1796390646330;
+        Fri, 04 Dec 2026 05:24:06 -0800 (PST)
 Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.23.22
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.23.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:23:37 -0800 (PST)
+        Fri, 04 Dec 2026 05:24:05 -0800 (PST)
 From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 To: 
 Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
@@ -136,9 +136,9 @@ Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
 	linux-integrity@vger.kernel.org,
 	keyrings@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
-Date: Fri,  4 Dec 2026 08:12:51 -0500
-Message-ID: <20261204131619.5059-12-atharvatiwarilinuxdev@gmail.com>
+Subject: [PATCH 12/14] hwmon/macsmc: add more types
+Date: Fri,  4 Dec 2026 08:12:52 -0500
+Message-ID: <20261204131619.5059-13-atharvatiwarilinuxdev@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
@@ -153,65 +153,349 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When macsmc-power is enabled on an Intel Mac, skip acpi-sbs
-and the ACPI battery and adapter drivers, since macsmc-power
-now provides them. This avoids duplicate devices.
+SMC keys come in many data types, and Intel Macs use a lot
+that macsmc-hwmon couldn't read, such as the signed fixed
+point types like sp1e.
+
+Add support for the common integer and fixed point types,
+and allow writing fan speeds.
 
 Tested-by: Ihor Odainyi <pv4k@odayny.com>
 Tested-by: Antoine Sidem <sidemantoine@gmail.com>
 Tested-by: Aditya Garg <aditya.garg@linux.dev>
 Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 ---
- drivers/acpi/sbs.c       | 5 ++++-
- drivers/acpi/x86/utils.c | 5 +++++
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ drivers/hwmon/macsmc-hwmon.c | 310 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 310 insertions(+)
 
-diff --git a/drivers/acpi/sbs.c b/drivers/acpi/sbs.c
-index f10bbf13c..368bcae72 100644
---- a/drivers/acpi/sbs.c
-+++ b/drivers/acpi/sbs.c
-@@ -634,6 +634,10 @@ static int acpi_sbs_probe(struct platform_device *pdev)
- 	int result = 0;
- 	int id;
- 
-+	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-+			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
-+		return -ENODEV;
-+
- 	device = ACPI_COMPANION(&pdev->dev);
- 	if (!device)
- 		return -ENODEV;
-@@ -664,7 +668,6 @@ static int acpi_sbs_probe(struct platform_device *pdev)
- 					acpi_battery_add(sbs, id);
- 		}
+diff --git a/drivers/hwmon/macsmc-hwmon.c b/drivers/hwmon/macsmc-hwmon.c
+index 1500ec2cc..14b68cf8c 100644
+--- a/drivers/hwmon/macsmc-hwmon.c
++++ b/drivers/hwmon/macsmc-hwmon.c
+@@ -221,6 +221,313 @@ static int macsmc_hwmon_read_key(struct apple_smc *smc,
+ 			*val = (long)ioft;
+ 		break;
  	}
--
- 	if (!sbs->manager_present)
- 		acpi_battery_add(sbs, 0);
- 
-diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
-index 418951639..2c54c0f67 100644
---- a/drivers/acpi/x86/utils.c
-+++ b/drivers/acpi/x86/utils.c
-@@ -14,6 +14,7 @@
- #include <linux/dmi.h>
- #include <linux/pci.h>
- #include <linux/platform_device.h>
-+#include <linux/platform_data/x86/apple.h>
- #include <asm/cpu_device_id.h>
- #include <asm/intel-family.h>
- #include "../internal.h"
-@@ -608,6 +609,10 @@ bool acpi_quirk_skip_acpi_ac_and_battery(void)
- 	long quirks = 0;
- 	int i;
- 
-+	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
-+			IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
-+		return true;
++	/* unsigned 8-bit integer */
++	case __SMC_KEY('u', 'i', '8', ' '): {
++		u8 ui8 = 0;
 +
- 	dmi_id = dmi_first_match(acpi_quirk_skip_dmi_ids);
- 	if (dmi_id)
- 		quirks = (unsigned long)dmi_id->driver_data;
++		ret = apple_smc_read_u8(smc, sensor->macsmc_key, &ui8);
++		if (ret)
++			return ret;
++
++		*val = ui8 * scale;
++		break;
++	}
++	/* signed 8-bit integer */
++	case __SMC_KEY('s', 'i', '8', ' '): {
++		s8 si8 = 0;
++
++		ret = apple_smc_read_s8(smc, sensor->macsmc_key, &si8);
++		if (ret)
++			return ret;
++
++		*val = si8 * scale;
++		break;
++	}
++	/* unsigned 16-bit integer */
++	case __SMC_KEY('u', 'i', '1', '6'): {
++		u16 ui16 = 0;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &ui16);
++		if (ret)
++			return ret;
++
++		*val = (s64)ui16 * scale;
++		break;
++	}
++	/* signed 16-bit integer */
++	case __SMC_KEY('s', 'i', '1', '6'): {
++		s16 si16 = 0;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &si16);
++		if (ret)
++			return ret;
++
++		*val = (s64)si16 * scale;
++		break;
++	}
++	/* unsigned 32-bit integer */
++	case __SMC_KEY('u', 'i', '3', '2'): {
++		u32 ui32 = 0;
++
++		ret = apple_smc_read_u32(smc, sensor->macsmc_key, &ui32);
++		if (ret)
++			return ret;
++
++		*val = (s64)ui32 * scale;
++		break;
++	}
++	/* signed 32-bit integer */
++	case __SMC_KEY('s', 'i', '3', '2'): {
++		s32 si32;
++
++		ret = apple_smc_read_s32(smc, sensor->macsmc_key, &si32);
++		if (ret)
++			return ret;
++
++		*val = (s64)si32 * scale;
++		break;
++	}
++	/* 2.14 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '2', 'e'): {
++		u16 fp2e;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp2e);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp2e), scale, BIT(14));
++		break;
++	}
++
++	/* 3.13 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '3', 'd'): {
++		u16 fp3d;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp3d);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp3d), scale, BIT(13));
++		break;
++	}
++
++	/* 4.12 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '4', 'c'): {
++		u16 fp4c;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp4c);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp4c), scale, BIT(12));
++		break;
++	}
++
++	/* 5.11 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '5', 'b'): {
++		u16 fp5b;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp5b);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp5b), scale, BIT(11));
++		break;
++	}
++
++	/* 6.10 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '6', 'a'): {
++		u16 fp6a;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp6a);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp6a), scale, BIT(10));
++		break;
++	}
++
++	/* 8.8 unsigned fixed point decimal */
++	case __SMC_KEY('f', 'p', '8', '8'): {
++		u16 fp88;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fp88);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)be16_to_cpu(fp88), scale, BIT(8));
++		break;
++	}
++	/* 14.2 fixed point decimal */
++	case __SMC_KEY('f', 'p', 'e', '2'): {
++		/*
++		 * fpe2 is only used for fan stats and fan control
++		 * so precision is not needed
++		 */
++		u16 fpe2;
++
++		ret = apple_smc_read_u16(smc, sensor->macsmc_key, &fpe2);
++		if (ret)
++			return ret;
++
++		*val = (be16_to_cpu(fpe2) >> 2);
++		break;
++	}
++	/* 1.14 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '1', 'e'): {
++		s16 sp1e;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp1e);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp1e), scale, 1 << 14);
++		break;
++	}
++
++	/* 2.13 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '2', 'd'): {
++		s16 sp2d;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp2d);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp2d), scale, 1 << 13);
++		break;
++	}
++
++	/* 3.12 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '3', 'c'): {
++		s16 sp3c;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp3c);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp3c), scale, 1 << 12);
++		break;
++	}
++
++	/* 4.11 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '4', 'b'): {
++		s16 sp4b;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp4b);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp4b), scale, 1 << 11);
++		break;
++	}
++
++	/* 5.10 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '5', 'a'): {
++		s16 sp5a;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp5a);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp5a), scale, 1 << 10);
++		break;
++	}
++
++	/* 6.9 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '6', '9'): {
++		s16 sp69;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp69);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp69), scale, 1 << 9);
++		break;
++	}
++
++	/* 7.8 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '7', '8'): {
++		s16 sp78;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp78);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp78), scale, 1 << 8);
++		break;
++	}
++
++	/* 8.7 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '8', '7'): {
++		s16 sp87;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp87);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp87), scale, 1 << 7);
++		break;
++	}
++
++	/* 9.6 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', '9', '6'): {
++		s16 sp96;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &sp96);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(sp96), scale, 1 << 6);
++		break;
++	}
++
++	/* 10.5 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'a', '5'): {
++		s16 spa5;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spa5);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(spa5), scale, 1 << 5);
++		break;
++	}
++
++	/* 12.3 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'c', '3'): {
++		s16 spc3;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spc3);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(spc3), scale, 1 << 3);
++		break;
++	}
++
++	/* 13.2 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'd', '2'): {
++		s16 spd2;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spd2);
++		if (ret)
++			return ret;
++
++		*val = mult_frac((s64)(s16)be16_to_cpu(spd2), scale, 1 << 2);
++		break;
++	}
++
++	/* 15.0 signed fixed point decimal */
++	case __SMC_KEY('s', 'p', 'f', '0'): {
++		s16 spf0;
++
++		ret = apple_smc_read_s16(smc, sensor->macsmc_key, &spf0);
++		if (ret)
++			return ret;
++
++		*val = (s64)(s16)be16_to_cpu(spf0) * scale;
++		break;
++	}
+ 	default:
+ 		return -EOPNOTSUPP;
+ 	}
+@@ -263,6 +570,9 @@ static int macsmc_hwmon_write_key(struct apple_smc *smc,
+ 	/* unsigned 8-bit integer */
+ 	case __SMC_KEY('u', 'i', '8', ' '):
+ 		return apple_smc_write_u8(smc, sensor->macsmc_key, val);
++	/* 14.2 fixed point decimal */
++	case __SMC_KEY('f', 'p', 'e', '2'):
++		return apple_smc_write_u16(smc, sensor->macsmc_key, cpu_to_be16(val << 2));
+ 	default:
+ 		return -EOPNOTSUPP;
+ 	}
 -- 
 2.55.0
 
