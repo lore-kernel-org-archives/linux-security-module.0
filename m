@@ -1,61 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399572;
-	b=L3UONgCen+Bih7mIV9yXbgQ1yiLFOU+mU+uhwp/pw+K4h6auLyQ/27SYIBwIzjjvysFc
-	 8sP0hZXBlrn1VmDHB7F28ay6oCz4TGHodVMRXelJrNVwZ4scypYpOYLNMLVLMPsdJwHk8
-	 4lx5nCpdq/fJWeJKXRRo6eRnS1sChluzWFvaD7H8l7uL4WuzF62uK38q9Ftvcc4DhwgCJ
-	 KE09HVrGEfJTi+KfXvUk9U+kDbuLQd64l1PFKyt/ZJKAqEFsKStL+B3dwVlOvkpy/g57q
-	 Lrcv9vziggDXn0+VpB8/bsr8I7ORdpPLOO+A7CyBW1lW5fKUpROYfIXO6h/EKwOqNKA==
+	t=1796402063;
+	b=BsiVfdwWvQb6V9LfVCrygFQgMh4yw8pgq00ctNWL3BGt8l7lr+RsHQBB1MljCkBrPLTK
+	 aWtCOLLNS1E0Ud3PysJtR0uKsuOXopTri/LWotDWM42gQV/2sc+RMXGCxEK24t6zvmfrL
+	 O/UeGLcL18IejrxnCSyOJM9b2BlYJARm8IH+BDhUfU1nP+c2KaRp450To9zegS9myHBV0
+	 6OsfGxxjfvgm9eBOSm5qBmmiuUdCXlBFG9R9lnD+Q630Lzx6cGg2BKp8zD66me87+7HBW
+	 KnYBgDAuGMB7xaAt+IN7tP7PBswUZgNGhAe5XjpyuKb5tckJPFCmNojG7fQ0MTq0L6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399572;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=bf9XmwCKZfIsrfNBh9khcWnqlFZyY1LTax65oDJs8+w=;
-	b=ylFDtmtirlQQgG0Mm8BWr10refvq7MNzKxKruDR2Zj9FNjYsLhN/wsoANgplVqPoBL6Y
-	 HkizFZFMbKg0ag3tyC79lcn4XUqu9i+Y/APQeXA+apgfOUrwwX16S4N4zgHjnPZDmLLmL
-	 q+TOk/eSnfkq0jWAQrUhACQdkH/7EvVsp9SPrhXlfcyD/xxBa78QJlBt682PU36+IJS98
-	 vHR6Wmcghx2T6mkEvieEfufuI5W68siFT0SgBo8R4OeO+tZ4ntp4s6fRZc9sB+V9fzRf8
-	 Fm4ML1EwpPW9SIzOT4Y5ddfP31jvfx3mzCXgRf+BJOoe/5A+AS9EEfcv3hRJphW5F+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402063;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rxSK7AbZQ8dDJEzDAtUez3QcLaqDq/mUaU05FUoPb60=;
+	b=3gVGtzeiL9RwiS518PYuxpicTga+Vu9t9T9FpAsuaJ/Hm+wBM1OAjcGO/SuuFRAAXRMl
+	 3LoJ+qe+0cO1Y8DAja+arNzsuPHQh5Bmpk5Ep5rGpXwngL39ZEray8vjMwtlilxR1ZxlJ
+	 5KRxV98+HX6FFV5UApWerGw2vLt56mtV19qijotteynWh+GnTQL9nTfzmqhkCxTRz3meq
+	 no8+Bf0wDPMV+MY0ngqMzbf/Y3EQwDzfP0wxFpf2JtK0u1OEYFt87pWgPujEkMtYrHf5S
+	 EaQJ3LsGTJ5CgtKjy4PrZneyyS4WGNOW0TwUeK5adFQ2cV73JG/UEpc0o8pGuTKv7Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=N5P9uWAh;
-	arc=none smtp.remote-ip=185.125.25.15
-Received: from smtp-190f.mail.infomaniak.ch (smtp-190f.mail.infomaniak.ch [185.125.25.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eU1jGhlQ;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 058BF606A322;
-	Fri,  4 Dec 2026 15:52:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 058BF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50046606A32D
+	for <linux-security-module@vger.kernel.org>; Fri,  4 Dec 2026 16:34:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50046606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=N5P9uWAh
-Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgwxS3Qd8zGhm;
-	Fri,  4 Dec 2026 16:52:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796399564;
-	bh=bf9XmwCKZfIsrfNBh9khcWnqlFZyY1LTax65oDJs8+w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=N5P9uWAh4wFofGzyA6imsrHXJWHOtUt7/zRwLfDYpK26jOiYP5dDOuynHY0DDh6PA
-	 ChymOf6ML6WXcKmWJD2uMQ1mP5+VZcLbjZoxYz8oo6RZMWGYYbZ6DMhVRH9b82Ow3Z
-	 k39oGCoQK9i7JRg0qseSUciWB+lr6maNM8wW3QmQ=
-Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jgwxR027zzDDg;
-	Fri,  4 Dec 2026 16:52:42 +0100 (CET)
-Date: Fri, 4 Dec 2026 16:52:38 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, Konstantin Meskhidze <konstantin.meskhidze@huawei.com>, 
-	Shuah Khan <shuah@kernel.org>, Dwi Siswanto <me@dw1.io>, linux-security-module@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/5] landlock: Fix REFER in layered domains
-Message-ID: <20261204.ip5Eughuphah@digikod.net>
-References: <20261113-b4-landlock-refer-nonfs-layer-v3-0-02d7e42bcdfd@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eU1jGhlQ
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-492690dd5daso886913f8f.1
+        for <linux-security-module@vger.kernel.org>; Fri, 04 Dec 2026 08:34:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796402062; x=1797006862; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rxSK7AbZQ8dDJEzDAtUez3QcLaqDq/mUaU05FUoPb60=;
+        b=eU1jGhlQLD1j80+AH5iJeneVsyPdu2oHEOPItv3tFTZ5TWK6dMtgvpSbHQbAldLI4y
+         gsvvMqI5G353YuJfQisEV24i3ug/1f3la6ONBWsadYS3Tg4oynikTEywfMauhNuaQOhI
+         2yq9j4SgaMEd/b2vNO3wtFI3faWinOcIrjCTsqNp4h6pnICqzNoRyakQJCGJmiVpFTCK
+         xVhe+ldM7SKrbxWRXuDfAxmknRQ6lxsBUw71sPLQilhd7L1fGkX3oMORzZZjG3hlcVSD
+         mbanAr0bbpvAPjJbI0xGnr7R0+vpneYut/EbD8+Y2dVDLo2NdK761uREZk8xzI9wieu1
+         Hd2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796402062; x=1797006862;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rxSK7AbZQ8dDJEzDAtUez3QcLaqDq/mUaU05FUoPb60=;
+        b=tKWxG8KpYKIxJzmULeAUo2rnEvmzIAAkJcsYp2UDajTOTYhBF5oX17amMb/QXCqRdk
+         vQ+0mJtL0moLpEz9YlLFbP9S4xCHf8Y5H8o7Yv2tNYY4yYbd5KPJlWhffJiUMGcC1LHa
+         nwzyaBDJh82tmotEdyj/3XmU+/ZrkHnq7bxSYlRo5oTsyx9FmiRGqtt//DX/NVDPHu5Z
+         PUsHSLkl23JX4hdao/ldbzJFMEHr+Va8ElInd2HYs2598gCU3qVKAWx97Ef7hkm8e9U4
+         Vz1GkhlteebU7STG7lhcUb4jOJ8ETuQiZkxm7hQYnac+tZLpGn8Btuw+zvo8iMJd8aLC
+         McHg==
+X-Forwarded-Encrypted: i=1; AL+hErFMGSMIqa/LtTJdeVZD7Yqut65ZzS8l1LZnNTrdTcLInBZV5+0nTCC9EX4FuMNJS8w1tEsbEC7COufVa2j+jm1AHNo8oaA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFH/PqUcQxaE+4JNAgkujLX0n20pYVyJq1FE7S0zcXzmvJJmiK8
+	WB9sUR9coEW+VYlYpJTxs8DjtyXPEJ9AHxYiJVlHlGgLa1xbYTZHELfv
+X-Gm-Gg: AZFdTZcB2nEtQOoIV+kWP3opYnZH1JcCfzoHvTDAK17xIXCV7jgZt3lVnEGK6phHMYP
+	HYDuFZhVt/0Tny1KEs5Il3/4PwPUlW1qWOl1j4leXpWbnwxvCaWdXJfIcXIQm/t6gVrK0kHp0rB
+	vS1evXMjliMX6zZVM12Ntku0uFLBJr/N7d4UXPjdZqevWPjLexj+znhUc42+j4a6s905LrnLx0l
+	Wtju6TNyzT4I530VcZJa54CBGSGRwthkPE4Ohk1q4s4YO/oQuJKC5XGil6Wf/YLdZ8py5HSgREy
+	ie/bnB33VyGaTOH5OkIvKxllkH+B4TANpiZUdk1T9tj3+IvnoYO53hCGO4V9hGARVxKHnV32ya4
+	p5219lN2X8j8dgbxM7yKsqAO55Qeze1CjkL42g/jMdWKlDF25f9wGqK/y2f/NibX3c8R+D2umbq
+	fPCySUasKVlKLlzZZZ+VNGi3mxu6p6dZUNSAJKJtPnT/lFxBW9Ah8scTWsqqX9nK47c6WNIP3G4
+	0DfmJDjXh1Npju8k2ZMXSoql1MSi9aQ3S49DjowVprTLAwtrV+UTsyW2B7W9g9dp+JW509TCXA5
+	boFghCZOYpKmazKA68zPsVSmtNKMZWKyCQ4=
+X-Received: by 2002:a05:6000:4311:b0:4d0:6f3e:382b with SMTP id ffacd0b85a97d-4d1dd3aed96mr4848430f8f.0.1796402061444;
+        Fri, 04 Dec 2026 08:34:21 -0800 (PST)
+Received: from localhost ([2a01:4b00:d036:ae00:3cac:bfe6:82fe:6d6b])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb80sm6312570f8f.36.2026.12.04.08.34.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 08:34:20 -0800 (PST)
+From: luca.boccassi@gmail.com
+To: paul@paul-moore.com
+Cc: andrii@kernel.org,
+	ast@kernel.org,
+	bpf@vger.kernel.org,
+	casey@schaufler-ca.com,
+	daniel@iogearbox.net,
+	eddyz87@gmail.com,
+	gnoack@google.com,
+	haoluo@google.com,
+	jmorris@namei.org,
+	john.fastabend@gmail.com,
+	jolsa@kernel.org,
+	kpsingh@kernel.org,
+	kuni1840@gmail.com,
+	kuniyu@google.com,
+	linux-security-module@vger.kernel.org,
+	martin.lau@linux.dev,
+	memxor@gmail.com,
+	mic@digikod.net,
+	netdev@vger.kernel.org,
+	omosnace@redhat.com,
+	sdf@fomichev.me,
+	selinux@vger.kernel.org,
+	serge@hallyn.com,
+	song@kernel.org,
+	stephen.smalley.work@gmail.com,
+	yonghong.song@linux.dev,
+	brauner@kernel.org
+Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter SCM_RIGHTS at sendmsg()
+Date: Fri,  4 Dec 2026 16:34:05 +0000
+Message-ID: <20261204163412.988198-1-luca.boccassi@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
+References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -65,105 +122,10 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261113-b4-landlock-refer-nonfs-layer-v3-0-02d7e42bcdfd@gmail.com>
-X-Infomaniak-Routing: alpha
 
-Thanks, that is now in master:
-https://git.kernel.org/torvalds/c/eef2bc5a82c25d25c3082f5d86d97a300caeb678
+Hi Kuniyuki,
 
-On Fri, Nov 13, 2026 at 09:23:22PM +0100, Günther Noack wrote:
-> This patchset fixes a bug in Landlock layering,
-> reported by Dwi Siswanto in [1] and [2].  (Thanks!)
-> 
-> The bug
-> =======
-> 
-> When Landlock initializes layer masks for path walk based checks, it
-> unconditionally adds the LANDLOCK_ACCESS_FS_REFER access right to the
-> handled access rights.
-> 
-> This leads to a wrong layer composition, in cases where the following
-> layers are stacked:
-> 
-> 1. A FS layer restricting REFER, but also allowing REFER in a rule
->    (e.g., handle REFER, but allow REFER on /)
-> 2. A non-FS layer (e.g., networking-only layer)
-> 
-> When these rulesets are enforced **individually**, there are REFER
-> operations that are allowed in both rulesets -- the ones that 1
-> allows.
-> 
-> When these rulesets are enforced **on top of each other**, the non-FS
-> layer starts enforcing REFER implicitly as well, and all REFER
-> operations are denied.
-> 
-> This patchset
-> =============
-> 
-> This patchset fixes the issue in five commits:
-> 
-> 1) The fix, which should be backportable to older kernels
->    and which is CC'd to stable@.
-> 2) KUnit test.
-> 3) Regression selftests.
-> 4) A more elegant fix for newer kernels,
->    which is intentionally *not* CC'd to stable@,
->    because it would break on older kernels.
-> 
->    In newer kernels, we already add the "REFER" access right to the
->    handled access rights when we merge the ruleset into the new
->    domain, so there is no additional calculation to do for it.
-> 5) A documentation update to clarify the situations where the *_REFER
->    right is implicit.
-> 
-> Both the selftest and the KUnit test are built to fail before commit
-> 1, work after commit 1 and continue working after commit 4.
-> 
-> Please let me know what you think!
-> 
-> –Günther
-> 
-> [1] https://github.com/landlock-lsm/go-landlock/issues/66
-> [2] https://github.com/landlock-lsm/linux/issues/67
-> 
-> ---
-> Changes in v3:
-> - Add erratum 5 describing the issue
-> - Add KUnit test
-> - Selftests: Test the scenarios where layers are enforced in the other order
-> - access.h, fs_test.c: Update some remaining misdocumentation of the REFER right
-> - Link to v2: https://patch.msgid.link/20261108-b4-landlock-refer-nonfs-layer-v2-0-2b405fc1b3aa@gmail.com
-> 
-> Changes in v2:
-> - Rebase on master and resolve conflicts
-> - Fixed documentation as pointed out by Dwi Siswanto in
->   https://lore.kernel.org/all/20261101125114.19009-1-me@dw1.io/
-> - Link to v1: https://patch.msgid.link/20261030102411.12985-1-gnoack3000@gmail.com
-> 
-> ---
-> Günther Noack (5):
->       landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER
->       landlock: Add KUnit test for landlock_get_fs_access_mask()
->       selftests/landlock: Test that layering does not break refer
->       landlock: Simplify landlock_get_fs_access_mask()
->       landlock: Clarify implicit handling of LANDLOCK_ACCESS_FS_REFER
-> 
->  include/uapi/linux/landlock.h              | 17 +++++----
->  security/landlock/access.h                 | 13 ++++---
->  security/landlock/domain.c                 | 44 +++++++++++++++++++++
->  security/landlock/domain.h                 |  9 +++--
->  security/landlock/errata/abi-4.h           | 21 ++++++++++
->  tools/testing/selftests/landlock/fs_test.c | 61 ++++++++++++++++++++++++++++--
->  6 files changed, 145 insertions(+), 20 deletions(-)
-> ---
-> base-commit: fa4ad798f6f681031775266044ba1b0cf3c670bd
-> change-id: 20261108-b4-landlock-refer-nonfs-layer-fda8bcbe0b44
-> 
-> Best regards,
-> --  
-> Günther Noack <gnoack3000@gmail.com>
-> 
-> 
+Is there any update on this series? It turns out it's something we really, really need in systemd as well...
+
+Thanks
