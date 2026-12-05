@@ -1,99 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796466308;
-	b=HDI5KYznO7U7k9drDNSpd0REwy74TgEeyjSBs5gm6gaXGNi/X1EJyJH1/RCr6pQC15Kq
-	 giF5AZoAyN3ZZev+ncqpW/O+6bxGz/gblV2yo47fzXqNICYBtlvEqIxerkkAlckQgPRqs
-	 Ijo1Kw5DKepMDUjyLqaE1sQ7OKY43UPEKhKWng8Hl/iMps/UqrV5WKT70VtoRLzB0Ipd8
-	 s3Mvj75m3iUOWptObWGZipEsDeK+gusSNLq7rw12H8C5YbVtHH0tzLufpHbUvEVLg/PgP
-	 ThyIMA6iUjTIjakRVJnmD7T5N7n2uh591rGZSEg62vVdjw6Dpq/XvwR4WK9YPA9Bo9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796466308;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-	b=bPQI17vXi3vEgJis5np4TJaD+eQwf3bl7TBqqMZaUW19s/QTmAcBv9h0ImMRQnDgeiYB
-	 HZl8PZbcOG/mn7WqA/0v8vmm3cDsRpox4amwGu61dsnRbGcQGp5ukxyGpHGsNo6PdByvu
-	 I5aR94nYXcxqItDbJ1dRhpiMpYseNIp76xr+WhZmBQ8exqEw+tXrZBHrZrb1eZfRD6UVi
-	 wXEU9HP3tqrgvcb8es/LmL1bPUwvGuyzXmUGtsEztOl75qiuoE4O1uVVC7Hzn8ivaZYqs
-	 TlFq7TXwT/L/vqhOYKI2InNl9mL35zcxQa9XhXMQ3P6fds2aEnuZnu0S7oOzG2OsHdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2tjiQWO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796478473;
+	b=Ymc9fywWcsOhWD0Fivv3o9yb68F4Yk9iE3g3p2ruMYradw7DDBL4JxDrw5y0osEJJ2fk
+	 tpUoB092uIDHqnjIwDRAt2LZVtqunXAMiaRgHk1MEI8H4wQdXKgaqZmXSMFo1qHdRaq2L
+	 JrYZhnWWmrNs32BGsL3tfof7fFLkWsdqV1f6yyrP0NmlOzjzA2oVwqiwsQN7uY1tf6fRV
+	 yNMRsU5sWntxvaxuCyzD4fy9JP4xSlvJ9O+uzEgaScdN29kBaCFbu5EoRczMOa3lrXyVp
+	 GtMZWLPlFin3MN3fwHf0wuh/EuIZhVbuj+RPOinTUZOWwgwLXBx8G9Pn0Jw04eBCQFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478473;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=4A7sKf0/Dz1VYTrJ84aF3VifVp6nUPV7DEGrZqdIjYM=;
+	b=y9CazYT3E+apu1dAcongfX0OSnwK4LFaJ081nobu8RIJigL7bp0DqJZ9kNNgsYlcfrVX
+	 noVyp5J1aNyt13jVRWO78crN7ClIYK6GpZlY5cwiP8xi1uEafjl/7PdWiy9fhlQm3JL1K
+	 xbvc+5WtrLUadvK8GBf3gSy+3M4a0Ef+f2w6+2PqvaXDhFUUfUwumbKQ/vkmgLcihFrb5
+	 iv35rzHVrS0gagK95Nn+Zlm2QyjR5Tt75KhA0lRe9Ow2nKp13V9sSuvu6sH+9g+JkyHR9
+	 nYfvZBkeFIF6g3HNO66TVt8cVcVK2WtfjV9eCkM8n4f+OgDesd8h7wVTYkqFeF6my4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3hq1Ob2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05C3606A32F
-	for <linux-security-module@vger.kernel.org>; Sat,  5 Dec 2026 10:25:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F05C3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E71E3606A322;
+	Sat,  5 Dec 2026 13:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2tjiQWO
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b503e2a87bso17229067b3.3
-        for <linux-security-module@vger.kernel.org>; Sat, 05 Dec 2026 02:25:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796466307; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TJRO9kIPdjDfplLIyzeDxghDdtnAkeS5tSRAb8kavAOaEKO4QNhgmSV4VRV+hsuHs0
-         KJttYk31Hab7frf4gPw0NYZcjn+fRpswOo+k4udvPHgABFnZs2c6tjnDMjYWZfytyHDH
-         v1hj+GooRBhteb891chbpAFvZk9WpuldwkTy+OlQCbj3TH5ywF6RaO3ZVd5bY1I2LwlP
-         YgAcZHOCtsMavelDckm4Or3HxPTUx8BfOtK2spBwMoXWRu3tl2m4B3sf1sS5B/OhC59V
-         EPyRjggY485LqGSzqVWBX7vVZRjioTHMgWc7WBB8A81qczXj0oSZb7W2E07AUljxVlVr
-         xBKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-        fh=/jdLDQy3mjscNspXvA0qSu2RlZU50lSByj01E3uD+4M=;
-        b=dPeYqmTYwynXPG2XKYNeVwJ8YX0mhbIxOSPsHfRlhEZwq6EiGids9KXebi1aJzhkOQ
-         QxoEofMQoq0aYI+j+i14rvuo2GiKi5g+aLbshHqyrDFP+DDuv6TPt7x1zLNi5xaPzJg5
-         60LY6t6nsz2MCm6nnkY0eInlLn+FmpsQQhWlLAqoA3DSn4K8I7Q36qMXUXeHUcAzsHI4
-         QC3TUBOG5slJ19Jtmxq3nWFc/Cy5WSBr2Zz9iXrK2Rt+3qoOskNO/LlsZw39FcduQY12
-         kXUYwklcL3xBYSTaFYSrW+I/GcqoaDaOnWXOypHJdNqldGhjFpw+2Cp4IGBN/N8qgNXO
-         3pUw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796466307; x=1797071107; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-        b=C2tjiQWO2DokFd2lAUv/W/tcWuqZf3SdPF28aVOVlLKCRgwqXW1QHH/6nkImkR8VwJ
-         QZajAxLmn9ubCOHXgOwqyOrbB/tEFhVQuE9rOZULWGP4ZZYBC4y1GyAEJyTIzJP73J1D
-         jsYMkr073GVQsSdBelLzqLK8dHujuK9kfvpqHcHArU3Jve2YE41X1YVZlPZybSblOTTn
-         oFOeEhSIbsn4A2fFKCSPuNU8Lt7FT47dftQd3QhpFvkmM75fz52G123ch4cRJZQyAWXb
-         v+229ycgSfztQ0atxd6ipxjXNAjUyVpfLzjEoKnn0IEO2DKYzFXZa17YPP5avH1phn21
-         k8TA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796466307; x=1797071107;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qS1hmwayiK/PFw6JrF4CoxBGxs+KO7SxWEP/CdISixE=;
-        b=UI7GCg+7+60bdfggCU6ZSkXOXf+MLZ+AAwCCR36IL+mrveCx3TSJAKmDUoIVkB8GvC
-         ngQ6ZQbgSpx+1xobrrhEfmWdTlbEbD6kyhawhBKu58ODTsI1iUZFNKjDLzXbBmbC8vtZ
-         yq1n9v1xStt40h6dNbF6eVdhvi0SJ3q50XEiSAFIg7w+pU0tKh61g8vSbRdu37BnitiA
-         WrufIk526Jk0vH3l+8e3fd7eTze2J7gaZEIl0HKma3/GqrAlmmEXYO8jFZFn3sVzJW5u
-         0xIRZ0ci//Zc4be9gFDSDXisr/hDuTz0PtePmQZayGBxw9Z/R4m/K0y3VTWDBQcgPaed
-         uIuw==
-X-Forwarded-Encrypted: i=1; AL+hErE/l/luP0ks0dY9/gvEOKSchETLGuCbBa0xCA+sPAqwayERvHPnapzQhcFT0HgV235xKEfBq+32VGT22hZM9GHA9E0WAmw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNo/wz1GGakx/fVIN6b9OZ1hrbpLuKTBO5DTidd0FWbwPhfr2g
-	DtU+afvXgGRnGxqrQy2xVJPg/qjpMrmL0ZxV9IzYcY44mBo8P3fz6N49Y6DCr26K9ZootVpYuaA
-	Cp/xhj9Mmhw70n42IcCaQQfGksQky3sU=
-X-Gm-Gg: AZFdTZdGOFaWg+od7VgOp/WLRp/WzgpHxh9quHST3I8ieS208hykCxqvAtR9g/w9gdL
-	mHN5QjabC5Lks/sjymTdcyax4Uq9uyONujS1LecJvkBza3Zj2keFMGDPb3C7DZQdsY99UKnctPv
-	C0W+UTHxS47FVLE1pGosCuabgsQiV+h8sgApGcSB8K+gFSWu1KOV3MhUc/MGT9zgN9QOIq8+bYS
-	wnHEu/MZxvtbydmaga1ljTOpAARU2K0CjTAKUDyt4/WYV4zkS2gJpQrwtUCzkepmjOzGfHqbtyR
-	C4JEzZLTFBJgJa5pQSAhKBMalYgnunIS8LESb1CbwWXQoLGCT1WaxntzHv3ERKUmQDhX6HYSSnD
-	oMzbMHUrE0T2ef10uL4SvGT/j9hMNQq/5IBA886Pt3j2An8IwOuj8kEAxRhQ9EXG9cpmnD+k=
-X-Received: by 2002:a05:690c:6284:b0:8b4:cd96:e2e1 with SMTP id
- 00721157ae682-8b659dc869fmr27087597b3.3.1796466306864; Sat, 05 Dec 2026
- 02:25:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3hq1Ob2
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BEA9E1F0092B;
+	Sat,  5 Dec 2026 13:47:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796478472;
+	bh=4A7sKf0/Dz1VYTrJ84aF3VifVp6nUPV7DEGrZqdIjYM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=X3hq1Ob29GlBFmCq9LKSIgOZhWpLsnvpgJA8IU1nooMe9ml4/C/hXPeLRwokbhy8C
+	 1gtfIGAvothBEFnnKiZYfjKoM3k+tq8e1xdB37U3K7gwRQnZsSRVYWJ+bTjqFNxIph
+	 Q59P7ckHqcwZXODJWGcOxTUnMURMbWbBKSO6LV2AlD1fDnneKklBwurffDqgA94R14
+	 qNpFQT4blBmf9Oed9V7h27Bxoo9MxPp6/IKy1ySsqKqWbJr5+MLH/w7OcjTF7WHtCo
+	 8b2XV6E3YCyCkphXwRTp2EhGy1PFVMJE69ugCT2nb0BBomH4GWXd5Y/nYQQuk4okLq
+	 VrGg7VOHjyQTA==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	aleksa@amutable.com,
+	alex@amutable.com,
+	viro@zeniv.linux.org.uk,
+	ast@kernel.org,
+	akpm@linux-foundation.org,
+	andrii@kernel.org,
+	luto@amacapital.net,
+	arnd@arndb.de,
+	baolin.wang@linux.alibaba.com,
+	bsegall@google.com,
+	brauner@kernel.org,
+	daniel@iogearbox.net,
+	david@kernel.org,
+	dhowells@redhat.com,
+	dwmw2@infradead.org,
+	dave@stgolabs.net,
+	dietmar.eggemann@arm.com,
+	eddyz87@gmail.com,
+	emil@etsalapatis.com,
+	ebiggers@kernel.org,
+	georgia.garcia@canonical.com,
+	giuseppe@scrivano.org,
+	gnoack@google.com,
+	hughd@google.com,
+	ihor.solodrai@linux.dev,
+	mingo@redhat.com,
+	jmorris@namei.org,
+	jack@suse.cz,
+	jgg@nvidia.com,
+	jlayton@kernel.org,
+	jolsa@kernel.org,
+	john.johansen@canonical.com,
+	corbet@lwn.net,
+	josef@toxicpanda.com,
+	juri.lelli@redhat.com,
+	kees@kernel.org,
+	kprateek.nayak@amd.com,
+	kpsingh@kernel.org,
+	memxor@gmail.com,
+	lennart@poettering.net,
+	liam@infradead.org,
+	manfred@colorfullife.com,
+	martin.lau@linux.dev,
+	matt@bobrowski.net,
+	mgorman@suse.de,
+	mhocko@suse.com,
+	mic@digikod.net,
+	rppt@kernel.org,
+	neal@gompa.dev,
+	oleg@redhat.com,
+	paul@paul-moore.com,
+	ptikhomirov@virtuozzo.com,
+	peterz@infradead.org,
+	rdunlap@infradead.org,
+	serge@hallyn.com,
+	sergeh@kernel.org,
+	skhan@linuxfoundation.org,
+	song@kernel.org,
+	stephen.smalley.work@gmail.com,
+	rostedt@goodmis.org,
+	vschneid@redhat.com,
+	vincent.guittot@linaro.org,
+	yonghong.song@linux.dev,
+	zygmunt.krynicki@canonical.com
+Subject: Re: [RFC PATCH v10 02/28] userns: Add NS_SET_IDMAP ioctl
+Date: Sat,  5 Dec 2026 15:47:43 +0200
+Message-ID: <20261205134743.1870007-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205032633.1702772-3-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-3-jarkko@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -103,86 +130,178 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
- <20261204163412.988198-1-luca.boccassi@gmail.com> <axNi4aU78yaigWx-@google.com>
- <CAMw=ZnSRLFGrvOQ+sgfebvq9cAg0qAc88P3_RyUJase6Ktqjhw@mail.gmail.com>
- <axNoQfXHYj0K1nOl@google.com> <CAMw=ZnTZp_MZKfi4mfwA-A0PXWu5rgRtYuzVYRe8p-RfaMKjaA@mail.gmail.com>
- <20261205-hetzen-zeugnis-obsolet-2b351f2b3ecf@brauner>
-In-Reply-To: <20261205-hetzen-zeugnis-obsolet-2b351f2b3ecf@brauner>
-From: Luca Boccassi <luca.boccassi@gmail.com>
-Date: Sat, 5 Dec 2026 10:24:55 +0000
-X-Gm-Features: Aa3M54qiCyb7UR69X4gC7FX5PYVx3eFJ3TUxOdwsw-N_KoyJkhVcH37JYwtHB0Q
-Message-ID: <CAMw=ZnQ055NOk0iiSqO+x8=h47so=dkimfZseU7eLW=4DsHG8Q@mail.gmail.com>
-Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
- SCM_RIGHTS at sendmsg()
-To: Christian Brauner <brauner@kernel.org>
-Cc: Kuniyuki Iwashima <kuniyu@google.com>, paul@paul-moore.com, andrii@kernel.org, 
-	ast@kernel.org, bpf@vger.kernel.org, casey@schaufler-ca.com, 
-	daniel@iogearbox.net, eddyz87@gmail.com, gnoack@google.com, haoluo@google.com, 
-	jmorris@namei.org, john.fastabend@gmail.com, jolsa@kernel.org, 
-	kpsingh@kernel.org, kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
-	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, 
-	netdev@vger.kernel.org, omosnace@redhat.com, sdf@fomichev.me, 
-	selinux@vger.kernel.org, serge@hallyn.com, song@kernel.org, 
-	stephen.smalley.work@gmail.com, yonghong.song@linux.dev, 
-	Lennart Poettering <lennart@poettering.net>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 5 Dec 2026 at 10:14, Christian Brauner <brauner@kernel.org> wrote:
->
-> On Sat, Dec 05, 2026 at 01:42:24AM +0000, Luca Boccassi wrote:
-> > On Sat, 5 Dec 2026 at 01:29, Kuniyuki Iwashima <kuniyu@google.com> wrote:
-> > >
-> > > On Sat, 05 Dec 2026 01:15:00 +0000, Luca Boccassi wrote:
-> > > > On Sat, 5 Dec 2026 at 01:07, Kuniyuki Iwashima <kuniyu@google.com> wrote:
-> > > > >
-> > > > > On Fri, 04 Dec 2026 16:34:05 +0000, luca.boccassi@gmail.com wrote:
-> > > > > > Hi Kuniyuki,
-> > > > > >
-> > > > > > Is there any update on this series? It turns out it's something we really, really need in systemd as well...
-> > > > >
-> > > > > Hmmm ... ??
-> > > > >
-> > > > > I remember Christian and Lennart didn't want the filtering
-> > > > > capability with BPF and rather preferred just a socket option
-> > > > > for all or nothing.
-> > > > >
-> > > > > What has been changed then ?  Any context ?
-> > > >
-> > > > I wasn't part of those talks, but what happened is that AI tools
-> > > > figured out FUSE exists, and our security issue tracker is keeling
-> > > > over :-)
-> > > > So we really need to be able to install sender-side filters to stop
-> > > > certain types of FDs, like FUSE ones, from being sent in the first
-> > > > place...
-> > >
-> > > What's the preferred API ?
-> > >
-> > > e.g. the app wants to preserve fd order, etc.
-> >
-> > Given the typical way these protocols are constructed is that an index
-> > of each FD to identify it is passed in some custom format in the
-> > message buffer, which means it's unrealistic the filter could do
-> > something about it, I think the sensible way would be to preserve the
-> > order, and if the Nth FD is dropped, every (eventual) FD past it is
-> > dropped as well, and the FD counter is updated to reflect this? The
-> > in-band index is typically checked against the received FD count, so
-> > this should work out of the box.
-> >
-> > E.g. if 4 FDs are sent, and the filter drops the 2nd, the 3rd and 4th
-> > are dropped too, while the 1st one still goes through, and the message
-> > has a FD count of 1.
->
-> That makes the API less useful. I would also like to use it to do
-> request filtering. Say someone sends me a file with a socket xattr set
-> or a pidfd xattr set - both of which can be read locklessly - then I
-> want to reject the file descriptors for requests I don't intend to
-> handle based on that xattr (and not for security reasons per se). They
-> can be in the middle of the array. So we should simply set a -EBADF
-> sentinel for the fds for the files that we dropped. Then the order is
-> preserved naturally. We should probably also raise a flag so that the
-> receiver can see that fds were dropped and said flag shouldn't indicate
-> failure.
-
-I didn't know swapping the fd for EBADF was possible, that sounds
-indeed better yes
+diff --git a/fs/nsfs.c b/fs/nsfs.c
+index c3c511133d80..f246930c9fa3 100644
+--- a/fs/nsfs.c
++++ b/fs/nsfs.c
+@@ -366,7 +366,7 @@ static long ns_ioctl(struct file *filp, unsigned int io=
+ctl,
+ 		if (ns->ns_type !=3D CLONE_NEWUSER)
+ 			return -EINVAL;
+=20
+-		return userns_set_idmap(filp, to_user_ns(ns),
++		return userns_set_idmap(to_user_ns(ns),
+ 					(const struct userns_idmap __user *)arg,
+ 					_IOC_SIZE(ioctl));
+ 	default:
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 7181c6011b44..079c66cbfa1c 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -35,7 +35,8 @@ struct uid_gid_map { /* 64 bytes -- 1 cache line */
+ 	};
+ };
+=20
+-#define USERNS_INIT_FLAGS USERNS_SETGROUPS_ALLOWED
++#define USERNS_STATE_SETGROUPS_ALLOWED 1UL
++#define USERNS_INIT_FLAGS USERNS_STATE_SETGROUPS_ALLOWED
+=20
+ struct ucounts;
+ struct userns_idmap;
+@@ -207,7 +208,7 @@ extern bool in_userns(const struct user_namespace *ance=
+stor,
+ 		       const struct user_namespace *child);
+ extern bool current_in_userns(const struct user_namespace *target_ns);
+ struct ns_common *ns_get_owner(struct ns_common *ns);
+-long userns_set_idmap(struct file *file, struct user_namespace *ns,
++long userns_set_idmap(struct user_namespace *ns,
+ 		      const struct userns_idmap __user *map, size_t size);
+=20
+ #if IS_ENABLED(CONFIG_KUNIT)
+@@ -267,8 +268,7 @@ static inline struct ns_common *ns_get_owner(struct ns_=
+common *ns)
+ 	return ERR_PTR(-EPERM);
+ }
+=20
+-static inline long userns_set_idmap(struct file *file,
+-				    struct user_namespace *ns,
++static inline long userns_set_idmap(struct user_namespace *ns,
+ 				    const struct userns_idmap __user *map,
+ 				    size_t size)
+ {
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index 0a6d77b57798..1ab18f621980 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -150,7 +150,7 @@ int create_user_ns(struct cred *new)
+ 	set_userns_rlimit_max(ns, UCOUNT_RLIMIT_MEMLOCK, rlimit(RLIMIT_MEMLOCK));
+ 	ns->ucounts =3D ucounts;
+=20
+-	/* Inherit USERNS_SETGROUPS_ALLOWED from our parent */
++	/* Inherit the setgroups policy from our parent. */
+ 	mutex_lock(&userns_state_mutex);
+ 	ns->flags =3D parent_ns->flags;
+ 	mutex_unlock(&userns_state_mutex);
+@@ -1034,7 +1034,7 @@ static bool unpriv_idmap_permitted(const struct user_=
+namespace *ns,
+ 	if (cap_setid =3D=3D CAP_SETUID)
+ 		return uid_eq(make_kuid(ns->parent, id), cred->euid);
+ 	if (cap_setid =3D=3D CAP_SETGID)
+-		return !(ns_flags & USERNS_SETGROUPS_ALLOWED) &&
++		return !(ns_flags & USERNS_STATE_SETGROUPS_ALLOWED) &&
+ 		       gid_eq(make_kgid(ns->parent, id), cred->egid);
+ 	return false;
+ }
+@@ -1246,27 +1246,24 @@ static int parse_user_idmap_extents(__u64 uptr, __u=
+32 nr_extents,
+=20
+ /**
+  * userns_set_idmap - Handle %NS_SET_IDMAP on a user namespace nsfs file
+- * @filp: ``nsfs`` file referencing @ns
+  * @ns: Target user namespace
+  * @map: User pointer to &struct userns_idmap configuration
+  * @size: Size of @map in bytes, encoded in the ioctl number
+  *
+  * Atomically configure UID, GID, and project ID mappings (and, when
+- * @map->nr_gid_extents is non-zero, the %USERNS_SETGROUPS_ALLOWED policy)=
+ of
+- * @ns. Requires ``CAP_SYS_ADMIN`` over @ns in the caller's or @filp opene=
+r's
+- * credentials, with parent ID ranges authorized against the caller's
+- * credentials.
++ * @map->nr_gid_extents is non-zero, the setgroups policy) of @ns. The
++ * caller must have ``CAP_SYS_ADMIN`` over @ns; the descriptor does not
++ * confer authority. Parent ID ranges are authorized against the caller.
+  *
+  * Return: 0 on success, negative error code on failure.
+  */
+-long userns_set_idmap(struct file *filp, struct user_namespace *ns,
++long userns_set_idmap(struct user_namespace *ns,
+ 		      const struct userns_idmap __user *map, size_t size)
+ {
+ 	struct uid_gid_map new_uid =3D {}, new_gid =3D {}, new_projid =3D {};
+ 	struct userns_idmap req =3D {};
+ 	unsigned long new_flags;
+ 	unsigned int flags;
+-	bool file_ok;
+ 	int ret;
+=20
+ 	BUILD_BUG_ON(sizeof(struct userns_idmap) !=3D USERNS_IDMAP_SIZE_VER0);
+@@ -1292,10 +1289,7 @@ long userns_set_idmap(struct file *filp, struct user=
+_namespace *ns,
+ 	if (current_user_ns() !=3D ns && current_user_ns() !=3D ns->parent)
+ 		return -EPERM;
+=20
+-	file_ok =3D (filp->f_cred->user_ns =3D=3D ns ||
+-		   filp->f_cred->user_ns =3D=3D ns->parent) &&
+-		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
+-	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
++	if (!ns_capable(ns, CAP_SYS_ADMIN))
+ 		return -EPERM;
+=20
+ 	if (req.nr_uid_extents) {
+@@ -1331,10 +1325,10 @@ long userns_set_idmap(struct file *filp, struct use=
+r_namespace *ns,
+=20
+ 	if (req.nr_gid_extents) {
+ 		if ((flags & USERNS_SETGROUPS_ALLOWED) &&
+-		    !(new_flags & USERNS_SETGROUPS_ALLOWED))
++		    !(new_flags & USERNS_STATE_SETGROUPS_ALLOWED))
+ 			goto out_unlock;
+ 		if (!(flags & USERNS_SETGROUPS_ALLOWED))
+-			new_flags &=3D ~USERNS_SETGROUPS_ALLOWED;
++			new_flags &=3D ~USERNS_STATE_SETGROUPS_ALLOWED;
+ 	}
+=20
+ 	if (req.nr_uid_extents) {
+@@ -1465,7 +1459,7 @@ int proc_setgroups_show(struct seq_file *seq, void *v)
+ 	unsigned long userns_flags =3D READ_ONCE(ns->flags);
+=20
+ 	seq_printf(seq, "%s\n",
+-		   (userns_flags & USERNS_SETGROUPS_ALLOWED) ?
++		   (userns_flags & USERNS_STATE_SETGROUPS_ALLOWED) ?
+ 		   "allow" : "deny");
+ 	return 0;
+ }
+@@ -1515,7 +1509,7 @@ ssize_t proc_setgroups_write(struct file *file, const=
+ char __user *buf,
+ 		/* Enabling setgroups after setgroups has been disabled
+ 		 * is not allowed.
+ 		 */
+-		if (!(ns->flags & USERNS_SETGROUPS_ALLOWED))
++		if (!(ns->flags & USERNS_STATE_SETGROUPS_ALLOWED))
+ 			goto out_unlock;
+ 	} else {
+ 		/* Permanently disabling setgroups after setgroups has
+@@ -1523,7 +1517,7 @@ ssize_t proc_setgroups_write(struct file *file, const=
+ char __user *buf,
+ 		 */
+ 		if (ns->gid_map.nr_extents !=3D 0)
+ 			goto out_unlock;
+-		ns->flags &=3D ~USERNS_SETGROUPS_ALLOWED;
++		ns->flags &=3D ~USERNS_STATE_SETGROUPS_ALLOWED;
+ 	}
+ 	mutex_unlock(&userns_state_mutex);
+=20
+@@ -1547,7 +1541,7 @@ bool userns_may_setgroups(const struct user_namespace=
+ *ns)
+ 	 */
+ 	allowed =3D ns->gid_map.nr_extents !=3D 0;
+ 	/* Is setgroups allowed? */
+-	allowed =3D allowed && (ns->flags & USERNS_SETGROUPS_ALLOWED);
++	allowed =3D allowed && (ns->flags & USERNS_STATE_SETGROUPS_ALLOWED);
+ 	mutex_unlock(&userns_state_mutex);
+=20
+ 	return allowed;
