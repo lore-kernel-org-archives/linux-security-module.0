@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442995;
-	b=Hk3jV+4V2hmFI+W1Lo7sU1ZETaCfGu4tmBuCFJFQzocGiezRZsW/2Ty8vCLlkr9Mvkz4
-	 LKSVst+HSxVvffPtJ6vlueGHvpDrEEk70whLx9dHEkS/3PvIqs4J1JIFGYiNffDIAjyWY
-	 KEdvNsx8Q+Wmmr7unBDIBHNCOlJZ+YNiXyk97sQFXWtjJxSeqoRETaoXkQsCKyu/EsqUV
-	 0gSku7wAC3eqBuCOxBnSpOdW4HJGoFoyWMJANCn5/DxLX+RGdlw2qb1BKFG4usfuRybXq
-	 /sYXL1bNnUA2aPgiwruLAnjfEo+Oo0WsxIeXjEACYBDYa4skB+TBk7jY59fL7blgE0w==
+	t=1796443281;
+	b=e3XhENVZ6E8O3eTWJ0UyfyDvAfHRRg9auKkYMcNONGJ761DP6cdZjxfBr9vXDbSvL+ox
+	 CXPY2dg7GCCHJt3xzaHepqPxaEWjkcGdP+lhH36kSUaQ2jBSAcottTTww3GQbqbRYNurO
+	 Y2sMKBWw0CLAzUlELar0X6GoB2E/fLNZvufNxzEUMCZ2hMgaSSxSuoql1Z4A4a2SDxMl5
+	 Lhxd9eSKdBEYVrl6iHyUBF6kRir6N86SkAu5Ds5CkoGbaWKLbAO1r0vuh1rs5TCXp8qNJ
+	 hi8+2r2jQElNy/RrQFn18ZRKjnU+7MAaSPwljGS8J3YmKWb9kWz4DrzSUh1PB+hCZmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443281;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ys/qmEU7Z/EFzRv4k3+LWvpT5R9sEwyw1eRX2227xGI=;
-	b=ZrKbRQbjPJYn29vQr+UFDMVEItOrlfdAlkzAB21MiPr1NtaHD0HOhLStDizrItjzRGzy
-	 UG221avAf7XHgN0WI2nzd3wBi6TGPYPI/1jWl5x2B8kSgNIom4613fSTzWHwKKQiENbWe
-	 Uy69j70VcbfX2g+Kf1+RyNIuNJ2LEn6DKl1wdzMlh+2TCHtk8nsvmLRhtSQiK8nXV2EFa
-	 kgJbt3+z9D6EveVnzLOupHYOGL4G65QoEZ9IiHHDAom9kqyg/UsbkP5GhllwlHRSkiw6x
-	 VrzH51bUTw8indZOenT2Zk8NQMVrMu5ZPaCDj8BAq3rZbbAml2R5gBzrQyLSBDr2Zwg==
+	bh=SQzKGwR6XDuFcEaF/Rp83RlFb3AkU04BXmqOrAXKVy8=;
+	b=MZpRF8fesZifo37NqXVKI+2OK6TElOCzQZS4lBIphOw+32Tdfiorpf02z/lUYo8540lP
+	 6KI32ZKbVd2JzZFnF+oxKLikzGpXeEzg13BLE7kKvKQ/XEdiSx2SuCKevmrqEGdxlStbb
+	 o/VcHy/f8d6F3V145IMhQUq8913sKHv5TaWKEiE0LdyEOwJ3tayOsvfPtQJP/KVG/NbNS
+	 n0FOcefq7G3dVLpZL8liLQHrc9HGbNXJHB8TsjEMVKxE3YlQHSyQXMwTyNnaoLUt2/vXZ
+	 gQx1FAdUQ8LMMcH8sR8H6L/WS3kkn1dNHXDXM3MHv53bRriytd89hiwQMv/BbykcFWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oakFy+rT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOJNft8h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AAA606A322;
-	Sat,  5 Dec 2026 03:56:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ABBF606A338;
+	Sat,  5 Dec 2026 04:01:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oakFy+rT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7054B1F00936;
-	Sat,  5 Dec 2026 03:56:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOJNft8h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02FCB1F00A14;
+	Sat,  5 Dec 2026 04:01:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796442995;
-	bh=ys/qmEU7Z/EFzRv4k3+LWvpT5R9sEwyw1eRX2227xGI=;
+	s=k20260515; t=1796443281;
+	bh=SQzKGwR6XDuFcEaF/Rp83RlFb3AkU04BXmqOrAXKVy8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oakFy+rT9bHfUpP9DbfAqluQiBlHBXzBPxUOERJPgC+TPcYJt430W2QTpeNe57sDT
-	 L/bGk/SQw/h55GzqnuRhSr+hC3uP6kIDKs+O5c3BQv1BIW88s67+EPFJRBMDJ8HSh1
-	 uZnE3hc8ny9N8MqzKgGGaiLHSyPevRaAi9RgWhcE/w9WHhePJ5akKw6jgehLlDlI+0
-	 Ai/LSbdUaxcFQ9aE0OPbXPt1vu0RoVpmfG961DfrPHw6qoIY4BFYBHjqahi1oUTSLw
-	 19i43f72LokpwGKDxEaWBi369uqJa70kofIQIvFaN45Dv6HuOa/pmS4ZjbrmT/nvq7
-	 TU15uRYlbAYjw==
-Message-ID: <sashiko-outbox-251024@kernel.org>
+	b=AOJNft8hQIqxvPavD3SKEKdIBYIeGe7qT7xmZpvr7IlvKQu+Zvj/v3NgIdoVPjZ5r
+	 hR4pY2xE82AliOHMoapU5xrI1cAvfGt8aMUFZHB4bPcCVkbAfsH9PZUH449I/fstQC
+	 /TlqvnOTF3y7Xpx4igiZ7fWG1DjOTrg404SfU9VlLH2Ug9CQGCeXhg2pnqtd+CvcEi
+	 LIBRoLTbsCTnIXrfB+6ppZlNa40WYKCz4AUUQ4VgjGfxEaSslgv6UEsQRZga5jw4qU
+	 HKrF8mEqZgmTHa4C4vW+u4I+BzcXvFViQ4aI4ra6wJDDG/DHcCuylTocN3mYqAgXwT
+	 jhmFrDbB/c2xw==
+Message-ID: <sashiko-outbox-251037@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 20/28] proc: Implement ->set_run() fs_context
- operation
+Subject: Re: [RFC PATCH v10 07/28] mount: Support MOVE_MOUNT_CLONE with
+ MOVE_MOUNT_T_MNTNS
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -77,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-21-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-8-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-21-jarkko@kernel.org>
+ <20261205032633.1702772-8-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:56:32 +0000
+Date: Sat, 05 Dec 2026 04:01:17 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -92,83 +92,115 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] proc: requiring gid=3D to map in fc->user_ns breaks cross-userns
-  mounts/remounts
-- [Medium] proc: commit message omits gid=3D, pidns=3D, and reconfigure
-  changes in root.c
+- [Medium] fs/namespace: late d_is_symlink() check after cloning in
+  do_move_mount()
+- [Medium] fs/namespace: speculative O(N) clone for shared dest in
+  do_move_mount()
+- [Low] fs/namespace: undocumented rejection of self mntns in
+  MOVE_MOUNT_CLONE
 --
 
-commit 8e67503c4c1018d3d3eb6b19d1ba1139004a37c3
+commit 173582b09561e3cc9ce6e9cfdc929c8276e1a162
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-> proc: Implement ->set_run() fs_context operation
->
-> proc_init_fs_context() binds ctx->pid_ns to task_active_pid_ns(current)
-> and resets fc->user_ns to ctx->pid_ns->user_ns, overriding the user
-> namespace delegated by FSCONFIG_SET_RUN and leaving the context
-> attached to the caller's PID namespace.
->
-> Wire up proc_set_run() to verify that the target run's PID
-> namespace is a descendant of the caller's active PID namespace and
-> rebind ctx->pid_ns and fc->user_ns accordingly, and mark proc with
-> FS_RUN_MOUNT.
->
-> Co-developed-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
 
-[Severity: Medium]
-Should the commit message describe the other functional changes in
-fs/proc/root.c, or should they be split out?
+This commit adds the MOVE_MOUNT_CLONE flag for use with
+MOVE_MOUNT_T_MNTNS so move_mount() can recursively loopback-clone a path
+from the caller's mount namespace directly into a target mount namespace
+file descriptor.
 
-The changelog only mentions wiring up proc_set_run() and setting
-FS_RUN_MOUNT.  The diff also switches Opt_gid to fsparam_gid with
-kgid_has_mapping() checks and rejects pidns=3D with -EBUSY when
-fc->run_bound is set.
-
-In addition, it changes proc_init_fs_context() to preserve sb->s_user_ns
-and pid_ns on FS_CONTEXT_FOR_RECONFIGURE, and moves s->s_fs_info =3D
-fs_info before proc_apply_options() in proc_fill_super().
-
-> diff --git a/fs/proc/root.c b/fs/proc/root.c
-> index 7fbbe92bf73a7..de14a7933ee59 100644
-> --- a/fs/proc/root.c
-> +++ b/fs/proc/root.c
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> index d73a215c9ae55..ced125eff59b9 100644
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
 
 [ ... ]
 
-> @@ -178,7 +180,9 @@ static int proc_parse_param(struct fs_context *fc, st=
-ruct fs_parameter *param)
-> =20
->  	switch (opt) {
->  	case Opt_gid:
-> -		ctx->gid =3D result.uint_32;
-> +		if (!kgid_has_mapping(fc->user_ns, result.gid))
-> +			return invalfc(fc, "Invalid gid");
-> +		ctx->gid =3D result.gid;
->  		break;
+> @@ -3846,6 +3844,38 @@ static int do_move_mount(const struct path *old_pa=
+th,
+>  			if (m =3D=3D target_mnt_ns->root)
+>  				return beneath ? -EINVAL : -EBUSY;
+>  		}
+> +		if (flags & MNT_TREE_CLONE) {
+> +			unsigned int copy_flags;
+> +
+> +			if (!check_mnt(old) || old->mnt_ns =3D=3D target_mnt_ns ||
+> +			    (old->mnt.mnt_sb->s_flags & SB_NOUSER))
+> +				return -EINVAL;
 
-[Severity: High]
-Does requiring gid=3D to map in fc->user_ns here and in
-proc_apply_options() cause a regression for cross-user-namespace mounts
-and remounts?
+[Severity: Low]
+Should MOVE_MOUNT_CLONE reject targeting the caller's own mount namespace?
 
-Mounting a child user-namespace procfs from init_user_ns with
-pidns=3D<child>,hidepid=3D2,gid=3D<host_gid>, or remounting a container pro=
-cfs
-from init_user_ns, now fails with -EINVAL whenever that gid is unmapped
-in the child user namespace (including gid=3D0).
+Because check_mnt(old) requires old->mnt_ns =3D=3D current->nsproxy->mnt_ns,
+the old->mnt_ns =3D=3D target_mnt_ns check returns -EINVAL whenever to_dfd
+refers to /proc/self/ns/mnt.
 
-fsparam_gid already validates gid=3D in current_user_ns(), and procfs never
-uses fs_info->pid_gid for inode ownership: has_pid_permissions() only
-calls in_group_p(fs_info->pid_gid) and proc_show_options() formats it in
-init_user_ns.
+Non-clone MOVE_MOUNT_T_MNTNS and do_loopback() both allow the caller's own
+namespace, and neither the commit message nor DOC: MOVE_MOUNT_T_MNTNS
+documents this restriction.
 
-Dropping the kgid_has_mapping(fc->user_ns, ...) checks would preserve the
-existing behavior.
+> +			src_user_ns =3D old->mnt_ns->user_ns;
+> +			if (!in_userns(target_mnt_ns->user_ns, src_user_ns))
+> +				copy_flags =3D CL_SLAVE | CL_COPY_UNBINDABLE |
+> +					     CL_LOCK_SOURCE;
+> +			else
+> +				copy_flags =3D CL_COPY_MNT_NS_FILE;
+> +			cloned =3D __do_loopback(old_path, true, copy_flags);
+> +			if (IS_ERR(cloned))
+> +				return PTR_ERR(cloned);
+> +			old =3D cloned;
+> +			if (d_is_symlink(old->mnt.mnt_root)) {
+> +				err =3D -EINVAL;
+> +				goto out_cloned;
+> +			}
+
+[Severity: Medium]
+Can the d_is_symlink() check move before LOCK_MOUNT_MAYBE_BENEATH(), or is
+rejecting symlinks needed here at all?
+
+clone_mnt() sets cloned->mnt.mnt_root to old_path->dentry, so this is
+already known before locking.  With a symlink source and non-directory
+target, checking it here takes exclusive namespace_sem, clones the tree,
+and tears it down via umount_tree(cloned, UMOUNT_SYNC).
+
+Adding the clone to the unmounted list then forces namespace_unlock() to
+run synchronize_rcu_expedited(), stalling concurrent mount operations and
+sending cross-CPU IPIs before returning -EINVAL.
+
+Rejecting symlinks is also undocumented and diverges from
+open_tree(OPEN_TREE_CLONE | AT_SYMLINK_NOFOLLOW) with move_mount(), which
+allows bind-mounting a symlink onto a non-directory target.
+
+[ ... ]
+
+>  	/*
+>  	 * Don't move a mount tree containing unbindable mounts to a destination
+>  	 * mount which is shared.
+>  	 */
+> -	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old))
+> -		return -EINVAL;
+> +	if (IS_MNT_SHARED(mp.parent) && tree_contains_unbindable(old)) {
+> +		err =3D -EINVAL;
+> +		goto out_cloned;
+> +	}
+
+[Severity: Medium]
+Could this check for unbindable source mounts happen before
+__do_loopback() when IS_MNT_SHARED(mp.parent) is true?
+
+When crossing a user namespace boundary onto an MS_SHARED destination,
+__do_loopback() passes CL_COPY_UNBINDABLE and clones the entire O(N)
+source subtree under exclusive namespace_sem, acquiring mount_lock per
+mount.
+
+If the source tree contains any unbindable submount, this check then
+rejects the whole clone, unmounts all N copies under lock_mount_hash(),
+and triggers synchronize_rcu_expedited() in namespace_unlock(), stalling
+concurrent mount, statmount, and listmount calls.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D20
+772-1-jarkko@kernel.org?part=3D7
