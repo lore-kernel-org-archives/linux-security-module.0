@@ -1,54 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443935;
-	b=B/0nfxG79ZvCwL8YanXJlDEBMSF3+mtnueuOuhlHo0b3WNMZB2i0ijiGaz+TqSV/oGxl
-	 MxLD+NOS1d8+UHkew+C7LCbq7X/UdcyMMTkjN5zhdGfjndwyWltI9/Qhi6ULqnPj6hIYT
-	 g31mPpt6SRgbbcccWNq2lA2nYV8LBEC/da6xPTd/pvNoi6d4snjFQ3Q0NP0w11k9yGted
-	 W2oyqsi8kQ370frWEky9x7RMfPRH2Ewj3fMSTAyyc4o/93KZNTdm1ze0bTtdSEZtVpYYP
-	 insHczXu4ODqNMEI2xKQvSTTzIbxAC8wfDfiEX2dCJlonvfOT9fREKl7+L/Qqd8p/sQ==
+	t=1796444272;
+	b=4kdWenQY2IDOk/u/cgt/1OQ8pjhdG7GQdP/+jyG6F5+BYQP7ZO+yQYi313jv9oQbeJ1U
+	 8gAopAMjZmC86yrcCL1oqq3chyq+NuqvJ6hWwyz54hc56R+ChNf1P4gTW4otIw35/4tuo
+	 PP68uE+/xIZcy2oenFnMipDBXN6WH5C74/sR7ycL5POGgfgRLJi8XXV5+mVDGYLyHo0Kz
+	 vUHW+D/nXZLpzCon0M9hL7U65c4IMmr5csqFXD2EUBJK3ZU1MJfP7e6sXrR4REhnxhz7d
+	 XBRvOFjEOnwKQi4Z66brxwQkmOwq89PzGd2KoU3rvH9PWHAh7Kgxs3yU1PTBd+hQSsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443935;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ZS3kfDbA95EwCsD9nIPl8h1WMH9AXk8c3o+B+o5THVk=;
-	b=QGlb4uac2G4J3u86zAM5DK90EvOa+Zw7WRu1VoVXZ/DE1nyXxvBRM0nDcDM58sTCk/lF
-	 sOEg07+Pnh5QN6xkyLqVZEMvV2ULY++fZNHvTsKdR1FJJiA0rzti+YjykZ3JUMdM0PUzU
-	 FMHvt632gNyf3ZDVHrEGPcNSO+xRZW+JaifNWQP+pNy8YpmpUqfuOS+Vl5PAim729jZo8
-	 iVsW9k6XVTy1QBBqWXha435HXtkmw1y5M4pK1heRWp3iWlvWxxhAWDKWEMYXRDD1XX0Gq
-	 TR3PIelcN5xFXTPGKLfuKq+7kaPTVfDngwVhlDb9dIwK3T0E0pJb7kK6ccSzscAUtCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444272;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=kwvCI6flBY0lXTN1VSAMe8/WrHIoeXquU0TzFb5yi8Y=;
+	b=3COikmtwTth7Pkc77ZUe6KTqWN2/PAZvPq0mpYpKV9nQgtKSOkaUsQHjvBzCZXiKTCl8
+	 oxUDBgqlmPb9ann5goLI8EhXceWbvWHw9TbM/yBUkkPsHu/cLEcZGkuUKbVbIdHobapaJ
+	 MqYDKZ50uyuA8k6g0NqWTvD++6EkpPRzAO6roRuCnpX/tAodwHmq7PGo3/osoPyQQfYIt
+	 fISV5DcTvX/3zJoFCMJWwh5VZkFEVppshtWb3+jZ3vwvQrWMkLHcbJd7W8WHUygx7SHWy
+	 AsmnXOE/MBHEjUz8p65C46uPewSOsQAMZaDnDYMmO00lq2LsjlS4bMe6sQ7FeNp8jlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9imr8aV;
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HE5EfmTL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CB2606A334
-	for <linux-security-module@vger.kernel.org>; Sat,  5 Dec 2026 04:12:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDE3606A32F;
+	Sat,  5 Dec 2026 04:17:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9imr8aV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B7251F0092B
-	for <linux-security-module@vger.kernel.org>; Sat,  5 Dec 2026 04:12:15 +0000 (UTC)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HE5EfmTL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC4F1F0092B;
+	Sat,  5 Dec 2026 04:17:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443935;
-	bh=ZS3kfDbA95EwCsD9nIPl8h1WMH9AXk8c3o+B+o5THVk=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=O9imr8aVwKoS9pzYO3obyWSm5D19HBlmGGFeQFmq2b0qTnioVa+UoHq6UvxY9Qdff
-	 QXONctJFiPOFjzP/5ZQ6Qd2F6hkKMiywK9ZvGObbAhIRx9OYkpP+lnA/NpT8AI57+g
-	 l/Nq8R+RS02aCGY7QaNWfi8aaWL03ROPdocRlYQBL+qdApVD/YIbrb3BIar4wWGl0m
-	 hxIfsCkmAu9mAyBKA+TT0ilHyyoPWi6Fzp5WqyS1wUjkUyBzRZRiFSi9YCtiahLzxm
-	 uJMnzOJXBpfv2aeaHF5NBtCIoia8te2GxS0Z9yxNLp9rY5dlr1cQHUMhkQb2e1kiba
-	 4GXNs0fluRhYw==
-Message-ID: <sashiko-outbox-251059@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:12:15 +0000
+	s=k20260515; t=1796444271;
+	bh=kwvCI6flBY0lXTN1VSAMe8/WrHIoeXquU0TzFb5yi8Y=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=HE5EfmTLKOWCz7LIWGBLG+PbR9KUmuhn0I7++vlzEtKkQgkiozBiMuFWWXBRVOvsA
+	 Nbc5inmSAZl97QP8YakP15D7BTcdYgJ7LnhAj4zhKSeDmAiAruzcqf/wNl8+4Zz4Ay
+	 JBM4/oaafFeYzBziojKAhjY7szEQTQrXLbS1bkoquTi4GzPkcMa90LI5PY24PRO7zX
+	 VgK8BuR4JxtzxSouI0gN7DSYJxwulPtN5LVOR0vt+cI6EvRRWhI/e0lhLauGV7aQ0z
+	 N2b3wGyqkJ2kkxqwFq2OXRHvPh34+f3A3rrKoIvrz4r5OQli1Bb9AeKime8hqlGstH
+	 OgSGfU67/sf1Q==
+Content-Type: multipart/mixed; boundary="===============4011792300157996071=="
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -57,45 +48,66 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Message-Id: <6a55c0f79ed188a3985b11f045ec7ca42736572ebea2162ff840a903d4d20fbc@mail.kernel.org>
+In-Reply-To: <20261205032633.1702772-19-jarkko@kernel.org>
+References: <20261205032633.1702772-19-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 18/28] fork: Support CLONE_INTO_RUN in clone3()
+From: bot+bpf-ci@kernel.org
+To: jarkko@kernel.org,fsdevel@vger.kernel.org
+Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
+ a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sat,  5 Dec 2026 04:17:45 +0000 (UTC)
 
-Sashiko has finished reviewing this 28-patch series:
+--===============4011792300157996071==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-- Patches 1, 6, 9-15, 17, and 25: no issues found.
-- Patch 2 ("userns: Add NS_SET_IDMAP ioctl"): 3 potential issues (1
-  High, 1 Medium, 1 Low)
-- Patch 3 ("mount: Add mnt_ns_get_root()"): 1 potential issue (1 Low)
-- Patch 4 ("mount: Enforce mount_too_revealing() for foreign mntns"): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 5 ("mount: Support MOVE_MOUNT_T_MNTNS in move_mount()"): 4
-  potential issues (1 High, 2 Medium, 1 Low)
-- Patch 7 ("mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS"): 3
-  potential issues (2 Medium, 1 Low)
-- Patch 8 ("apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind"): 1
-  potential issue (1 High)
-- Patch 16 ("exit: Support P_RUNFD in waitid()"): 3 potential issues (3
-  Medium)
-- Patch 18 ("fork: Support CLONE_INTO_RUN in clone3()"): 6 potential
-  issues (4 Medium, 2 Low)
-- Patch 19 ("fs: Support FSCONFIG_SET_RUN in fsconfig()"): 2 potential
-  issues (1 Medium, 1 Low)
-- Patch 20 ("proc: Implement ->set_run() fs_context operation"): 2
-  potential issues (1 High, 1 Medium)
-- Patch 21 ("ipc/mqueue: Implement ->set_run() fs_context operation"): 1
-  potential issue (1 Low)
-- Patch 22 ("security: Add run LSM hooks"): 4 potential issues (3
-  Medium, 1 Low)
-- Patch 23 ("landlock: Enforce namespace use restrictions on run"): 2
-  potential issues (1 High, 1 Low)
-- Patch 24 ("bpf: Register run LSM hooks"): 1 potential issue (1 Low)
-- Patch 26 ("ioctl: Register the runfd ioctl range"): 2 potential issues
-  (1 Medium, 1 Low)
-- Patch 27 ("docs: Include runfd kernel-doc in the userspace API..."): 1
-  potential issue (1 Low)
-- Patch 28: skipped (not reviewed).
+> fork: Support CLONE_INTO_RUN in clone3()
 
-Detailed reviews have been sent as separate replies to patches 2-5, 7,
-8, 16, 18-24, 26, and 27.
+TL;DR: Design/cleanup question, not a bug: new pid_ns_is_adding() in fork.c
+duplicates runfd_pidns_alive() and the loop in alloc_pid(), differing in
+READ_ONCE() and init_pid_ns handling. Could they share one helper?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+
+[ ... ]
+
+> @@ -2019,6 +2035,17 @@ static bool need_futex_hash_allocate_default(u64 clone_flags)
+>  	return clone_flags & CLONE_VM;
+>  }
+>  
+> +static bool pid_ns_is_adding(const struct pid *pid)
+> +{
+> +	int i;
+> +
+> +	for (i = pid->level; i >= 0; i--) {
+> +		if (unlikely(!(pid->numbers[i].ns->pid_allocated & PIDNS_ADDING)))
+> +			return false;
+> +	}
+> +	return true;
+> +}
+> +
+
+This isn't a bug, but this helper answers the same question as
+runfd_pidns_alive() in kernel/runfd.c, which walks pid_ns->parent using
+READ_ONCE() and stops before init_pid_ns.  alloc_pid() in kernel/pid.c also
+has an open-coded copy of the same loop:
+
+    for (upid = pid->numbers + ns->level; upid >= pid->numbers; --upid)
+        if (unlikely(!(upid->ns->pid_allocated & PIDNS_ADDING)))
+
+Could these share one helper in kernel/pid.c or pid_namespace.h?  Or is
+there a reason they differ in READ_ONCE() use and in whether init_pid_ns is
+checked?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
+--===============4011792300157996071==--
