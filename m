@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442592;
-	b=LrPvB/F4LCyUMzMj9QcgKq3oELONhYFcxZHA3jgH1u0WnLVXG/plrPdEBRtTbMjdrUb8
-	 bnh/gpE44OytnBsI/06UpzNV0jDgwtj02TrOY+F1YthuR1lZrh7eDRI8FyYGcvmjT6RMy
-	 b3owFm/T+SGuxdIYGUVdE46G3LiNryF8g9w02HeO4yXrUKgzsvdi1Y9K6R60fZrKvzwn0
-	 hExUkdXEa7X0UHmiauqKzPhf6m+DU+sFXKg4qMJoXy5W13LqJoMybruzLMHQRoZmpAdUe
-	 n+KPK13BFpmNb8J//uRZSsrxpV99ETC3IML6cP/epbb1rPDklaXvM7UlEIDhRFnqOdQ==
+	t=1796442703;
+	b=svDyIqY17RFq8fN4EavCGLQ9AQygcdY7fAoTSA4IZOPmUjx+UoT6DbM81DUAzuY/HTdH
+	 8WmwcB6aMAjfLA4TV/C14Cw5Z89SlvPHkdQ/V7BYDOHxBCzXzZS+JycBiO3YpFyTc0IbY
+	 IBkz7DKypb4OxCnacP5Dg0GVcBbKg7hVKTIsH+HCANpo1/u9SWS1yIoghnwQCnF6MAsob
+	 788Ip0OV7KS8Zh3uaiYdBjzopr2v1HPWxMM9GH7tSoi0h34YduSThh5PmHAnAqGisb8u+
+	 Cy9AsJk8hXn0Lm1R21q3G32nTfiGDOpFffauLmFbr0rPnvuT5XA1x8zizSkzkhy45VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442703;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=vqtZMdmCW34Yr4ETwgRie8U25niroxDo598eKLuPSo8=;
-	b=XcgEm8q6QxBr/dfxpVvH62qnWP5xXYFhdsQfLMHQdmxOgvTW3srgw1KyjXAbRNaxAZoK
-	 PMArIVc9CsOsrElqJj3PT/rcPcNAmbH64gz58KoiV03UuCwpUJJCb1a7C8XcjywQZP61V
-	 /q4/VNy4BOk4m9I0Wv7Lh5HD9nSRZxMZh9vryJ0XLaptCZ0xGCjrdm7O0/TbVDo5nWe4H
-	 XHDzoK8rzie10wj514ZjqWdVfLq6HVk+zMS/iUKzRuJhkRSf5v+Ls4c3gPKQBYXo56Woz
-	 rbjcxbfwKoQEX7q93FQRNYoJXDwN61ayMA7S35D0vOV7ukA/RtzI6OMautRItKo7fkg==
+	bh=v+catJ+o6PB0WBkdXWPw+EDyFP57wmMY1zhVMpocFog=;
+	b=rLEdYUjiQ5IhbUomGnxgkOc8pGD/FmeoH7M1+g9LGmw/bao5zQy/7pXevcPvTxAxIrJq
+	 scsLgoTGoVTkvPmEJIVYMs00RIovdk90JXkg7o3bRFyFdb4fRtvjPeVCdkLROlQFhSxsG
+	 83EqTv3ki3wxiBBBKxmjqwftyKHiYeefFy3/yKpa5f0XcycZAYcAEnZN50cZZk739wJRx
+	 /CjmACAZRq7gBTLqkeVwLEDT22dsG5GAyY58iY7pNxBNTWtGn2ASr8CILQnQ7Xj7DVKJn
+	 ho3fhyWRwLTbvmYj9Ygeu6nj+6GZn5SMnojwQYO3T/L2iFnX4PCh4mWCf/htFjYBZxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hu5vJWJf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RL+jCVxc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FCB4606A322;
-	Sat,  5 Dec 2026 03:49:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812CF606A322;
+	Sat,  5 Dec 2026 03:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hu5vJWJf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDC5B1F0092B;
-	Sat,  5 Dec 2026 03:49:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RL+jCVxc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A471F0092B;
+	Sat,  5 Dec 2026 03:51:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796442591;
-	bh=vqtZMdmCW34Yr4ETwgRie8U25niroxDo598eKLuPSo8=;
+	s=k20260515; t=1796442703;
+	bh=v+catJ+o6PB0WBkdXWPw+EDyFP57wmMY1zhVMpocFog=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hu5vJWJfA0f4NEHhu25pwfvWJeUotYh6R5kehYet8qy5BEJgkztI6D8Bxc3lbNyci
-	 AW/C1OVi8hJWX7exv2IP/WfxnveRmC6OLH/uW/X5g5p1VI2aYO73Ye3fTyf/H0mmDI
-	 me1gEJikUa/g71vrblLQ/wWrq93v4S6+d0dHe5wfRDYOnnZinC9gqy2Xg0OTf6OllE
-	 ECeFayGcpZzMeSkwKzaF+0L/VyMmJsuZN4OXyIMNKYmz9LdfI3l6ZcCXzahcrEYGlO
-	 8NncBMWgQe2+AG5/WP7V9DrFd8Pl68+YQ4//AbYcFWty0n7xxHFKKE/b5hNvk65Tps
-	 zXHxc8Fl6/D0A==
-Message-ID: <sashiko-outbox-251005@kernel.org>
+	b=RL+jCVxcY2whdm8505WbRDwBE1gHrs01jFhTQ6rSvIzARlc01rmHeUHOR2cesdayh
+	 Zo6TX9tQlaBhHagZgYetLrVYl7l7VHxr0sRr09cDsuEEXrQyIQpBr5iag4aLQWJgsv
+	 i+z3fXni/S4/xcYJNkjSLQ2i64Vtfmpvy4TPoYSO//9Ep9aNHUcL5+Q0ByH8TxQAmX
+	 JVFan88ysWaLO8IGo03yyw0G6+QU/j9fTLOX5k8fWKpO4W4zxCb2tbudhbcwbNh3Da
+	 KhnltCISwuYJLVmnIApKef/vYZMR8J/VhobVbYh+JBRZ/UPP6qPtw7bCBz9qYsMyS3
+	 9JL5zH1Oux2iQ==
+Message-ID: <sashiko-outbox-251011@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v10 16/28] exit: Support P_RUNFD in waitid()
+Subject: Re: [RFC PATCH v10 08/28] apparmor: Mediate MOVE_MOUNT_CLONE as
+ recursive bind
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -76,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261205032633.1702772-17-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-9-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-17-jarkko@kernel.org>
+ <20261205032633.1702772-9-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 03:49:48 +0000
+Date: Sat, 05 Dec 2026 03:51:40 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -91,125 +92,108 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] runfd: holding fd across sleep in runfd_waitid() deadlocks
-  RUNFD_AUTOKILL
-- [Medium] runfd: runfd_waitid() reports init exit before exit_notify()
-  marks EXIT_ZOMBIE
-- [Medium] exit: P_RUNFD overloads waitid() with incompatible
-  non-reaping semantics
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] apparmor: PATH_TARGET_MNTNS bypasses disconnected and chroot
+  containment
 --
 
-commit 15632c2dfe3c410c65fda9accd679b46cb9430e0
+commit 422115d303e61b6a1be5047606a4ec753ad68040
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-exit: Support P_RUNFD in waitid()
+apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
 
-This commit adds a P_RUNFD idtype to waitid() and routes it from
-kernel_waitid() to runfd_waitid(), which waits until a run reaches
-RUNFD_DEAD and reports init's PID, UID, and exit status without consuming
-it.
+This commit passes move_mount() flags into aa_move_mount(), mediates
+MOVE_MOUNT_CLONE as MS_BIND | MS_REC while rejecting foreign or detached
+sources, and adds PATH_TARGET_MNTNS to resolve cross-namespace
+MOVE_MOUNT_T_MNTNS destination paths against the target mount namespace roo=
+t.
 
-> diff --git a/include/uapi/linux/wait.h b/include/uapi/linux/wait.h
-> index 85b809fc9f118..fc36f4e12d6e9 100644
-> --- a/include/uapi/linux/wait.h
-> +++ b/include/uapi/linux/wait.h
-> @@ -18,6 +18,7 @@
->  #define P_PID		1
->  #define P_PGID		2
->  #define P_PIDFD		3
-> +#define P_RUNFD	4
-
-[Severity: Medium]
-Does exposing P_RUNFD as a waitid() idtype lock in semantics that conflict
-with the rest of waitid()?
-
-Every other P_* idtype reaps the zombie and consumes its exit status when
-WEXITED is passed without WNOWAIT.  runfd_waitid() accepts WNOWAIT in the
-option mask but never checks it, so WEXITED silently behaves as WNOWAIT
-and leaves init unreaped for its parent.
-
-Because kernel_waitid() short-circuits P_RUNFD before
-kernel_waitid_prepare(), IORING_OP_WAITID in io_uring/waitid.c fails with
--EINVAL for P_RUNFD.  runfd_waitid() also rejects non-NULL rusage and
-standard options (WSTOPPED, WCONTINUED, __WALL, __WCLONE, __WNOTHREAD).
-
-An extensible RUNFD_GET_INFO ioctl paired with the existing runfd_poll()
-EPOLLHUP notification (matching PIDFD_GET_INFO with PIDFD_INFO_EXIT) would
-provide repeatable, non-reaping exit status without adding a
-non-conforming idtype to waitid().
-
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index 45e5709dbc0e3..52a07a1087051 100644
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
+> diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
+> index 4ed7b9136bebf..2dfe26e99fc1b 100644
+> --- a/security/apparmor/mount.c
+> +++ b/security/apparmor/mount.c
 
 [ ... ]
 
-> +	CLASS(fd, f)(upid);
-> +	if (fd_empty(f) || !runfd_is_file(fd_file(f)))
-> +		return -EBADF;
-> +
-> +	f_flags =3D READ_ONCE(fd_file(f)->f_flags);
-> +	nonblock =3D (options & WNOHANG) || (f_flags & O_NONBLOCK);
-> +	run =3D fd_file(f)->private_data;
-
-[Severity: Medium]
-Can holding CLASS(fd, f) across wait_event_freezable() deadlock
-RUNFD_AUTOKILL in a multi-threaded process?
-
-When files->count > 1, fdget() increments file->f_ref and CLASS(fd, f)
-keeps that reference pinned until runfd_waitid() returns, even though f is
-unused after reading f_flags and private_data.  If another thread closes
-the last userspace run_fd while this thread is blocked in
-wait_event_freezable(), file->f_ref stays non-zero, runfd_release() never
-runs, RUNFD_AUTOKILL never sends SIGKILL to init, and runfd_waitid()
-blocks indefinitely.
-
-Taking a reference on struct run (refcount_inc(&run->usage) paired with
-runfd_put(run)) and dropping CLASS(fd, f) before the wait loop, as
-pidfd_get_pid() does for P_PIDFD, avoids pinning the file across sleep.
+> @@ -423,31 +428,40 @@ int aa_mount_change_type(const struct cred *subj_cr=
+ed,
+> =20
+>  int aa_move_mount(const struct cred *subj_cred,
+>  		  struct aa_label *label, const struct path *from_path,
+> -		  const struct path *to_path)
+> +		  const struct path *to_path, unsigned int flags)
 
 [ ... ]
 
-> +			if (state =3D=3D RUNFD_DEAD) {
-> +				ret =3D pid_nr_ns(run->init_pid, pid_ns);
-> +				if (ret <=3D 0)
-> +					return -ECHILD;
-> +				status =3D run->exit_code;
-> +				uid =3D run->init_uid;
-> +			}
+> -	if (!our_mnt(from_path->mnt))
+> -		/* moving a mount detached from the namespace */
+> -		from_path =3D NULL;
+> +	if ((flags & MOVE_MOUNT_T_MNTNS) && !our_mnt(to_path->mnt))
+> +		pflags =3D PATH_TARGET_MNTNS;
+>  	error =3D fn_for_each(label, profile,
+>  			match_mnt(profile, to_path, to_buffer, from_path,
+> -				  from_buffer, NULL, MS_MOVE, NULL, false,
+> -				  &ad));
+> +				  from_buffer, NULL, mnt_flags, NULL, false,
+> +				  pflags, &ad));
 
-[Severity: Medium]
-Can runfd_waitid() report init as exited before exit_notify() marks it
-EXIT_ZOMBIE?
+[ ... ]
 
-zap_pid_ns_processes() calls runfd_exit() while find_child_reaper() has
-dropped tasklist_lock and before exit_notify() sets tsk->exit_state =3D
-EXIT_ZOMBIE:
+> diff --git a/security/apparmor/path.c b/security/apparmor/path.c
+> index 2494e81015384..3443f5a868717 100644
+> --- a/security/apparmor/path.c
+> +++ b/security/apparmor/path.c
+> @@ -116,14 +116,14 @@ static int d_namespace_path(const struct path *path=
+, char *buf, char **name,
+>  	}
+> =20
+>  	/* resolve paths relative to chroot?*/
+> -	if (flags & PATH_CHROOT_REL) {
+> +	if ((flags & PATH_CHROOT_REL) && !(flags & PATH_TARGET_MNTNS)) {
+>  		struct path root;
+>  		get_fs_root(current->fs, &root);
+>  		res =3D __d_path(path, &root, buf, buflen);
+>  		path_put(&root);
+>  	} else {
+>  		res =3D d_absolute_path(path, buf, buflen);
+> -		if (!our_mnt(path->mnt))
+> +		if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
+>  			connected =3D 0;
+>  	}
+> =20
+> @@ -143,7 +143,7 @@ static int d_namespace_path(const struct path *path, =
+char *buf, char **name,
+>  			*name =3D buf;
+>  			goto out;
+>  		}
+> -	} else if (!our_mnt(path->mnt))
+> +	} else if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
+>  		connected =3D 0;
+> =20
+>  	*name =3D res;
 
-CPU0                                  CPU1
-exit_notify()
-  forget_original_parent()
-    find_child_reaper()
-      write_unlock_irq(&tasklist_lock)
-      zap_pid_ns_processes()
-        runfd_exit()
-          run->state =3D RUNFD_DEAD
-          __wake_up(&c->waitq, ...)
-                                      runfd_waitid()
-                                        return init pid & status
-                                      waitpid(si_pid, ..., WNOHANG)
-                                        exit_state =3D=3D 0  <-- returns 0
-      write_lock_irq(&tasklist_lock)
-  tsk->exit_state =3D EXIT_ZOMBIE
+[Severity: High]
+Does unconditionally setting PATH_TARGET_MNTNS bypass AppArmor's
+disconnected-path and chroot containment for cross-namespace
+MOVE_MOUNT_T_MNTNS mounts?
 
-Because waitid(P_RUNFD) does not reap init, a parent that immediately
-calls waitpid(si_pid, ..., WNOHANG) after waitid(P_RUNFD) returns can race
-with this window, observe exit_state =3D=3D 0, and get 0 instead of reaping
-the child.
+In d_namespace_path(), PATH_TARGET_MNTNS skips PATH_CHROOT_REL lookup and
+suppresses connected =3D 0 for !our_mnt(path->mnt), bypassing disconnect() =
+and
+profile->disconnected prefixing without any profile opt-in.  This applies to
+both MOVE_MOUNT_CLONE and detached-mount MOVE_MOUNT_T_MNTNS calls.
+
+Because move_mount() with MOVE_MOUNT_T_MNTNS skips may_mount() in the
+caller's namespace and move_mount_mntns() only checks CAP_SYS_ADMIN in
+target_mnt_ns->user_ns, a confined task can target an unprivileged user and
+mount namespace it controls.
+
+By creating a matching directory path in that namespace, d_absolute_path()
+resolves it to a root-relative path string that satisfies existing
+local-namespace mount rules.  This bypasses default disconnected-path
+rejection, attach_disconnected.path prefixing, and chroot_relative lookup.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205032633.1702=
-772-1-jarkko@kernel.org?part=3D16
+772-1-jarkko@kernel.org?part=3D8
