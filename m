@@ -1,78 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796596832;
-	b=dBLO6JRhP29elgq5k0BnK8hCkb2NTnur3+kTx4Z8dgOU+zI6VO16ZG5730XSU8F7a082
-	 3pZpQMgb5pLY9HHwMn0TTGwxosZmhzen3lmJ7nTFpcAVI+gPHAXYK1hoMGhUuP22e+iVS
-	 7UpFfeP960p5pOg1k6LwEvA63Plwn1hIdVx5ordcvDszbkfvQDS5Nr5ZgcLWmFAsy5Ihh
-	 Ph+ooT4IPZPFmHQTGiOpIsOfc/vRGSAiEVTB1Kpz8fz6/ohOoxy5q5ryIA/3664LwxJlI
-	 gChTgGPPwsf5hoXxToCa095JqV9LJDB6tlQxfOVNOk3qVKyzCdwJP0q6uXEhp1n0EJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796596832;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NDviQnJRelJl3MV5qVZ+CP/v+sMgXjpCzLJ/0dccYm0=;
-	b=dSp/+7YyR6yYHiqazcyOHT6OaeNIB+a+aWvC1WSmcsSRg+hY4Qn/MMJk73h45W+y2BBB
-	 iZnNzqNwgYShtQkkZcL+TDPl6pulGdnN2aNe2KAQH2MXXW2UfsrWPFAPRPzpKuZ38Gg3c
-	 eiGw64siGsG2MM36lQj8Sd9BmC6KQgbwKq/BybTFoLC+VFoXovnFtMtxg0fnnAslFtZf2
-	 5wW4vGPaTxGZVdAYU7DRC3yrLb/OtsT5RpvWKio+JuG/m+7jIMEP5BmHiILxG/W2EMSA8
-	 mEPPTjq7BcyVoORFPbeVqJbPJKiZ8GfXhL75pmXNk6x18hnPDLShSIpMG613J0KLnrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMEn5B3W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7EF606A31F;
-	Sun,  6 Dec 2026 22:40:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMEn5B3W
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796596832;
-	b=BwVW43oiOXLagHSYCB/cHq4grDQhBvheOyNCG8ER9Ug/qt+7psV7oUuKXn+BuUZWM8OG
-	 BCIBhMbtMK3Bv7f97nY++T0th04yIaMc16Wdd0St2Q9jQUoDt5/Kw3fMLnaVJfcDRqWT0
-	 Q0qoKHRLR1JuUGz1kUtQVnjBthAOCs6okIHiJhL2y3Fif3xdfbeKJfh7ewghQcB78P8vv
-	 6tfwmZ7LBgxhk5QRORjfn7qpwMyiSiwSt9XqIvPhf2zE5qWNtPWLheAdLsopQUHSsbrTW
-	 DPnNzc6JYIbV1govQnh3ycNwXLnV3pIwDet05uV74nQOh5NcZ841Z1noTIhBNOz64+A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796596832;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NDviQnJRelJl3MV5qVZ+CP/v+sMgXjpCzLJ/0dccYm0=;
-	b=FPTAJqfcwtvFQOqhEzw7AswoeQid+rWJP+ww3jsau4XHv5aFrk38iusKkPmPhff2UnAX
-	 rMpqrr3tJrMoBYqrYGFjJAZXZuD+0zGCx0OerInIfoYaO7rlfUFEQpXAQDRtfn9+rxdz0
-	 AiwUFOiAbjSwnP5WT997rUaWnV3NVTSPkKVT4CN4aBY4Y4PJxsYCQMjOygNqVsq8EXeTz
-	 Gms5T2AeFP4ix2tTZSc/6cMIztzotfhEldg8dCyVxH4sx8klu0f9a2uD3sq6Da5KAgeqV
-	 4bSEzSgaXG9QZvsBO2L+hvnn0SnYOlRls8L08Pd1R64QxG87FpICIEv50tO0N+1xH9A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.160.252.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796596986;
+	b=Z6JCR6Fp1Cxt5qkHCrSHkkjZN3zunYS8yqkyqbcyozbGWQWchuy20eAPv6EnQ5JFmS57
+	 RnE+L9jqpMnIvCZxvv8P2D5xzEgoYMbhLQ4dNoKDH3UtntH44vUkjqSMZv4/GERgP0TCA
+	 qrSwyy5xFfrMIrDKXEUnKkmdDrLkmoAvUS2jTiSmScSF1ecJKZjxXAI1T0AEwJuPTHsE3
+	 /NQE2TtwQeXC9cC4Nfux5iLkUrqpGhlKrlcjchs0h3HPRM/Hmk8WPGBrkLfB9Rb2KigDG
+	 Sasp8Yr+JMMLLPD6pSi4FdfLVM+y3sqXIS4Ip0SIPMBwEzUpzZ/UzzJDE5TlaUKjnLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796596986;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Message-ID:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-Mailer:Thread-Index:
+	 Thread-Topic:X-Spamd-Bar:X-Spamd-Result:X-Rspamd-Action:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id;
+	bh=B2ymLfFuqV9LFSm6Q/jQlaRfJu2Oo2pSz5szF9Frca4=;
+	b=oqTdKLnRBrBBIQA5R8RFQEzpm3V/OWBFb0wA3NFoT43hui0EZGsSYtH3KujxktD6eyV8
+	 FgKvh188zSnyXjcHSlE3rbIZw+bgX9FvhaWE8sjmH2W/lJGgY2Y4RSkm7QAzM4lXGaKIP
+	 iBgHy5R3z/y7+MV9lnSISrWIHzAsM54f18hc9QNryeyc/vHusFuU1D8HbaR0ZyMjqVlt5
+	 85kzoRbp46uVobQPypOP9KBNNzCy6W0ibjQVhpvevs4Kumh6G/lqpaZgmObfOcFfi5VPU
+	 jNNuWl7Fd8lSuFpMeJQ99aRjDTeXgOwG5AN0qvE8MQUa/wT1Z/MgOTd0nF9UfLQF0Ow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ncf.ca;
+	spf=pass smtp.mailfrom=ncf.ca;
+	dkim=pass header.d=ncf.ca header.i=@ncf.ca header.a=rsa-sha256 header.s=mail header.b=bdIYr+wW;
+	arc=none smtp.remote-ip=104.160.252.19
+Received: from mx5.ncf.ca (mx5.ncf.ca [104.160.252.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9F0911F0093B;
-	Sun,  6 Dec 2026 22:40:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796596832;
-	bh=NDviQnJRelJl3MV5qVZ+CP/v+sMgXjpCzLJ/0dccYm0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=AMEn5B3WRDi0bcLF4CDYxN/g8ixD/bJ7/tv4UPKwqY+oV3ZNoRIRV8NVYU6NCxUcy
-	 nckmCZhmWw1N/c7ALyVn831+XY3x2m58Fx/xDWLA8sNNXYVlqZOl0unkPQ5B+lCwwx
-	 qKSzOcTQUw5XUfgzdYY4hbX6eDyBUIwwWGenDpsgMPTVsNWP5aBw30dW+govGOXnTA
-	 gf1OygJFOgXt1kqkan5E1gfFUwt93gLBW9+OZSaXd3BtPbs9P2utCECpRWs2wl37Of
-	 XC6gCtJV1iAA6fVgNISx14Zc7fBkQ6JB98dQrBWMY5/lTz+EsWC8Lget9zT2mfYmR2
-	 caykWjyEg8yjA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 033215098B;
-	Sun,  6 Dec 2026 22:40:31 +0000 (UTC)
-From: Yihan Yang via B4 Relay <devnull+yihany5.illinois.edu@kernel.org>
-Date: Sun, 06 Dec 2026 16:40:31 -0600
-Subject: [PATCH] apparmor: fix NULL dentry deref in policy_get_link()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FE6606A322
+	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 22:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3FE6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ncf.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncf.ca
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=ncf.ca header.i=@ncf.ca header.a=rsa-sha256 header.s=mail header.b=bdIYr+wW
+Received: from mail.ncf.ca (mail.ncf.ca [104.160.252.45])
+	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mx5.ncf.ca (Postfix) with ESMTPS id 4F74D106D0
+	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 17:42:52 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ncf.ca; s=mail;
+	t=1796596972;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=B2ymLfFuqV9LFSm6Q/jQlaRfJu2Oo2pSz5szF9Frca4=;
+	b=bdIYr+wW+isLl1T8WuizTquv4S/eGhXVVlu16Zd8t8OtqAiV5hJgn+EYV0pgIeMrMVMrLW
+	3AgJD19Z7ooMWH04H4s4zGMmY9m0Hti4n/T/BLID02eDH/C/yGb+2O2FIm7BAYHDQeiTtX
+	PvB0f1+YUVX6r3fGPlSWS3wNosgL32w=
+Authentication-Results: mx5.ncf.ca;
+	dkim=none;
+	spf=pass (mx5.ncf.ca: domain of at925@ncf.ca designates 104.160.252.45 as permitted sender) smtp.mailfrom=at925@ncf.ca;
+	dmarc=pass (policy=none) header.from=ncf.ca
+Received: from mail.ncf.ca (localhost [127.0.0.1])
+	by mail.ncf.ca (Postfix) with ESMTP id 226CC5CBEA;
+	Sun,  6 Dec 2026 17:42:52 -0500 (EST)
+Date: Sun, 6 Dec 2026 17:42:52 -0500 (EST)
+From: Sebastien Louis Joseph Tardif <at925@ncf.ca>
+To: linux-security-module@vger.kernel.org
+Cc: mic@digikod.net, gnoack@google.com, corbet@lwn.net, 
+	skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, 
+	kees@kernel.org, gustavoars@kernel.org, linux-doc@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org
+Message-ID: <526941893.97238301.1796596972110.JavaMail.zimbra@ncf.ca>
+Subject: [PATCH 0/2] landlock: exclude one child name from a directory allow
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -82,113 +75,119 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-kbug-l1060-apparmor-v1-1-9e7c13239775@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAF7kFWsC/yXMQQqDMBBA0avIrB2YRBDsVcRFEkcdWzVMaimId
- 2+qy7f4/4DEKpzgURyg/JEk25phygLC5NaRUfpssGRrY8ng0+8jvgzVhC5Gp8um6N3Q9L6yVaA
- GchmVB/le17a7nXY/c3j/V3CeP4GB/3Z3AAAA
-X-Change-ID: 20261201-kbug-l1060-apparmor-baf9db323c09
-To: John Johansen <john.johansen@canonical.com>, 
- Georgia Garcia <georgia.garcia@canonical.com>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
- "Serge E. Hallyn" <serge@hallyn.com>, 
- Seth Arnold <seth.arnold@canonical.com>, apparmor@lists.ubuntu.com, 
- linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Yihan Yang <yihany5@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796596830; l=3092;
- i=yihany5@illinois.edu; s=20261202; h=from:subject:message-id;
- bh=j3bQ/0Q8W5qpdMMzJc0VtIXR7X3Gsm/wSZ06nfw5U0k=;
- b=AJz2qkyzcreS1lgbYLgDXOb893yf3HWM6Yp+qu0lynogBbudS0jUw0XkYcErIB6HZILxiaeQ+
- ctANSJPyCwgAFZdwPZ4vazLsMeOrwwkDdaEfQ8xvwIanP/+xX26Qy5D
-X-Developer-Key: i=yihany5@illinois.edu; a=ed25519;
- pk=ARRu2uE58lMxOa0a0T9PhX70oHN1wkRQMsWDfHrM3tE=
-X-Endpoint-Received: by B4 Relay for yihany5@illinois.edu/20261202 with
- auth_id=1716
-X-Original-From: Yihan Yang <yihany5@illinois.edu>
-Reply-To: yihany5@illinois.edu
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Zimbra 8.8.15_GA_4652 (ZimbraWebClient - GC158 (Mac)/8.8.15_GA_4652)
+Thread-Index: nAUXjTHrh0Ew++KUEg0THmmu2L64JQ==
+Thread-Topic: landlock: exclude one child name from a directory allow
+X-Spamd-Bar: /
+X-Spamd-Result: default: False [-0.80 / 20.00];
+	DMARC_POLICY_ALLOW(-0.50)[ncf.ca,none];
+	R_SPF_ALLOW(-0.20)[+ip4:104.160.252.0/24];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_COUNT_ONE(0.00)[1];
+	MID_RHS_MATCH_FROM(0.00)[];
+	R_DKIM_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	SUSPICIOUS_AUTH_ORIGIN(0.00)[];
+	ASN(0.00)[asn:397168, ipnet:104.160.252.0/24, country:CA];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[14];
+	NEURAL_HAM(-0.00)[-0.996];
+	HAS_XOIP(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	DKIM_SIGNED(0.00)[ncf.ca:s=mail];
+	DCC_FAIL(0.00)[failed to scan and retransmits exceed];
+	TO_MATCH_ENVRCPT_SOME(0.00)[];
+	TO_DN_NONE(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[mail.ncf.ca:rdns,mail.ncf.ca:helo,digikod.net:email,ncf.ca:mid,ncf.ca:email,checkpatch.pl:url]
+X-Rspamd-Action: no action
+X-Rspamd-Server: mx5
+X-Rspamd-Queue-Id: 4F74D106D0
 
-From: Yihan Yang <yihany5@illinois.edu>
+A directory path-beneath allow covers every descendant.  Issue 71
+asks for a way to keep that allow and exclude one child name,
+including a name created after landlock_restrict_self().
 
-policy_get_link() jumps to the directory of the caller's policy
-namespace with dget(ns_dir(ns)), without holding ns->lock and without
-checking the result. When a namespace is removed, __aafs_ns_rmdir()
-clears ns->dents[] under ns->lock, so a task whose label still
-resolves to the removed namespace gets a NULL dentry here.
-nd_jump_link() then dereferences path->dentry->d_inode and the kernel
-oopses on a lookup of the apparmorfs "policy" link.
+An inode exception cannot name a file that does not exist yet.
+Issue 60, a non-inheriting rule on the parent, would drop every
+other child and would not cover a later create.  The exclusion is
+the parent directory file descriptor plus the child name, the shape
+discussed on issue 69, used here to deny rather than to grant.
 
-This happens without any race with nested namespaces: destroying a
-child namespace redirects its unconfined label to the parent's, and
-aa_get_newest_label() follows only one proxy hop, so a task labelled
-in the removed child resolves to the removed parent, whose dents have
-been cleared. It can also happen when the lookup races with the
-removal.
+LANDLOCK_RULE_FS_EXCLUDE_NAME removes selected access rights for
+that one component and for everything beneath it.  A sibling stays
+allowed.  rename() and link() return EACCES when the source path is
+excluded or the new name is excluded, so the sandboxed process
+cannot reveal the object by moving it.
 
-  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
-  RIP: 0010:nd_jump_link+0x15b/0x320
-  Call Trace:
-   policy_get_link+0xd3/0x1a0
-   pick_link+0xa4e/0x1390
-   step_into_slowpath+0x77f/0xf10
-   path_lookupat+0x480/0xa70
-   filename_lookup+0x1d1/0x560
-   vfs_statx+0xb3/0x340
+Creation and removal rights are stored on the parent directory.  The
+second patch starts those checks at the named child, so an excluded
+name cannot be created or removed when those rights are part of the
+exclusion.  A path-beneath allow on a file beneath the excluded name
+does not restore the removed rights: the walk keeps going until that
+ancestor name has been recorded.
 
-Read ns_dir() and take the dentry reference under ns->lock, and fail
-the lookup with -ENOENT if the namespace directory is gone.
+A prefix such as auth* does not fall out of this attribute.  It
+stays in issue 71.  This series does not close issues 28, 60, or 69.
 
-Found by a static analysis tool.
+This is ABI 13.  mic/next already uses ABI 12 for namespace and
+capability rules.
 
-Fixes: a481f4d91783 ("apparmor: add custom apparmorfs that will be used by policy namespace files")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yihan Yang <yihany5@illinois.edu>
+Base: 5288b149f412 ("selftests/landlock: Size the audit domain ID
+buffer for 16 hex digits"), branch next of
+https://git.kernel.org/pub/scm/linux/kernel/git/mic/linux.git
+
+An LLM assistant drafted the series from issue 71 and those
+discussions.  Assisted-by: LLM is the tag required by
+Documentation/process/coding-assistants.rst.  Both commits carry
+Signed-off-by: Sebastien Tardif <SebTardif@ncf.ca>.
+
+Tests:
+- scripts/checkpatch.pl --strict on each commit diff, before the
+  message trailers: clean (0 errors, 0 warnings, 0 checks).
+- scripts/checkpatch.pl --strict on the formatted patches: no missing
+  Signed-off-by.  Each patch still warns that Assisted-by is a
+  non-standard signature and errors on the unrecognized address
+  "LLM".  checkpatch.pl in this tree has no Assisted-by pattern.
+- arm64 defconfig in a Debian bookworm container, after the second
+  patch: make security/landlock/ rebuilt with no compiler warnings
+  from those files.  fs_test compiled and linked.  The kselftest
+  binary was not executed.
+- The BLK* and fcntl macro redefinition warnings in fs_test.c come
+  from that file's existing includes.
+
+Not run:
+- The kselftests were not executed.  This host is macOS and has no
+  QEMU.  The container kernel is not this tree.
+
+Not sent.  scripts/get_maintainer.pl listed:
+  Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
+  G=C3=BCnther Noack <gnoack@google.com>
+  linux-security-module@vger.kernel.org
+  plus linux-doc, linux-kselftest, and linux-hardening because the
+  diff touches Documentation and the kselftest.
+
+Link: https://github.com/landlock-lsm/linux/issues/71
+Signed-off-by: Sebastien Tardif <SebTardif@ncf.ca>
 ---
-Tested on next-20261201 (x86_64, KASAN, QEMU): with :foo: removed while a task
-confined in :foo//bar: stats /sys/kernel/security/apparmor/policy, the unpatched
-kernel hits a KASAN null-ptr-deref from policy_get_link() and panics; patched,
-stat() fails with ENOENT. A control run without the removal is clean on both.
+Sebastien Tardif (2):
+  landlock: exclude one child name from a directory allow
+  landlock: apply name exclusions to create, remove, and lower allows
 
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+ Documentation/userspace-api/landlock.rst     |  34 +-
+ include/uapi/linux/landlock.h                |  65 ++++
+ security/landlock/domain.c                   |   7 +-
+ security/landlock/fs.c                       | 280 ++++++++++++++-
+ security/landlock/fs.h                       |   5 +
+ security/landlock/ruleset.c                  | 212 +++++++++++
+ security/landlock/ruleset.h                  |  57 ++-
+ security/landlock/syscalls.c                 |  86 ++++-
+ tools/testing/selftests/landlock/base_test.c |   2 +-
+ tools/testing/selftests/landlock/fs_test.c   | 357 +++++++++++++++++++
+ 10 files changed, 1085 insertions(+), 20 deletions(-)
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  security/apparmor/apparmorfs.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- security/apparmor/apparmorfs.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/security/apparmor/apparmorfs.c b/security/apparmor/apparmorfs.c
-index a99366467217..a4bbd47613c8 100644
---- a/security/apparmor/apparmorfs.c
-+++ b/security/apparmor/apparmorfs.c
-@@ -2872,8 +2872,15 @@ static const char *policy_get_link(struct dentry *dentry,
- 		return ERR_PTR(-ECHILD);
- 
- 	ns = aa_get_current_ns();
--	path.mnt = mntget(aafs_mnt);
-+	/* ns->lock serializes against __aafs_ns_rmdir() clearing ns->dents */
-+	mutex_lock_nested(&ns->lock, ns->level);
- 	path.dentry = dget(ns_dir(ns));
-+	mutex_unlock(&ns->lock);
-+	if (!path.dentry) {
-+		aa_put_ns(ns);
-+		return ERR_PTR(-ENOENT);
-+	}
-+	path.mnt = mntget(aafs_mnt);
- 	error = nd_jump_link(&path);
- 	aa_put_ns(ns);
- 
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261201-kbug-l1060-apparmor-baf9db323c09
-
-Best regards,
---  
-Yihan Yang <yihany5@illinois.edu>
-
-
+--=20
+2.56.1
