@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.160.252.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597734;
-	b=GaNfl/EUTjyEB8FPPGUtBk+TBT72nRzgCAaAR8zFzzkGhM+nF4dCXfYeKrl/uVuFFTRe
-	 8HycQp9rBnw/1voaA2UV65mlhLa99H5T7/rjqhFXcreIK/3e/DNN7R0YxqEx9WUG0iJAH
-	 Stx3rGlg+rj650TPn997IGnaITPGbWsr82aXzA+0hVQUzyUkO5PAMTbHzZ3RFQvPmfarW
-	 BR/yDMrtwv2rsITIp53ZIYoAlu0JFH8vRPZ95sq9QjzHGnt0ZTy8OAUFpRQdyEIgt+jXs
-	 94L+SfnTVL9erMAEEbpoljFn4MtDk2ssxCZyIq2KcWtcE2z8rtfcgTNkkxyYt4Vnwtg==
+	t=1796598112;
+	b=Sm36qh6cBckfJSwez9HRVxYazV/nwQ0FooXlF8B3B3uqgv71Jx0459HHSba/jqBRyocg
+	 JZmxylfEYYVoP8+bO0HniUjSm4xe6Q2T4hsYUJzYlQflH6QFHuS0dhurs1taDmG6rb2mm
+	 sp7MOr5xT/u/35ekf/TOcHi+X7Ynvjhg367XjdqRbIWsNl4vaJ5ngiCtVqNFbtb0MKyjV
+	 poZvTqxYrSlcWpQmJz6WBQCWEK7WaBmwnK4Ku70j17MQMGOAXM4Sja/jlCrLpDZsHiNz6
+	 Oko52KwoMQkMsa6fKI9Gkj3PDm0Lh8qzooQrh9+N1wHfTi91MDM6Tyz4l0qIayoN2DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597734;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-Mailer:Thread-Index:
-	 Thread-Topic:X-Spamd-Bar:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id;
-	bh=B2ymLfFuqV9LFSm6Q/jQlaRfJu2Oo2pSz5szF9Frca4=;
-	b=ORK/V8Qd+gAA0iDgKxQxIFnB5q6yw4UY005NA8go/futW7bBUgYv+7F9T2zqu9JutlDU
-	 BGejKgIOBF5gv6WUORqnX0frKaBmjcVtuG0DN9nF/jcJuPIKtnp7S9v80Q6j9N784ktcA
-	 WIoGLksngusEaFlGzLVaMoPiK3kH/WnZDE13HSzktSasKB6PpA59Fhd3+sRjBiOd83+JK
-	 mEwlgwOY7554WWT+HEcL1miKddkfGXCv8jCvdtylgO2dybSf+MULlD/W1SuFDQNTg7o3p
-	 CQLQIVJSy0+OWGIKpnPdh+FZFK+Wdngm3UGZYq8gCK0MmGhe6+Jm8AgwKAeUzNMfcEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598112;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=IscZ868dW9A4afe5VOYSjlxNA11Ae4bgHup+9HsaqqU=;
+	b=xVO6IwZwZWVqKeeVJOuydN/xNMTzk6XPBAWfW5zJFRKMPNayrtAGXmf/RvvnVhE+n+AN
+	 8zNReAXV5SHkKwTM/X0gjZ8BS/wvuw8Uqwvgm0iljxwGtbXxD+o0ZNdKmUIfO5RjaN0IJ
+	 Qsx9ABxjDHbWw+mtulsNTBHPxmu9M48mVAH/JyA3vMvTp09Y7YJ4Vogrx9nwVn9bJzay0
+	 XtZHpmBGkj5sd9hF5bpIL2A3pMxHU/mGbLbsdI9Ok37LWvTOGj7KwNykOVVuTKPRrUUHS
+	 K+auFB6qweB0xD4z+j5CgcREII9/ISDiXkj3UmLptwMaqFYFEf1S3qhy5kOWR5QpdOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ncf.ca;
-	spf=pass smtp.mailfrom=ncf.ca;
-	dkim=pass header.d=ncf.ca header.i=@ncf.ca header.a=rsa-sha256 header.s=mail header.b=cdboYGzb;
-	arc=none smtp.remote-ip=104.160.252.19
-Received: from mx5.ncf.ca (mx5.ncf.ca [104.160.252.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvG1z0wr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896A1606A326
-	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 22:55:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 896A1606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ncf.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncf.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7CB3606A31F
+	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 23:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ncf.ca header.i=@ncf.ca header.a=rsa-sha256 header.s=mail header.b=cdboYGzb
-Received: from mail.ncf.ca (mail.ncf.ca [104.160.252.45])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx5.ncf.ca (Postfix) with ESMTPS id A86101089F
-	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 17:55:26 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ncf.ca; s=mail;
-	t=1796597726;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=B2ymLfFuqV9LFSm6Q/jQlaRfJu2Oo2pSz5szF9Frca4=;
-	b=cdboYGzbJpfHpKxmpI+gZsIaVcTHW/+DCf4LFr79aRAycp8g5bS6sGW+6M46gcpg4cpt4q
-	hjylAhuoa/RTAqsjMoIUgeMfko2KGgfKDXxZ04WrohrFKp1N5POJojzoK/6DZJ5zqcKgdw
-	WpoQtjCyBGkFqjr+cWd2s4j5XJSrz+I=
-Authentication-Results: mx5.ncf.ca;
-	dkim=none;
-	spf=pass (mx5.ncf.ca: domain of SebTardif@ncf.ca designates 104.160.252.45 as permitted sender) smtp.mailfrom=SebTardif@ncf.ca;
-	dmarc=pass (policy=none) header.from=ncf.ca
-Received: from mail.ncf.ca (localhost [127.0.0.1])
-	by mail.ncf.ca (Postfix) with ESMTP id 4AD89626A0;
-	Sun,  6 Dec 2026 17:55:26 -0500 (EST)
-Date: Sun, 6 Dec 2026 17:55:26 -0500 (EST)
-From: Sebastien Tardif <SebTardif@ncf.ca>
-To: linux-security-module@vger.kernel.org
-Cc: mic@digikod.net, gnoack@google.com, corbet@lwn.net, 
-	skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, 
-	kees@kernel.org, gustavoars@kernel.org, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org
-Message-ID: <509976246.97242029.1796597726247.JavaMail.zimbra@ncf.ca>
-Subject: [PATCH 0/2] landlock: exclude one child name from a directory allow
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvG1z0wr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989271F0092B
+	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 23:01:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796598112;
+	bh=IscZ868dW9A4afe5VOYSjlxNA11Ae4bgHup+9HsaqqU=;
+	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
+	b=hvG1z0wrPtAbGl/Z+uBieFlwFIyJ57gZejKqte3NcjZDmw19r8SJX8gpDj1phO92t
+	 AApNitaxgdAVD4bM6CZvt13fN+JCeOg1VdePFokYI8DqxtaDltNNHG1UhpxPZjGv4G
+	 o+SArgUOyBqfpsw5QSDZheN76VvBEd+2VqEtka13jWvn2sgFzyMyOGdMM7M6pBhhPK
+	 +pIzP2hN1I10nc7eQM68pMN9ZrwWqNtMFFHjzMPS0XS+08VPwm0Znrq3wtpDWZquVr
+	 j0P2nRHPQHtVG8SF57LhawUeZ91dQUkwM4TvjTbWVh2bJOaI+GmHfU/KFDFfR6HOts
+	 /9KRzUW/jBsCA==
+Message-ID: <sashiko-outbox-252990@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/4] selftests/landlock: add a TSYNC test with a sibling
+ in vfork()
+Reply-To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org
+In-Reply-To: <20261206-tricksen-pfade-alufolie-ea2543b74c72@brauner>
+References: <20261206-work-landlock-tsync-v1-0-c735a72bbf27@kernel.org>
+ <20261206-tricksen-pfade-alufolie-ea2543b74c72@brauner>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 23:01:52 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -74,121 +59,119 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Zimbra 8.8.15_GA_4652 (ZimbraWebClient - GC158 (Mac)/8.8.15_GA_4652)
-Thread-Index: l2A2bqf8gW1tigJIdiqtbi9dSjbwNw==
-Thread-Topic: landlock: exclude one child name from a directory allow
-X-Spamd-Bar: /
-X-Spamd-Result: default: False [-0.80 / 20.00];
-	DMARC_POLICY_ALLOW(-0.50)[ncf.ca,none];
-	R_SPF_ALLOW(-0.20)[+ip4:104.160.252.0/24];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_COUNT_ONE(0.00)[1];
-	SUSPICIOUS_AUTH_ORIGIN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[104.160.252.45:from];
-	ASN(0.00)[asn:397168, ipnet:104.160.252.0/24, country:CA];
-	ARC_NA(0.00)[];
-	R_DKIM_NA(0.00)[];
-	NEURAL_HAM(-0.00)[-0.996];
-	DKIM_SIGNED(0.00)[ncf.ca:s=mail];
-	DCC_FAIL(0.00)[failed to scan and retransmits exceed];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	TO_DN_NONE(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	HAS_XOIP(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[ncf.ca:mid,ncf.ca:email,digikod.net:email,mail.ncf.ca:rdns,mail.ncf.ca:helo,checkpatch.pl:url]
-X-Rspamd-Action: no action
-X-Rspamd-Server: mx5
-X-Rspamd-Queue-Id: A86101089F
 
-A directory path-beneath allow covers every descendant.  Issue 71
-asks for a way to keep that allow and exclude one child name,
-including a name created after landlock_restrict_self().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] selftests/landlock: unclosed pipe write ends in
+  sibling_in_vfork()
+- [Low] selftests/landlock: unhandled vfork() failure in vfork_sibling()
+--
 
-An inode exception cannot name a file that does not exist yet.
-Issue 60, a non-inheriting rule on the parent, would drop every
-other child and would not cover a later create.  The exclusion is
-the parent directory file descriptor plus the child name, the shape
-discussed on issue 69, used here to deny rather than to grant.
+commit 5c2f81b7a8f1cf5a98dab077d2f721a83890c0b6
+Author: Christian Brauner <brauner@kernel.org>
 
-LANDLOCK_RULE_FS_EXCLUDE_NAME removes selected access rights for
-that one component and for everything beneath it.  A sibling stays
-allowed.  rename() and link() return EACCES when the source path is
-excluded or the new name is excluded, so the sandboxed process
-cannot reveal the object by moving it.
+selftests/landlock: add a TSYNC test with a sibling in vfork()
 
-Creation and removal rights are stored on the parent directory.  The
-second patch starts those checks at the named child, so an excluded
-name cannot be created or removed when those rights are part of the
-exclusion.  A path-beneath allow on a file beneath the excluded name
-does not restore the removed rights: the walk keeps going until that
-ancestor name has been recorded.
+This commit adds a Landlock TSYNC selftest verifying that a sibling thread
+sleeping in vfork() delays landlock_restrict_self() until the vfork() child
+exits while another process can still read /proc/<pid>/stat.
 
-A prefix such as auth* does not fall out of this attribute.  It
-stays in issue 71.  This series does not close issues 28, 60, or 69.
+> diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testin=
+g/selftests/landlock/tsync_test.c
+> index 2b53596c986e0..554ce41cff59f 100644
+> --- a/tools/testing/selftests/landlock/tsync_test.c
+> +++ b/tools/testing/selftests/landlock/tsync_test.c
 
-This is ABI 13.  mic/next already uses ABI 12 for namespace and
-capability rules.
+[ ... ]
 
-Base: 5288b149f412 ("selftests/landlock: Size the audit domain ID
-buffer for 16 hex digits"), branch next of
-https://git.kernel.org/pub/scm/linux/kernel/git/mic/linux.git
+> @@ -319,6 +321,107 @@ TEST(tsync_interrupt)
 
-An LLM assistant drafted the series from issue 71 and those
-discussions.  Assisted-by: LLM is the tag required by
-Documentation/process/coding-assistants.rst.  Both commits carry
-Signed-off-by: Sebastien Tardif <SebTardif@ncf.ca>.
+[ ... ]
 
-Tests:
-- scripts/checkpatch.pl --strict on each commit diff, before the
-  message trailers: clean (0 errors, 0 warnings, 0 checks).
-- scripts/checkpatch.pl --strict on the formatted patches: no missing
-  Signed-off-by.  Each patch still warns that Assisted-by is a
-  non-standard signature and errors on the unrecognized address
-  "LLM".  checkpatch.pl in this tree has no Assisted-by pattern.
-- arm64 defconfig in a Debian bookworm container, after the second
-  patch: make security/landlock/ rebuilt with no compiler warnings
-  from those files.  fs_test compiled and linked.  The kselftest
-  binary was not executed.
-- The BLK* and fcntl macro redefinition warnings in fs_test.c come
-  from that file's existing includes.
+> +/* Sleeps in vfork() until the child exits; the child signals @data firs=
+t. */
+> +static void *vfork_sibling(void *data)
+> +{
+> +	const int *ready_fd =3D data;
+> +	const struct timespec stall =3D {
+> +		.tv_sec =3D VFORK_STALL_MS / 1000,
+> +	};
+> +	pid_t child;
+> +
+> +	child =3D vfork();
+> +	if (child =3D=3D 0) {
+> +		/* One for the TSYNC caller and one for the reader. */
+> +		if (write(*ready_fd, "..", 2) !=3D 2)
+> +			_exit(1);
+> +		nanosleep(&stall, NULL);
+> +		_exit(0);
+> +	}
+> +	if (child > 0)
+> +		waitpid(child, NULL, 0);
+> +	return NULL;
+> +}
 
-Not run:
-- The kselftests were not executed.  This host is macOS and has no
-  QEMU.  The container kernel is not this tree.
+[Severity: Low]
+If vfork() fails or the child fails to write to *ready_fd, does
+vfork_sibling() leave the parent and reader blocked in read(ready[0], ...)?
 
-Not sent.  scripts/get_maintainer.pl listed:
-  Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
-  G=C3=BCnther Noack <gnoack@google.com>
-  linux-security-module@vger.kernel.org
-  plus linux-doc, linux-kselftest, and linux-hardening because the
-  diff touches Documentation and the kselftest.
+Because ready[1] stays open until the end of sibling_in_vfork(), neither
+reader sees EOF and the test hangs until the kselftest harness timeout.
+Closing ready[1] before returning from vfork_sibling() (after closing it
+in the reader child) would unblock both readers promptly on failure.
 
-Link: https://github.com/landlock-lsm/linux/issues/71
-Signed-off-by: Sebastien Tardif <SebTardif@ncf.ca>
----
-Sebastien Tardif (2):
-  landlock: exclude one child name from a directory allow
-  landlock: apply name exclusions to create, remove, and lower allows
+[ ... ]
 
- Documentation/userspace-api/landlock.rst     |  34 +-
- include/uapi/linux/landlock.h                |  65 ++++
- security/landlock/domain.c                   |   7 +-
- security/landlock/fs.c                       | 280 ++++++++++++++-
- security/landlock/fs.h                       |   5 +
- security/landlock/ruleset.c                  | 212 +++++++++++
- security/landlock/ruleset.h                  |  57 ++-
- security/landlock/syscalls.c                 |  86 ++++-
- tools/testing/selftests/landlock/base_test.c |   2 +-
- tools/testing/selftests/landlock/fs_test.c   | 357 +++++++++++++++++++
- 10 files changed, 1085 insertions(+), 20 deletions(-)
+> +	reader =3D fork();
+> +	ASSERT_LE(0, reader);
+> +	if (reader =3D=3D 0) {
+> +		char path[64], buf[4096];
+> +		int fd;
+> +
+> +		/* Waits for the vfork() child and for the TSYNC call to start. */
+> +		if (read(ready[0], &c, 1) !=3D 1)
+> +			_exit(1);
+> +		usleep(200 * 1000);
+> +
+> +		snprintf(path, sizeof(path), "/proc/%d/stat", getppid());
+> +		start =3D now_ms();
+> +		fd =3D open(path, O_RDONLY | O_CLOEXEC);
+> +		if (fd < 0 || read(fd, buf, sizeof(buf)) <=3D 0)
+> +			_exit(1);
+> +		read_ms =3D now_ms() - start;
+> +		if (write(result[1], &read_ms, sizeof(read_ms)) !=3D
+> +		    sizeof(read_ms))
+> +			_exit(1);
+> +		_exit(0);
+> +	}
+> +
+> +	ASSERT_EQ(0, pthread_create(&sibling, NULL, vfork_sibling, &ready[1]));
+> +	ASSERT_EQ(1, read(ready[0], &c, 1));
+> +
+> +	start =3D now_ms();
+> +	EXPECT_EQ(0, landlock_restrict_self(ruleset_fd,
+> +					    LANDLOCK_RESTRICT_SELF_TSYNC));
+> +	tsync_ms =3D now_ms() - start;
+> +
+> +	ASSERT_EQ(sizeof(read_ms), read(result[0], &read_ms, sizeof(read_ms)));
+
+[Severity: Low]
+Should both processes close their unused pipe ends right after fork()?
+
+The parent keeps result[1] open until the end of sibling_in_vfork(), so if
+the reader exits early (for example if /proc/<pid>/stat cannot be opened),
+read(result[0], ...) never sees EOF and hangs until the kselftest harness
+timeout kills the process group, masking the reader error.
+
+Likewise, the reader keeps ready[1] open.  If pthread_create() fails and
+ASSERT_EQ() aborts the parent, __wait_for_test() in kselftest_harness.h
+only kills the process group on timeout, not on SIGABRT, leaving the
+orphaned reader blocked indefinitely on read(ready[0], ...).
+
+Closing ready[1] and result[0] in the reader and closing result[1] in the
+parent before pthread_create() would let EOF propagate cleanly on both
+error paths.
 
 --=20
-2.56.1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-geimpft-bi=
+ldschirm-hirse-11bc8481615a@brauner?part=3D4
