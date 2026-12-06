@@ -1,62 +1,114 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796514145;
-	b=JiU5mCC2Gv9oposi9GOvEtlJWIM1TAlm5mjC1bKCv+PXBAra9E1F7bl5Vb2H6JadluoN
-	 Xm4O2V8nGV+/U6jVpCwsXOCVyn7lbps1H6BKLgv5Z7ixYVQT1lDi6cZXBNDLn0KHZyGG+
-	 ySJWn0ryLiSgCfYA711mqxcv0sIleqJybeDy0hXGxuXz9PvW/0nE4rQeAX2f0AEw+zRA7
-	 Ctr5pB2n1X51ceRcrcEcncOlmCn/jIqOoU9ai/RcNN3ksoMcHABZflc5eWqVjQ0+rO7sc
-	 jq3Aqy+max6c87wkm480+WSTfEKcrHpiwQS0bRNBqFu834O69QeSfJTfhhzHy25gG/g==
+	t=1796532797;
+	b=Qtve2wdX/mANT/agVXx6W1kuZYnNoEOjO3KDj5utD3oekEpqGmjujy/ELFFTrvSB0QTk
+	 q+rhS+cF7Npj87dVWkpeUfPDbS3FbAt5bvc0wYJ2frJSoh7maPwTOvGk/5yQXnGTFXnrG
+	 VBR6cjhX+f7BdgvKlZgk4uXD1T7egQ95qeG5XnjOSyEdk+ls1+qBEXmrox9deTVvgtfcl
+	 vCZA8izadluooaVo/soqvE/I1+jm0wlr6OBWXqTXfx2N41+x0ysE9b5OFwMG8w4K5l9Bo
+	 zMjYvGr/n4ja61NGeWcY5NPT7oxD26Unm2XKCVm9hyv8fde4NxbY4mu6Qge5awTK/Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796514145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796532797;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oC1PXMdWb0SF9evmNhMQ22X5d/eouWl4ahA8XgvA8GQ=;
-	b=oL0fTunKbSiz9n5O5CKf3urq6gQwEtXBxixzwoUC+BWyvkO2Ppp0ozmupqkd3QoZK9Ea
-	 9wbdSzrM+Lfn81qbYJZSTTYVPv9M4QsnNDMhZU/xHT8LwRp04Jy8RDTBkbT/Oz2+eXEER
-	 N/Sde+j9ZSfGS3FSLxainikf0LBKC+XCyvoOGX2vf7dfYT7wJVPFhjmvfZ9dIeqWhKp/j
-	 isTABzlyc8kVPFwnDG1P0hHOVXgR3rQha7nDXElDWeB2uG7daEurT6CICcV38vWB+8Y2g
-	 VezsXv51CpqNBTC0aaSPqrOBT+ASHpkf0PojYIscPL3FKo1ckoHdmDLSd5+KZ1agQ2A==
+	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
+	b=hZMtg/T+1+yHm3X8qaoRsOngQrfr+ygMIE3eY1Lqk2b4ob2gRrLxtCK8O9yZFF1PlXmE
+	 N6b4TgRomRnycdLm+Y00yDsjcYDQNJESLC/fFKMzTYJjxRd4yJlmJKJkU3LDv5yd0mQjN
+	 cv31qUDCO5ZB4bmSXf+LevvRJYjReC5raqty+biy/iSw8IdqJ/ZY5OfcgRv6/+a9Jd7r3
+	 YnpBV/+8ofPHuK1KvNUhHqjxp4SebRFDACHt67JOcOChDaaVuvCcGLSdjaz1oqgOpoVP9
+	 w5tGnKzAB4RvrCA4bhu2aybcvqKzLJt8A24Q0ORIqDXiYPb6GLGAtsjorHKxzPddmFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1JR2Jae;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9op2LXj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 730F7606A31F;
-	Sat,  5 Dec 2026 23:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6C75606A31F;
+	Sun,  6 Dec 2026 04:53:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1JR2Jae
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9251F0092B;
-	Sat,  5 Dec 2026 23:42:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9op2LXj
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 857D71F0092B;
+	Sun,  6 Dec 2026 04:53:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796514145;
-	bh=oC1PXMdWb0SF9evmNhMQ22X5d/eouWl4ahA8XgvA8GQ=;
+	s=k20260515; t=1796532797;
+	bh=cB2ved3NRrgjHQrTk9ccc7QJYgnh2f4VQlcCylO9rVQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b1JR2Jae/T4GmFNJK+HbJ7h0nIlIPKLSHj3N+njEwBU/wG4UICTp7uplNMwpbV5Y6
-	 0US0nLkZaxk5oBr2aQ5Kcbzs1jhFrtO9yKWoy/HREMa+lZ4LiwgxW3tuMqxruAmvBy
-	 Y3B95sNVIwEp8Xu80HakaLnp9EugEkZY0FWpE+lmGU3MMNkizip5AM8IEGZ9CtZIlB
-	 X8ipVbmVmi6kxpQjiwvc+nTPDiWiV5YqxpP0l/OoG32HJNETyz3xTWgKxlzW/ugUTa
-	 4lZEVQ2A+cyrwgY3l+XvGD8A64Ww+MGv0WADjrKGOw8Aml7jMYzMrzSI2Wufh39NPz
-	 HSxNK6YGNhKtA==
-Date: Sun, 6 Dec 2026 00:42:16 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, luca.boccassi@gmail.com
-Cc: paul@paul-moore.com, andrii@kernel.org, bpf@vger.kernel.org, 
-	casey@schaufler-ca.com, daniel@iogearbox.net, eddyz87@gmail.com, gnoack@google.com, 
-	haoluo@google.com, jmorris@namei.org, john.fastabend@gmail.com, jolsa@kernel.org, 
-	kpsingh@kernel.org, kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
-	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, netdev@vger.kernel.org, 
-	omosnace@redhat.com, sdf@fomichev.me, selinux@vger.kernel.org, serge@hallyn.com, 
-	song@kernel.org, stephen.smalley.work@gmail.com, yonghong.song@linux.dev
-Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
- SCM_RIGHTS at sendmsg()
-Message-ID: <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
-References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
- <20261204163412.988198-1-luca.boccassi@gmail.com>
- <axNi4aU78yaigWx-@google.com>
- <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com>
+	b=U9op2LXjIQ86QkSu2Y0Do1G82CjBBE4b/PIJTh0WycIeRaEltf5bI09Kub5vAQEoP
+	 ioz8mZqqq8zm6GVvrGrrAdAQRiigJzwcJdgjCnQRU4Ayw5YyFfDZgl68qS4leNlei+
+	 zG3G7WVFRhB1o0hlbKMwYrfZ7F00Mt+4zO+fWXcs2fJ5W58190hldxzNXqTtavBkX8
+	 FUFgGcGYskT3L8Uy5SCdUcbDMnr26uImJ1idozTbaSwv/2UgqIHDcpk72MoSt9wlZZ
+	 86vMSO2kdReZ/MnWjLwsTauFzrQjEigFMxkh3OJn7OuBR9VQFlY/GmG/OFarz9LyoH
+	 bomLVdHhDRTRA==
+Date: Sun, 6 Dec 2026 06:53:13 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axTqOcDc2MuGtrGa@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <20261205032633.1702772-28-jarkko@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -66,89 +118,37 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com>
+In-Reply-To: <20261205032633.1702772-28-jarkko@kernel.org>
 
-On Sat, Dec 05, 2026 at 01:21:47AM +0000, Alexei Starovoitov wrote:
-> On Fri, Dec 04, 2026 at 05:07 PM Kuniyuki Iwashima <kuniyu@google.com> wrote:
-> > What has been changed then ?  Any context ?
+On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
+> Add a page that pulls in existing kernel-doc and link it from the
+> userspace API index.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-What I objected to last year was that
+Documentation has been extensively refined:
 
-a) only having lsm support wasn't good enough. We also needed to be able
-   to turn this off completely without it.
-b) fds cannot magically disappear or the fd list cut short as this
-   messes up the order. With -EBADF in the slot, an opt-in and a flag
-   the order is fine and it's transparent.
+https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
 
-> bpf lsm can do a part of this filtering already:
->
->   hook                 runs in  socket types      limit
->   -------------------  -------  ----------------  ------------------------
->   socket_sock_rcv_skb  sendmsg  dgram, seqpacket  silent drop of the skb
->   file_receive         recvmsg  all               final fput() in receiver
->
-> unix_dgram_sendmsg() calls sk_filter() after unix_scm_to_skb().
-> So socket_sock_rcv_skb sees the receiver and UNIXCB(skb).fp.
-> unix_stream_sendmsg() has no such hook.
+It contains a lot of datasheet type of tabular information and lists for
+checking up things, and is actually a useful guide now to navigate all
+of this.
 
-We woulde us it in at a bunch of cases. Two immediate ones that we
-already tried writing:
+The kdoc inclusions from other subsystems than runfd have been removed
+as a result. Also associated kdocs have been rewritten in the style
+and conventions of the respective subsystems.
 
-(1) System services that have to accept fds from unprivileged peers
-    but must never end up holding certain types of files. FUSE files are
-    an obvious example but there's an a lot more.
+The supplemental documentation I added fully supplements it (and more),
+and kdoc-inclusions are only used for runfd API.
 
-    SO_PASSRIGHTS doesn't help because we need ot receive some fds.
-    Filtering in recvmsg() doesn't help either because by then the
-    receiver may hold the last reference and has to put it.
+I made these changes because documentation was not in par with the
+implementation anymore, and any interleaving between subsystem
+changes should be wiped away as spotted.
 
-(2) Request filtering. A service is sent sockets or pidfds with xattrs
-    set on them and wants to reject the ones for requests it doesn't
-    want to handle based on those xattrs (they can be read locklessly).
+The documentation contains detailed information of all phases of the
+container life-cycle and various constraints affecting them.
+There's also code examples.
 
-sk_filter() is a good place:
-
-* we're in the sender's context
-* we know the receiver
-* the files haven't been queued yet
-
-The crucial part for is that a file we reject is dropped right there and
-never makes it to the receiver otherwise the receiver will be
-responsible for cleaning it up which can be abused for a targeted DOS.
-
-So file_receive() doesn't work for this. socket_sock_rcv_skb throws out
-the whole skb so it doesn't work either. We need to be able to filter
-for fds we expect and want.
-
-The receive side has most of the pieces already since we did a lot of
-work in that area in 2025. Ever since SO_RIGHTS_NOTRUNC a file that an
-LSM denies in recvmsg() keeps its slot and gets the errno instead of
-truncating the array naturally preserving the order and thus allowing
-very targeted drops while leaving the array itself alone.
-
-So what we need is:
-
-* a per-file verdict in sendmsg() for all socket types, after
-  unix_scm_to_skb() and before scm_stat_add():
-  - unix_dgram_sendmsg() next to sk_filter()
-  - unix_stream_sendmsg() and queue_oob() for the skb carrying the fds
-
-* the file needs to be dropped right in sendmsg(). It can never show up
-  in the receive queue, the inflight accounting of the gc graph
-
-* recvmsg() puts -EBADF into the dropped slots and raises a new MSG_*
-  flag so the receiver knows fds were dropped. It can't be MSG_CTRUNC as
-  that will result in an abort in userspace.
-
-* receivers without SO_RIGHTS_NOTRUNC don't expect holes, so for them a
-  drop fails sendmsg() with EPERM like SO_PASSRIGHTS does
-
-Given that last time there was opposition to the idea of letting lsms
-modify data there's no need to pursue an lsm implementation.
-
-I have a bpf only series for this that will also allow us to neatly
-extend this for other filtering.
-
-I'll send that out soon.
+Br, Jarkko
