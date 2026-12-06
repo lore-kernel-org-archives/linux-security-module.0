@@ -1,55 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598659;
-	b=5d4qktuAsVbcXIiX0rnghLuUrmyLUAS+Wx0Do+D2kRxugzudsEepz414bdYGX48lFu5s
-	 0RKp4OlurARQHeYNvChsdRxXQh1NP6ODUWfavHKagxnn/shJC2jDSuc+LEbCUKcvoT1kz
-	 R5aOitt6IRA6J8aqEyKCzI3gsNREtSiOGGQklViDxbsuWGt5WnmkI1yl6cIOsIsYhHFx+
-	 NZbTZiIsciB1nbf+XYbBIlR6u5r1441KJ9PS3N42Sy+Gz/wm/QfzpC1M/uXgXj6GeCjQi
-	 0zlJJaDYr8DFQoU7iBhqEP5o3wFo7w2A6/ABBQ7pQtM8/QOa9mWxtg8UZXOFD2XH43g==
+	t=1796598762;
+	b=xk0HejH0yI4Ez1yNkAggL+ft0KJyWELJ9vhx7Bgotc/99oemv6/cqW7YL+tsFZhLKdVf
+	 S0e/t0UGXzB2mrDnpuvn7QCzIATF9jSLisjW9z5qrWpMQIslXPiuUF4tMQgvwGComwgiN
+	 WVF3+55MpuKd3V3pJFfriSEfX9tuZALkZuNJc75ov3uZqtiHu8RfT1kyv+LqV/crH6c38
+	 wjUTxKUxNhRRgMVbS2h1h/Rd25DkXmeA0L0xem6/YpJRQphQ9jA+FNZO49IpOsbC+TYHJ
+	 eHXkVfoxKLVePPMGxa+ZCAnFdrdKI0SLxvBwH+pEipDlbzGZj5r/q7vGbAorDqQtEgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598659;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=hr0Va7JPL1bfnmsyvCMDgTZcrU2RlMQZCIY98c34tLw=;
-	b=UVd7NrIi+tAw52oFQngC5zLC3hyAk43di0MfUXsM5e6oKiGou8pJpfkI75yGVpaE61oc
-	 82qOEgvuemySvYi0gWVoBMwK5HojvkH1hWP85lp4epk/1Rl0eRUbpW27u+oXRDUTu0W2E
-	 CbtX0TTt23u9xapH/yvxKZVRdCT1109er21tpsawjNvcMFLFggRHg7PNVoyn7X4alH9ai
-	 9lnUNMd74OOCJLcKkaRJNFrrZzPbSsuFrNavhs18bKv2DgaAigD9MeTShkj4DZLeBmx7x
-	 qj3lOgsT7/OzSA/JtKruErQtASOpNsZ4oSW3rUwDc8WrQlN8xAd7mnU/V/Ywh9kCIIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598762;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
+	b=txig55pZceaLmpBWHb/kfk3RJWUQ6nVdO6S3yeWqSoWCYvh8fzHwe7vwXvGa0UHdaWvL
+	 CSYSNJ5TbPdmWgTKnBnz1O5tbEVY5sfuV3sO8+6/UayVkWsnPN5eSWNR31XlPHlZoroZH
+	 hLsDWTxs4KpWHu73uV3WWLIfJ29y5Qg8ZP++T1dlPBS5vS5w5rS+Qwp/NhnEyjROMQmkL
+	 fXUP81Jjcq8z0AJIctA2j170qLx1gmLNi9cow5/0N53IwP2ylZ7UgYab7ZUPrCxOQgWeG
+	 PQkdeLafEQQJE+uiXJUAqNszdoDDmXUXsZJMpDvaGCKx4lu8D4kHfqA7iu4HaILIcEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=De2gNbpc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194BF606A31F
-	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 23:10:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6D0606A31F;
+	Sun,  6 Dec 2026 23:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=De2gNbpc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65C0C1F00A07
-	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 23:10:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F33D1F0092B;
+	Sun,  6 Dec 2026 23:12:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598658;
-	bh=hr0Va7JPL1bfnmsyvCMDgTZcrU2RlMQZCIY98c34tLw=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=De2gNbpcjgYAUfZeIsWDB4JHe87kDRYSiclpJiZle4qlfHRa9yMbfjykTX3Gajfhd
-	 RMNjnk5i2ivWXi/M8ojLa1Tz7viXaNjalAp91udTCwqi0skwzoLVDbZ6EkhvpUXaS1
-	 YpaPtFnxEC+qKGR8O/Ig3hMgHQyWyyYMlMphFC/GXuCnZfRSx8j27ayBH8EJN5Jidp
-	 f7ph+ncV8hlYihizT+rrk6/LmR7hmDEYquodYqkM1Im6MQygzD97mCUL6cHCiNmMHN
-	 Ddrp0LETwedRj0nLM+sYsG2mTrrvHyItyHgV6zFBwPeca+ln6phSLkSBfxf01Pfb/J
-	 P0F6Bzmj3ewWw==
-Message-ID: <sashiko-outbox-253001@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] landlock: serialize TSYNC without exec_update_lock
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261206-parolen-sensation-taschen-9b59ca9aadd5@brauner>
-References: <20261206-work-landlock-tsync-v1-0-c735a72bbf27@kernel.org>
- <20261206-parolen-sensation-taschen-9b59ca9aadd5@brauner>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 23:10:58 +0000
+	s=k20260515; t=1796598762;
+	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jk3WU6OM9o5/nutW6Nexi98tuQke6xXyjNqW/cATRWn6q7u9K/C5uvQLKeBYUoD9/
+	 Om2bgpyvYnaHPT6xlbpZofCbKHbkXqQCp4qDdnOiVNCQz2UGz8iqrFsD4pM+CVJP0m
+	 8PtSQ5+LiB4XwI8r8PqP5gRY6Qn/Hiw0CjxTqn6RPbAPBEv7M1p4MlzfP2SbEm3AsN
+	 IhZyaYJQinq9RPEASdWRD/4OgWLu60o4GWHP7xXQM3FcdnENAaxbxclKCDjkxLLS7f
+	 Aikyu6KYv+NxKY9krS58kdHplIgr5WXCV/24cFS8dLtpyrJ7J4ixJBhg+i+uyreeCL
+	 6tVL+yTdZuKoA==
+Date: Sun, 6 Dec 2026 23:12:29 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas
+ <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+ <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
+ <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
+ <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
+ <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
+ <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
+ =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
+ <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
+ Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
+ <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
+ <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+Message-ID: <20261206231229.17e0a8b6@jic23-hlaptop>
+In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	<20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,128 +85,75 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] landlock: missing WQ_FLAG_EXCLUSIVE in tsync_op_wait() causes
-  thundering herd
-- [Medium] landlock: O(N) waiter scans in tsync_op_busy() and
-  tsync_op_end()
---
+On Fri,  4 Dec 2026 08:12:47 -0500
+Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-commit 22f21b686add2e0b08d0e0488937bd4038d924fb
-Author: Christian Brauner <brauner@kernel.org>
+> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
+> work correctly on T2 Macs, so the clock from the SMC is
+> used instead.
+> 
+> On these machines the time offset is kept in the SMC instead
+> of NVMEM, and the clock rate is read from the SMC too.
+> 
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-landlock: serialize TSYNC without exec_update_lock
+One small comment below.
 
-This commit replaces exec_update_lock serialization in
-landlock_restrict_sibling_threads() with a 64-bucket global waitqueue hash
-table keyed by signal_struct, letting concurrent TSYNC callers in the same
-thread group sleep interruptibly until the active operation finishes.
+> ---
+>  drivers/rtc/rtc-macsmc.c | 132 +++++++++++++++++++++++++++++++++------
+>  1 file changed, 112 insertions(+), 20 deletions(-)
+> 
+> diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
+> index 8fe883066..900a46339 100644
+> --- a/drivers/rtc/rtc-macsmc.c
+> +++ b/drivers/rtc/rtc-macsmc.c
 
-> diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
-> index c2075f54aa00a..1f4e38bcb8f0d 100644
-> --- a/security/landlock/tsync.c
-> +++ b/security/landlock/tsync.c
-
-[ ... ]
-
-> @@ -486,6 +491,120 @@ static void cancel_tsync_works(const struct tsync_w=
-orks *works,
-
-[ ... ]
-
-> +static bool tsync_op_busy(wait_queue_head_t *wq_head,
-> +			  const struct signal_struct *signal)
+> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
 > +{
-> +	struct wait_queue_entry *wq_entry;
+> +	u64 request = 0xffffffffffffULL;
+> +	u64 response = 0;
+> +	int i, j, ret;
 > +
-> +	lockdep_assert_held(&wq_head->lock);
+> +	for (i = 0; i < 4; i++) {
+FWIW it is now generally considered fine to do
+	for (unsigned int i = 0; i < 4; i++)
+in kernel code to keep the scope of index variables tighter.
+
+> +		for (j = 0; j < 40; j++) {
+
+I'd do that here as well so it is clear this j is locally scoped.
+Ideally add any info you have on why 40 times.
+
+> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
+> +			if (ret == RTC_BYTES)
+> +				break;
+> +		}
+> +		if (ret != RTC_BYTES)
+> +			continue;
 > +
-> +	list_for_each_entry(wq_entry, &wq_head->head, entry) {
-> +		if (wq_entry->func =3D=3D tsync_op_wake_function &&
-> +		    wq_entry->private =3D=3D signal)
-> +			return true;
+> +		msleep(20);
+> +
+> +		for (j = 0; j < 20; j++) {
+> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
+> +			if (ret == RTC_BYTES) {
+> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
+> +					return -EAGAIN;
+> +
+> +				if (response != 0xffffffffffffULL) {
+> +					*ctr = response;
+> +					return RTC_BYTES;
+> +				}
+> +			}
+> +			fsleep(1000);
+> +		}
 > +	}
 > +
-> +	return false;
-> +}
-> +
-> +/* Sleep until the operation in progress of the thread group ended. */
-> +static int tsync_op_wait(wait_queue_head_t *wq_head,
-> +			 const struct signal_struct *signal)
-> +{
-> +	DEFINE_WAIT_FUNC(wait, tsync_waiter_wake_function);
-> +	int err;
-> +
-> +	do {
-> +		err =3D do_wait_intr(wq_head, &wait);
-> +	} while (!err && tsync_op_busy(wq_head, signal));
-> +	__remove_wait_queue(wq_head, &wait);
-> +	__set_current_state(TASK_RUNNING);
-> +
-> +	return err;
+> +	return -EIO;
 > +}
 
-[Severity: Medium]
-Should wait set WQ_FLAG_EXCLUSIVE in tsync_op_wait() to avoid a thundering
-herd on tsync_op_end()?
 
-DEFINE_WAIT_FUNC() leaves wait.flags at 0, so __wake_up_locked_key() in
-tsync_op_end() wakes every waiting sibling of the thread group while holding
-the shared bucket lock wq_head->lock.
-
-Since only one sibling can start the next operation, the rest contend on
-wq_head->lock, see tsync_op_busy() return true, and sleep again.  Across N
-serialized rounds this causes O(N^2) wakeups and holds wq_head->lock across
-O(N) wakeups, affecting unrelated processes hashing to the same bucket.
-
-Setting wait.flags |=3D WQ_FLAG_EXCLUSIVE limits each wakeup to one sibling.
-Calling tsync_op_end(&op) before tsync_works_release(&works) in
-landlock_restrict_sibling_threads() would also narrow the window for
-restarted siblings to pile onto wq_head.
-
-[ ... ]
-
-> +static void tsync_op_end(struct wait_queue_entry *op)
-> +{
-> +	wait_queue_head_t *wq_head =3D tsync_waitqueue(op->private);
-> +
-> +	guard(spinlock)(&wq_head->lock);
-> +	__remove_wait_queue(wq_head, op);
-> +	__wake_up_locked_key(wq_head, TASK_NORMAL, op->private);
-> +}
-
-[Severity: Medium]
-Can parked waiters from one process cause O(N) spinlock-held scans in
-tsync_op_busy() and tsync_op_end() for unrelated processes sharing the same
-bucket?
-
-Active ops are inserted at the head via __add_wait_queue(), while waiters a=
-re
-appended at the tail via do_wait_intr(), so all active ops sit at the front.
-Because tsync_op_busy() never stops when wq_entry->func !=3D
-tsync_op_wake_function, uncontended callers scan every waiter in the bucket.
-
-Similarly, tsync_op_end() calls __wake_up_locked_key() even when nothing
-waited on op, walking every parked waiter in the bucket and dereferencing
-waiter->signal in tsync_waiter_wake_function() under wq_head->lock.
-
-If one process stalls its TSYNC winner (for example on a sibling in vfork())
-with N siblings parked in tsync_op_wait(), unrelated processes in that 1/64
-bucket pay both O(N) spinlock-held scans per TSYNC call.
-
-An unprivileged process in that bucket can also loop on
-landlock_restrict_self(-1, LANDLOCK_RESTRICT_SELF_TSYNC |
-LANDLOCK_RESTRICT_SELF_LOG_SUBDOMAINS_OFF) without hitting
-LANDLOCK_MAX_NUM_LAYERS, holding wq_head->lock across N waiter dereferences.
-
-Breaking out of tsync_op_busy() when wq_entry->func !=3D tsync_op_wake_func=
-tion
-and recording on op under wq_head->lock when a waiter sleeps on it so
-uncontended tsync_op_end() can skip __wake_up_locked_key() avoids both scan=
-s.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-geimpft-bi=
-ldschirm-hirse-11bc8481615a@brauner?part=3D3
