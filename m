@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597471;
-	b=3xJJhEn+VvmuS/xQTK3+cQsKOJZ1aryAnlwoYiUTEHQ/GSJ/x376ccZmAYZRwocmd/j6
-	 b2ayTfHvTmD7aZeA0Pfk8XyOGovC1jm1oXU0nDVdy5AAiT9W0H9VoiqkZM+a83xQE21In
-	 Sz5s8A5jlgzqvCfX/fyeVqFojYPNNUYgXQddbzXuo1GFItze4uOuesc+y7TQBEeA00FUx
-	 TwLbxSHWumKL441pIPafIwYPgMDql5rX8VG+psKbNyvarCnu7q0YLlE1LqG0L8R4vMBFT
-	 6nHIssR0I6j77xSvzXsx7NOWRUZk0SZYWsZjxLAumimTzGS9cFxhfDrxsrZocpSnwoA==
+	t=1796597468;
+	b=aTTcOg1zQcm/7SyseOWWSUUIfD4/+PIhCHIpccgNlO+mWXiMxqjLn6HTsa3fWlgKXaDP
+	 oHXzxDcbotkIEdrO5Z3S5jRq6nuUU9NLn6YxsCjGRgzAHoEa+aI3sdq9chTPpIaJR11Ye
+	 ffazmqIbw0I/Ym+LkUmc4HrW+sp66dx4nExN9Sy9NR2KNTEErTdZZN3MLPUIwtU3Cbx2K
+	 eYILfM3F+JD5f5Zi8KMUh+n3acwcUOLSAgoX8qMp3YN2X7qL+KVPEDAr9YojNk2exUrcl
+	 AcQ3fp9eFRyKJsP2YX0AmqaVUKnXTVJs6Mx7dhmGCTjondG9ouk17S+zEsqUzyuEMGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597468;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=HGA2wLwpuyK/chldPup/LE1X8IIXoWSRtWNJrE0COmQ=;
-	b=0apXlnP1WX9EwWD8GITwUTfnFyqIbV7AcYPlHkOzxOpC6LirKIi9yx/d2WNhbCcA2nF6
-	 XFGQJBYMUMktvu67+Mom6x2Ac3DvtqIF0zZLf4U40QzCZ36Znhrd8nip9y2SEXq0nNECd
-	 qr/93bD0cSx89M1EfTW64U1JQR3so9lhM9yYsN/WHfGxQqOYGJNmyJvAHnHOZsAlFkZBK
-	 Z6JtSg28r12L2LBzFYfQ3ebFVcOB2MJ0tuWbkIK+WBIRUKMCjttZK2CHfEQAVv/EeZkt+
-	 PP2UAuNvsfBZq61vPaqOQDAeIt3WDC5zl53qwnxaqx++9ODiTAww28d3juzVI0hMr4A==
+	bh=B4nZY2Fs1QF9kqyugobL/Ouf2ahWr7hgNVcFvx9vHwA=;
+	b=Hh1O5DNJAgrJtR14jaza4rlNKCzR7kwYHSK+2MPkOrMIjPe3UQFvJ0GzGYZdB5MsXKg2
+	 krxFxKAvQ8miPcypclVESW/A2xmEWPsJ8qmuCOG88Slwt3HjBQGdchpavsc9SAAp7jqHp
+	 ZAG9Hl2zQ2QeYCmiY61at8JEcpCMVyXlxzKTUCiNfAdLAdViInzHN33JLt0lL0WPeyP5p
+	 zSpKMO760cD0ghUcbYZLtIxMwlbrzwDVbHpUsI8klZdYo1HXdru98vQVPe2HODUv73SBp
+	 CA4RGkv5bu3cijYoA7F/npWWaoRNCkJwqePgvMW9purDT4yK/pfUDrF9QPDVOddnuyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgKUBIuv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkAxHP6R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEAA606A33E;
-	Sun,  6 Dec 2026 22:51:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D265606A681;
+	Sun,  6 Dec 2026 22:51:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgKUBIuv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D661F00A15;
-	Sun,  6 Dec 2026 22:51:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkAxHP6R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F24211F0092B;
+	Sun,  6 Dec 2026 22:51:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796597471;
-	bh=HGA2wLwpuyK/chldPup/LE1X8IIXoWSRtWNJrE0COmQ=;
+	s=k20260515; t=1796597468;
+	bh=B4nZY2Fs1QF9kqyugobL/Ouf2ahWr7hgNVcFvx9vHwA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lgKUBIuvwTtXiqA/oBjPwsbRuuZoOyPBlTPOKsiQgeZVB2/bwYivnYcPNjQDnRGHB
-	 X040HRxegipwI7HOPcqKo2ROTazhPn07VxRu1SXjCxcb7WwsccXtiyv1rQZfHMF8vk
-	 fQZdLD2X7o78KkMQUxROr9sbrxGn9s24i82PgHfvzFJGzcHEYUwuotxRQlaOzqgxvU
-	 IWELn3t91HfvMe6+9eZVnLk3i7HyQHYn00kuWKERt2rihhxKshnh48rOGKLgOZ9wcN
-	 2nVaUyMS1iXgJH7N6MtLCYs9lAkiwTPikqm+obGB/ITC26OX3Qk0G8OWxUOCjCylVg
-	 Na5PQ3ng3ctLA==
+	b=lkAxHP6RhvJAJcatVg3WjieofBeRqg+F6IE+XfspB2ciLyd0QWAtTgEjiCUWZiV/o
+	 1Xu+AODt/MfqkTZzpmBX0czdqwX67cDQT8zgSV3QExFAs9UMgUcxgCXlWm34PcgLah
+	 jZAz6HHhfH+QDgLJcZFGsG7n1Vwe9buKyoj6Uoz9xLUrA2VQ947yYUWXQ4zeVUyvQa
+	 86XCsqDKxkN8st0f+JnxLhxNH1jYWq0WtuHdoxwYbCfnPQThZCIF2yZIh05e8nnCBc
+	 G6uEMpukamlo9yBLDNer+goYu9XC61yTZho4QXGLpCa1i/AiE0DKL7VsY5NCDNOVdl
+	 Sej4LUidMohug==
 From: Christian Brauner <brauner@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Christian Brauner <brauner@kernel.org>,
@@ -50,9 +50,9 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	Oleg Nesterov <oleg@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 4/4] selftests/landlock: add a TSYNC test with a sibling in vfork()
-Date: Sun,  6 Dec 2026 23:49:16 +0100
-Message-ID: <20261206-tricksen-pfade-alufolie-ea2543b74c72@brauner>
+Subject: [PATCH 3/4] landlock: serialize TSYNC without exec_update_lock
+Date: Sun,  6 Dec 2026 23:49:15 +0100
+Message-ID: <20261206-parolen-sensation-taschen-9b59ca9aadd5@brauner>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206-work-landlock-tsync-v1-0-c735a72bbf27@kernel.org>
 References: <20261206-work-landlock-tsync-v1-0-c735a72bbf27@kernel.org>
@@ -67,149 +67,271 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3971; i=brauner@kernel.org; h=from:subject:message-id; bh=2bNwl5vHOHOZzZUqk1HLLM4t9pkm6OWaccbUiX/Rupw=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFeZxYFuLcCdg1etqRIUMyfpHDt0ofipXnV1D6 eDsW70Frb2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxXmcQAKCRCOsFbVPuyx LfquD/4yVxYBkotjZwnM/CL7T16nyxJ65/8X8mS2mORR7VYtB96TpSfPmi6d+F05Ydl0/9trPfA Y6k5i+P2eY85EYgY9ytZ4EBMrIt3R57hHIJJAri0H+/P0OI7LlLJY0fYGLRBQwu6/1r1CFG4QrU TE/hh0SbJAe9QnXsui/61FCAQPlP6T8m6FzRVZxcV2Iogk+K1zqj5CRzv1mXpjCNZ/oGrIS3HyB jGcdZqmM+5tBmlQf1vTL1mRHFnTO7bNgu17afXVHmZhCLt/hCZEXrQxF6YCiKrNfBxxnWB5XDn8 ydiGmozRfXOt2VTb2m2b7FW+0fQ3Bcxd5uWCQiOoMTgl1seOmLaGnk1oQQUmadpyRMdtFe0ygAc AFfnUqmKIvdW2kTDnwLWgnWmKGBISLeBN0ZjfhIFmZyYhTvWZwV5mzHvCZ2mAnYnrJp3a+oW1aM /YMfTy+q5R9DPUHdcouV8HEODETHVGN2tjQLirKV2eBh7PoIZo1IAT2+fuBgFkDWch3A8dYAevY 5PkzVggkBnFnHupGXzCyD6qv9u5k12mUvaTtH/XfNK8fSzv/mqfJaUZbBVt9bl6OS0GA9nsknEP SqxC+Z6s+vJOJN6Gm3d7cgpNSuMxesuP+ANGrCpKQCdadl7z5sqtX9IvPcC6/klk7yPNxkzn0XF w/BLKJtza0
- skdog==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9318; i=brauner@kernel.org; h=from:subject:message-id; bh=qqakpChfSZQNDT9qxGLKCu63A/RzCtWPKkOQuXGNrwU=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFeZv/p8NByWsece/YQQKDzalSkGr6qwUMLdDL Qp2hCXrny6JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxXmbwAKCRCOsFbVPuyx LQ/cD/9QMV+pVG71GLskVxgLindWxHm4xh5405wvJgvs9p2fD37+fSHhAuH51u+p9sxkxnO46gL 7DcWwiwguIHL9jpdCc0bmQbRxyO0DRTv95RPPkH+eg7WxBB62ilglcqW4eRlB0Kn28ec4aC1pMg I0J4EUjJrYqwhk3neqfel4z3WeIPs2PIvGS3IAON/aK7QQ8Sp/Xt4u9judp2tLTF6D+nuu9nmmB xC33oNS9lRQ130IqlSVUGiexvIhbU01sXl2fG92vJlKaHtE0uBE44tanGZw4GfcU3wLyXWjJbbc D5FA3obmtyM2QR7mKw2ATYbGLy65Pa1Ums/6If7Vr1s+bSzw2ZuQkx+jUTnAAnVtS2l+D+KAQYj ywdNmRGigijetMxRhrlCbuXRiFOaDeHIIOV9bqQHW+0isFFg4kqW7nP5FBtlfwRaYawUK2ftF3x kCZigkVbNzY8oYRbosCmIrdM4DHuKq/X6DvFRopDQJhkEsaRbiS8boLibZXLiqjuC/uJfVP2kA6 S+ZJqx3KOnKERrUs/NnMpx+5VcZQoqfo4rx0VEWn/UEG7cPBIrKuoTCyhPWyvuu+/vkDQjDORSc ctSzOvzEUGnuAV14SYS4jsU+5yEY3oLsYMefM1lCgrr1bIQ/Kecx96JXSFmR1V9sPt7YGytaMLl J54i/lH4U+
+ VuWSA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-Add a test where a sibling sleeping in vfork() holds up a TSYNC
-operation:
+landlock_restrict_sibling_threads() write-locks exec_update_lock to
+serialize TSYNC callers and holds it until every sibling ran its task
+work. That can take forever. TWA_SIGNAL doesn't wake a TASK_KILLABLE
+sleeper so a sibling that sleeps in vfork() only gets to it once its
+child execs or exits. In the meantime every reader of exec_update_lock
+blocks, mostly in D state: /proc/<pid>/{stat,io,syscall}, mm_access(),
+pidfd_getfd(), kcmp() and so on. So an unprivileged task can hang
+root's ps.
 
-- the operation waits until the vfork() child exits
-- another process can read /proc/<pid>/stat in the meantime
+The loser of the trylock doesn't wait either. It restarts the system
+call and if it has no task work to run it's right back. That's a busy
+loop for as long as the lock is held, by the winner or by any reader.
+And a realtime loser keeps the holder off the cpu until the fair server
+lets it run. That's about a second of spinning per round or a livelock
+if the fair server is off.
 
-The second check fails as long as TSYNC holds exec_update_lock.
+A loser doesn't need to spin though. TWA_SIGNAL wakes
+TASK_INTERRUPTIBLE sleepers and signal_pending() reports
+TIF_NOTIFY_SIGNAL. So it can just sleep interruptibly. When the winner
+queues its task work the sleep is interrupted, the system call is
+restarted after the task work ran, and the loser goes back to sleep
+until the winner is done.
 
+Nothing outside of Landlock needs to know about any of this. Track the
+TSYNC operations in flight in a small hash table of waitqueues keyed by
+the signal_struct of the thread group. An operation is an entry on its
+waitqueue that never gets woken. It lives on the caller's stack so
+there's nothing to allocate and losers sleep on the same waitqueue until
+it goes away. Ending an operation only wakes up the losers of its own
+thread group. Nothing else ever waits on it.
+
+Fixes: ff88df67dbf7 ("landlock: Serialize TSYNC thread restriction")
+Reported-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- tools/testing/selftests/landlock/tsync_test.c | 103 ++++++++++++++++++++++++++
- 1 file changed, 103 insertions(+)
+ security/landlock/setup.c |   2 +
+ security/landlock/tsync.c | 132 +++++++++++++++++++++++++++++++++++++++++++---
+ security/landlock/tsync.h |   3 ++
+ 3 files changed, 131 insertions(+), 6 deletions(-)
 
-diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testing/selftests/landlock/tsync_test.c
-index 2b53596c986e..554ce41cff59 100644
---- a/tools/testing/selftests/landlock/tsync_test.c
-+++ b/tools/testing/selftests/landlock/tsync_test.c
-@@ -6,10 +6,12 @@
+diff --git a/security/landlock/setup.c b/security/landlock/setup.c
+index 971419d663bb..8da8870a08e0 100644
+--- a/security/landlock/setup.c
++++ b/security/landlock/setup.c
+@@ -21,6 +21,7 @@
+ #include "ns.h"
+ #include "setup.h"
+ #include "task.h"
++#include "tsync.h"
+ 
+ bool landlock_initialized __ro_after_init = false;
+ 
+@@ -73,6 +74,7 @@ static int __init landlock_init(void)
+ 	landlock_add_ns_hooks();
+ 	landlock_add_cap_hooks();
+ 	landlock_init_id();
++	landlock_init_tsync();
+ 	landlock_initialized = true;
+ 	pr_info("Up and running.\n");
+ 	return 0;
+diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+index c2075f54aa00..1f4e38bcb8f0 100644
+--- a/security/landlock/tsync.c
++++ b/security/landlock/tsync.c
+@@ -5,18 +5,23 @@
+  * Copyright © 2025 Google LLC
   */
  
- #define _GNU_SOURCE
-+#include <fcntl.h>
- #include <linux/landlock.h>
- #include <pthread.h>
- #include <signal.h>
- #include <sys/prctl.h>
-+#include <time.h>
++#include <linux/array_size.h>
+ #include <linux/atomic.h>
+ #include <linux/cleanup.h>
+ #include <linux/completion.h>
+ #include <linux/cred.h>
+ #include <linux/errno.h>
++#include <linux/hash.h>
++#include <linux/init.h>
+ #include <linux/overflow.h>
+ #include <linux/rcupdate.h>
+ #include <linux/sched.h>
+ #include <linux/sched/signal.h>
+ #include <linux/sched/task.h>
+ #include <linux/slab.h>
++#include <linux/spinlock.h>
+ #include <linux/task_work.h>
++#include <linux/wait.h>
+ #include <uapi/linux/landlock.h>
  
- #include "common.h"
- 
-@@ -319,6 +321,107 @@ TEST(tsync_interrupt)
- 	EXPECT_EQ(0, close(ruleset_fd));
+ #include "cred.h"
+@@ -486,6 +491,120 @@ static void cancel_tsync_works(const struct tsync_works *works,
+ 	}
  }
  
-+/* How long a sibling in vfork() holds up a TSYNC operation, in ms. */
-+#define VFORK_STALL_MS 2000
++/*
++ * TSYNC operations in progress, at most one per thread group.
++ *
++ * An operation is an entry on the waitqueue that the signal_struct of its
++ * thread group hashes to.  The entry lives on the stack of the thread that
++ * runs the operation and is never woken up.  Other TSYNC callers of the
++ * thread group sleep on the same waitqueue until the entry is gone.  Nothing
++ * outside of Landlock ever waits for an entry, so an operation that waits for
++ * its siblings indefinitely only stalls other TSYNC callers of its own thread
++ * group.
++ */
++#define TSYNC_WAIT_TABLE_BITS 6
 +
-+static long long now_ms(void)
++static wait_queue_head_t tsync_wait_table[1 << TSYNC_WAIT_TABLE_BITS];
++
++static wait_queue_head_t *tsync_waitqueue(const struct signal_struct *signal)
 +{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * 1000LL + ts.tv_nsec / 1000000;
++	return &tsync_wait_table[hash_ptr(signal, TSYNC_WAIT_TABLE_BITS)];
 +}
 +
-+/* Sleeps in vfork() until the child exits; the child signals @data first. */
-+static void *vfork_sibling(void *data)
++/* An operation in progress doesn't wait for anything. */
++static int tsync_op_wake_function(struct wait_queue_entry *wq_entry,
++				  unsigned int mode, int sync, void *key)
 +{
-+	const int *ready_fd = data;
-+	const struct timespec stall = {
-+		.tv_sec = VFORK_STALL_MS / 1000,
-+	};
-+	pid_t child;
++	return 0;
++}
 +
-+	child = vfork();
-+	if (child == 0) {
-+		/* One for the TSYNC caller and one for the reader. */
-+		if (write(*ready_fd, "..", 2) != 2)
-+			_exit(1);
-+		nanosleep(&stall, NULL);
-+		_exit(0);
++/* Only wake up the TSYNC callers of the thread group whose operation ended. */
++static int tsync_waiter_wake_function(struct wait_queue_entry *wq_entry,
++				      unsigned int mode, int sync, void *key)
++{
++	struct task_struct *waiter = wq_entry->private;
++
++	if (waiter->signal != key)
++		return 0;
++
++	return autoremove_wake_function(wq_entry, mode, sync, key);
++}
++
++static bool tsync_op_busy(wait_queue_head_t *wq_head,
++			  const struct signal_struct *signal)
++{
++	struct wait_queue_entry *wq_entry;
++
++	lockdep_assert_held(&wq_head->lock);
++
++	list_for_each_entry(wq_entry, &wq_head->head, entry) {
++		if (wq_entry->func == tsync_op_wake_function &&
++		    wq_entry->private == signal)
++			return true;
 +	}
-+	if (child > 0)
-+		waitpid(child, NULL, 0);
-+	return NULL;
++
++	return false;
++}
++
++/* Sleep until the operation in progress of the thread group ended. */
++static int tsync_op_wait(wait_queue_head_t *wq_head,
++			 const struct signal_struct *signal)
++{
++	DEFINE_WAIT_FUNC(wait, tsync_waiter_wake_function);
++	int err;
++
++	do {
++		err = do_wait_intr(wq_head, &wait);
++	} while (!err && tsync_op_busy(wq_head, signal));
++	__remove_wait_queue(wq_head, &wait);
++	__set_current_state(TASK_RUNNING);
++
++	return err;
 +}
 +
 +/*
-+ * A sibling in vfork() holds up a TSYNC operation until its child exits.
-+ * Readers of the process must not have to wait for that.
++ * tsync_op_begin - start a TSYNC operation for the current thread group
++ *
++ * Sleep until no other TSYNC operation of the thread group is in progress.
++ * The other operation queues task work for us that we can only run on our
++ * way back to user space, so the sleep has to be interruptible: the
++ * TWA_SIGNAL notification wakes us up, the system call is restarted after
++ * the task work ran, and we come back here to wait for the other operation
++ * to end.
++ *
++ * Return: 0 on success, -ERESTARTNOINTR if a signal or task work is pending.
 + */
-+TEST(sibling_in_vfork)
++static int tsync_op_begin(struct wait_queue_entry *op)
 +{
-+	const int ruleset_fd = create_ruleset(_metadata);
-+	long long start, tsync_ms, read_ms;
-+	int ready[2], result[2], status;
-+	pthread_t sibling;
-+	pid_t reader;
-+	char c;
++	struct signal_struct *signal = current->signal;
++	wait_queue_head_t *wq_head = tsync_waitqueue(signal);
 +
-+	disable_caps(_metadata);
++	init_waitqueue_func_entry(op, tsync_op_wake_function);
++	op->private = signal;
 +
-+	ASSERT_EQ(0, prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
-+	ASSERT_EQ(0, pipe2(ready, O_CLOEXEC));
-+	ASSERT_EQ(0, pipe2(result, O_CLOEXEC));
++	guard(spinlock)(&wq_head->lock);
++	if (tsync_op_busy(wq_head, signal) && tsync_op_wait(wq_head, signal))
++		return -ERESTARTNOINTR;
 +
-+	reader = fork();
-+	ASSERT_LE(0, reader);
-+	if (reader == 0) {
-+		char path[64], buf[4096];
-+		int fd;
-+
-+		/* Waits for the vfork() child and for the TSYNC call to start. */
-+		if (read(ready[0], &c, 1) != 1)
-+			_exit(1);
-+		usleep(200 * 1000);
-+
-+		snprintf(path, sizeof(path), "/proc/%d/stat", getppid());
-+		start = now_ms();
-+		fd = open(path, O_RDONLY | O_CLOEXEC);
-+		if (fd < 0 || read(fd, buf, sizeof(buf)) <= 0)
-+			_exit(1);
-+		read_ms = now_ms() - start;
-+		if (write(result[1], &read_ms, sizeof(read_ms)) !=
-+		    sizeof(read_ms))
-+			_exit(1);
-+		_exit(0);
-+	}
-+
-+	ASSERT_EQ(0, pthread_create(&sibling, NULL, vfork_sibling, &ready[1]));
-+	ASSERT_EQ(1, read(ready[0], &c, 1));
-+
-+	start = now_ms();
-+	EXPECT_EQ(0, landlock_restrict_self(ruleset_fd,
-+					    LANDLOCK_RESTRICT_SELF_TSYNC));
-+	tsync_ms = now_ms() - start;
-+
-+	ASSERT_EQ(sizeof(read_ms), read(result[0], &read_ms, sizeof(read_ms)));
-+	ASSERT_EQ(reader, waitpid(reader, &status, 0));
-+	ASSERT_EQ(1, WIFEXITED(status));
-+	ASSERT_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
-+	ASSERT_EQ(0, pthread_join(sibling, NULL));
-+
-+	/* The TSYNC operation waited for the sibling... */
-+	EXPECT_LE(VFORK_STALL_MS / 2, tsync_ms);
-+	/* ...but reading /proc/<pid>/stat didn't wait for the operation. */
-+	EXPECT_GT(VFORK_STALL_MS / 2, read_ms);
-+
-+	EXPECT_EQ(0, close(ready[0]));
-+	EXPECT_EQ(0, close(ready[1]));
-+	EXPECT_EQ(0, close(result[0]));
-+	EXPECT_EQ(0, close(result[1]));
-+	EXPECT_EQ(0, close(ruleset_fd));
++	__add_wait_queue(wq_head, op);
++	return 0;
 +}
 +
- /* clang-format off */
- FIXTURE(tsync_without_ruleset) {};
- /* clang-format on */
++static void tsync_op_end(struct wait_queue_entry *op)
++{
++	wait_queue_head_t *wq_head = tsync_waitqueue(op->private);
++
++	guard(spinlock)(&wq_head->lock);
++	__remove_wait_queue(wq_head, op);
++	__wake_up_locked_key(wq_head, TASK_NORMAL, op->private);
++}
++
++void __init landlock_init_tsync(void)
++{
++	for (size_t i = 0; i < ARRAY_SIZE(tsync_wait_table); i++)
++		init_waitqueue_head(&tsync_wait_table[i]);
++}
++
+ /*
+  * restrict_sibling_threads - enables a Landlock policy for all sibling threads
+  */
+@@ -494,6 +613,7 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 				      const u32 restrict_flags)
+ {
+ 	int err;
++	struct wait_queue_entry op;
+ 	struct tsync_shared_context shared_ctx;
+ 	struct tsync_works works = {};
+ 	size_t newly_discovered_threads;
+@@ -513,12 +633,12 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 	/*
+ 	 * Serialize concurrent TSYNC operations to prevent deadlocks when
+ 	 * multiple threads call landlock_restrict_self() simultaneously.
+-	 * If the lock is already held, we gracefully yield by restarting the
+-	 * syscall. This allows the current thread to process pending
+-	 * task_works before retrying.
++	 * If another operation is in progress, sleep until it is done and
++	 * restart the system call whenever we have to run its task work.
+ 	 */
+-	if (!down_write_trylock(&current->signal->exec_update_lock))
+-		return restart_syscall();
++	err = tsync_op_begin(&op);
++	if (err)
++		return err;
+ 
+ 	/*
+ 	 * We schedule a pseudo-signal task_work for each of the calling task's
+@@ -645,6 +765,6 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 		wait_for_completion_state(&shared_ctx.all_finished, TASK_IDLE);
+ 
+ 	tsync_works_release(&works);
+-	up_write(&current->signal->exec_update_lock);
++	tsync_op_end(&op);
+ 	return atomic_read(&shared_ctx.preparation_error);
+ }
+diff --git a/security/landlock/tsync.h b/security/landlock/tsync.h
+index 2ae4f938ca00..f1d84b84951a 100644
+--- a/security/landlock/tsync.h
++++ b/security/landlock/tsync.h
+@@ -9,8 +9,11 @@
+ #define _SECURITY_LANDLOCK_TSYNC_H
+ 
+ #include <linux/cred.h>
++#include <linux/init.h>
+ #include <linux/types.h>
+ 
++void __init landlock_init_tsync(void);
++
+ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 				      const struct cred *new_cred,
+ 				      u32 restrict_flags);
 
 -- 
 2.53.0
