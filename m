@@ -1,116 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796534496;
-	b=HSQTiX5sLx8QWQxNLuE/6TcGTjFDZsPbz3Spy9nog8juF6WQeLjhQ6RM2wRqoa4+PRXN
-	 0iAtueRJxS17qncRo+9PPIGqCtkxP1oIdfhYG7C566O2IUcLm9ZwEiPxN6XSp7E3ms9rI
-	 rwDDTsH5+NuHDoC6YiaoIuTxIHxRTWptVjiIYvhl8vKGlYhs1Tvi1EeL72j47BDOrAyKU
-	 dSb6d2b7vykxvbbq1McgXDkYLgRKlSgnWMx9Gh+zeZaPI9FnUeitzBq+JxjHl99d8PiVI
-	 8lDfyb3z9XSjLEpFa0Vj6jGZtcFJEDpSF4byGb6e4SEQJiUmpN3kqw3tTj52woLoMxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534496;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
-	b=qWJkRKbvU3nJabV0rQ+i2EzSUju5y+wXGAqqCJxXcUQrWKbINgR6xiZs3hEnTR3kTInM
-	 df8w/oIkEW8VX3oJBe5ZjXj4KTcju1PCOmIXeyu4RF/5CpVpD4WDhf7Ud82fxgJU+uWGH
-	 sk+RUhZd802dHB8zl6Ju6DEE5Qzcm7KaI1+3oyrSgGmKIynzRXnIgH10Hbzi2i3//anUP
-	 PUiU9UF3TXskwbga36IDiIpmyda9lhYVFJMPNrjik/mocnfqXNxR5mOUSGjUsdSVVYelT
-	 HjXZI6rJyaDF1vDHzeoPs/8q7biM9NOkk3RICIrJ+AjMFTiwy2HiuF/YGvzmIvwwn5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoccqCN5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796567351;
+	b=mCh05xYeIVN4Xntpo9sW1sWI5argfCteo8848xwjAl7ZKz3qfFGOYRAwz/Y4qdg7MytK
+	 d0wxDao8g0dCWx5GEveexHqZLwHgV2Hgu525+w0ucIcGjet90kQgfiyeJ9JrAJjhqk9kn
+	 56VBSsZmc5hWg+rIn3QGu+eWYLtIhtP3KDEMQBDMXZWQRMgKN9ftXSKytllhhXFgV6d0Y
+	 aRUL1PdJBBVLOzQ/793hZFKVrf2koQALSxnxT5mM7ob+71kfsmUdOSZlBZdmpo1/W0LPq
+	 Hw4Bpqdi9BNC5AuI65jEDd6nJKEbCTkPI+8dEQr83ynqh7CfFIUz7V81KKQBFHQVXtw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796567351;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
+	b=xq1dCNSZcotOAzWlrqXL6Idp700OEsoE9PFGQ+p9/TODEjsv/Sw/QuMLewPW173whsgX
+	 g5sTPJQJYLog0xOgzPIcE27UC8SaOQuyL25c39PXMtT9toYSBoSSR9AAiQ2bYPwamgUC+
+	 /X0uMie6jYJ6FBbJxUSZpmJitIwcBtMH9LndFb8mdRazv8BelFB8DflVnfbqmscT6REE0
+	 /Fv4U3TdmJ5JmiCzjpZX2VU5yGLOVauVpj+iJze40vX2Ecj+x6yJaP2F2USiEP+17DVan
+	 pH+dF/PziBze+blHpJ19IRxX7HNT7EuRP67baXmFzQ7AsXzgTJYE8vYWfd+rUYiFUYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=BofJRfem;
+	arc=fail smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2AA8A606A31F;
-	Sun,  6 Dec 2026 05:21:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D45A606A326
+	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 14:29:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D45A606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoccqCN5
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 31D3B1F0092B;
-	Sun,  6 Dec 2026 05:21:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796534495;
-	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LoccqCN5pzK4tir7n72B5EXBUjW4P/UZ5+LrV5pG+GN9cBMdOHJBtwzuuJxqiMG7d
-	 oCxIk+Yizv6iuKJ93Pd1YaUaiVk0PoJA+rZ6r2664v/XuKFVyiclSGm0zpUSG3GgiF
-	 rUTCbFmDmzoTwky9rQMN3rgHQfNXIqq9Byn3TXcTggGgjBF8tGVBDwBheeJQGehltN
-	 RnHlJsQfdknZhKhUpqVEY5zLq2VyhtEmSgYyIV+uPUPjIpwX9hDaYFX8sqVHacKiZp
-	 Oz6zzQIh40DIBu+9BMUyVbCvnbF/OwR6IZXXn2T0On5ySHYW4AbMsc2nZQ/06puinO
-	 a9destGk0bz9Q==
-Date: Sun, 6 Dec 2026 07:21:32 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
- userspace API manual
-Message-ID: <axTw3CVt2evqesZ4@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-28-jarkko@kernel.org>
- <axTqOcDc2MuGtrGa@kernel.org>
- <axTtYKYBL50Ppboc@kernel.org>
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=BofJRfem
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f05b465cd1so16864815ad.3
+        for <linux-security-module@vger.kernel.org>; Sun, 06 Dec 2026 06:29:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796567350; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ayGHkZSyDFO/rk+fQY+kahsH+0AWBUzchRNittFhDyAXDLP++pO1S5uWLwjStlJ3Xj
+         QNHX3JubxeOGLjq6p/8QKWaaM5DSPnAwj1Av8C7hasC3Gj7rdEGRZrNTNcasda/o2Ftu
+         d/r9It/flYEDt8IntRkpWcbvZuRoSXLhuRTeRSrcJg6pKayHIcF19XOOpv9xBx1qnvrK
+         z2YCC02x27rfpt6dSVIRhkMRZ12IrEdmsWx1jH52qWBAKqsk+dAriyy7TUArO5PTTRJG
+         IsK+ioVmfyMrEQuvrnritTfGmMMpqTwwEQiYTNdCv+eMU9W4Y9GGhM4mXDxuUrOLnj9D
+         XO5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
+        fh=d/0OsJZbIWTuVq+wPt5HxWD+t2SXgqnyRQl2LZyD2bQ=;
+        b=o6UMdh0/z52gm49NdcgaX7cS8hyG91RY5KpGWq1s/GBE4SvkftVW2Y2uj7bYlUnxou
+         XZBTu8whOiDBu/2vd1Nf8NUD8HBGVrB6gEU9XASWMZuxN/orlCRFgwTPkcVwWvOUzbRq
+         DwGxFT0R3bRs2TIO2WzZ7vUqMkLH00A9qAIpHajczefoADIY36u1l4idrGiJyTUOuNnB
+         0H/zFbwssZcPhmD3++RzkAkKzaZ1QB05pJws2EBDs2Hqk6DGmk4glz9+YLN+/BTuU8dn
+         jymM1rZdRLJg3l2/Yjn9sieXZ0+Jiaxu5YY4GD+OnhUpdUnlz/nDWud46PhO1JJd3mdF
+         mcWw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796567350; x=1797172150; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
+        b=BofJRfem2gw50pghIORXAANQoFyYcgnwUtROmV0IFF5dn673lN9MSne8dyGdhdXAUH
+         r3RTYBHnC2N0nlq34XDklJhTCOY6ub3E0ft1QWwnDWal8mCTD4Qg9F1Uo2Z22mkhZNts
+         KI3RuzwXSZYbkuMhTLWXufIIdznEm8xdxb1Yj04laYxQv+Ydpxc7j+BWNUzWH9JbCqKI
+         3kWKo+KHmuDpKw9PCiInYWqX2YqjcDvGm7MuYaHZCrhWFm6Np/6aHQDWyOkrnQm9uKMX
+         ZtWo+P5IwadxSb8jehLEkIthLqfOtI1gNxw0GGhTIhpb81xcH0F+2NFseqZmxOES3i5o
+         7fnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796567350; x=1797172150;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xMz7oTUjrI4/wN4z+Dm2VEYaQHwLBAo1moOYBqejh70=;
+        b=zRxDF/BnYDV6LqYH+orIxevLV8QjAyT/deJjbD7/b+ExvZ//7ROg8joqJgZuGwGEz9
+         h3BSWzG0jw8Mb+/FRE81n3Cn/Y2GnxtPB94aG4aaQm9xgxsSCGxvZAf4RE1k6gkxZ+3u
+         ph0pLJPdzMvm1n/7S10swsk8O7Qd4FX3ujC1+C3sTesjv3WhKxrIYMSMDZ1vj6Vdrh1G
+         qHvl9jtuL422oCT+k8KkWM8o6jcNkKT/+eK4GsSl2nVHq6MJmHMgoxTfwDwG3xpgO7Tb
+         7zbXIuwa7lb/L5ncGGD7uMaKvcgtQIS1lrMtgZTZdoj3HfQ8/MwL6I62dy4xii45a3L7
+         nfQA==
+X-Forwarded-Encrypted: i=1; AL+hErEYxWySKV0n4zLNiP4IN+K4bYcvD702ukw5aVSY/kImzRg8HGY5+16Pxle8KbUX8e49ZJg3jHF+5+g5RBJjYOnp4wigCyo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVi8uHMOnUnb7bqKA8UdAZEglNbuTyqhRm0TBsXeBF0//C70uW
+	MQR1Ki628HlqgdBCMMd6EdsaShr6ZeWiHZMAyiKVK7EK++CG4Q9gHcGDxHRC51bxiuqdcooUIP8
+	ggA+vSRAPJVurjMEErhRiwzel5BQHU3425RdzW+z8
+X-Gm-Gg: AZFdTZe1zcuZosplCFoYFXs0fP5Hkq+2JckXv38E4lM1NnWcP6MER9ztV1KPHv0jREe
+	1MBtt56eJ5zKeqGOLRoLh1LJfzRlWNbLiQQshCOnm08Dos2vcXD7A+IKzZLDIeLRzlb1xKSgdyx
+	0AE2B4dJ5PoyXHX0vOOLX7MYkzxovWjNYiXSajBkQHlP5dUVB0iG0qDq8O3RsV0r3N0KveJMcfy
+	kzLhm6Pbjfp07+nKb70Xy1gTXKeAwlAYcQSOW+37tcPIcSyqqe/j0jPKrDEVqwEY/jmYRHOiOFQ
+	OTGDk4uRHQ5lmgS9DjPdxDitDvHzurq1gsl9MReiT+6xt00E8V18I092TQVnZ2w5xb+Z/+/heno
+	WN5A4zHTJd+Dpd8qolmnppC9VZxSXNsZltbdY0tti63kN1ZiOla/CtcH3qC/LExo/T4r/lg==
+X-Received: by 2002:a17:902:ce10:b0:2df:9556:6848 with SMTP id
+ d9443c01a7336-2f1ba008766mr68037535ad.4.1796567349843; Sun, 06 Dec 2026
+ 06:29:09 -0800 (PST)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -120,52 +104,121 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axTtYKYBL50Ppboc@kernel.org>
+References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
+ <20261204163412.988198-1-luca.boccassi@gmail.com> <axNi4aU78yaigWx-@google.com>
+ <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com> <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
+In-Reply-To: <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
+From: Paul Moore <paul@paul-moore.com>
+Date: Sun, 6 Dec 2026 09:28:57 -0500
+X-Gm-Features: Aa3M54qeG4eAikzVRsXHz-1MfHY0BtZPOHIZ91KlLXtOkBgiy2JtONfcz35I5f0
+Message-ID: <CAHC9VhSzO7e16yPdEVRP20ZcJ08zy9v=YJeV0L5ypT4Hf4On1w@mail.gmail.com>
+Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
+ SCM_RIGHTS at sendmsg()
+To: Christian Brauner <brauner@kernel.org>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	luca.boccassi@gmail.com, andrii@kernel.org, bpf@vger.kernel.org, 
+	casey@schaufler-ca.com, daniel@iogearbox.net, eddyz87@gmail.com, 
+	gnoack@google.com, haoluo@google.com, jmorris@namei.org, 
+	john.fastabend@gmail.com, jolsa@kernel.org, kpsingh@kernel.org, 
+	kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
+	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, 
+	netdev@vger.kernel.org, omosnace@redhat.com, sdf@fomichev.me, 
+	selinux@vger.kernel.org, serge@hallyn.com, song@kernel.org, 
+	stephen.smalley.work@gmail.com, yonghong.song@linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 06, 2026 at 07:06:44AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 06, 2026 at 06:53:17AM +0200, Jarkko Sakkinen wrote:
-> > On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
-> > > Add a page that pulls in existing kernel-doc and link it from the
-> > > userspace API index.
-> > > 
-> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > 
-> > Documentation has been extensively refined:
-> > 
-> > https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
-> > 
-> > It contains a lot of datasheet type of tabular information and lists for
-> > checking up things, and is actually a useful guide now to navigate all
-> > of this.
-> > 
-> > The kdoc inclusions from other subsystems than runfd have been removed
-> > as a result. Also associated kdocs have been rewritten in the style
-> > and conventions of the respective subsystems.
-> > 
-> > The supplemental documentation I added fully supplements it (and more),
-> > and kdoc-inclusions are only used for runfd API.
-> > 
-> > I made these changes because documentation was not in par with the
-> > implementation anymore, and any interleaving between subsystem
-> > changes should be wiped away as spotted.
-> > 
-> > The documentation contains detailed information of all phases of the
-> > container life-cycle and various constraints affecting them.
-> > There's also code examples.
-> 
-> I chose datasheet/spec style format because it is a checkup list for the
-> patch set. Something is probably wrong if there is a mismatch between
-> the written assumptions and implementation, and this parity must be
-> reached and retained.
-> 
-> Anything written to rst applies only to the version at the Git branch,
-> at most (as I need to actually check that), and future versions of the
-> patch set (as a precondition).
+On Sat, Dec 5, 2026 at 6:42=E2=80=AFPM Christian Brauner <brauner@kernel.or=
+g> wrote:
+> On Sat, Dec 05, 2026 at 01:21:47AM +0000, Alexei Starovoitov wrote:
+> > On Fri, Dec 04, 2026 at 05:07 PM Kuniyuki Iwashima <kuniyu@google.com> =
+wrote:
+> > > What has been changed then ?  Any context ?
+>
+> What I objected to last year was that
+>
+> a) only having lsm support wasn't good enough. We also needed to be able
+>    to turn this off completely without it.
+> b) fds cannot magically disappear or the fd list cut short as this
+>    messes up the order. With -EBADF in the slot, an opt-in and a flag
+>    the order is fine and it's transparent.
+>
+> > bpf lsm can do a part of this filtering already:
+> >
+> >   hook                 runs in  socket types      limit
+> >   -------------------  -------  ----------------  ---------------------=
+---
+> >   socket_sock_rcv_skb  sendmsg  dgram, seqpacket  silent drop of the sk=
+b
+> >   file_receive         recvmsg  all               final fput() in recei=
+ver
+> >
+> > unix_dgram_sendmsg() calls sk_filter() after unix_scm_to_skb().
+> > So socket_sock_rcv_skb sees the receiver and UNIXCB(skb).fp.
+> > unix_stream_sendmsg() has no such hook.
+>
+> We woulde us it in at a bunch of cases. Two immediate ones that we
+> already tried writing:
+>
+> (1) System services that have to accept fds from unprivileged peers
+>     but must never end up holding certain types of files. FUSE files are
+>     an obvious example but there's an a lot more.
+>
+>     SO_PASSRIGHTS doesn't help because we need ot receive some fds.
+>     Filtering in recvmsg() doesn't help either because by then the
+>     receiver may hold the last reference and has to put it.
+>
+> (2) Request filtering. A service is sent sockets or pidfds with xattrs
+>     set on them and wants to reject the ones for requests it doesn't
+>     want to handle based on those xattrs (they can be read locklessly).
+>
+> sk_filter() is a good place:
+>
+> * we're in the sender's context
+> * we know the receiver
+> * the files haven't been queued yet
+>
+> The crucial part for is that a file we reject is dropped right there and
+> never makes it to the receiver otherwise the receiver will be
+> responsible for cleaning it up which can be abused for a targeted DOS.
+>
+> So file_receive() doesn't work for this. socket_sock_rcv_skb throws out
+> the whole skb so it doesn't work either. We need to be able to filter
+> for fds we expect and want.
+>
+> The receive side has most of the pieces already since we did a lot of
+> work in that area in 2025. Ever since SO_RIGHTS_NOTRUNC a file that an
+> LSM denies in recvmsg() keeps its slot and gets the errno instead of
+> truncating the array naturally preserving the order and thus allowing
+> very targeted drops while leaving the array itself alone.
+>
+> So what we need is:
+>
+> * a per-file verdict in sendmsg() for all socket types, after
+>   unix_scm_to_skb() and before scm_stat_add():
+>   - unix_dgram_sendmsg() next to sk_filter()
+>   - unix_stream_sendmsg() and queue_oob() for the skb carrying the fds
+>
+> * the file needs to be dropped right in sendmsg(). It can never show up
+>   in the receive queue, the inflight accounting of the gc graph
+>
+> * recvmsg() puts -EBADF into the dropped slots and raises a new MSG_*
+>   flag so the receiver knows fds were dropped. It can't be MSG_CTRUNC as
+>   that will result in an abort in userspace.
+>
+> * receivers without SO_RIGHTS_NOTRUNC don't expect holes, so for them a
+>   drop fails sendmsg() with EPERM like SO_PASSRIGHTS does
+>
+> Given that last time there was opposition to the idea of letting lsms
+> modify data there's no need to pursue an lsm implementation.
 
-Verification is totally doable manually as there is not whole a lot code
-to begin with. I think this can be considered as an objective security
-advantage, if the implementation is transparent like this.
+While removing a portion of the data passed, e.g. dropping a passed
+file descriptor, isn't something we want to support in the LSM layer,
+but reassigning a file descriptor to a null/dummy/EBADF/etc. file
+based on a security configuration is reasonable for a LSM and
+something at least two of the LSMs do today; albeit not quite as
+needed/described above, but I see no reason why that couldn't be
+added.
 
-Br, Jarkko
+--=20
+paul-moore.com
