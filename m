@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598112;
-	b=Sm36qh6cBckfJSwez9HRVxYazV/nwQ0FooXlF8B3B3uqgv71Jx0459HHSba/jqBRyocg
-	 JZmxylfEYYVoP8+bO0HniUjSm4xe6Q2T4hsYUJzYlQflH6QFHuS0dhurs1taDmG6rb2mm
-	 sp7MOr5xT/u/35ekf/TOcHi+X7Ynvjhg367XjdqRbIWsNl4vaJ5ngiCtVqNFbtb0MKyjV
-	 poZvTqxYrSlcWpQmJz6WBQCWEK7WaBmwnK4Ku70j17MQMGOAXM4Sja/jlCrLpDZsHiNz6
-	 Oko52KwoMQkMsa6fKI9Gkj3PDm0Lh8qzooQrh9+N1wHfTi91MDM6Tyz4l0qIayoN2DQ==
+	t=1796598659;
+	b=5d4qktuAsVbcXIiX0rnghLuUrmyLUAS+Wx0Do+D2kRxugzudsEepz414bdYGX48lFu5s
+	 0RKp4OlurARQHeYNvChsdRxXQh1NP6ODUWfavHKagxnn/shJC2jDSuc+LEbCUKcvoT1kz
+	 R5aOitt6IRA6J8aqEyKCzI3gsNREtSiOGGQklViDxbsuWGt5WnmkI1yl6cIOsIsYhHFx+
+	 NZbTZiIsciB1nbf+XYbBIlR6u5r1441KJ9PS3N42Sy+Gz/wm/QfzpC1M/uXgXj6GeCjQi
+	 0zlJJaDYr8DFQoU7iBhqEP5o3wFo7w2A6/ABBQ7pQtM8/QOa9mWxtg8UZXOFD2XH43g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598659;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=IscZ868dW9A4afe5VOYSjlxNA11Ae4bgHup+9HsaqqU=;
-	b=xVO6IwZwZWVqKeeVJOuydN/xNMTzk6XPBAWfW5zJFRKMPNayrtAGXmf/RvvnVhE+n+AN
-	 8zNReAXV5SHkKwTM/X0gjZ8BS/wvuw8Uqwvgm0iljxwGtbXxD+o0ZNdKmUIfO5RjaN0IJ
-	 Qsx9ABxjDHbWw+mtulsNTBHPxmu9M48mVAH/JyA3vMvTp09Y7YJ4Vogrx9nwVn9bJzay0
-	 XtZHpmBGkj5sd9hF5bpIL2A3pMxHU/mGbLbsdI9Ok37LWvTOGj7KwNykOVVuTKPRrUUHS
-	 K+auFB6qweB0xD4z+j5CgcREII9/ISDiXkj3UmLptwMaqFYFEf1S3qhy5kOWR5QpdOA==
+	bh=hr0Va7JPL1bfnmsyvCMDgTZcrU2RlMQZCIY98c34tLw=;
+	b=UVd7NrIi+tAw52oFQngC5zLC3hyAk43di0MfUXsM5e6oKiGou8pJpfkI75yGVpaE61oc
+	 82qOEgvuemySvYi0gWVoBMwK5HojvkH1hWP85lp4epk/1Rl0eRUbpW27u+oXRDUTu0W2E
+	 CbtX0TTt23u9xapH/yvxKZVRdCT1109er21tpsawjNvcMFLFggRHg7PNVoyn7X4alH9ai
+	 9lnUNMd74OOCJLcKkaRJNFrrZzPbSsuFrNavhs18bKv2DgaAigD9MeTShkj4DZLeBmx7x
+	 qj3lOgsT7/OzSA/JtKruErQtASOpNsZ4oSW3rUwDc8WrQlN8xAd7mnU/V/Ywh9kCIIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvG1z0wr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=De2gNbpc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7CB3606A31F
-	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 23:01:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194BF606A31F
+	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 23:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvG1z0wr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989271F0092B
-	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 23:01:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=De2gNbpc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65C0C1F00A07
+	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 23:10:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598112;
-	bh=IscZ868dW9A4afe5VOYSjlxNA11Ae4bgHup+9HsaqqU=;
+	s=k20260515; t=1796598658;
+	bh=hr0Va7JPL1bfnmsyvCMDgTZcrU2RlMQZCIY98c34tLw=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=hvG1z0wrPtAbGl/Z+uBieFlwFIyJ57gZejKqte3NcjZDmw19r8SJX8gpDj1phO92t
-	 AApNitaxgdAVD4bM6CZvt13fN+JCeOg1VdePFokYI8DqxtaDltNNHG1UhpxPZjGv4G
-	 o+SArgUOyBqfpsw5QSDZheN76VvBEd+2VqEtka13jWvn2sgFzyMyOGdMM7M6pBhhPK
-	 +pIzP2hN1I10nc7eQM68pMN9ZrwWqNtMFFHjzMPS0XS+08VPwm0Znrq3wtpDWZquVr
-	 j0P2nRHPQHtVG8SF57LhawUeZ91dQUkwM4TvjTbWVh2bJOaI+GmHfU/KFDFfR6HOts
-	 /9KRzUW/jBsCA==
-Message-ID: <sashiko-outbox-252990@kernel.org>
+	b=De2gNbpcjgYAUfZeIsWDB4JHe87kDRYSiclpJiZle4qlfHRa9yMbfjykTX3Gajfhd
+	 RMNjnk5i2ivWXi/M8ojLa1Tz7viXaNjalAp91udTCwqi0skwzoLVDbZ6EkhvpUXaS1
+	 YpaPtFnxEC+qKGR8O/Ig3hMgHQyWyyYMlMphFC/GXuCnZfRSx8j27ayBH8EJN5Jidp
+	 f7ph+ncV8hlYihizT+rrk6/LmR7hmDEYquodYqkM1Im6MQygzD97mCUL6cHCiNmMHN
+	 Ddrp0LETwedRj0nLM+sYsG2mTrrvHyItyHgV6zFBwPeca+ln6phSLkSBfxf01Pfb/J
+	 P0F6Bzmj3ewWw==
+Message-ID: <sashiko-outbox-253001@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] selftests/landlock: add a TSYNC test with a sibling
- in vfork()
+Subject: Re: [PATCH 3/4] landlock: serialize TSYNC without exec_update_lock
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261206-tricksen-pfade-alufolie-ea2543b74c72@brauner>
+In-Reply-To: <20261206-parolen-sensation-taschen-9b59ca9aadd5@brauner>
 References: <20261206-work-landlock-tsync-v1-0-c735a72bbf27@kernel.org>
- <20261206-tricksen-pfade-alufolie-ea2543b74c72@brauner>
+ <20261206-parolen-sensation-taschen-9b59ca9aadd5@brauner>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 23:01:52 +0000
+Date: Sun, 06 Dec 2026 23:10:58 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -62,116 +61,125 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] selftests/landlock: unclosed pipe write ends in
-  sibling_in_vfork()
-- [Low] selftests/landlock: unhandled vfork() failure in vfork_sibling()
+- [Medium] landlock: missing WQ_FLAG_EXCLUSIVE in tsync_op_wait() causes
+  thundering herd
+- [Medium] landlock: O(N) waiter scans in tsync_op_busy() and
+  tsync_op_end()
 --
 
-commit 5c2f81b7a8f1cf5a98dab077d2f721a83890c0b6
+commit 22f21b686add2e0b08d0e0488937bd4038d924fb
 Author: Christian Brauner <brauner@kernel.org>
 
-selftests/landlock: add a TSYNC test with a sibling in vfork()
+landlock: serialize TSYNC without exec_update_lock
 
-This commit adds a Landlock TSYNC selftest verifying that a sibling thread
-sleeping in vfork() delays landlock_restrict_self() until the vfork() child
-exits while another process can still read /proc/<pid>/stat.
+This commit replaces exec_update_lock serialization in
+landlock_restrict_sibling_threads() with a 64-bucket global waitqueue hash
+table keyed by signal_struct, letting concurrent TSYNC callers in the same
+thread group sleep interruptibly until the active operation finishes.
 
-> diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testin=
-g/selftests/landlock/tsync_test.c
-> index 2b53596c986e0..554ce41cff59f 100644
-> --- a/tools/testing/selftests/landlock/tsync_test.c
-> +++ b/tools/testing/selftests/landlock/tsync_test.c
-
-[ ... ]
-
-> @@ -319,6 +321,107 @@ TEST(tsync_interrupt)
+> diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+> index c2075f54aa00a..1f4e38bcb8f0d 100644
+> --- a/security/landlock/tsync.c
+> +++ b/security/landlock/tsync.c
 
 [ ... ]
 
-> +/* Sleeps in vfork() until the child exits; the child signals @data firs=
-t. */
-> +static void *vfork_sibling(void *data)
+> @@ -486,6 +491,120 @@ static void cancel_tsync_works(const struct tsync_w=
+orks *works,
+
+[ ... ]
+
+> +static bool tsync_op_busy(wait_queue_head_t *wq_head,
+> +			  const struct signal_struct *signal)
 > +{
-> +	const int *ready_fd =3D data;
-> +	const struct timespec stall =3D {
-> +		.tv_sec =3D VFORK_STALL_MS / 1000,
-> +	};
-> +	pid_t child;
+> +	struct wait_queue_entry *wq_entry;
 > +
-> +	child =3D vfork();
-> +	if (child =3D=3D 0) {
-> +		/* One for the TSYNC caller and one for the reader. */
-> +		if (write(*ready_fd, "..", 2) !=3D 2)
-> +			_exit(1);
-> +		nanosleep(&stall, NULL);
-> +		_exit(0);
+> +	lockdep_assert_held(&wq_head->lock);
+> +
+> +	list_for_each_entry(wq_entry, &wq_head->head, entry) {
+> +		if (wq_entry->func =3D=3D tsync_op_wake_function &&
+> +		    wq_entry->private =3D=3D signal)
+> +			return true;
 > +	}
-> +	if (child > 0)
-> +		waitpid(child, NULL, 0);
-> +	return NULL;
+> +
+> +	return false;
+> +}
+> +
+> +/* Sleep until the operation in progress of the thread group ended. */
+> +static int tsync_op_wait(wait_queue_head_t *wq_head,
+> +			 const struct signal_struct *signal)
+> +{
+> +	DEFINE_WAIT_FUNC(wait, tsync_waiter_wake_function);
+> +	int err;
+> +
+> +	do {
+> +		err =3D do_wait_intr(wq_head, &wait);
+> +	} while (!err && tsync_op_busy(wq_head, signal));
+> +	__remove_wait_queue(wq_head, &wait);
+> +	__set_current_state(TASK_RUNNING);
+> +
+> +	return err;
 > +}
 
-[Severity: Low]
-If vfork() fails or the child fails to write to *ready_fd, does
-vfork_sibling() leave the parent and reader blocked in read(ready[0], ...)?
+[Severity: Medium]
+Should wait set WQ_FLAG_EXCLUSIVE in tsync_op_wait() to avoid a thundering
+herd on tsync_op_end()?
 
-Because ready[1] stays open until the end of sibling_in_vfork(), neither
-reader sees EOF and the test hangs until the kselftest harness timeout.
-Closing ready[1] before returning from vfork_sibling() (after closing it
-in the reader child) would unblock both readers promptly on failure.
+DEFINE_WAIT_FUNC() leaves wait.flags at 0, so __wake_up_locked_key() in
+tsync_op_end() wakes every waiting sibling of the thread group while holding
+the shared bucket lock wq_head->lock.
+
+Since only one sibling can start the next operation, the rest contend on
+wq_head->lock, see tsync_op_busy() return true, and sleep again.  Across N
+serialized rounds this causes O(N^2) wakeups and holds wq_head->lock across
+O(N) wakeups, affecting unrelated processes hashing to the same bucket.
+
+Setting wait.flags |=3D WQ_FLAG_EXCLUSIVE limits each wakeup to one sibling.
+Calling tsync_op_end(&op) before tsync_works_release(&works) in
+landlock_restrict_sibling_threads() would also narrow the window for
+restarted siblings to pile onto wq_head.
 
 [ ... ]
 
-> +	reader =3D fork();
-> +	ASSERT_LE(0, reader);
-> +	if (reader =3D=3D 0) {
-> +		char path[64], buf[4096];
-> +		int fd;
+> +static void tsync_op_end(struct wait_queue_entry *op)
+> +{
+> +	wait_queue_head_t *wq_head =3D tsync_waitqueue(op->private);
 > +
-> +		/* Waits for the vfork() child and for the TSYNC call to start. */
-> +		if (read(ready[0], &c, 1) !=3D 1)
-> +			_exit(1);
-> +		usleep(200 * 1000);
-> +
-> +		snprintf(path, sizeof(path), "/proc/%d/stat", getppid());
-> +		start =3D now_ms();
-> +		fd =3D open(path, O_RDONLY | O_CLOEXEC);
-> +		if (fd < 0 || read(fd, buf, sizeof(buf)) <=3D 0)
-> +			_exit(1);
-> +		read_ms =3D now_ms() - start;
-> +		if (write(result[1], &read_ms, sizeof(read_ms)) !=3D
-> +		    sizeof(read_ms))
-> +			_exit(1);
-> +		_exit(0);
-> +	}
-> +
-> +	ASSERT_EQ(0, pthread_create(&sibling, NULL, vfork_sibling, &ready[1]));
-> +	ASSERT_EQ(1, read(ready[0], &c, 1));
-> +
-> +	start =3D now_ms();
-> +	EXPECT_EQ(0, landlock_restrict_self(ruleset_fd,
-> +					    LANDLOCK_RESTRICT_SELF_TSYNC));
-> +	tsync_ms =3D now_ms() - start;
-> +
-> +	ASSERT_EQ(sizeof(read_ms), read(result[0], &read_ms, sizeof(read_ms)));
+> +	guard(spinlock)(&wq_head->lock);
+> +	__remove_wait_queue(wq_head, op);
+> +	__wake_up_locked_key(wq_head, TASK_NORMAL, op->private);
+> +}
 
-[Severity: Low]
-Should both processes close their unused pipe ends right after fork()?
+[Severity: Medium]
+Can parked waiters from one process cause O(N) spinlock-held scans in
+tsync_op_busy() and tsync_op_end() for unrelated processes sharing the same
+bucket?
 
-The parent keeps result[1] open until the end of sibling_in_vfork(), so if
-the reader exits early (for example if /proc/<pid>/stat cannot be opened),
-read(result[0], ...) never sees EOF and hangs until the kselftest harness
-timeout kills the process group, masking the reader error.
+Active ops are inserted at the head via __add_wait_queue(), while waiters a=
+re
+appended at the tail via do_wait_intr(), so all active ops sit at the front.
+Because tsync_op_busy() never stops when wq_entry->func !=3D
+tsync_op_wake_function, uncontended callers scan every waiter in the bucket.
 
-Likewise, the reader keeps ready[1] open.  If pthread_create() fails and
-ASSERT_EQ() aborts the parent, __wait_for_test() in kselftest_harness.h
-only kills the process group on timeout, not on SIGABRT, leaving the
-orphaned reader blocked indefinitely on read(ready[0], ...).
+Similarly, tsync_op_end() calls __wake_up_locked_key() even when nothing
+waited on op, walking every parked waiter in the bucket and dereferencing
+waiter->signal in tsync_waiter_wake_function() under wq_head->lock.
 
-Closing ready[1] and result[0] in the reader and closing result[1] in the
-parent before pthread_create() would let EOF propagate cleanly on both
-error paths.
+If one process stalls its TSYNC winner (for example on a sibling in vfork())
+with N siblings parked in tsync_op_wait(), unrelated processes in that 1/64
+bucket pay both O(N) spinlock-held scans per TSYNC call.
+
+An unprivileged process in that bucket can also loop on
+landlock_restrict_self(-1, LANDLOCK_RESTRICT_SELF_TSYNC |
+LANDLOCK_RESTRICT_SELF_LOG_SUBDOMAINS_OFF) without hitting
+LANDLOCK_MAX_NUM_LAYERS, holding wq_head->lock across N waiter dereferences.
+
+Breaking out of tsync_op_busy() when wq_entry->func !=3D tsync_op_wake_func=
+tion
+and recording on op under wq_head->lock when a waiter sleeps on it so
+uncontended tsync_op_end() can skip __wake_up_locked_key() avoids both scan=
+s.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-geimpft-bi=
-ldschirm-hirse-11bc8481615a@brauner?part=3D4
+ldschirm-hirse-11bc8481615a@brauner?part=3D3
