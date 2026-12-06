@@ -1,72 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.160.252.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597475;
-	b=Hodz0lmxsqTuygHbSF07aXfBTfIhxyCE4MIaVLwLndgtKC6Od/PrXoPWxCLXylmEQoVb
-	 pE5OmEICG7UXkmT3sFS13icqsRK+weUrKYHu48Qjd2EQMIGiaXuVFc3seosQ/4V0Pnyqq
-	 s/euvUa6uI91oA8ucdLlNwnuBZ1BcRJuvrzirC5MnKuPA6h56OXkJ9Zl4wfKUe27zkqkp
-	 8q+eymRJEQQvM8Y4D5wa+Wsz5i83lsaHbZlVxQcUTc/WCC6NBtibkFVYRRdphjZQwXi/6
-	 bV2GxIuoiPjumExFesLSJ1vSm235dLqPCaT/yXa09VwuQLl/b+fC4B7jIZeWXaMxekQ==
+	t=1796597725;
+	b=IpGcTcJgGYIqcCV56vfvUlIILkgDYS9UK9agAPVl48kSCY8l/fnFMtRze7vS5Mh9zrhX
+	 NQZO6QsPX8BktzmcRzDJZiYGKB6BD7eznYisLTmvMG2LlUgCQIM4TGyQrSHk2txqTOk1F
+	 WyJZJ9ZMGLmg6t6q2JvjtJRsZYlui9TINFGIWTnlJxWMgiP4MaOlwk2CFZMCcWd5ANVZf
+	 NaB+Pe6nOGvfa70xZ5TasE4b4O803YCTj1z42YoBFXusZD6nURXHO+3Ljxv3jKAMbwQgt
+	 4lJO9INKR2PWolLBIZApDxUacQKiWLPNQLYzhBr5SAH4eEQiclZQ5Qy+KKy13XLlUtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597475;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-Mailer:Thread-Index:
-	 Thread-Topic:X-Spamd-Bar:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id;
-	bh=kLNH5DYOFckZaousEUVt6JMVZwh7tRApxJMFjoH7i6o=;
-	b=jztNs49sL4GrI/1HRGymO78idL3CowR+z6lsEUOvj7kaunsjI6MPFEP9cXMqa6o7w5Ct
-	 fnavhj861BR/ZZy5kxl9jkY4p4H83D0gGwvAuXC4o8iBIIsmyuRLoV6Z7QTxfWlQPovLq
-	 K1qgPs8QuejgK7s27mTR0FJIUO3NYnHMY0jVkGORap7gBYdA4BUBgV+keh5vxzr5H3uEr
-	 /hfpq/2hq/w9DcYqKSnIX1RnLR7FUmqviOfV4KcRXaad4xIbBP6KICAuiB57Bx6KO+FHu
-	 r9iYA8/AcUYUNYxNVOjA5mBPOYiyx6oYuvLJCY7WTqxerexsP/jk1vSs9PDU9mVHY7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597725;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
+	b=Mu3hZRuw5iJq6g5ClWXoixhN0g/JI7uVWvwjd69xc8gn6t2fPiChvtx+mlSCruf4hKnb
+	 kiVXD9TKFvcccmHdiLJFwrSajcTPZq38JzqcdsMbTfHM459N4qBAn45ltUMaWxD+qT4wM
+	 rPrYf2fn9qOt/AIx0ePXZ7vv/U8S3XZH8gqY3TlNDknMSfSC4rhnkC4925uLwqvk08qfZ
+	 JoUdFKUnXAy7eFiOemwYJd8xHqwPNrA/71xJ0nWPXI8vAe9GbOLkvNYmUgZ5BcALgjyQs
+	 kxITzBZUDK7GXOd1HYIs3r9W0f4rJkQsBc0es8V+rYygaVkoi7emprXGEWqOesOW7HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ncf.ca;
-	spf=pass smtp.mailfrom=ncf.ca;
-	dkim=pass header.d=ncf.ca header.i=@ncf.ca header.a=rsa-sha256 header.s=mail header.b=TZMqs0Wk;
-	arc=none smtp.remote-ip=104.160.252.19
-Received: from mx5.ncf.ca (mx5.ncf.ca [104.160.252.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAE960A261E
-	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 22:51:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BAE960A261E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ncf.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncf.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3879F606A31F;
+	Sun,  6 Dec 2026 22:55:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ncf.ca header.i=@ncf.ca header.a=rsa-sha256 header.s=mail header.b=TZMqs0Wk
-Received: from mail.ncf.ca (mail.ncf.ca [104.160.252.45])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx5.ncf.ca (Postfix) with ESMTPS id D2B9510823
-	for <linux-security-module@vger.kernel.org>; Sun,  6 Dec 2026 17:51:07 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ncf.ca; s=mail;
-	t=1796597467;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=kLNH5DYOFckZaousEUVt6JMVZwh7tRApxJMFjoH7i6o=;
-	b=TZMqs0WkyFPEFzUEGSSWKasUQp5KgfjRoOQRm/8oHZOWCynapgFRleA4JNJpQEAI1Yhn+c
-	lVrh2eCRZcIY6nWZnAzCtMTDdJaA7EVhjon2KEMMv7yBQNwvtgKF3oXkrb604OSQWbS4QR
-	kSihfAH1ZbRR+5FnuYBU0EHqN8WSzBc=
-Authentication-Results: mx5.ncf.ca;
-	dkim=none;
-	spf=pass (mx5.ncf.ca: domain of SebTardif@ncf.ca designates 104.160.252.45 as permitted sender) smtp.mailfrom=SebTardif@ncf.ca;
-	dmarc=pass (policy=none) header.from=ncf.ca
-Received: from mail.ncf.ca (localhost [127.0.0.1])
-	by mail.ncf.ca (Postfix) with ESMTP id F103E60244;
-	Sun,  6 Dec 2026 17:51:06 -0500 (EST)
-Date: Sun, 6 Dec 2026 17:51:06 -0500 (EST)
-From: Sebastien Tardif <SebTardif@ncf.ca>
-To: linux-security-module@vger.kernel.org
-Cc: mic@digikod.net, gnoack@google.com, corbet@lwn.net, 
-	skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, 
-	kees@kernel.org, gustavoars@kernel.org, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org
-Message-ID: <1012700751.97240666.1796597466946.JavaMail.zimbra@ncf.ca>
-Subject: [PATCH 2/2] landlock: apply name exclusions to create, remove, and
- lower allows
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC29E1F0092B;
+	Sun,  6 Dec 2026 22:55:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796597725;
+	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=I2oLdLhr/tePMgG1H5HaCGNYW1G53/NiRYb5MwE0rKJxjk+xoiO7nIPIdZL0WIAFQ
+	 +fVnIp6ifp+7eAm59mxM9ZzvgzoOcuDk1Q6SKXHRADD+ZI7LoMmArbhh9hOUV3hsGz
+	 jVSUE9HmjEYQk1bMrjiNcOIubRr1uAMk/3uURUHlH7fDT4/iX345pndsexf449EnBc
+	 6THA1EbgVDIWI+LFutZ9XWCcAEFGcYZbxRw8NPT3hTFkpN5zZvda97lgi0eLsufPU9
+	 iTtmg46CFCEShusje/STtR5XNVK1TPC1Juoeb8qkZi9vE1s0VTyef2FmjL2/IZ1Q3C
+	 mwZk46Ee7jCkw==
+Date: Sun, 6 Dec 2026 22:55:10 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
+ <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
+ <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
+ <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
+ <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
+ =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
+ <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
+ Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
+ <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
+ <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
+Message-ID: <20261206225510.5bda292a@jic23-hlaptop>
+In-Reply-To: <20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	<20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -76,392 +86,95 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Mailer: Zimbra 8.8.15_GA_4652 (ZimbraWebClient - GC158 (Mac)/8.8.15_GA_4652)
-Thread-Index: ROkuiUBUEIES5IgFiA2brEIHDxOeFA==
-Thread-Topic: landlock: apply name exclusions to create, remove, and lower allows
-X-Spamd-Bar: /
-X-Spamd-Result: default: False [-0.80 / 20.00];
-	DMARC_POLICY_ALLOW(-0.50)[ncf.ca,none];
-	R_SPF_ALLOW(-0.20)[+ip4:104.160.252.0/24];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_COUNT_ONE(0.00)[1];
-	SUSPICIOUS_AUTH_ORIGIN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[104.160.252.45:from];
-	ASN(0.00)[asn:397168, ipnet:104.160.252.0/24, country:CA];
-	ARC_NA(0.00)[];
-	R_DKIM_NA(0.00)[];
-	NEURAL_HAM(-0.00)[-0.997];
-	DKIM_SIGNED(0.00)[ncf.ca:s=mail];
-	DCC_FAIL(0.00)[failed to scan and retransmits exceed];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	TO_DN_NONE(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	HAS_XOIP(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[mail.ncf.ca:rdns,mail.ncf.ca:helo,ncf.ca:mid,ncf.ca:email]
-X-Rspamd-Action: no action
-X-Rspamd-Server: mx5
-X-Rspamd-Queue-Id: D2B9510823
 
-MAKE and REMOVE hooks walked only the parent directory, so an
-excluded child name could still be created or removed.  The access
-walk also stopped once a lower path-beneath allow granted the
-request, which skipped an excluded ancestor.
+On Fri,  4 Dec 2026 08:12:44 -0500
+Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-Start those hooks at the named dentry.  When the domain has name
-exclusions, keep walking so the ancestor hit is recorded and applied
-after the allow.
+> Add a driver for the ambient light sensors, exposed through
+> the standard IIO interface with left and right channels.
+> 
+> This replaces the light sensor support in applesmc.
+> 
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> ---
+Hi,
 
-The new kselftests cover creation and removal of the excluded name, the
-same operations on a sibling, a file created under the excluded
-directory, and an open of a file that has its own allow under that
-directory.
+This had an RFC I think?  There should be a change log either
+here (always my preference as focused on individual patches!) or
+in the cover letter (which can work better if big changes spanning
+lots of the series).
 
-Link: https://github.com/landlock-lsm/linux/issues/71
-Assisted-by: LLM
-Signed-off-by: Sebastien Tardif <SebTardif@ncf.ca>
----
- Documentation/userspace-api/landlock.rst   |   6 +-
- include/uapi/linux/landlock.h              |   7 +-
- security/landlock/fs.c                     |  51 +++++--
- tools/testing/selftests/landlock/fs_test.c | 158 +++++++++++++++++++++
- 4 files changed, 207 insertions(+), 15 deletions(-)
 
-diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-index bef0a9b345f0..1df79afae708 100644
---- a/Documentation/userspace-api/landlock.rst
-+++ b/Documentation/userspace-api/landlock.rst
-@@ -1066,7 +1066,11 @@ Starting with the Landlock ABI version 13,
- access rights for one child name of a directory.  The name does not
- have to exist when the rule is added.  A sibling that is not named by
- the exclusion stays covered by the directory allow.  The match is one
--exact component.  It is not a prefix and it is not a pattern.
-+exact component.  It is not a prefix and it is not a pattern.  A
-+path-beneath allow on a file beneath that name does not put the
-+removed rights back.  When the excluded rights include creation or
-+removal, creating or removing that name fails with ``EACCES``, and the
-+same operation on a sibling still follows the directory allow.
- 
- ``rename(2)`` and ``link(2)`` fail with ``EACCES`` when the source path
- matches an exclusion, or when the destination name matches one.  That
-diff --git a/include/uapi/linux/landlock.h b/include/uapi/linux/landlock.h
-index 1001a0823638..b3792f004225 100644
---- a/include/uapi/linux/landlock.h
-+++ b/include/uapi/linux/landlock.h
-@@ -393,8 +393,11 @@ struct landlock_capability_attr {
-  * directory identified by @parent_fd, and for everything beneath that
-  * child.  The child does not need to exist when the rule is added or
-  * when the ruleset is enforced.  A later create of the same name is
-- * covered.  The rule does not grant access by itself.  A sibling whose
-- * name does not match stays covered by the directory allow.
-+ * covered.  When @excluded_access includes a creation or removal right,
-+ * that operation on this name fails.  A path-beneath allow on a file
-+ * beneath the excluded name does not restore the removed rights.  The
-+ * rule does not grant access by itself.  A sibling whose name does not
-+ * match stays covered by the directory allow.
-  *
-  * @name is one exact path component.  It is not a prefix and it is not
-  * a pattern.  It must be NUL-terminated, must not contain a slash, and
-diff --git a/security/landlock/fs.c b/security/landlock/fs.c
-index 6f417eb16b42..1135dc59430d 100644
---- a/security/landlock/fs.c
-+++ b/security/landlock/fs.c
-@@ -1004,7 +1004,8 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
- 			   struct dentry *const dentry_child2)
- {
- 	bool allowed_parent1 = false, allowed_parent2 = false, is_dom_check,
--	     child1_is_directory = true, child2_is_directory = true;
-+	     child1_is_directory = true, child2_is_directory = true,
-+	     has_name_exclude;
- 	struct path walker_path;
- 	struct landlock_id id = {
- 		.type = LANDLOCK_KEY_INODE,
-@@ -1097,8 +1098,10 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
- 	path_get(&walker_path);
- 	/*
- 	 * We need to walk through all the hierarchy to not miss any relevant
--	 * restriction.
-+	 * restriction.  A name exclusion higher than a matching allow is one
-+	 * of those restrictions, so that walk cannot stop early.
- 	 */
-+	has_name_exclude = domain && !list_empty(&domain->rules.fs_excludes);
- 	while (true) {
- 		/*
- 		 * If at least all accesses allowed on the destination are
-@@ -1136,7 +1139,8 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
- 						 layer_masks_parent2);
- 
- 			/* Stops when all accesses are granted. */
--			if (allowed_parent1 && allowed_parent2)
-+			if (allowed_parent1 && allowed_parent2 &&
-+			    !has_name_exclude)
- 				break;
- 		}
- 
-@@ -1158,7 +1162,7 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
- 		}
- 
- 		/* Stops when a rule from each layer grants access. */
--		if (allowed_parent1 && allowed_parent2)
-+		if (allowed_parent1 && allowed_parent2 && !has_name_exclude)
- 			break;
- 
- jump_up:
-@@ -1367,10 +1371,12 @@ static bool collect_domain_accesses(const struct landlock_domain *const domain,
- 				     layer_masks_dom, dir)) {
- 			/*
- 			 * Stops when all handled accesses are allowed by at
--			 * least one rule in each layer.
-+			 * least one rule in each layer.  Keep walking when a
-+			 * name exclusion may still sit above this directory.
- 			 */
- 			ret = true;
--			break;
-+			if (list_empty(&domain->rules.fs_excludes))
-+				break;
- 		}
- 
- 		/*
-@@ -1867,37 +1873,58 @@ static int hook_path_rename(const struct path *const old_dir,
- 					!!(flags & RENAME_WHITEOUT));
- }
- 
-+/*
-+ * Creation and removal rights live on the parent directory.  The name
-+ * being created or removed is a different dentry, and a child-name
-+ * exclusion is keyed by that name.  The walk has to start there.
-+ */
-+static int current_check_named_dentry(const struct path *const parent,
-+				      struct dentry *const dentry,
-+				      const access_mask_t access_request)
-+{
-+	const struct path named = {
-+		.mnt = parent->mnt,
-+		.dentry = dentry,
-+	};
-+
-+	return current_check_access_path(&named, access_request);
-+}
-+
- static int hook_path_mkdir(const struct path *const dir,
- 			   struct dentry *const dentry, const umode_t mode)
- {
--	return current_check_access_path(dir, LANDLOCK_ACCESS_FS_MAKE_DIR);
-+	return current_check_named_dentry(dir, dentry,
-+					  LANDLOCK_ACCESS_FS_MAKE_DIR);
- }
- 
- static int hook_path_mknod(const struct path *const dir,
- 			   struct dentry *const dentry, const umode_t mode,
- 			   const unsigned int dev)
- {
--	return current_check_access_path(
--		dir, get_mode_access(mode, new_decode_dev(dev)));
-+	return current_check_named_dentry(dir, dentry,
-+					  get_mode_access(mode, new_decode_dev(dev)));
- }
- 
- static int hook_path_symlink(const struct path *const dir,
- 			     struct dentry *const dentry,
- 			     const char *const old_name)
- {
--	return current_check_access_path(dir, LANDLOCK_ACCESS_FS_MAKE_SYM);
-+	return current_check_named_dentry(dir, dentry,
-+					  LANDLOCK_ACCESS_FS_MAKE_SYM);
- }
- 
- static int hook_path_unlink(const struct path *const dir,
- 			    struct dentry *const dentry)
- {
--	return current_check_access_path(dir, LANDLOCK_ACCESS_FS_REMOVE_FILE);
-+	return current_check_named_dentry(dir, dentry,
-+					  LANDLOCK_ACCESS_FS_REMOVE_FILE);
- }
- 
- static int hook_path_rmdir(const struct path *const dir,
- 			   struct dentry *const dentry)
- {
--	return current_check_access_path(dir, LANDLOCK_ACCESS_FS_REMOVE_DIR);
-+	return current_check_named_dentry(dir, dentry,
-+					  LANDLOCK_ACCESS_FS_REMOVE_DIR);
- }
- 
- static int hook_path_truncate(const struct path *const path)
-diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/selftests/landlock/fs_test.c
-index 52adbe43e001..035a6a40b8d8 100644
---- a/tools/testing/selftests/landlock/fs_test.c
-+++ b/tools/testing/selftests/landlock/fs_test.c
-@@ -11104,6 +11104,164 @@ TEST_F(layout0, exclude_child_name)
- 	ASSERT_EQ(0, test_open(sibling_link, O_RDONLY));
- }
- 
-+/*
-+ * Creation and removal of the excluded name fail when those rights are
-+ * handled.  The same operations on a sibling follow the directory allow.
-+ * A file created under the excluded directory is a descendant, so it is
-+ * denied too.
-+ */
-+TEST_F(layout0, exclude_child_name_create_remove)
-+{
-+	const char *const dir_path = TMP_DIR "/workspace";
-+	const char *const hidden = TMP_DIR "/workspace/.env";
-+	const char *const sibling = TMP_DIR "/workspace/notes.txt";
-+	const char *const fresh = TMP_DIR "/workspace/fresh.env";
-+	const char *const created_sibling = TMP_DIR "/workspace/notes-new.txt";
-+	const char *const vault = TMP_DIR "/workspace/vault";
-+	const char *const vault_file = TMP_DIR "/workspace/vault/later";
-+	const char *const ok_dir = TMP_DIR "/workspace/okdir";
-+	const char *const blocked_dir = TMP_DIR "/workspace/blocked";
-+	struct landlock_ruleset_attr ruleset_attr = {
-+		.handled_access_fs = LANDLOCK_ACCESS_FS_MAKE_REG |
-+				     LANDLOCK_ACCESS_FS_REMOVE_FILE |
-+				     LANDLOCK_ACCESS_FS_MAKE_DIR |
-+				     LANDLOCK_ACCESS_FS_REMOVE_DIR,
-+	};
-+	struct landlock_path_beneath_attr path_beneath = {
-+		.allowed_access = LANDLOCK_ACCESS_FS_MAKE_REG |
-+				  LANDLOCK_ACCESS_FS_REMOVE_FILE |
-+				  LANDLOCK_ACCESS_FS_MAKE_DIR |
-+				  LANDLOCK_ACCESS_FS_REMOVE_DIR,
-+	};
-+	struct landlock_fs_exclude_name_attr exclude = {
-+		.excluded_access = LANDLOCK_ACCESS_FS_MAKE_REG |
-+				   LANDLOCK_ACCESS_FS_REMOVE_FILE |
-+				   LANDLOCK_ACCESS_FS_MAKE_DIR |
-+				   LANDLOCK_ACCESS_FS_REMOVE_DIR,
-+	};
-+	int abi, ruleset_fd, dir_fd;
-+
-+	abi = landlock_create_ruleset(NULL, 0, LANDLOCK_CREATE_RULESET_VERSION);
-+	ASSERT_LE(13, abi);
-+
-+	create_directory(_metadata, dir_path);
-+	create_directory(_metadata, vault);
-+	create_file(_metadata, hidden);
-+	create_file(_metadata, sibling);
-+
-+	ruleset_fd =
-+		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
-+	ASSERT_LE(0, ruleset_fd);
-+
-+	dir_fd = open(dir_path, O_PATH | O_DIRECTORY | O_CLOEXEC);
-+	ASSERT_LE(0, dir_fd);
-+	path_beneath.parent_fd = dir_fd;
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
-+				       &path_beneath, 0));
-+
-+	exclude.parent_fd = dir_fd;
-+	strcpy(exclude.name, ".env");
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_FS_EXCLUDE_NAME,
-+				       &exclude, 0));
-+	strcpy(exclude.name, "fresh.env");
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_FS_EXCLUDE_NAME,
-+				       &exclude, 0));
-+	strcpy(exclude.name, "vault");
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_FS_EXCLUDE_NAME,
-+				       &exclude, 0));
-+	strcpy(exclude.name, "blocked");
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_FS_EXCLUDE_NAME,
-+				       &exclude, 0));
-+	ASSERT_EQ(0, close(dir_fd));
-+
-+	enforce_ruleset(_metadata, ruleset_fd);
-+	ASSERT_EQ(0, close(ruleset_fd));
-+
-+	ASSERT_EQ(-1, unlink(hidden));
-+	ASSERT_EQ(EACCES, errno);
-+	ASSERT_EQ(0, unlink(sibling));
-+
-+	ASSERT_EQ(-1, mknod(fresh, S_IFREG | 0700, 0));
-+	ASSERT_EQ(EACCES, errno);
-+	ASSERT_EQ(0, mknod(created_sibling, S_IFREG | 0700, 0));
-+	ASSERT_EQ(0, unlink(created_sibling));
-+
-+	ASSERT_EQ(-1, mknod(vault_file, S_IFREG | 0700, 0));
-+	ASSERT_EQ(EACCES, errno);
-+	ASSERT_EQ(-1, rmdir(vault));
-+	ASSERT_EQ(EACCES, errno);
-+
-+	ASSERT_EQ(-1, mkdir(blocked_dir, 0700));
-+	ASSERT_EQ(EACCES, errno);
-+	ASSERT_EQ(0, mkdir(ok_dir, 0700));
-+	ASSERT_EQ(0, rmdir(ok_dir));
-+}
-+
-+/*
-+ * A path-beneath allow on a file under the excluded directory must not
-+ * skip the exclusion.  The directory allow is above that name, and the
-+ * file allow is below it.
-+ */
-+TEST_F(layout0, exclude_child_name_lower_allow)
-+{
-+	const char *const dir_path = TMP_DIR "/workspace";
-+	const char *const nested = TMP_DIR "/workspace/secret";
-+	const char *const inside = TMP_DIR "/workspace/secret/inside";
-+	const char *const sibling = TMP_DIR "/workspace/notes.txt";
-+	struct landlock_ruleset_attr ruleset_attr = {
-+		.handled_access_fs = LANDLOCK_ACCESS_FS_READ_FILE |
-+				     LANDLOCK_ACCESS_FS_WRITE_FILE,
-+	};
-+	struct landlock_path_beneath_attr path_beneath = {
-+		.allowed_access = LANDLOCK_ACCESS_FS_READ_FILE |
-+				  LANDLOCK_ACCESS_FS_WRITE_FILE,
-+	};
-+	struct landlock_fs_exclude_name_attr exclude = {
-+		.excluded_access = LANDLOCK_ACCESS_FS_READ_FILE |
-+				   LANDLOCK_ACCESS_FS_WRITE_FILE,
-+	};
-+	int abi, ruleset_fd, dir_fd, file_fd;
-+
-+	abi = landlock_create_ruleset(NULL, 0, LANDLOCK_CREATE_RULESET_VERSION);
-+	ASSERT_LE(13, abi);
-+
-+	create_directory(_metadata, dir_path);
-+	create_directory(_metadata, nested);
-+	create_file(_metadata, inside);
-+	create_file(_metadata, sibling);
-+
-+	ruleset_fd =
-+		landlock_create_ruleset(&ruleset_attr, sizeof(ruleset_attr), 0);
-+	ASSERT_LE(0, ruleset_fd);
-+
-+	dir_fd = open(dir_path, O_PATH | O_DIRECTORY | O_CLOEXEC);
-+	ASSERT_LE(0, dir_fd);
-+	path_beneath.parent_fd = dir_fd;
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
-+				       &path_beneath, 0));
-+
-+	file_fd = open(inside, O_PATH | O_CLOEXEC);
-+	ASSERT_LE(0, file_fd);
-+	path_beneath.parent_fd = file_fd;
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_PATH_BENEATH,
-+				       &path_beneath, 0));
-+	ASSERT_EQ(0, close(file_fd));
-+
-+	exclude.parent_fd = dir_fd;
-+	strcpy(exclude.name, "secret");
-+	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_FS_EXCLUDE_NAME,
-+				       &exclude, 0));
-+	ASSERT_EQ(0, close(dir_fd));
-+
-+	enforce_ruleset(_metadata, ruleset_fd);
-+	ASSERT_EQ(0, close(ruleset_fd));
-+
-+	ASSERT_EQ(EACCES, test_open(inside, O_RDONLY));
-+	ASSERT_EQ(EACCES, test_open(inside, O_WRONLY));
-+	ASSERT_EQ(0, test_open(sibling, O_RDONLY));
-+	ASSERT_EQ(0, test_open(sibling, O_WRONLY));
-+}
-+
- TEST_F(layout0, exclude_child_name_inval)
- {
- 	struct landlock_ruleset_attr ruleset_attr = {
--- 
-2.56.1
+Otherwise this is looking good to me.  One suggestion inline
+that we might be able to generalize the notifier devm stuff so
+we don't need to keep open coding that!
+
+> diff --git a/drivers/iio/light/macsmc-light.c b/drivers/iio/light/macsmc-light.c
+> new file mode 100644
+> index 000000000..12d88035a
+> --- /dev/null
+> +++ b/drivers/iio/light/macsmc-light.c
+
+
+> +
+> +static void macsmc_light_unregister_notifier(void *data)
+> +{
+> +	struct macsmc_light *drv = data;
+> +
+> +	blocking_notifier_chain_unregister(drv->smc->event_handlers,
+> +					   &drv->nb);
+
+See below.  Feels like this driver alone justifies a general solution!
+
+> +}
+
+> +
+> +static int macsmc_light_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct macsmc_light *drv;
+> +	struct apple_smc_key_info info;
+> +	int ret;
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*drv));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	drv = iio_priv(indio_dev);
+> +	drv->smc = dev_get_drvdata(dev->parent);
+> +
+> +	ret = apple_smc_get_key_info(drv->smc, SMC_KEY(ALV0), &info);
+> +	if (ret < 0)
+> +		return -ENODEV;
+> +
+> +	if (info.size < 3 || info.size > 10)
+> +		return -ENODEV;
+> +
+> +	drv->size = info.size;
+> +	drv->single_sensor = info.size == 10;
+> +	drv->indio_dev = indio_dev;
+> +	drv->nb.notifier_call = macsmc_light_event;
+> +	ret = blocking_notifier_chain_register(drv->smc->event_handlers, &drv->nb);
+
+This turns up quite a bit with devm_ actions added to unregister it again.
+Can we perhaps consider a standard devm_blocking_notifier_chain_register().
+I would be a little more complex as it would need to allocate storage for
+the two pointers needed to unregister but not too hard and there
+are a lot of devres examples that do this to copy.
+
+If that's for some reason not acceptable outside this driver you could
+still have a local version.
+
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(dev, macsmc_light_unregister_notifier, drv);
+> +	if (ret)
+> +		return ret;
 
