@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597458;
-	b=uNYcpwBMvF1D+z3ctmQ05uLTQbb/3JB+Xxqj90rErhqLvW0xahHez9WivfjoFFLCV9+8
-	 MalBHhEsX1sSTn7XOi3tElU4AWH/fUG/L7mPZRWqF4U1SJC0Umnc0L7sYNH9G+GJx2A4g
-	 I8zRoIx/fZ/OmEdc7F+KCDPcd+oJhVFLbJzdj1QHNd580O/vcgKR6Ar0zIyBt9NoW+HmA
-	 zfzOksSCZ5WHJ0Xa1PT02uX45aZu0dDOVwa3Ara7j+XoUBgq1qHdThAUpH5V+A64KvYet
-	 f5fONK2CxHKqStcGYff5Vg3yEfxSgHsDPRiL6jVYyukHjLrnIlRwhZ8ZdMh1IbxUhOA==
+	t=1796597461;
+	b=V8EGU+nMtm0veTg+bOprza7d1PGWlnlKB108AL5+0cDjuOogHaTcyJA8Lu0CUUC8AAQB
+	 YjvHyrv6a9aVfNn6ujQNVRTOin7IW6pxttP6n70H0C/nfoAKXe/x+5L3DJLFm0zgTbcJP
+	 /cbtPEaxwjsddXVBKlpSsCtg9z4dlyI0Zwu9omIjdfxuwLCtsSkts1dwn58CUtEoMWVHR
+	 swYNM1dne1PyQxqc7+wdYPT3B3II5+8+4u67b7RJ02EE1ZUzNYQ8dNAQXXnRABTjAiYb9
+	 th3MVoNs7idLMpRX0AlvqEhHVssGM63jgUoiRl6XSaZKAP9hlr94lHtgyMF7V7fKOZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597461;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=jIIKuGT0DyU0O4OkWHhZ50NB9zHxWPFSsSGsRSyULCg=;
-	b=QFrLNwqm8Sm6RXvtj2NHWugt0PK0fnAAVQc8AaewmZwKk/L6pG25wuYqBOSvmrGcy3k7
-	 OG6AgWGNIkdph92uqF/qOK9RY9YlZKE2NvtOTlqGruCYB2nZ5SLn3LkI2by3aqblANgWG
-	 KH2azjdKs1V7V4Z8d/RwoUndF9wMhYGwLix0M6ST7JJv7QGKc465tOCVoca1VEh7ZG/Ap
-	 X0a/Bg7FTxD6fOohT+HMxi10x4yADCw0hit6/ipRjRt8/pHWZaEx8hLqGElvd1QdyH9kB
-	 LI1tRLakKB7faAq9gjehp9uYjOJmnVFSZ6ISOk92vWequefOYGsF+HhwzhOFTWa1f1w==
+	bh=hDI1VkYTCD3IweljPcxT9fSJYuJCo500xw8yzgkBGhA=;
+	b=ToOoBHGS0eVN5meD4h09kaktQXU68kb0xurdIMfJsZplw5yj02h9fLl+aQGRf11DbA5O
+	 xHhhPBNz9YTghUt2d2giftQSI5toQs+w0x/p38gf7OHXe3BTESx4tCaYH0a0zx0e4lw9G
+	 1EGCpJ4WnsTeZoVdZaCMbseTqZWLSmuPXVqr7VtRqiruUjfAC8+ouGVlfcpMnpLXYM8C9
+	 0fEvzE6ehMP3BBTx3IYtQXT0S1CZwIGU3OZUi4seLeszH1G1CDoscqqU2vsgz7+u9DSeh
+	 548JmGUyb5PI7MTC6btuxfCuKxKiAlbiaeTU/wzYVubH3Nxp8urBcjBKIFDFgkiS+Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFLf8LVz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k69IaMwu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02019606A31F;
-	Sun,  6 Dec 2026 22:50:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A95606A31F;
+	Sun,  6 Dec 2026 22:51:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFLf8LVz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D98B1F0092B;
-	Sun,  6 Dec 2026 22:50:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k69IaMwu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BD791F0092B;
+	Sun,  6 Dec 2026 22:50:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796597457;
-	bh=jIIKuGT0DyU0O4OkWHhZ50NB9zHxWPFSsSGsRSyULCg=;
+	s=k20260515; t=1796597461;
+	bh=hDI1VkYTCD3IweljPcxT9fSJYuJCo500xw8yzgkBGhA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PFLf8LVzJC1PxrZqLUfrIImC/mfHGy7LksxUPVsx18ZhXw8xD71z6McjPfTB6eIpS
-	 1EBRD7r6gCh1tCZ3gbUXbZ/5ROAVCZjydZwqfSy3p3yfI7We1I6gqJerllAHSPenos
-	 ItQNvKz8afTxRH/8qhu57MyIWVgqY1jgt04quK28R5qxvLP74aWXHQqBuAfclcNJ4m
-	 59vyVELfsVKyOc/Xd+dMt4R19Bv1/LHCbAYv0igu/KJvXxnlF8zgKhpSYRwVBe/w/+
-	 OGXRZEN006L3whks2NT6ltoIDwyLRV0r6zR5Ly8aoLu9PVh6Cn0HhBsHv3rAETkToF
-	 CyLBveIeNnUCQ==
+	b=k69IaMwu1wqyaHdSTYBF7D+xQrJe22v56WtEW6kGsIcqH2bzDsc8caoTDvukpqLLL
+	 xP3V2Q3exkK8Ezw1mPzHjhChNEosdP0tx2SMJ3OBs0Ig63uCy9cTI0AAUZmM62t78K
+	 WJJ9cRLvOIOKLA5lDFOVN68nBhV5uZmEJou/4RJcxNdSqNF8rCDZfsHg43sr9ot2mJ
+	 0hbGUoiII/PxAsdsdMhYLIAT2Id6gxFoc+UM+tEcEsfv2FTaHwn9Onw5fzrw0YSBKh
+	 KlURmBMbw1hBH3MAPGVKCRBmBVwxqIy1fLMIH36Kr84u54PgWj4oub1etK7ngBqgwe
+	 PbUDhDb+tLrOg==
 From: Christian Brauner <brauner@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Christian Brauner <brauner@kernel.org>,
@@ -50,12 +50,12 @@ Cc: Christian Brauner <brauner@kernel.org>,
 	Oleg Nesterov <oleg@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 0/4] landlock: serialize TSYNC without exec_update_lock
-Date: Sun,  6 Dec 2026 23:49:12 +0100
-Message-ID: <20261206-hasst-kalium-vergolden-0c5b7efcf7bd@brauner>
+Subject: [PATCH 1/4] landlock: don't sleep uninterruptibly in the TSYNC task work
+Date: Sun,  6 Dec 2026 23:49:13 +0100
+Message-ID: <20261206-geimpft-bildschirm-hirse-11bc8481615a@brauner>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAHk-=wiFpAs8A23FZs3hTExauwPd4d-Bvuu-Y-oA-2NDKut+Cg@mail.gmail.com>
-References: <CAHk-=wiFpAs8A23FZs3hTExauwPd4d-Bvuu-Y-oA-2NDKut+Cg@mail.gmail.com>
+In-Reply-To: <20261206-work-landlock-tsync-v1-0-c735a72bbf27@kernel.org>
+References: <20261206-work-landlock-tsync-v1-0-c735a72bbf27@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -66,87 +66,71 @@ List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261206-work-landlock-tsync-d2f45db3e76a
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4940; i=brauner@kernel.org; h=from:subject:message-id; bh=rsA4j39p6XOufhdI3vZjxppmg7opjLPUQSKYLgiL0p8=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFeZqGaAyQpVdG6nJsjcdsoXz5zJS0fpb7PMYV GjGv658+6+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxXmagAKCRCOsFbVPuyx LcsuEAC/167j4MuKmJo7Wwi4DJsE+Iio+ofmj+UgNzxtWGThWc4gCIIqN60r7ilbx+ykAuC8qru 8PUMrFB4+08IwbndENxRlHoJ7kWAB0dqshzovze2tXiG8IkVhvxKIYEtbY54vhTn9rNuoicP0hk R9WE8bOOCxhsbKun7D8q+S6ybfnxnkAA2ooIwWKQu+/R9gFPjphbJ2v//LZbPEqGeAMperDxVQQ 3KwWBGTHOCOPFg9bZ55fqrp0OVLLJd3V1NGWFnkI6ERwC6n9GKf+I1D6eRVeGpYUxG0EiVMW94S GNrTPBq4EeydY0xCv/H5fjO3c16uBYu9jDEgI784jiJBhikbBeaMiq8VI3GBbECI0Yk25D4cI4I W45jdIz2GLhjPcGx2MuRV/VxauE5wUDp2glzYJnU6G17SUByJgfByxV+6XMmJm70hNOkQXHxfde Ju5ZEjiiYgKZOe9/O/Hg7vr4bdVDb4ShW2EURmNCdiazauMAzQ2udGUMmk49XgEnbhZGOylwHqB jI1eQr2Bw5fVlRONAu1hxEljCNxtr6Mv0+IOtioEbI3kvAmkebNJnAsrl3OIBDwomRyXWqRxzkp cYG7bozQ7SVGMtA3LklyOFpmgPmZnhlZwvIJnHie/9u1s/WXxogu9aFwDDX5huUfomoP/y6+9o9 PEEiisdwrF
- Uln3Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2379; i=brauner@kernel.org; h=from:subject:message-id; bh=S/49iqJJMMxhPtqH80BBU7yOJdOwor0/SKXTb1XnsbA=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFeZre+3VxGcpvL9comXT2ofLX16GNsT3gLfh2 QGvfCX3OImJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxXmawAKCRCOsFbVPuyx LS9BEADN3Ygr/BtcSEah4oWW/WWDr+IOTCXWD86u9T2u9N8QxzY8gY1DCs9SP0QKD67ZPKyJtY5 Ri0INmHJ88gnO+Hg7K0VChHY+PcDAbwpUMiSf7KWQwyOoGOF0DZoBtloBBlyDKgF2OsqH6LT1LH SvD7uP65yjcnBM1BBffaT3NHdHckcuSnjnVHVPTOgYHUSqAGxkfgmmY0Ny9ZoRW+cy/aIUMigul M08tf3rne6XHj3pil0AFaMOwC9keyUPjUdUTnem8z6aycgh3pagiTzH56wMKXAxLwPgz2lcMkSq EoN6Y0+DULukBC78lJgkr6gwvzali29SjH7HcuFzhC4jUZ+1NyMxsWDIYAcyFjPjD22hyNWvJg9 4q46+bZfYwZlzGIMH1W7TleQ34jcimFOihnMVtBjAgm1Ml8V+352GW3HUC33UMw3tD2HRf7IHHT 0g/3hsVvP6nkti8yqosM7DnuZ5W9t81zssfi+aKMyBnQyFpcbhCMLHjesN/Kq2F7lOSm3g+jTb5 xOmg7l2vcF6qGcCn24n6U4X9+hCbHZqU+51cB/EWgtW/SO4EQfq/KsCLaNqf9jjeDfGFJLsRjkU c8cO1+xk3SkP5RxAXoeZqyMltXKN3QWlPZhm0j2o8GOT195ii+UUATO/uUhHGP+utxxjRC55GdB evCo/Aex3K
+ q0v2g==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-Landlock's TSYNC holds exec_update_lock for writing until every sibling
-thread ran its task work. That can take forever and in the meantime
-every reader of exec_update_lock blocks. The current implementation
-is suboptimal and so are the other proposal as Linus pointed out.
+Once a sibling prepared its credentials in restrict_one_thread() it
+waits for the calling thread to tell it to commit or abort and it does
+so in TASK_UNINTERRUPTIBLE. But the calling thread only gets there once
+every other sibling prepared as well. A single sibling that sleeps in
+vfork() keeps all of them waiting for as long as the vfork() child
+likes.
 
-So here's another option. The loser doesn't have to spin. TWA_SIGNAL
-wakes TASK_INTERRUPTIBLE sleepers and signal_pending() reports
-TIF_NOTIFY_SIGNAL. So the loser can sleep interruptibly and get kicked
-out once to run the winner's task work and then go back to sleep until
-the winner is done. That's no different from an execve() that gets
-interrupted in prepare_bprm_creds().
+The hung task detector reports TASK_UNINTERRUPTIBLE tasks that weren't
+scheduled for hung_task_timeout_secs. So an unprivileged task can
+produce hung task warnings at will and panic the machine if
+kernel.hung_task_panic is set:
 
-The whole serialization mechanism doesn't need to be visible outside of
-Landlock. The TSYNC operations in flight are tracked in a small
-hashtable keyed by the signal_struct. The entry lives on the caller's
-stack so there's nothing to allocate.
+  INFO: task P-S1:183 blocked for more than 5 seconds.
+  Call Trace:
+   <TASK>
+   __schedule+0x1694/0x4b10
+   schedule+0xe0/0x2e0
+   schedule_timeout+0x1ab/0x290
+   wait_for_completion+0x199/0x3b0
+   restrict_one_thread_callback+0x451/0xab0
+   task_work_run+0x12c/0x240
+   get_signal+0x1ab/0x1e80
+   arch_do_signal_or_restart+0xc8/0x700
+   exit_to_user_mode_loop+0xd8/0x560
+   do_syscall_64+0x412/0x600
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-I looked at cred_guard_mutex as well. It works but ptrace_attach() takes
-it. So strace -p and friends would wait for a TSYNC that may never
-finish and a debugger that stopped one sibling before attaching to the
-caller deadlocks. And seccomp takes it killably for its own TSYNC so a
-sibling doing that would never run Landlock's task work. So no.
+Wait killably instead. A fatal signal kills the calling thread as well
+so the sibling can just abort its credentials and bail.
 
-While looking at this I noticed that the siblings wait for the commit in
-TASK_UNINTERRUPTIBLE. That trips the hung task detector as soon as a
-sibling sits in vfork() for long enough. I'm fixing that too while at
-it.
-
-So I've testted this with lockdep and KASAN kernel agains
-(1) mainline
-(2) the other proposal
-(3) a cred_guard_mutex variant
-
-                                |    base     |    v3    | cred_guard_mutex |  This Series    |
---------------------------------|-------------|----------|------------------|-----------------|
- root's /proc/<pid>/stat,       |             |          |                  |                 |
- pidfd_getfd, process_vm_readv  | block 4.5 s | ≤0.3 ms  | ≤0.3 ms          | ≤0.3 ms         |
- during a 5 s TSYNC             |             |          |                  |                 |
---------------------------------|-------------|----------|------------------|-----------------|
- TSYNC while kcmp+userfaultfd   | spins, 2.7  | 0.1 ms   | 0.1 ms           | 0.1 ms          |
- holds the lock 3 s             | s CPU       |          |                  |                 |
---------------------------------|-------------|----------|------------------|-----------------|
- realtime loser, default fair   | ~950 ms     |          |                  |                 |
- server                         | spin per    | same     | sleeps           | sleeps          |
-                                | round       |          |                  |                 |
---------------------------------|-------------|----------|------------------|-----------------|
- realtime loser, fair server    | livelock    | livelock | completes        | completes       |
- off                            |             |          |                  |                 |
---------------------------------|-------------|----------|------------------|-----------------|
- hung-task reports              | yes         | yes      | yes              | none            |
---------------------------------|-------------|----------|------------------|-----------------|
- debugger stopped a sibling,    | ok          | ok       | deadlock         | ok              |
- then attaches to the caller    |             |          |                  |                 |
---------------------------------|-------------|----------|------------------|-----------------|
- sibling already in seccomp     | ok          | ok       | deadlock 5/5     | ok              |
- TSYNC                          |             |          |                  |                 |
---------------------------------|-------------|----------|------------------|-----------------|
- 5000 threads, 64 concurrent    | 42–45 s     | 46 s     | –                | 2.4 s           |
- callers                        |             |          |                  |                 |
-
+Fixes: 42fc7e6543f6 ("landlock: Multithreading support for landlock_restrict_self()")
+Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Christian Brauner (4):
-      landlock: don't sleep uninterruptibly in the TSYNC task work
-      landlock: wait for the TSYNC siblings in TASK_IDLE
-      landlock: serialize TSYNC without exec_update_lock
-      selftests/landlock: add a TSYNC test with a sibling in vfork()
+ security/landlock/tsync.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
- security/landlock/setup.c                     |   2 +
- security/landlock/tsync.c                     | 147 ++++++++++++++++++++++++--
- security/landlock/tsync.h                     |   3 +
- tools/testing/selftests/landlock/tsync_test.c | 103 ++++++++++++++++++
- 4 files changed, 247 insertions(+), 8 deletions(-)
----
-base-commit: 5dff0c81e94cd72d52bdfbb6044462c1be10f8d0
-change-id: 20261206-work-landlock-tsync-d2f45db3e76a
+diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+index cfa73a2a67ca..06e033c78222 100644
+--- a/security/landlock/tsync.c
++++ b/security/landlock/tsync.c
+@@ -131,8 +131,15 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
+ 	/*
+ 	 * Wait for signal from calling thread that it's safe to read the
+ 	 * preparation error now and we are ready to commit (or abort).
++	 *
++	 * A sibling that doesn't get to run its task work holds this up for
++	 * as long as it likes, so don't sleep uninterruptibly.  A fatal signal
++	 * kills the calling thread as well, so just abort then.
+ 	 */
+-	wait_for_completion(&ctx->ready_to_commit);
++	if (wait_for_completion_killable(&ctx->ready_to_commit)) {
++		abort_creds(cred);
++		goto out;
++	}
+ 
+ 	/* Abort the commit if any of the other threads had an error. */
+ 	err = atomic_read(&ctx->preparation_error);
+
+-- 
+2.53.0
 
