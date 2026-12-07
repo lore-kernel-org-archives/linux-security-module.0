@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652598;
-	b=so8tBKplalXpiiqlCu8S7m1NhHccKKmntYSsMbS+AAHGyKT8DztEHNOwKPxC3lzBuXCm
-	 QxNZguTsQAD5So920Y9yA2oYZFWLjyBEfvTEd04lchdXvOHwyM9eebbi8/CW52QrjO7jl
-	 UcbSReZ0Ak9HyI+QBeUBxIssyTsNzhP5WgGnwuZccCjgTiMttf+YvMI/s9eSSxSmUQK0v
-	 J7jpw9GjBBQ67Uh92KR48eBfPYvKr+yMuPAGmyJ2U7ppM0q4LZDcU3QjgTofjIb2jVH7S
-	 t28ASFmhZJBZDx/JzeKNoj260bDI0DWOZThDpWLsSXR94IMvXcwolcD/dROJwOqayCA==
+	t=1796652606;
+	b=XxIIcfR0e7HkSksxdG5QjchAArdlxvr5R5pG4BL6wup2LjkSEF2aTgmmQeaIp2xE9JZW
+	 6ywz16RoEUrF7A13NYSE4n3Fx/ag7rrQd9OQDMlD7P4cZClxYMYOPw3jMfZW2+anY3aSW
+	 ZdPN8czyUEOHVZLDVOTYTuNzYXf6IhCnqluB3eyLpAFXC3INguaEh5+4dDOZ0sodwe5cK
+	 o5v0e00jT6S9WzJ+VKOJnhU9Hiq8np+/82pUMaHUsy2HyKGTWoknU5Ibae48C9NcigS/e
+	 WEHxp695kHbKuakLxVfdrovceksI1nP0UQifSCo+as9PnZTmzAlcXMgvlq/EHx1omcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652606;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=eRZQFK25fg0kq6E3ZyFW9mxWS3hRYrC88f/myxIfS9E=;
-	b=aJiOqcEq+p09cFka4YP/rnf+xiu5oLXBdUxfqlGR1V7M3czBM3V1IAkuIhgYt37DYn1v
-	 2YprLfNtfHMOzn94eVp8HynJBm0AucAalIb191aZtpcZRTy4YRLU8P+HMXuzd5P81K03v
-	 2oLY31WdJ8FoLs2TqZ41WAPHA3eScfA9IXFt+vJXrOXE9HstStWLzZcLjY83UrToaxsju
-	 Tvg/1Gtohs1WcZZ5Bt6zA3rAy1v5ftAHq1xQ0RNPdoaXKWPGnNaH44Y9hvMdUEX3XKz9P
-	 vhlSO35XF3oMcyHyToo9rqeH6DdLGGtaouktYQ982pNYMXW5Ud/Zh350cSXqgqs8h7w==
+	bh=XdIv2DkXZku8lPKOsmLisBeQ6heGJBSAZBaZ9o2q194=;
+	b=jbt9n3o1Q63xJYuYBGJ8kzd7TMeLPxcb27UhJNB4xncwHpaAgWMiAhKQJPK6pCwCDOu9
+	 jH715EHQystZLdkZSJ+h1yggmHkQAxWOVUQERUpW0m8NyPJ94JoeRKScO4mMU+Nnk6r7r
+	 gKRk8PJPIApHqHBSWn24H2zYn2hpKvHhVpCxq+CVDirjliJziFXkpkdnBjfVkTcOZfkoV
+	 ljE5MvUYicTW0TjtqNfoe+RiakvBbjq2VUJ4C3XrZWjeLTBKFwJpE+pELAJ5lzkt+NCsI
+	 g/7L0EITvaCJyBn2NGahyybVEEN6Z9isdqAOi0bCIvJ/tsfxsmOZfckke7VBF/kmMXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mgbj5l5y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FE2z7qPs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03313606A333;
-	Mon,  7 Dec 2026 14:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD5D606A326;
+	Mon,  7 Dec 2026 14:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mgbj5l5y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 793ED1F00A07;
-	Mon,  7 Dec 2026 14:09:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FE2z7qPs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F191F00A1F;
+	Mon,  7 Dec 2026 14:10:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652597;
-	bh=eRZQFK25fg0kq6E3ZyFW9mxWS3hRYrC88f/myxIfS9E=;
+	s=k20260515; t=1796652606;
+	bh=XdIv2DkXZku8lPKOsmLisBeQ6heGJBSAZBaZ9o2q194=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Mgbj5l5ydAfFfL1zXan8BZQKOsM74av8miLpBE30a2KTVvPqvHXSNBHyNyhvqBz5g
-	 nWidc7Rm63iA0E3TLhgdsH/zN6F11Y0xD2hSypoY/sQgG99goCB9TXDV391hArgRUr
-	 +8c67D+uhr38egTk2rjFUe3qFidCzxYOB5beXI22yI4SoSoNn6+9J7dNfVDrHNiwt5
-	 HRJpg4XBSrqWTFmfwixA3gpmNWEz6WthQDolt5LovFOZ6sht87+OOKvRtxbKDfFChn
-	 3+XNNeFrOoWt898G79AsP4q22WsH8fkjomuqiFpfmNHwnCYABqWc66cRyj0k8sHPst
-	 w19UR40GBbl8w==
+	b=FE2z7qPsy6tdXEDVbWaKbPK269jWrSBbRwlmy2KiFHZLcBb4oAArPYdK1wWsoKkhb
+	 xj4hrqP1Td5CuOHIwltjUYnh7y+CwW3RzuIWl86T/mX7OOJHdkdUJRK8Ie2/nW/L8K
+	 DzYtM0iK15fyiMPWy42oD7P6qurfUH0ZWW8HMpKukWZxKQ+uJUrTGbTX9pWuo05lkZ
+	 osBxt3UisIDZcpa/i0oedMaXXySB9sn87D1aEESXkz3GIfPsG17rZeym3TuxSMdqiV
+	 SfIZXoPBp7jQBFTVIsx2cvi2mB3RobOEcRJ+K5V4+VE1ZXukrqy050jqOdWLgTDwa/
+	 m8E4sNnNH4BBA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 15:09:34 +0100
-Subject: [PATCH v2 1/4] landlock: don't sleep uninterruptibly in the TSYNC
- task work
+Date: Mon, 07 Dec 2026 15:09:37 +0100
+Subject: [PATCH v2 4/4] selftests/landlock: add a TSYNC test with a sibling
+ in vfork()
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-landlock-tsync-v2-1-c81abb696388@kernel.org>
+Message-Id: <20261207-work-landlock-tsync-v2-4-c81abb696388@kernel.org>
 References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
 In-Reply-To: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
 To: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org
@@ -66,176 +66,168 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org,
  linux-kernel@vger.kernel.org, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6118; i=brauner@kernel.org;
- h=from:subject:message-id; bh=31/fOyIkxBGKoFIwPWtvCUuwSbepWd0lVb2Deg5hKKA=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFr4nkNQLNhV4JA3LZBDpjZpOqmAHRLbzOOO7F
- 9cnY+D95v+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxa+JwAKCRCOsFbVPuyx
- LTDhD/sHgFRYs8lbiCiC2ih2yZIP1dsEV9Bk7Y/WwtbPuy7Hcfu8ZfLADkYpwqFkBPpVaBb1Rvb
- N14B5pE5e//rXMCwl9hUluz5I14dDTAPd/G4DeHcemoMLxu34B5IXIi4Sp7oqMzNO76V2QiqkG1
- bkqT1bngr8GhwsHCiO6zt8Jhf1Z72NlUcg/9G2gK5tgVoDK9//cmKyLv3C2R3vw/5S40r7WXV6H
- 5w+usPD1skBJlnsf9fplf56386rYs72Dfpi7qzyVBB4ZVt5aAM/dUFPbpr6lhDSxwoYMYrPuwGp
- aN4yU+aurQmSUNIjP3qR1NWzUE101dhKy5TjwFCm27ckUa0nF72Sq2em9MXLnv36oSLjTYECTLk
- DpUlXKMTHGj3gh/spWbLPpeStE+UkS2vYGTc+5+CQIwutzNJASsBdOcqbw3p+o48AucKLCymbIS
- G3H+IZAB/FGwgwH1f6Wo1HHpe9JtYyTv5Y51yHsdRzZ8vQVcStdEHgQW22RFJDBQtMfQaab0x72
- S0UHzmvl3l1U7Uc4aPEDN0FUKKJLNe2Rn3hL6fLsbuQTTcBOJ2VN5uSFqdZMIF35z/Ay7oiJjj+
- RKoZubUz1tgQU6cOYumGBS9FOT/Jt5FuzGpil8DcZ1M5Kc+sH+0K5rG0wWk2kQQkJZNEff8831o
- +TfqD1pvyu6uG4w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4130; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=kr8GljWgdR2bXamYfOnmDkg5FR7PnMF1HQdT52uN8n4=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFr4t5StAfiYLet22M8Qis3W7ntccR9u/JuTRq
+ NPQtJIsnkuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxa+LQAKCRCOsFbVPuyx
+ LfvDEACBDdm+/MCLL3p8hw3EbCRky3tYs5w7HGRV6zGdktvP8JzQNIteK4przXrBnW1ssTyDqQk
+ KaPTSto6YaRl3pgBPHPt7niIInbB2KQdfMIT4ap1JDZQ9NdS6yhA+CDVTrK2RZt6LTROFxPvtd2
+ ZotZ5O6mxgOeyKULZcgoZc0PJb29chrwMeOsz42TE5m87eaA4OjdYUvx9AAkTtB5WlZ8Joxt2uH
+ UsrXfmq/uSGYLH9pvWNxScO6ooe01H/rrZADGuopBlTiEW50DjuZoHao+IHjA2dukzXcexKadX/
+ qeb48NhIdoSPGpjJ5WDgiSDXhZPmTPWhED3np0v4nJgG9ZVgcdZpCFzUI7k2nESDSsBrx+C/OFN
+ UtwgAtdDGrKxPoPQHk1rSIweDxk+chAgfFcSAxCxv3zwgiOOTemNS0Xa/IuTtFDoZe7L3t3bbOt
+ tuWLkidO9EG4mH72tQMu1hcWhvzofYt4R+CRVCnvKfgVUwLP/4EASpfDhpFfXn2otLK+jWwx2f6
+ nyajzUwO1a79zGq05RiE9A/9Kfat+9K83W//JbfJ6BDykE+Sum4vSqnWgu/qE2XOY1E96CKPAqG
+ f2qhSVU209O/yzfA8ZPTxcBqMpbW3yfdhLA+XxrvDyu8erF/UQm7N+xiibD2C/0MOpxQe148vGk
+ sZZYyk85yzVfscQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Once a sibling prepared its credentials in restrict_one_thread() it
-waits for the calling thread to tell it to commit or abort and it does
-so in TASK_UNINTERRUPTIBLE. But the calling thread only gets there once
-every other sibling prepared as well. A single sibling that sleeps in
-vfork() keeps all of them waiting for as long as the vfork() child
-likes.
+Add a test where a sibling sleeping in vfork() holds up a TSYNC
+operation:
 
-The hung task detector reports TASK_UNINTERRUPTIBLE tasks that weren't
-scheduled for hung_task_timeout_secs. So an unprivileged task can
-produce hung task warnings at will and panic the machine if
-kernel.hung_task_panic is set:
+- the operation waits until the vfork() child exits
+- another process can read /proc/<pid>/stat in the meantime
 
-  INFO: task P-S1:183 blocked for more than 5 seconds.
-  Call Trace:
-   <TASK>
-   __schedule+0x1694/0x4b10
-   schedule+0xe0/0x2e0
-   schedule_timeout+0x1ab/0x290
-   wait_for_completion+0x199/0x3b0
-   restrict_one_thread_callback+0x451/0xab0
-   task_work_run+0x12c/0x240
-   get_signal+0x1ab/0x1e80
-   arch_do_signal_or_restart+0xc8/0x700
-   exit_to_user_mode_loop+0xd8/0x560
-   do_syscall_64+0x412/0x600
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+The second check fails as long as TSYNC holds exec_update_lock.
 
-Wait killably instead. A fatal signal kills the calling thread as well
-but the sibling can't just abort its credentials and bail. The calling
-thread wouldn't notice and would still commit everyone else. So let the
-calling thread record its decision in preparation_error before it tells
-the siblings and never change preparation_error once it's set. A killed
-sibling then aborts the whole operation unless the calling thread
-already decided to commit. In that case it commits as well.
-
-Fixes: 42fc7e6543f6 ("landlock: Multithreading support for landlock_restrict_self()")
-Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- security/landlock/tsync.c | 43 ++++++++++++++++++++++++++++---------------
- 1 file changed, 28 insertions(+), 15 deletions(-)
+ tools/testing/selftests/landlock/tsync_test.c | 110 ++++++++++++++++++++++++++
+ 1 file changed, 110 insertions(+)
 
-diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
-index cfa73a2a67ca..948acf679b70 100644
---- a/security/landlock/tsync.c
-+++ b/security/landlock/tsync.c
-@@ -36,7 +36,11 @@ struct tsync_shared_context {
- 	/* True if sibling tasks need to set the no_new_privs flag. */
- 	bool set_no_new_privs;
+diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testing/selftests/landlock/tsync_test.c
+index 2b53596c986e..7d05fcf27acd 100644
+--- a/tools/testing/selftests/landlock/tsync_test.c
++++ b/tools/testing/selftests/landlock/tsync_test.c
+@@ -6,10 +6,12 @@
+  */
  
--	/* An error encountered in preparation step, or 0. */
-+	/*
-+	 * 0 until the operation is decided, then either TSYNC_COMMIT or the
-+	 * first error that a sibling or the calling thread ran into.  It is
-+	 * only ever changed from 0, so whoever gets there first decides.
-+	 */
- 	atomic_t preparation_error;
+ #define _GNU_SOURCE
++#include <fcntl.h>
+ #include <linux/landlock.h>
+ #include <pthread.h>
+ #include <signal.h>
+ #include <sys/prctl.h>
++#include <time.h>
  
- 	/*
-@@ -59,6 +63,9 @@ struct tsync_shared_context {
- 	struct completion all_finished;
- };
+ #include "common.h"
  
-+/* The calling thread decided to commit, see tsync_shared_context. */
-+#define TSYNC_COMMIT 1
-+
- struct tsync_work {
- 	struct callback_head work;
- 	struct task_struct *task;
-@@ -83,7 +90,6 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
- {
- 	const struct landlock_domain *new_dom =
- 		landlock_cred(ctx->new_cred)->domain;
--	int err;
- 	struct cred *cred = NULL;
- 
- 	if (current_cred() == ctx->old_cred) {
-@@ -105,7 +111,7 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
- 		cred = prepare_creds();
- 
- 		if (!cred) {
--			atomic_set(&ctx->preparation_error, -ENOMEM);
-+			atomic_cmpxchg(&ctx->preparation_error, 0, -ENOMEM);
- 
- 			/*
- 			 * Even on error, we need to adhere to the protocol and
-@@ -129,14 +135,18 @@ static void restrict_one_thread(struct tsync_shared_context *ctx)
- 		complete_all(&ctx->all_prepared);
- 
- 	/*
--	 * Wait for signal from calling thread that it's safe to read the
--	 * preparation error now and we are ready to commit (or abort).
-+	 * Wait for the calling thread to decide whether we commit or abort.
-+	 *
-+	 * A sibling that doesn't get to run its task work holds this up for
-+	 * as long as it likes, so don't sleep uninterruptibly.  A fatal signal
-+	 * kills the calling thread as well, so abort the whole operation
-+	 * unless the calling thread already decided to commit it.
- 	 */
--	wait_for_completion(&ctx->ready_to_commit);
-+	if (wait_for_completion_killable(&ctx->ready_to_commit))
-+		atomic_cmpxchg(&ctx->preparation_error, 0, -ERESTARTNOINTR);
- 
--	/* Abort the commit if any of the other threads had an error. */
--	err = atomic_read(&ctx->preparation_error);
--	if (err) {
-+	/* Abort unless the calling thread decided to commit. */
-+	if (atomic_read(&ctx->preparation_error) != TSYNC_COMMIT) {
- 		abort_creds(cred);
- 		goto out;
- 	}
-@@ -560,7 +570,7 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
- 		err = tsync_works_grow_by(&works, newly_discovered_threads,
- 					  GFP_KERNEL_ACCOUNT);
- 		if (err) {
--			atomic_set(&shared_ctx.preparation_error, err);
-+			atomic_cmpxchg(&shared_ctx.preparation_error, 0, err);
- 			break;
- 		}
- 
-@@ -595,8 +605,8 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
- 				 * In case of interruption, we need to retry
- 				 * the system call.
- 				 */
--				atomic_set(&shared_ctx.preparation_error,
--					   -ERESTARTNOINTR);
-+				atomic_cmpxchg(&shared_ctx.preparation_error,
-+					       0, -ERESTARTNOINTR);
- 
- 				/*
- 				 * Opportunistic improvement: try to cancel task
-@@ -621,9 +631,12 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
- 
- 	/*
- 	 * We now have either (a) all sibling threads blocking and in "prepared"
--	 * state in the task work, or (b) the preparation error is set. Ask all
--	 * threads to commit (or abort).
-+	 * state in the task work, or (b) the preparation error is set. Decide
-+	 * and ask all threads to commit (or abort).  A sibling that gets killed
-+	 * while it waits for this aborts the operation only if it gets there
-+	 * first.
- 	 */
-+	err = atomic_cmpxchg(&shared_ctx.preparation_error, 0, TSYNC_COMMIT);
- 	complete_all(&shared_ctx.ready_to_commit);
- 
- 	/*
-@@ -635,5 +648,5 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
- 
- 	tsync_works_release(&works);
- 	up_write(&current->signal->exec_update_lock);
--	return atomic_read(&shared_ctx.preparation_error);
-+	return err;
+@@ -319,6 +321,114 @@ TEST(tsync_interrupt)
+ 	EXPECT_EQ(0, close(ruleset_fd));
  }
+ 
++/* How long a sibling in vfork() holds up a TSYNC operation, in ms. */
++#define VFORK_STALL_MS 2000
++
++static long long now_ms(void)
++{
++	struct timespec ts;
++
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return ts.tv_sec * 1000LL + ts.tv_nsec / 1000000;
++}
++
++/*
++ * Sleeps in vfork() until the child exits; the child signals @data first.
++ * Closes @data afterwards, so the readers see EOF instead of blocking if
++ * vfork() or the child's write failed.
++ */
++static void *vfork_sibling(void *data)
++{
++	const int *ready_fd = data;
++	const struct timespec stall = {
++		.tv_sec = VFORK_STALL_MS / 1000,
++	};
++	pid_t child;
++
++	child = vfork();
++	if (child == 0) {
++		/* One for the TSYNC caller and one for the reader. */
++		if (write(*ready_fd, "..", 2) != 2)
++			_exit(1);
++		nanosleep(&stall, NULL);
++		_exit(0);
++	}
++	close(*ready_fd);
++	if (child > 0)
++		waitpid(child, NULL, 0);
++	return NULL;
++}
++
++/*
++ * A sibling in vfork() holds up a TSYNC operation until its child exits.
++ * Readers of the process must not have to wait for that.
++ */
++TEST(sibling_in_vfork)
++{
++	const int ruleset_fd = create_ruleset(_metadata);
++	long long start, tsync_ms, read_ms;
++	int ready[2], result[2], status;
++	pthread_t sibling;
++	pid_t reader;
++	char c;
++
++	disable_caps(_metadata);
++
++	ASSERT_EQ(0, prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0));
++	ASSERT_EQ(0, pipe2(ready, O_CLOEXEC));
++	ASSERT_EQ(0, pipe2(result, O_CLOEXEC));
++
++	reader = fork();
++	ASSERT_LE(0, reader);
++	if (reader == 0) {
++		char path[64], buf[4096];
++		int fd;
++
++		close(ready[1]);
++		close(result[0]);
++
++		/* Waits for the vfork() child and for the TSYNC call to start. */
++		if (read(ready[0], &c, 1) != 1)
++			_exit(1);
++		usleep(200 * 1000);
++
++		snprintf(path, sizeof(path), "/proc/%d/stat", getppid());
++		start = now_ms();
++		fd = open(path, O_RDONLY | O_CLOEXEC);
++		if (fd < 0 || read(fd, buf, sizeof(buf)) <= 0)
++			_exit(1);
++		read_ms = now_ms() - start;
++		if (write(result[1], &read_ms, sizeof(read_ms)) !=
++		    sizeof(read_ms))
++			_exit(1);
++		_exit(0);
++	}
++	ASSERT_EQ(0, close(result[1]));
++
++	ASSERT_EQ(0, pthread_create(&sibling, NULL, vfork_sibling, &ready[1]));
++	ASSERT_EQ(1, read(ready[0], &c, 1));
++
++	start = now_ms();
++	EXPECT_EQ(0, landlock_restrict_self(ruleset_fd,
++					    LANDLOCK_RESTRICT_SELF_TSYNC));
++	tsync_ms = now_ms() - start;
++
++	ASSERT_EQ(sizeof(read_ms), read(result[0], &read_ms, sizeof(read_ms)));
++	ASSERT_EQ(reader, waitpid(reader, &status, 0));
++	ASSERT_EQ(1, WIFEXITED(status));
++	ASSERT_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
++	ASSERT_EQ(0, pthread_join(sibling, NULL));
++
++	/* The TSYNC operation waited for the sibling... */
++	EXPECT_LE(VFORK_STALL_MS / 2, tsync_ms);
++	/* ...but reading /proc/<pid>/stat didn't wait for the operation. */
++	EXPECT_GT(VFORK_STALL_MS / 2, read_ms);
++
++	EXPECT_EQ(0, close(ready[0]));
++	EXPECT_EQ(0, close(result[0]));
++	EXPECT_EQ(0, close(ruleset_fd));
++}
++
+ /* clang-format off */
+ FIXTURE(tsync_without_ruleset) {};
+ /* clang-format on */
 
 -- 
 2.53.0
