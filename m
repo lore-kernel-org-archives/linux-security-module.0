@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663882;
-	b=YhJyIhWpVX7BXFVfGD7v/H2Ljzg5yH7HMGSfIVdKz8RqKfYRYgigsm58YkSMDgdO3v2m
-	 78okE/l3AfeJmjGsaRuWieukc1Bw+ZEkg6K/0lCir67Tu9Y9E1LausEp2/4MLeiX9eKrB
-	 bRiXdNFx2ZhulKJFqXuenOhuUSAZ55MHETp1JiED6q/gTgvQpgnzBvC9wjHxs+zVj0rvU
-	 CALsf/boZGt4dEjLry8IY6YlFDAn+Bc/o56L8TcK03ph5n+fKSsoab16nvS29DbjSgUYy
-	 jGNjxfTJNLK/XkgMY5JHj4rWBv2qaH8BTdZToLS6OYf6fTUZb01jYjy5ii8LseCfXNQ==
+	t=1796663948;
+	b=s7nKC5Wn2os/G2ISlWDkSewxOlkBYdBNuZI1IouT/j6j1B09tzhRp9MB01koTByeUx4z
+	 NLHZ4Y5RRkkzJaNxCZbtJlSzXtqwXdZpSUqK39hZYvtaUKxv7HA5T0jqktDzNICA32Nsd
+	 Eqtom1XWOADdhDMJV5/eCZHxQk/qtaNPEQQJezu76N62ld5/ONR0FvDEIjotS8bLn+Yih
+	 t1oDXtT3tVoeTYjf0uKm14yVK9HKeTkLM+8ppxjxs6GRFx8d3o9Kue9Hxz7jzArPCexYD
+	 +Zo8LGhbTYjDhzsitCXhUzG8BznM02Nw5E90ImVNrRZro3CCSL6VT4dV0qOFNYlqCFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663882;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YfCICO018/nlr9m8MlNnsRrPWZhS6mUwdRsalSTGHEE=;
-	b=fEjesoyUevYDK95ASPBsTkDM64NnVs4Ia0k4az8vqouK6+YRIa2RvWBU7o3uXuc3pRW8
-	 AHD3HfZtjvOo8/1xcYLKW0mHgKso+xH/YTduFDhrTUNf7tSXloiT7FNouXp91pbJJ2lxA
-	 GoSKTgGpDl+rLUSaV8wI4tMYVDPRkSux4fwQ1aGn+uaiZTKJgmJZYHhspf9g6SgLjIVC0
-	 ahjCKOpyqLlHCMkQeRjvvrYKF1wqpt6JCLEkX2Bh+r2qQQuu280QNB6G/2QeARTtdO+om
-	 cKuOJz4YY5fLf36w8yA5Qpt9mmtaNy+GsWgsgJs/DHWJSltpY/DvT16j/VhywGC+7JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663948;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Infomaniak-Routing;
+	bh=bZJduCjNQgBhdxa2IE58yN0zg54C1vXFE4F0W9sGSHM=;
+	b=Jz/h9ISPuX+RM4SULNKUTthpNpQwtf+daF0bPydabatsq79tiso32igUda0BuikUHpWl
+	 NLQv/+uEl+tfU1qKFTfRlIABahUwoaQgh+8PYExgen9xyaUJJSWsRayC5WYRU8+HFA0Ar
+	 zBB+Kn2A8eOh/p+LPrLWh52s3CikcEZ8uEh//0XYkljdEP+N+dZ/3RTuub+PcyV23BUG3
+	 VC5MYaF6Jr7pmTzrvv/ZHEkOu7rSgMTL0ER9TdyhRQPE5qwUudjQ+s1lVZ8X6cnsQTs2Y
+	 eTtOkwZ+mbhNcXKpLabdH5z5SOGCXgcoKfbJNiaDFOUAoWfU2KnRYZ66seSD/n47IWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO8G+zwT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Ljupt9A+;
+	arc=none smtp.remote-ip=185.125.25.12
+Received: from smtp-190c.mail.infomaniak.ch (smtp-190c.mail.infomaniak.ch [185.125.25.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEE6606A31D;
-	Mon,  7 Dec 2026 17:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A92606A330
+	for <linux-security-module@vger.kernel.org>; Mon,  7 Dec 2026 17:19:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A92606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO8G+zwT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621C81F00936;
-	Mon,  7 Dec 2026 17:18:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663881;
-	bh=YfCICO018/nlr9m8MlNnsRrPWZhS6mUwdRsalSTGHEE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GO8G+zwT4fxZA8pBP7NDALiFmSjb9Zg65KE0rpI7KLxjbjRrKolzBiDSUvWGL1s0p
-	 k/NOfAaTbEiX+vCDDs5je8zlJ6CuxLYW1vTH1jIhgCKSDeM6hmS6HsgFaNSL2SrFT8
-	 Ws6W2rGBVZQ1VsR6t8a6qknyc4L80Us5Tgl7SMOKvEOqU8MUqjqOQZVZy5TlE/VdPt
-	 WbX/IySRpKQszIoX82I3DusXbkTw5gKNfiCq4oSoIZWI2UW8Nk9ACC8E8LJbGliebm
-	 lY/xOx1G3gt26cfGMKAwmtFxGWjoe7RrQfSX4cRwoiexqHVZR9XSPiKYtqDWzWWV3u
-	 Tx/HN9LdZfNZA==
-Message-ID: <sashiko-outbox-254578@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 05/20] digest_cache: Create digest caches
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
-Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
- Pavlu" <petr.pavlu@suse.com>
-In-Reply-To: <20261207145329.405000-3-roberto.sassu@huaweicloud.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
- <20261207145329.405000-3-roberto.sassu@huaweicloud.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:18:01 +0000
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Ljupt9A+
+Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch [10.4.36.108])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjpjb2bDzz3pv5;
+	Mon,  7 Dec 2026 18:18:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796663939;
+	bh=bZJduCjNQgBhdxa2IE58yN0zg54C1vXFE4F0W9sGSHM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Ljupt9A+44VwH5+V+rfJK+8akJwlkteLu49qspNEU0Qu0MuO1dWNwtH2tPiIDPV9U
+	 Ac5O4oFIdVHAp4qkwrSLz1u4Nj1YwCNdU8Rs8BFUHqzfnSVw3d2Tai6qrzuaoaiVp8
+	 9AJEoEWaHDgJIEbncgdW5+yKuFkwV+QTKhddgSyk=
+Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjpjY5jryz159;
+	Mon,  7 Dec 2026 18:18:57 +0100 (CET)
+From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Bryam Vargas <hexlabsecurity@proton.me>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jann Horn <jannh@google.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Justin Suess <utilityemal77@gmail.com>,
+	Kees Cook <kees@kernel.org>,
+	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Matthieu Buffet <matthieu@buffet.re>,
+	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
+	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
+	Paul Moore <paul@paul-moore.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tingmao Wang <m@maowtm.org>,
+	Ubisectech Sirius <bugreport@ubisectech.com>,
+	Willy Tarreau <w@1wt.eu>,
+	landlock@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH v2 1/2] landlock: Document delegation through io_uring personalities
+Date: Mon,  7 Dec 2026 18:18:47 +0100
+Message-ID: <20261207171850.2666336-2-mic@digikod.net>
+In-Reply-To: <20261207171850.2666336-1-mic@digikod.net>
+References: <20261207171850.2666336-1-mic@digikod.net>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -61,79 +82,72 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Infomaniak-Routing: alpha
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] digest_cache: path lookups use current_cred() instead of
-  digest_cache_cred
-- [Medium] digest_cache: global rwsem and false sharing in
-  digest_cache_new()
---
+A thread can select an io_uring personality to open a file on behalf of
+a sandboxed thread.  Applicable Landlock checks use the domain saved at
+registration without changing the submitting thread's own domain.
 
-commit 95757e6b265b0b4d9321c4bd75dd2bc111d433ad
-Author: Roberto Sassu <roberto.sassu@huawei.com>
+Document this delegation next to file descriptor rights to distinguish
+it from passing an already-open file.  A personality retains its saved
+credentials, so enforcing a policy later does not update the domain used
+for delegated opens.
 
-digest_cache: Create digest caches
+This follows up on the standalone documentation patch by Noack [1] and
+the discussion of delegation [2].
 
-This commit introduces digest_cache_new(), digest_cache_create(),
-digest_cache_get(), and digest_cache_get_from_serial() to locate, create,
-and index digest caches from the configured default path and optional
-trusted.digest_cache.list xattr.
+Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
+Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
+---
 
-> diff --git a/fs/digest_cache/new.c b/fs/digest_cache/new.c
-> new file mode 100644
-> index 0000000000000..ca71ab948a156
-> --- /dev/null
-> +++ b/fs/digest_cache/new.c
-> @@ -0,0 +1,104 @@
-[ ... ]
-> +struct digest_cache *digest_cache_new(struct file *file_user)
-> +{
-[ ... ]
-> +	/* All the changes must be done under down_write() for consistency. */
-> +	down_read(&digest_cache_change_sem);
-> +	def_path_str =3D kstrdup(digest_cache_def_path_str, GFP_KERNEL);
-> +	seq_num =3D atomic64_read(&digest_cache_seq_num);
-> +	up_read(&digest_cache_change_sem);
+Changes since the standalone io_uring patch:
+- Narrow the credential discussion to explicit personality selection for
+  a delegated file open and explain why registration order matters.
+- Place the subsection after "Rights associated with file descriptors"
+  rather than under "Current limitations".
+---
+ Documentation/userspace-api/landlock.rst | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-[Severity: Medium]
-Can taking the global digest_cache_change_sem across kstrdup() here
-become a scalability bottleneck?
+diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+index 7cc5fde48262..5a1b99e89e31 100644
+--- a/Documentation/userspace-api/landlock.rst
++++ b/Documentation/userspace-api/landlock.rst
+@@ -8,7 +8,7 @@ Landlock: unprivileged access control
+ =====================================
+ 
+ :Author: Mickaël Salaün
+-:Date: November 2026
++:Date: December 2026
+ 
+ The goal of Landlock is to enable restriction of ambient rights (e.g. global
+ filesystem or network access) for a set of processes.  Because Landlock
+@@ -688,6 +688,21 @@ both before and after the enforcement.  It is also possible to pass such file
+ descriptors between processes, keeping their Landlock properties, even when some
+ of the involved processes do not have an enforced Landlock ruleset.
+ 
++Delegating io_uring requests
++----------------------------
++
++A sandboxed thread can register an :manpage:`io_uring(7)` personality
++with ``IORING_REGISTER_PERSONALITY`` to let another thread open a file
++on its behalf.  The submitting thread selects the personality in the
++submission queue entry.  Any applicable Landlock checks on the open
++use the domain saved at registration.  Sharing the ring FD does not
++select a personality or change the submitting thread's domain.
++
++Register the personality after enforcing the intended policy.  A
++personality registered earlier retains its original credentials;
++selecting it does not apply Landlock restrictions added since
++registration.
++
+ Compatibility
+ =============
+ 
+-- 
+2.56.1
 
-Every cold-inode lookup or miss calls digest_cache_new(), doing two global
-atomic operations on digest_cache_change_sem and holding the read lock
-across a sleeping GFP_KERNEL allocation.  Under memory pressure, direct
-reclaim in kstrdup() stalls down_write() and blocks new readers.
-
-In fs/digest_cache/main.c, digest_cache_change_sem also sits in .bss
-alongside digest_cache_serials and digest_cache_seq_num without cacheline
-isolation.  Dirtying the rwsem in digest_cache_new() therefore bounces the
-cacheline used by lockless lookups in digest_cache_get_from_serial().
-
-Publishing the path string and sequence number together in an
-RCU-protected immutable struct would avoid both the global rwsem and the
-allocation under lock.
-
-> +
-> +	if (!def_path_str)
-> +		return NULL;
-> +
-> +	scoped_with_init_fs()
-> +		ret =3D kern_path(def_path_str, 0, &default_path);
-
-[Severity: Medium]
-Should kern_path() here and lookup_one_positive_unlocked() in
-digest_cache_get_path() run under scoped_with_creds(digest_cache_cred)
-instead of current_cred()?
-
-Both helpers call inode_permission() with MAY_EXEC, checking DAC and LSM
-permissions against the calling task's credentials.  On a root-owned 0700
-directory, or under an enforcing LSM policy where confined domains lack
-search access, lookup fails with -EACCES before reusing an existing cache.
-
-Wrapping these lookups with scoped_with_creds(digest_cache_cred) would
-align path resolution with digest_cache_cred-based file opens.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
-39-1-roberto.sassu@huaweicloud.com?part=3D5
