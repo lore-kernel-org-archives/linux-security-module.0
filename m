@@ -1,115 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684207;
-	b=H4bXL9GFtJXhrJ/YtjRpog1h6ssoMIDooPePT28ol1fBlIOQgnmpMvfYLb8NgbnV+fG+
-	 vr68UpJA/qUim6HwYYvq4Ax8x05z+DKZQA2EZwLSUK9OpXREHdcH5hUhcNoJZ1bzQ/a02
-	 Rkcaw5TDtpzndxMT5BKsk621g5BhpAcIHMle9yGCu77ayns5bjBHy23drS2hlPHGkkzGK
-	 9MCLzfT5tvncxrl4x988zpK5prrIU2r+ek3Bss6MObRjiGxHik31AGy+eaAb79Kq2juis
-	 RrTqzsTw793e/9fgOmvsuQ25E4jSnyMEVgMoxeCDf24TIV/mStvlBvzyJL69odx43kg==
+	t=1796684591;
+	b=0a52e0j5NTAJN3UeyxQQbZ4sjDRzId76H+LBSWtj6VSJAoxzPsrkuVZ8lChY0QGtPjvF
+	 eCnuVY70wS51/yTMXjmZIxiy2G1eIlhX/kZ+NTur165MOapYcUisg/ebjrWAEkplJUwMG
+	 2qMfjjAbOFW0485N4LYo6xg++2QLooP+EwX63EvVGkjKyswcp1Odwo5H1yR50VVmQBzeY
+	 r6ZCPCyrXva6HO49L9SR2IZPHTJgmi5yhw3wpixUyXccZ66KjTctro1pUraS6CPV6YXPX
+	 XHOX//ipzJOM3CSW2jEOZ+vnJFVpLIAUfiSCHFJblPrWTTTYUkavSxlXcKP9sejaPNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684207;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qTHXdUeISM1Zj9Xuz6pDw8JZ8ffflBKhJdfdU1teVyA=;
-	b=OtQF3zhHKtZZXPXmzyD5MmERx7sU/ksU7UI128P51+kBdhqXzEB0YDy0WeeOzI65f78s
-	 F3x0Fm8i9X+KvjgtcJ0MZZl3KwL8NlRVaD8lXAPK8FYUnEumc3D1y91L+XxgmS/xrkfpt
-	 cZwpyjWEXd9gzA5RujA7uTxIDuYmO3UiOnTBg95KX54aHrUFBiW16xNfJ7mXbCE3pe+24
-	 XiqSF7QvtnKOpqsE32vzA3/pB98bH/yneVm5xejpaDQxGLp0UtS/YVf7syBb4HjPYFHx7
-	 WgYVykhl4RIcqwCGIYVzpHK5hRaBgLSC1iAf7DfoFbldx3QEf5MNoOI+qg5j/GxjO4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684591;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=h6f1ZNxnXZpnsZ25DxRm7hj+1FNbLPTHGe3/06pY7FI=;
+	b=BXI+DVIwjzfqDjHDr6RBhF95C4qdWycyj35mGPDWYCKwuebiZ+Hq7/jDgiYMbkvJJuzL
+	 i6i3Ab7TBDl4DK3jgEeBALmFIqqEUW2iGSqkBaTT6NZiNVa1FBrjnvUiFgWVGDEX+O4LI
+	 Z1+plis4/Dudl2wcFPk/2uxjLErfUCxw72gbM/ChMUdgsNU2J4GoGpkXEgdC8ffes8EVg
+	 ZBmkHL66Jk+gPj/JqsKveCI3+dQySyNBA/uSIUuniW8v9VZAKqnNHiWsldGzWumELG7Jh
+	 n1FMLIkgdz0LCQ1j4zVPlOhJ6zxywZgVBdptHZjkxOwHAlVSeT0go1NiykUQQft14XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRkwtPZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8RoUsXm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 42F87606A32D;
-	Mon,  7 Dec 2026 22:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C0A606A682;
+	Mon,  7 Dec 2026 23:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRkwtPZ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 67CA91F00936;
-	Mon,  7 Dec 2026 22:56:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8RoUsXm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781731F00A15;
+	Mon,  7 Dec 2026 23:03:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684207;
-	bh=qTHXdUeISM1Zj9Xuz6pDw8JZ8ffflBKhJdfdU1teVyA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aRRkwtPZnEf7psmpQkoBkbCH5OSPEDEVn+kmwPQzDa+vwxZBB7fJSx2KeYtIU+fPA
-	 qti5fsJT8+0GNf+Rdj1CM41fA8Xlepp9mI5OC4fGMOAvEkHr/0WKK4z4ImNUHmvTnG
-	 tjOg7km6lUkJJxqSy5Fg/CYsmxR2zpAF2uOKdAXTphAK5jd0eIBJmCm6tn7qW4uGch
-	 5Xn5t50XJEU0TUCSjup2GnBZR51NsBLsGx8uXGsjx7/9G56LU9rVfpJ/jGFufgyD0E
-	 qSkdf1pgb0vEi4hcA4qv8isXDIGgXkw0gkDAEwj6/ZYqsi1VvnNZFLfrW8L8YtFT9e
-	 vU+zib7fSR11A==
-Date: Tue, 8 Dec 2026 00:56:43 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
- userspace API manual
-Message-ID: <axc5q52-q8FOfBJG@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-29-jarkko@kernel.org>
- <axcOa43CJu14IM6S@kernel.org>
+	s=k20260515; t=1796684591;
+	bh=h6f1ZNxnXZpnsZ25DxRm7hj+1FNbLPTHGe3/06pY7FI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R8RoUsXmku4NzhxnV3oU9ZTJJolz5+jAWKN3BGN+LYX0kI7dzButRPQFShZIg6n4m
+	 ThvLbLzurpaHcdBKAw78ZMyjxUrlL/eR3xnT6JD+VygMlkbABkZLywHk9hJbHO+/JJ
+	 JaD9jjb67rRFK089jTXkJpneel6iAjHTM8r+exnrJpJYjMjkdfvaVMPkbK9fHvflut
+	 Cy63xgAVSd8/4bOiUyG7zLIOtRuQVK+FhW52hbPVERy0OkjV+0vg7ZPIDe1+iIPfVn
+	 upvBNnxob/UooTYZGQBOJzRgVullI8romku/89lrYqKMXF+tF+RtgrcCu999VgAeYY
+	 v495DM7kZd8CQ==
+Message-ID: <sashiko-outbox-255349@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v2 09/21] selftests/exec: test exec with a shared
+ signal table
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jann Horn" <jannh@google.com>, "Linus Torvalds" <torvalds@linux-foundation.org>, "Arnaldo
+ Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, "Kees
+ Cook" <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, "David
+ Hildenbrand" <david@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>
+In-Reply-To: <20261207-work-exec-update_lock-v2-9-74de97910ece@kernel.org>
+References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
+ <20261207-work-exec-update_lock-v2-9-74de97910ece@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 23:03:10 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -118,66 +63,129 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axcOa43CJu14IM6S@kernel.org>
 
-On Mon, Dec 07, 2026 at 09:52:15PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
-> > Add a page that pulls in the existing runfd kernel-doc, describes how
-> > NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
-> > up a run, and link it from the userspace API index.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> 
-> As the next step I will reintroduce kselftest because only now it is
-> has an anchor, and I know how it should be in order to make any sense.
-> 
-> It'll be a model-based test with randomized runs and printed seed for
-> replayability. I'll figure out a common sense model that intersects
-> with the majority of the runfd.rst constraints.
-> 
-> Then, idea of runfd() will have implementations:
-> 
-> 1. The kernel source code.
-> 2. The specification.
-> 3. The kselftest model.
-> 
-> The invariant is that they must be always in-sync while still being
-> fully decoupled. Redundancy is good if it has a different viewpoint.
-> They essentially give the rails for a long-term feature life-cycle.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] selftests/exec: missing linux/mman.h include for
+  MADV_POPULATE_READ
+- [Low] selftests/exec: unconditional 1 GiB mmap() assert fails on
+  32-bit VA splits
+- [Low] selftests/exec: shared-TLS concurrent libc calls in
+  exec_unshares_sighand()
+- [Low] selftests/exec: passing sched_getcpu() directly to CPU_SET()
+  macro
+--
 
-This is around the ballpark what I'm talking about:
+commit 666740019012be852d02a6f0cd4fbe6938a98066
+Author: Christian Brauner <brauner@kernel.org>
 
-	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/tree/tools/testing/selftests/runfd/runfd_test.c?h=runfd
+selftests/exec: test exec with a shared signal table
 
-It's not yet cross-checked with the spec but I think it will stretch to
-that.
+This commit adds the unshare-sighand selftest under
+tools/testing/selftests/exec/ to verify that exec gives a task created
+with CLONE_SIGHAND (and without CLONE_THREAD) a private signal handler
+table before resetting dispositions or waking a vfork() parent.
 
-I think the kselftest is pretty good:
+> diff --git a/tools/testing/selftests/exec/unshare-sighand.c b/tools/testi=
+ng/selftests/exec/unshare-sighand.c
+> new file mode 100644
+> index 0000000000000..425b46d4d5c9c
+> --- /dev/null
+> +++ b/tools/testing/selftests/exec/unshare-sighand.c
+> @@ -0,0 +1,236 @@
 
-1. It's written in C, which is a better choice than Python, given that
-   this is CPU-only race-sensitive feature. I did not know what I was
-   after with kselftest, which made it a moving target. Now I do.
-2. It has an object-oriented clean design to support better test model
-   building, and clean rollbacks. I.e., it is a test suite that is
-   implemented as it was real program. Each failing case tests also
-   recovers from the failure and provides more depth than a
-   traditional unit test in this sense. If the current snapshot
-   does not, it is due to be fixed. And overall recovery is a
-   constant target for improvement.
+[ ... ]
 
-   I.e., kselftest is not filled with "do_foobar()" type of procedural
-   rot and collapses to asserts as error recovery. I consider unit
-   tests harmful for the workload in question at least (actually
-   would want to say overall).
+> +static int sharer(void *arg)
+> +{
+> +	/* The parent only gets to see this if the table really is shared. */
+> +	if (!set_disposition(SHARER_SIGNAL, handler))
+> +		execl("/proc/self/exe", "unshare-sighand", EXECED_ARG,
+> +		      (char *)NULL);
+> +	_exit(EXIT_NO_EXEC);
+> +}
+> +
+> +TEST(exec_unshares_sighand)
+> +{
+> +	char *stack;
+> +	int status;
+> +	pid_t pid;
+> +
+> +	ASSERT_EQ(setup_dispositions(), 0);
+> +
+> +	stack =3D mmap(NULL, STACK_SIZE, PROT_READ | PROT_WRITE,
+> +		     MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK, -1, 0);
+> +	ASSERT_NE(stack, MAP_FAILED);
+> +
+> +	pid =3D clone(sharer, stack + STACK_SIZE,
+> +		    CLONE_VM | CLONE_SIGHAND | SIGCHLD, NULL);
+> +	ASSERT_GT(pid, 0);
+> +	ASSERT_EQ(waitpid(pid, &status, 0), pid);
 
-   To summarize, the kselftest is doing best effort on "how it would
-   really work". It does not substitute real workloads but is still
-   pretty great; and extendable.
-3. Still, only 637 lines of C. As a design decision I avoided comments.
-   I.e., if it turns out like a mess, I rather want to refine the
-   harness architecture than add yellow notes.
+[Severity: Low]
+Can parent and child race on shared TLS here when making concurrent libc
+calls?
 
-Br, Jarkko
+clone() passes CLONE_VM without CLONE_VFORK or CLONE_SETTLS, so both
+tasks run concurrently with the same TLS pointer (THREAD_SELF and errno).
+Because this is the first test in the forked harness process, neither
+waitpid() nor execl() has been resolved yet, and the Makefile links
+dynamically with -lpthread without -Wl,-z,now.  Under lazy PLT binding,
+both tasks can enter the dynamic linker at the same time with the same
+THREAD_SELF, defeating recursive mutex checks (such as dl_load_lock on
+older glibc) and crashing or hanging the test.
+
+Using raw syscalls in sharer() would avoid concurrent libc calls over
+shared TLS.
+
+[ ... ]
+
+> +	/* One page table entry per page, all of them the zero page. */
+> +	writer.map =3D mmap(NULL, WRITER_SIZE, PROT_READ,
+> +			  MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+> +	ASSERT_NE(writer.map, MAP_FAILED);
+
+[Severity: Low]
+Will this unconditional 1 GiB mmap() assert fail on 32-bit kernels with
+CONFIG_VMSPLIT_1G?
+
+WRITER_SIZE is hardcoded to 1UL << 30, which cannot fit in a 1 GiB user
+virtual address space alongside the binary, libraries, and stack.  Since
+the mmap_writer thread is only a best-effort helper to widen the race
+window, falling back to a smaller mapping or skipping the writer thread
+on MAP_FAILED would avoid spurious test failures.
+
+> +	madvise(writer.map, WRITER_SIZE, MADV_NOHUGEPAGE);
+> +	madvise(writer.map, WRITER_SIZE, MADV_POPULATE_READ);
+
+[Severity: Medium]
+Will this fail to compile on older C libraries without linux/mman.h?
+
+This file only includes sys/mman.h, which does not define
+MADV_POPULATE_READ on glibc < 2.35 or musl < 1.2.3.  The exec selftest
+Makefile already passes $(KHDR_INCLUDES) in CFLAGS, so including
+linux/mman.h makes the UAPI definition available.
+
+[ ... ]
+
+> +	CPU_ZERO(&cpu);
+> +	CPU_SET(sched_getcpu(), &cpu);
+> +	if (!sched_setaffinity(0, sizeof(cpu), &cpu))
+> +		sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK, &param);
+
+[Severity: Low]
+Can passing sched_getcpu() directly into CPU_SET() misbehave when the
+macro evaluates its argument more than once?
+
+Per CPU_SET(3), CPU_SET() may evaluate its cpu argument multiple times;
+musl libc evaluates it three times (for the bounds check, word index,
+and bit shift).  Because the thread is not yet pinned here, migrating
+between evaluations can set the wrong CPU bit or, on systems with more
+than 1024 CPUs, write past cpu on the stack.
+
+Storing the result of sched_getcpu() in a local variable and checking
+that it is in [0, CPU_SETSIZE) before calling CPU_SET() avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-exec-=
+update_lock-v2-0-74de97910ece@kernel.org?part=3D9
