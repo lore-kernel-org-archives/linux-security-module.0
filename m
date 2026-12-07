@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646580;
-	b=5bUaU5EuCo3QdFI1hNV16wPTeE/d4QJld9YBzIDGsz8foNP7LYnG5z73T2MFZWziSp5D
-	 a8u+DGTd6gPIg38Y9O+0a2OqEKllXG9u2IeLtTF+2urqGArthruR7y7JPsC57pcWIjLfc
-	 4Lsia3ZkxvPyYdZ79o6UDCieJ5fCoRd5mdpHgNVCYAGs2CJ9tDjMDE+mY4JvCdE9OAWr0
-	 ZSm/ogQ5oVmBgHOqXmUx0dRamz/jfzpIFACEhm0tyaFweu6BvYg7AjRGn4UCoOhFIG2sw
-	 MK9+71u2MHleIcVpMdxc1CxPPeG2Vk6EvWyvhbsFZ+VT1xsEsxUUQc5zTFk6gONsj5Q==
+	t=1796648265;
+	b=V3yLlkrBcFup6MngUyUqnTUBpGnKSB0kdLbZyoK2/hKF+EXz/dMmtDZHYUVXg6G4NMKZ
+	 YSNESrfXnKci2LrBhE1D3WVcdP/0nuAssj8U3Nw5HEPn06fq0Xd80IbrOKkgCVyFcBllw
+	 4DoEr6k8XaPo1pwLKz667vaB1cGYqDOSa5cu92SLv0VyE58QJkCxVNsaiz+K4s8hptajc
+	 PLqHoWI35z9sQyhqXtE+Wvn4zZsqT3E9URJlkcXVxQNRYde8HuoZUjiVm9GujErHUjx79
+	 ofGGtY0tfZdYv2seW3hx02QEQb8vo4ljO/8uB+6e7WMOXwr5PWfHzVVATSqI4/wmzGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648265;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3XbdkZN6GXDSxszx5uf8rSohtVn8+q5AGcsmjh9tnhY=;
-	b=sQaPr7r/zb7scb+KNcUTpm2agH6DjeaxMvaV9GrU25YLbQIljAn6dy0O0iiqH3Scun4o
-	 Krn5yAmMkG6c6jRJAWtnpc10NQ7DxOM67Z9Z/+v+3EJOykC3gvy66XDr1I7dLQvSNxheN
-	 4Z5uf9pRVQmV4NlXfTdttjJYO5qHi4EFGU94ofQM9+WKKe/lOj+ex9ZjXs1DDzsxoPsa7
-	 kwn6GoBzNF9REQPP3Vj5Y/61O1hyQwHRzamivq83uBB79QyRLrAfa8GhkuaRkIKMjbIIl
-	 uhN0PM4ad7p8QF9JJuvjuNnAQxpHu2aCWPwBTxhn2zkDZPXNBHR8kX8E/eCaxLz2knw==
+	bh=EIVFVhcoPffEJfc/VK5/ufX+dfn0FQatYTfbqphTtrU=;
+	b=co+oRK2IRkRJAzTR1+p8aMyRrcIwBznyTWzDp+0n3BSr7x6y9mubUxf3Qk4GXkOL7w3j
+	 /QIUWjP7lnh/9vYa/K1Nok8PYa822tBbTJ2rh4PPSRULXURbDNSwSSkhKSGkqMaDltdSx
+	 J4aJKILFYHiHFetEXCpQ+VMlRcZK/0vb3Y3PGBJ1YY3rs3gymmLuZyzND1YubZSlK1LeD
+	 UkrbY6MZQSwnTOHaRv9lNjNE1c78xac1spTCPecGIaqlEzgOBaRSQ9WlyPOM0/Xh3mHbl
+	 FOOECQHHoztehxvmW7TY729Z8DYPJLZTkO3Ep390zbEuN8g+Z1KhSxQS5NJViwtZr2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS8t0ssE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MS+sXBBN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C83606A31D;
-	Mon,  7 Dec 2026 12:29:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C47606A31D;
+	Mon,  7 Dec 2026 12:57:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS8t0ssE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71171F0093B;
-	Mon,  7 Dec 2026 12:29:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MS+sXBBN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353EC1F00936;
+	Mon,  7 Dec 2026 12:57:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646579;
-	bh=3XbdkZN6GXDSxszx5uf8rSohtVn8+q5AGcsmjh9tnhY=;
+	s=k20260515; t=1796648264;
+	bh=EIVFVhcoPffEJfc/VK5/ufX+dfn0FQatYTfbqphTtrU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bS8t0ssE520aQO1bartwtPofv6cR+tJKHcyKNkocz77zUFmLpyMiRFjwGPK1Lu9pm
-	 Vi7HtpcNEBRELPh3RFYyeLf4BebwAp2/+LqhSXwD0UHZzhfCGVRxPtfMwANydCZual
-	 La4qp+uob9FfYP35ClGf6Tw97+1uEUsQFUXtN/M85VGBuP/7ISfIhPBNe+I3AWuQer
-	 N+/j1cKigmz+qNHJ2UDOvmgvc23l4paDOCAh7+Ynf5T9aLdIxGDms6NA+UQtEk4O05
-	 1+hQ7uNFpvs864Rfe/7ONhRCG5ilSK6dksJrTu3QRlu+zYH2cfCnVYS3JQeApT7YeN
-	 gRbvAU4YtjEhw==
-Message-ID: <sashiko-outbox-254017@kernel.org>
+	b=MS+sXBBNsQpa6chvOiqEXR/MjGl0hkv+6EIMOYr19ayVVJ1YS+/+tBCeA829NWy+M
+	 RtPPY0u6KxfSA0k2g8ypKjuOc7WkEsHQ2s/H/Wqi2ZKs1FZrLASq9qLIQQRcMTxuwm
+	 WQROw7idMt4LOaoqcU9a2XznhbcjQnpPPXk7fPBFwzHUWX+Pvc2cp8v5Bt04doVbYA
+	 L8dh9AHiYFq+f7f1+yBFEo1BTO3WWsPanrPDb9jKp45eMOKXqi5uowJ/Yh/pBkoD+b
+	 2ugJJyk4IrQySTFMgvKPAojyELuo0rd7DvAmZlIdcwNMaHB+PViMksknsiJazVkTEZ
+	 OLDFi1lIVJxoA==
+Message-ID: <sashiko-outbox-254074@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 25/29] security: Mediate run creation and entry
+Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
+ userspace API manual
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -76,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-26-jarkko@kernel.org>
+In-Reply-To: <20261207044042.3902629-29-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-26-jarkko@kernel.org>
+ <20261207044042.3902629-29-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:29:36 +0000
+Date: Mon, 07 Dec 2026 12:57:41 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -91,157 +92,65 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] security: struct run is private to kernel/runfd.c and opaque
-  to LSMs
-- [Medium] security: missing runfd_free LSM teardown hook paired with
-  runfd_alloc
-- [Medium] security: missing LSM mediation in runfd_get_nsfd() and
-  fsconfig_set_run()
-- [Low] runfd: redundant runfd_free() split from runfd_put() in
-  runfd_create()
+- [Low] docs: runfd.rst misstates fsmount() errno for FSMOUNT_NAMESPACE
+- [Low] docs: runfd uAPI manual embeds kernel-private enum runfd_state
 --
 
-commit 81c81d6eb738c8f0930f04b877c7202650dfc5ac
+commit 1495de2b72c2197876258c262b40c474ea1a17a9
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-security: Mediate run creation and entry
+docs: Include runfd kernel-doc in the userspace API manual
 
-This commit adds the runfd_alloc and runfd_clone LSM hooks to mediate
-run creation in runfd_create() and process spawning into a run in
-runfd_prepare_fork(), and registers them for BPF LSM programs.
+This patch adds a runfd userspace API documentation page with an example
+program, pulls in the existing runfd kernel-doc, and links it from the
+userspace API index.
 
-> diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-> index 8ab37fead9063..7382031c59960 100644
-> --- a/include/linux/lsm_hook_defs.h
-> +++ b/include/linux/lsm_hook_defs.h
-> @@ -481,3 +481,8 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_de=
-vice *bdev)
->  LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bd=
-ev)
->  LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
->  	 enum lsm_integrity_type type, const void *value, size_t size)
-> +
-> +#ifdef CONFIG_RUNFD
-> +LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
-> +LSM_HOOK(int, 0, runfd_clone, struct run *run)
-> +#endif /* CONFIG_RUNFD */
-
-[Severity: Medium]
-Should struct run or read-only accessors for it be exposed in a public
-header such as include/linux/runfd.h?
-
-struct run is currently private to kernel/runfd.c with no LSM security
-blob, and include/linux/security.h only forward-declares it.  In-kernel
-LSMs therefore receive an opaque pointer and cannot inspect the run's
-namespaces, flags, or state, limiting these hooks to BPF LSM programs.
+> diff --git a/Documentation/userspace-api/runfd.rst b/Documentation/usersp=
+ace-api/runfd.rst
+> new file mode 100644
+> index 0000000000000..a00f8b29a7046
+> --- /dev/null
+> +++ b/Documentation/userspace-api/runfd.rst
 
 [ ... ]
 
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index 6758bf7ce2804..fa36995687be1 100644
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-> @@ -98,11 +98,8 @@ struct run {
->  	enum runfd_state	state;
->  };
-> =20
-> -static void runfd_put(struct run *c)
-> +static void runfd_free(struct run *c)
->  {
-> -	if (!c || !refcount_dec_and_test(&c->usage))
-> -		return;
-> -
->  	if (c->ns)
->  		put_nsproxy(c->ns);
->  	if (c->init_pid)
-> @@ -114,6 +111,14 @@ static void runfd_put(struct run *c)
->  	kfree(c);
->  }
-> =20
-> +static void runfd_put(struct run *c)
-> +{
-> +	if (!c || !refcount_dec_and_test(&c->usage))
-> +		return;
+> +fsmount(2) on a bound context works as follows:
 > +
-> +	runfd_free(c);
-> +}
-
-[Severity: Medium]
-Is a paired runfd_free LSM hook needed here when a run is torn down?
-
-Because struct run has no security blob or BPF local storage, a BPF LSM
-policy that tracks per-run state in a map from runfd_alloc to enforce
-decisions in runfd_clone gets no notification when runfd_put() frees the
-run (including if anon_inode_getfd() fails in sys_runfd()).
-
-That leaks map entries and causes stale policy aliasing when the slab
-reuses the freed struct run address, similar to the gap addressed for
-namespaces in commit "security: Call namespace_free hook without a
-security blob".
-
-[ ... ]
-
-> @@ -625,10 +630,14 @@ static struct run *runfd_create(unsigned int flags)
->  	c->ns =3D ns;
->  	nsproxy_ns_active_get(ns);
-> =20
-> +	ret =3D security_runfd_alloc(c, flags);
-> +	if (ret < 0)
-> +		goto err_free;
-> +
->  	return c;
-> =20
-> -err_put:
-> -	runfd_put(c);
-> +err_free:
-> +	runfd_free(c);
->  	return ERR_PTR(ret);
->  }
+> +- The caller must have ``CAP_SYS_ADMIN`` in the user namespace of the
+> +  context.
+> +- ``FSMOUNT_NAMESPACE`` is rejected with ``-EINVAL``.
 
 [Severity: Low]
-Why is runfd_free() split out of runfd_put() for runfd_create()'s error
-paths?
+Does fsmount() always reject FSMOUNT_NAMESPACE with -EINVAL on a bound
+context?
 
-runfd_create() sets c->usage to 1 before any error path, and runfd_put()
-only decrements it to zero and calls runfd_free().  Without a
-security_runfd_free() call in runfd_put() to skip on failure, the split
-has no behavioral effect and is not mentioned in the commit message.
+In fs/namespace.c, SYSCALL_DEFINE3(fsmount) checks CAP_SYS_ADMIN in
+current_user_ns() when FSMOUNT_NAMESPACE is set and returns -EPERM before
+inspecting fc->run_bound.  Unprivileged callers therefore see -EPERM
+rather than -EINVAL.
 
 [ ... ]
 
-> @@ -820,6 +829,10 @@ int runfd_prepare_fork(struct kernel_clone_args *arg=
-s)
->  	if (ret)
->  		goto err_forking;
-> =20
-> +	ret =3D security_runfd_clone(run);
-> +	if (ret)
-> +		goto err_forking;
+> +Lifecycle states
+> +----------------
 > +
->  	args->run_file =3D no_free_ptr(file);
->  	args->nsproxy =3D run->ns;
->  	args->user_ns =3D run->user_ns;
+> +.. kernel-doc:: kernel/runfd.c
+> +   :identifiers: runfd_state
 
-[Severity: Medium]
-Can a caller denied by security_runfd_clone() bypass it via
-ioctl(RUNFD_GET_NSFD) and setns()?
+[Severity: Low]
+Should the uAPI reference section pull in enum runfd_state from
+kernel/runfd.c?
 
-runfd_get_nsfd() returns nsfs descriptors for the run's namespaces via
-open_namespace() without calling any runfd hook or
-security_namespace_use().  A caller with CAP_SYS_ADMIN in run->user_ns
-can extract them and enter the run via setns() or alter ID maps.
+enum runfd_state is private to kernel/runfd.c rather than exported in
+include/uapi/linux/runfd.h, and its kernel-doc references kernel-internal
+copy_process().  Publishing it under API reference can mislead userspace
+developers into treating it as an exported uAPI type.
 
-Similarly, fsconfig_set_run() binds an fs_context to the run's
-namespaces (and via fc->ops->set_ns() to proc's pid_ns or mqueue's
-ipc_ns) without calling security_namespace_use() or a runfd hook.
-
-move_mount_mntns() also attaches or clones mounts into a foreign mount
-namespace without calling security_namespace_use(), bypassing Landlock
-LANDLOCK_PERMISSION_NAMESPACE_USE policies that do not handle
-filesystem access rights.
+The conceptual lifecycle states are already documented in the Lifecycle
+section above.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D25
+629-1-jarkko@kernel.org?part=3D28
