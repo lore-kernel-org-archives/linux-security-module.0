@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638646;
-	b=oaAENurqdW1gwrMdXzBJbqOwqoHl/VkEO1vFNVQIYvUMoJY6SdJIBZu2XLbh4179/8Xv
-	 9rbgJYWBerrMeBbaYZmpSQJ9mSjLmkowhmVRn6VjInp6M6mSx8vpmiZ0QCFaqi7VZTdRv
-	 iaGRz5Lz4JRD5CF+5m+QKc+ARXfzWUy1krNO5HNPK4tG+poRwE+0D33Kzrb/giLNJNzl0
-	 zMLLcmdziguciE9ho9DdE73ZKVFF33TIXdgZEzFKozCed6qFEZJVwKSCSS8lXu0QaYmZ1
-	 gdGYAeWx7Q90yKAd+9k60zcLLn5M4vbef70j/ZPkUeDAGvID0Cd6dvHZwdvJtiYz6og==
+	t=1796639858;
+	b=UP55aFrXrY5/UVJtDVJo7s5hqnEkUuEn8yzBKEMa8z3NzEXMletbIV7keiBOyIoiBhQ+
+	 DNc9qMdiQVQ5iCj5hOzWFEi4qS51c+9fqRQP/xYOwQxTXPhdgtQvDNe2MWJhtA2crtJnA
+	 Z7A4N66M8L3XQidRE3EYHYs+LKMIsiTIjpahmVsrSzSwhITL3L7fn8ZUIIPntQaqkL6lR
+	 65nKgf8Ebrz+GiMIglMeBJnU7QLtYlKymIxb0k6okDlfKENbzuRuQCNGmPH1M2QLm+LOy
+	 H1UdXMI6/D18JxH93qDdC95RkkkBrxzVR2Eqin06z1rKHQEj+CT32Rm2d1BemN1F7WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639858;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KxTMZnVFnGdQHPVEso7kKQ9if60q8IPuhRj+JJHPuB0=;
-	b=3b3fERGHIe9rSfjJ/376zbejM69dFDSmvt7DveWJb37UfgM2ju5Ss+7WOTCvkx3oBmEs
-	 o38iSHeHxDGp0s5lTTLEPq+ADdB1GWaLmzrbDAfmsIk/aCuh6HQeIIcho3PHUTUE2bEYr
-	 2KrVKA8BNIGMmmtdwsOo6BcowUXejafJmXeQUsA2ocGRpqiHwy6T0eoLtTP6EElKVu42z
-	 FnHrz0RHYnnaQ0NeSPkePb2k58Udogt+l5aVC956CLy4OPF/5sFRW3Pn1Ye2w56E4BX+U
-	 HsoKuNNPcnAvSCDvdWuzCP2UpbAaLyV9DvuwXTk3jjqlAHw2rdn7i93UIpxU3mHO3EA==
+	bh=EwbFVOTNQ1OiN1pvT+O4U0zYPUEndJO6ZhBaNgoS3Z0=;
+	b=Y66/8uFtzQVPxrtm3PkUT6wt6AB4KP+jd5AO3DaiI0UHz5UzCetCVFmVacoYnm+1ldCW
+	 vM84mnCaqV56IH+YX3U4df6LJDN6N8U9AjRiMgoaPcbOboEjyX817sERq6+Ev4xbgF8Bl
+	 yzmtzacj5bbMoyI4px//WWyihLru9RoDEfhMn3QOlonMvITVoXD+BQvb/pVcOaqW3jEqY
+	 x3MPROgo98DRPTM2sgUnt1mCld5E4djyftCMK8Nut4hqW+IDAAAW3azKwT2cKMc0lC+wq
+	 TA1ILISN/5mXSu6S+EScKV7axWCGwAtgRhKhJfZMiTCT5LI43MNQ+/gkrx4PYxV6HmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCpU198K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsusTHuF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B229606A31D;
-	Mon,  7 Dec 2026 10:17:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A186D606A31D;
+	Mon,  7 Dec 2026 10:37:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCpU198K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558001F0093B;
-	Mon,  7 Dec 2026 10:17:22 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsusTHuF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23121F0093B;
+	Mon,  7 Dec 2026 10:37:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796638646;
-	bh=KxTMZnVFnGdQHPVEso7kKQ9if60q8IPuhRj+JJHPuB0=;
+	s=k20260515; t=1796639858;
+	bh=EwbFVOTNQ1OiN1pvT+O4U0zYPUEndJO6ZhBaNgoS3Z0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BCpU198K3a/Xv2IdKtj8V/UJZ2BELPbgMuKbpNj056sQF1qciHFqdjtQVROaFd7+Q
-	 S2TvCovUn619XQlXV1C+E5Rionk2XbDMbBEBtnbTRbGzO4Av/wjc+LVYhcI4o/pRSk
-	 2gdK13Tyupd9keC/u/i6LUBM6lBmY8PmNxqshs+RP6NuKtWKnbJs/6b52A/XnxotJE
-	 h/QryRHUB6cfZXMIxe+EvUDv51qLkdwzNC/cR8nyTIJQnI1CE9AI9qGRgbtIRWnU5o
-	 H3sXArwLEWUv4H/29UBW9SeYMj02H16aipgRllo19WqUYYZWRm6fpjdpOy1OEkmqGR
-	 1//SoNORQ67gA==
-Message-ID: <sashiko-outbox-253777@kernel.org>
+	b=OsusTHuFL/pfR4uEv0wjigNnM+o2X9JbcvtwcbzoAUyQppJAH/5v5b4iGo1qdL5+6
+	 9x3BWooO+21BmLpW4g8QTHKXo+DaUqQakv6eCoPQ+4El4Xdq1TLfZ2l4OgqdUMAkap
+	 zcNvvy/8350rNHUiTwj4/sCTsngJ9FYtFEvKNV2n8QNIGnQrV/3lMDwWk30EFtyiz7
+	 jEbcZzh5f+lsEZ8vY7chu9MXy5FSm1HQ097Vh/40a7J+PBQFs483XceHmtU88oB+/O
+	 EoTyUrp5dPidC/i5JjwvpnwwbhA2JIwRs9RHlCTt2DqQDd4T91BkxMv0mj88PTzfpN
+	 gofq+wB6g2RQQ==
+Message-ID: <sashiko-outbox-253812@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 19/29] exit: Support P_RUNFD in waitid()
+Subject: Re: [RFC PATCH v11 20/29] signal: Support run fds in
+ pidfd_send_signal()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -76,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-20-jarkko@kernel.org>
+In-Reply-To: <20261207044042.3902629-21-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-20-jarkko@kernel.org>
+ <20261207044042.3902629-21-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 10:17:21 +0000
+Date: Mon, 07 Dec 2026 10:37:35 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -93,157 +94,162 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] runfd: deferred fput in runfd_waitid() can deadlock
-  RUNFD_AUTOKILL
-- [Medium] exit: P_RUNFD overloads waitid() with non-reaping UAPI
-  semantics
+- [Medium] runfd: missing early break on sig =3D=3D 0 probe success in
+  runfd_send_signal()
+- [Medium] runfd: in-flight forks by PID 1 miss signals in
+  runfd_send_signal()
 - [Low] runfd: missing linux/errno.h include in include/linux/runfd.h
-- [Low] runfd: unused linux/freezer.h include in kernel/runfd.c
+- [Low] signal: runfd_send_signal() returns undocumented -EXDEV on pidns
+  mismatch
 --
 
-commit 38f7f355afbf47a4b9c2ad662145af98dc81de1c
+commit bbec21f0cc073eb39e736be833c52cf75ea2e8ae
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-exit: Support P_RUNFD in waitid()
+signal: Support run fds in pidfd_send_signal()
 
-This commit adds the P_RUNFD idtype to waitid() and wires kernel_waitid()
-to runfd_waitid() so callers can wait on a run file descriptor until it
-reaches RUNFD_DEAD and read init's exit status without reaping it.
+This commit extends pidfd_send_signal() to accept run file descriptors and
+dispatch them to runfd_send_signal(), which walks the run's PID namespace
+IDR under tasklist_lock to signal each thread group.
 
 > diff --git a/include/linux/runfd.h b/include/linux/runfd.h
-> index b3f425b64baae..910cbcd07fed0 100644
+> index 910cbcd07fed0..f5213dee4db71 100644
 > --- a/include/linux/runfd.h
 > +++ b/include/linux/runfd.h
 
 [ ... ]
 
-> @@ -39,6 +43,12 @@ static inline void runfd_exit(struct pid_namespace *pi=
-d_ns,
->  			      struct task_struct *tsk)
+> @@ -49,6 +52,13 @@ static inline long runfd_waitid(int upid, struct waiti=
+d_info *infop,
 >  {
+>  	return -EINVAL;
 >  }
 > +
-> +static inline long runfd_waitid(int upid, struct waitid_info *infop,
-> +				int options, struct rusage *ru)
+> +static inline int runfd_send_signal(struct file *file, int sig,
+> +				    struct siginfo __user *info,
+> +				    unsigned int flags)
 > +{
-> +	return -EINVAL;
+> +	return -EBADF;
 > +}
 >  #endif /* CONFIG_RUNFD */
-> =20
->  #endif /* _LINUX_RUNFD_H */
 
 [Severity: Low]
-Does include/linux/runfd.h need to include linux/errno.h for -EINVAL in
-the !CONFIG_RUNFD stub?  Right now it only includes linux/types.h, so
-including the header standalone when CONFIG_RUNFD is disabled fails to
-compile.
+Does include/linux/runfd.h need #include <linux/errno.h>?
 
-> diff --git a/include/uapi/linux/wait.h b/include/uapi/linux/wait.h
-> index 85b809fc9f118..fc36f4e12d6e9 100644
-> --- a/include/uapi/linux/wait.h
-> +++ b/include/uapi/linux/wait.h
-> @@ -18,6 +18,7 @@
->  #define P_PID		1
->  #define P_PGID		2
->  #define P_PIDFD		3
-> +#define P_RUNFD	4
-> =20
-> =20
->  #endif /* _UAPI_LINUX_WAIT_H */
-
-[Severity: Medium]
-Should P_RUNFD be exposed as a waitid() idtype when its semantics diverge
-from the rest of waitid()?
-
-For P_ALL, P_PID, P_PGID, and P_PIDFD, WEXITED without WNOWAIT reaps the
-zombie and consumes its exit status.  runfd_waitid() instead leaves the
-status reusable on every call and accepts WNOWAIT as a no-op, while
-rejecting non-NULL rusage and standard waitid() options.
-
-Because kernel_waitid() short-circuits P_RUNFD before
-kernel_waitid_prepare(), IORING_OP_WAITID also fails with -EINVAL for
-P_RUNFD unlike the other P_* idtypes.
-
-When pidfd needed repeatable, non-reaping exit status retrieval from
-non-parents, fs/pidfs.c kept waitid(P_PIDFD) reaping and paired poll()
-EPOLLHUP with an extensible PIDFD_GET_INFO ioctl.  Since runfd already
-reports EPOLLHUP in runfd_poll() and has runfd_ioctl(), a RUNFD_GET_INFO
-ioctl would avoid locking in an inconsistent waitid() UAPI.
-
-[ ... ]
+The header only includes linux/types.h, so compiling with CONFIG_RUNFD=3Dn
+fails with undeclared EBADF (and EINVAL in runfd_waitid()) if an includer
+does not pull in linux/errno.h beforehand.
 
 > diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index 065112119c106..7650e2f04b571 100644
+> index 7650e2f04b571..a8df3d78534a8 100644
 > --- a/kernel/runfd.c
 > +++ b/kernel/runfd.c
-> @@ -19,6 +19,7 @@
->  #include <linux/wait.h>
->  #include <uapi/linux/wait.h>
->  #include <linux/file.h>
-> +#include <linux/freezer.h>
->  #include <linux/fs.h>
->  #include <linux/anon_inodes.h>
->  #include <linux/runfd.h>
+> @@ -376,6 +376,68 @@ long runfd_waitid(int upid, struct waitid_info *info=
+p, int options,
+>  	return ret;
+>  }
+> =20
+> +/**
+> + * DOC: pidfd_send_signal
+> + *
+> + * ``pidfd_send_signal(run_fd, sig, NULL, 0)`` attempts delivery once per
+> + * member thread group in a running run. Use ``sig =3D=3D 0`` to probe e=
+xistence
+> + * and permission without sending a signal. ``info`` must be ``NULL``,
+> + * ``flags`` must be ``0``, and the caller must run in an ancestor active
+> + * PID namespace.
+> + *
+> + * Permission is checked separately for each group. The call succeeds if
+> + * at least one group accepts the operation; others may have been denied.
+> + * If all attempts fail, the first error other than -ESRCH or -EPERM tak=
+es
+> + * precedence, then -EPERM if any group denied permission, otherwise -ES=
+RCH.
+> + */
+> +int runfd_send_signal(struct file *file, int sig,
+> +		      struct siginfo __user *info, unsigned int flags)
+> +{
+> +	struct run *run =3D file->private_data;
+> +	struct pid_namespace *pid_ns =3D run->ns->pid_ns_for_children;
+> +	bool any_success =3D false;
+> +	bool any_perm =3D false;
+> +	int other_err =3D 0;
+> +	struct pid *pid;
+> +	int nr;
+> +
+> +	if (info || flags || !valid_signal(sig))
+> +		return -EINVAL;
+> +	if (!pidns_is_ancestor(pid_ns, task_active_pid_ns(current)))
+> +		return -EXDEV;
 
 [Severity: Low]
-Is linux/freezer.h needed here?  wait_event_freezable() is defined in
-linux/wait.h (already included above), and nothing in kernel/runfd.c uses
-any declarations from linux/freezer.h.
+Should this return -EINVAL to match pidfd_send_signal() on pidfds, or
+document -EXDEV in DOC: pidfd_send_signal?
 
-[ ... ]
+In kernel/signal.c, the pidfd path in pidfd_send_signal() returns -EINVAL
+when !access_pidfd_pidns(pid) fails for the same ancestor PID namespace
+check.  DOC: pidfd_send_signal describes the ancestor requirement and
+-ESRCH/-EPERM semantics, but does not mention -EXDEV.
 
-> +	{
-> +		CLASS(fd, f)(upid);
+> +	if (READ_ONCE(run->state) !=3D RUNFD_RUNNING)
+> +		return -ESRCH;
 > +
-> +		if (fd_empty(f) || !runfd_is_file(fd_file(f)))
-> +			return -EBADF;
+> +	scoped_guard(rcu) {
+> +		read_lock(&tasklist_lock);
+> +		idr_for_each_entry(&pid_ns->idr, pid, nr) {
+> +			struct task_struct *task =3D pid_task(pid, PIDTYPE_TGID);
+> +			int err;
 > +
-> +		f_flags =3D READ_ONCE(fd_file(f)->f_flags);
-> +		run =3D fd_file(f)->private_data;
-> +		refcount_inc(&run->usage);
-> +		/* Don't pin the file across the wait: release may kill init. */
-> +	}
-
-[ ... ]
-
-> +		ret =3D wait_event_freezable(run->waitq,
-> +					   READ_ONCE(run->state) =3D=3D
-> +					   RUNFD_DEAD ||
-> +					   READ_ONCE(run->state) =3D=3D
-> +					   RUNFD_NEW);
+> +			if (!task)
+> +				continue;
+> +
+> +			err =3D group_send_sig_info(sig, SEND_SIG_NOINFO, task,
+> +						  PIDTYPE_MAX);
 
 [Severity: Medium]
-Can deferred fput() when leaving the CLASS(fd, f) block deadlock
-RUNFD_AUTOKILL if a peer thread closes the last control fd concurrently?
+Can in-flight forks by PID 1 miss signals here when PID 1 ignores them due
+to SIGNAL_UNKILLABLE?
 
-In a multi-threaded process with a shared file table, CLASS(fd, f)(upid)
-takes a reference on the struct file.  If another thread closes the last
-fd before the block exits, fdput() drops the final reference via
-__fput_deferred(), which queues ____fput -> runfd_release() onto current's
-TWA_RESUME task_work:
+CPU0 (PID 1)                      CPU1 (caller)
+copy_process()
+  hlist_add_head(&delayed.node,
+    &current->signal->multiprocess)
+                                  runfd_send_signal()
+                                    read_lock(&tasklist_lock)
+                                    group_send_sig_info(SIGTERM, ...,
+                                      pid1, PIDTYPE_MAX)
+                                      __send_signal_locked()
+                                        prepare_signal() -> false
+                                        goto ret  <-- skips multiprocess
+                                    read_unlock(&tasklist_lock)
+  write_lock_irq(&tasklist_lock)
+  shared_pending =3D delayed.signal <-- misses SIGTERM
+  attach_pid(child, PIDTYPE_TGID)
 
-CPU0 (waiter)                      CPU1 (peer thread)
-runfd_waitid()
-  CLASS(fd, f)(upid)
-    file->f_ref: 1 -> 2
-                                   close(run_fd)
-                                     fput_close_sync()
-                                       file->f_ref: 2 -> 1
-  fdput(f) -> fput(file)
-    file->f_ref: 1 -> 0
-    __fput_deferred()
-      task_work_add(..., TWA_RESUME)
-  wait_event_freezable()           <-- sleeps with ____fput queued
+Because PID 1 has SIGNAL_UNKILLABLE set, sig_task_ignored() returns true
+for non-kernel-only signals with SIG_DFL even when force is true.  In
+__send_signal_locked(), prepare_signal() then short-circuits to ret before
+the type > PIDTYPE_TGID loop updates t->signal->multiprocess.
 
-Because TWA_RESUME only sets TIF_NOTIFY_RESUME, wait_event_freezable()
-does not wake up or run task_work_run().  runfd_release() never fires
-SIGKILL on init, leaving waitid(P_RUNFD) blocked until externally
-signaled.
+The forked child does not inherit SIGNAL_UNKILLABLE and is not yet
+attached to PIDTYPE_TGID during the IDR walk, so it starts having missed
+the signal.  When runfd_send_signal() is called from inside the run's own
+PID namespace, force is false in send_signal_locked(), so even SIGKILL and
+SIGSTOP are skipped on PID 1's multiprocess list.
 
-Dropping the verified runfd file reference synchronously (for example via
-__fput_sync()) or draining task_work before waiting would avoid this
-deadlock.
+> +			if (!err)
+> +				any_success =3D true;
+
+[Severity: Medium]
+Can this break out of the loop early when !sig && !err?
+
+When sig =3D=3D 0, group_send_sig_info() only runs check_kill_permission()
+without delivering a signal, and once any_success is set the function
+unconditionally returns 0.  Continuing the scan holds global
+read_lock(&tasklist_lock) across every remaining PID in pid_ns->idr and
+needlessly triggers LSM hooks and GFP_ATOMIC allocations in
+audit_signal_info_syscall() when syscall auditing is active.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D19
+629-1-jarkko@kernel.org?part=3D20
