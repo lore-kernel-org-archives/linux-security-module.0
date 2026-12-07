@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639858;
-	b=UP55aFrXrY5/UVJtDVJo7s5hqnEkUuEn8yzBKEMa8z3NzEXMletbIV7keiBOyIoiBhQ+
-	 DNc9qMdiQVQ5iCj5hOzWFEi4qS51c+9fqRQP/xYOwQxTXPhdgtQvDNe2MWJhtA2crtJnA
-	 Z7A4N66M8L3XQidRE3EYHYs+LKMIsiTIjpahmVsrSzSwhITL3L7fn8ZUIIPntQaqkL6lR
-	 65nKgf8Ebrz+GiMIglMeBJnU7QLtYlKymIxb0k6okDlfKENbzuRuQCNGmPH1M2QLm+LOy
-	 H1UdXMI6/D18JxH93qDdC95RkkkBrxzVR2Eqin06z1rKHQEj+CT32Rm2d1BemN1F7WA==
+	t=1796641779;
+	b=FI3VWsnzAtO205FS+GwK+kOKsTQ71G8imNwNeoJi3MuY2mvxXiOUE9NHQZIfQoo+y7si
+	 IPOqI2w5iDWhovXIZ0VK9baumqSblgelUqXaK2guQ2BQxV9fxfsS3nFx0yLUBUYadC3XD
+	 KYc41cS55xIiC70Uy45uaHrFv6GFYulXRvEuGgHSLZZQtvPTnDVVowjI/7AwnC29l/Rny
+	 Fjfe59N8x3aU4G74fs35xVgGMMjeiFUSJdCh94KFPfXmlxkP6LZHuor5DlXCGKNaJzlhB
+	 /UlMYtg2bM4FP7D72ykVSrsl01Xw6ZYpNX9iz0zQSUW6PAlTv52ZQnSIO1g+7Bvrp0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641779;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=EwbFVOTNQ1OiN1pvT+O4U0zYPUEndJO6ZhBaNgoS3Z0=;
-	b=Y66/8uFtzQVPxrtm3PkUT6wt6AB4KP+jd5AO3DaiI0UHz5UzCetCVFmVacoYnm+1ldCW
-	 vM84mnCaqV56IH+YX3U4df6LJDN6N8U9AjRiMgoaPcbOboEjyX817sERq6+Ev4xbgF8Bl
-	 yzmtzacj5bbMoyI4px//WWyihLru9RoDEfhMn3QOlonMvITVoXD+BQvb/pVcOaqW3jEqY
-	 x3MPROgo98DRPTM2sgUnt1mCld5E4djyftCMK8Nut4hqW+IDAAAW3azKwT2cKMc0lC+wq
-	 TA1ILISN/5mXSu6S+EScKV7axWCGwAtgRhKhJfZMiTCT5LI43MNQ+/gkrx4PYxV6HmQ==
+	bh=FspK5BS36dZcgj5hrTL5MGGxLst7jRUCm9+fdn3xTDs=;
+	b=02vXPtt4vBnuuIcHGdO6gz5PdqOlNPT+/geBt/JlpwyNvBB3VbSEabnNY+7DExu4ltKR
+	 GHn6wa3UMJypszn/IZlJZlORDYLew9ZwciNxaaUJVcg7ySiNuObGaTmM4t5PhgpKPq9uZ
+	 xmWfTjFad1yJ1aSdUoEXhroochLsMH67QSuEN+hcF+H1GQWUgLriAQrLi8hS+NVFVggn2
+	 aC1BJXtJvtgmLFITLcUJqEbist383Zrnx18vBwaVWsH9YEZtbu2cNbJQ+yV1NC4cxOXeX
+	 ZVYlYZUkrxdOjISUx1THMybLhZIOkYt0iTqh6OhlT9x3W4eI3mdnbbKlTjskUdp9nQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsusTHuF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ms7zIhBh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A186D606A31D;
-	Mon,  7 Dec 2026 10:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F45606A31D;
+	Mon,  7 Dec 2026 11:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsusTHuF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23121F0093B;
-	Mon,  7 Dec 2026 10:37:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ms7zIhBh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6781F00A07;
+	Mon,  7 Dec 2026 11:09:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796639858;
-	bh=EwbFVOTNQ1OiN1pvT+O4U0zYPUEndJO6ZhBaNgoS3Z0=;
+	s=k20260515; t=1796641779;
+	bh=FspK5BS36dZcgj5hrTL5MGGxLst7jRUCm9+fdn3xTDs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OsusTHuFL/pfR4uEv0wjigNnM+o2X9JbcvtwcbzoAUyQppJAH/5v5b4iGo1qdL5+6
-	 9x3BWooO+21BmLpW4g8QTHKXo+DaUqQakv6eCoPQ+4El4Xdq1TLfZ2l4OgqdUMAkap
-	 zcNvvy/8350rNHUiTwj4/sCTsngJ9FYtFEvKNV2n8QNIGnQrV/3lMDwWk30EFtyiz7
-	 jEbcZzh5f+lsEZ8vY7chu9MXy5FSm1HQ097Vh/40a7J+PBQFs483XceHmtU88oB+/O
-	 EoTyUrp5dPidC/i5JjwvpnwwbhA2JIwRs9RHlCTt2DqQDd4T91BkxMv0mj88PTzfpN
-	 gofq+wB6g2RQQ==
-Message-ID: <sashiko-outbox-253812@kernel.org>
+	b=ms7zIhBhM9ftF5zNLAcr8AIpizDukbARWuVqCyUbqHAvtvlKiZaDelm9qCv3EAdBR
+	 M+fYxdAUKb2iMLVQtMrW5/pUlT3wk+ohabckM1HXXo02Pl6cAAMG9WAbNqubjLMaoj
+	 Qa3XEboePqZto9fANhdQIAgFGamcziRRPMcOdQHC3lmYqyfq7k1PT29Sa/88sg7Osj
+	 eTYO050gQa1jD2yBgEG75MBUDTCEZSQPTOVg/fq4HCyZNiAA9Z4LCFFM7wVX9veh0W
+	 LV9nN6xU5X9/dyWhoIqQNESSkDZfIYJeM3Gt6ZN7kUGm4Uia110oLeC07ON6nqft9H
+	 +XuJj5dz63gGg==
+Message-ID: <sashiko-outbox-253863@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 20/29] signal: Support run fds in
- pidfd_send_signal()
+Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in
+ clone3()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -77,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-21-jarkko@kernel.org>
+In-Reply-To: <20261207044042.3902629-22-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-21-jarkko@kernel.org>
+ <20261207044042.3902629-22-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 10:37:35 +0000
+Date: Mon, 07 Dec 2026 11:09:36 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -92,164 +92,276 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] runfd: missing early break on sig =3D=3D 0 probe success in
-  runfd_send_signal()
-- [Medium] runfd: in-flight forks by PID 1 miss signals in
-  runfd_send_signal()
-- [Low] runfd: missing linux/errno.h include in include/linux/runfd.h
-- [Low] signal: runfd_send_signal() returns undocumented -EXDEV on pidns
-  mismatch
+- [Medium] fork: global init_fs.seq contention and throwaway refcounts
+  in copy_fs()
+- [Medium] cred: copy_creds() unconditionally overwrites dumpable with
+  suid_dumpable
+- [Medium] runfd: race between bootstrap wakeup and timens_commit()
+  vvar_page init
+- [Low] fork: unconditional path_put() overhead on non-runfd paths in
+  copy_fs()
+- [Low] runfd: runfd_abort() races with pid_ns error check in
+  runfd_finish_fork()
+- [Low] runfd: runfd_prepare_fork() mixes cleanup helpers with goto
+  error handling
 --
 
-commit bbec21f0cc073eb39e736be833c52cf75ea2e8ae
+commit 0f99322208416a8f7a74a02d5177529da9f250a5
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-signal: Support run fds in pidfd_send_signal()
+fork: Support CLONE_INTO_RUNFD in clone3()
 
-This commit extends pidfd_send_signal() to accept run file descriptors and
-dispatch them to runfd_send_signal(), which walks the run's PID namespace
-IDR under tasklist_lock to signal each thread group.
+This commit adds CLONE_INTO_RUNFD and struct clone_args.runfd to clone3() so
+callers can spawn child processes directly into a run's namespaces and root
+mount. It also serializes concurrent bootstrap callers until PID 1 is creat=
+ed
+and checks ancestor PID namespaces before publishing a cross-namespace chil=
+d.
 
-> diff --git a/include/linux/runfd.h b/include/linux/runfd.h
-> index 910cbcd07fed0..f5213dee4db71 100644
-> --- a/include/linux/runfd.h
-> +++ b/include/linux/runfd.h
+> diff --git a/kernel/cred.c b/kernel/cred.c
+> index d01df40a9a386..920970e07b1f6 100644
+> --- a/kernel/cred.c
+> +++ b/kernel/cred.c
 
 [ ... ]
 
-> @@ -49,6 +52,13 @@ static inline long runfd_waitid(int upid, struct waiti=
-d_info *infop,
->  {
->  	return -EINVAL;
->  }
+> @@ -287,6 +290,20 @@ int copy_creds(struct task_struct *p, u64 clone_flag=
+s)
+>  	if (!new)
+>  		return -ENOMEM;
+> =20
+> +	if (user_ns) {
+> +		struct task_exec_state *exec_state;
 > +
-> +static inline int runfd_send_signal(struct file *file, int sig,
-> +				    struct siginfo __user *info,
-> +				    unsigned int flags)
-> +{
-> +	return -EBADF;
-> +}
->  #endif /* CONFIG_RUNFD */
+> +		if (new->user_ns !=3D user_ns) {
+> +			ret =3D install_user_ns_cred(new, user_ns);
+> +			if (ret < 0)
+> +				goto error_put;
+> +		}
+> +		exec_state =3D rcu_dereference_protected(p->exec_state, true);
+> +		if (exec_state->user_ns !=3D user_ns)
+> +			WRITE_ONCE(exec_state->dumpable,
+> +				   READ_ONCE(suid_dumpable));
+> +	}
+
+[Severity: Medium]
+Can this raise an inherited TASK_DUMPABLE_OFF back up to suid_dumpable?
+
+If the parent called prctl(PR_SET_DUMPABLE, 0), copy_exec_state() copies
+TASK_DUMPABLE_OFF into the child, and this unconditional write overwrites it
+with TASK_DUMPABLE_ROOT when fs.suid_dumpable=3D2 or TASK_DUMPABLE_OWNER wh=
+en
+fs.suid_dumpable=3D1. Because coredump_skip() only skips dumps when dumpabl=
+e is
+TASK_DUMPABLE_OFF, fs.suid_dumpable=3D2 re-enables core dumps of the copied
+parent address space before execve().
+
+When fs.suid_dumpable=3D1, task_still_dumpable() also returns true immediat=
+ely
+for TASK_DUMPABLE_OWNER without checking CAP_SYS_PTRACE in
+exec_state->user_ns, allowing processes inside the run to ptrace the child =
+or
+read /proc/<pid>/{exe,mem,fd} before execve(), contrary to DOC:
+CLONE_INTO_RUNFD. Only demoting exec_state->dumpable when it is
+TASK_DUMPABLE_OWNER avoids raising an explicit TASK_DUMPABLE_OFF.
+
+[ ... ]
+
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index 46032e74e6299..29e63c016c8e8 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+
+[ ... ]
+
+> @@ -1617,8 +1618,9 @@ enum copy_fs_flags_t {
+>  };
+> =20
+>  static int copy_fs(u64 clone_flags, struct task_struct *tsk,
+> -		   enum copy_fs_flags_t flags)
+> +		   enum copy_fs_flags_t flags, struct nsproxy *nsproxy)
+>  {
+> +	struct path root __free(path_put) =3D {};
+>  	struct fs_struct *fs;
 
 [Severity: Low]
-Does include/linux/runfd.h need #include <linux/errno.h>?
+Does declaring root with __free(path_put) at the top of copy_fs() add an
+unconditional path_put() call to every non-runfd fork and thread creation?
 
-The header only includes linux/types.h, so compiling with CONFIG_RUNFD=3Dn
-fails with undeclared EBADF (and EINVAL in runfd_waitid()) if an includer
-does not pull in linux/errno.h beforehand.
+__free_path_put expands directly to the out-of-line path_put(), which calls
+dput(NULL) and mntput(NULL) on every exit even when nsproxy is NULL. Handli=
+ng
+the nsproxy case in its own branch or helper would keep this off the normal
+copy_fs() hot path.
+
+> @@ -1635,6 +1637,12 @@ static int copy_fs(u64 clone_flags, struct task_st=
+ruct *tsk,
+>  		fs =3D userspace_init_fs;
+>  	} else if (flags & COPY_FS_IDLE) {
+>  		fs =3D &init_fs;
+> +	} else if (nsproxy) {
+> +		int err =3D mnt_ns_get_root(nsproxy->mnt_ns, &root);
+> +
+> +		if (err)
+> +			return err;
+> +		fs =3D &init_fs;
+>  	} else {
+>  		fs =3D current->fs;
+>  		VFS_WARN_ON_ONCE(current->fs !=3D current->real_fs);
+> @@ -1655,6 +1663,11 @@ static int copy_fs(u64 clone_flags, struct task_st=
+ruct *tsk,
+>  	tsk->real_fs =3D tsk->fs =3D copy_fs_struct(fs);
+>  	if (!tsk->fs)
+>  		return -ENOMEM;
+> +	if (nsproxy) {
+> +		tsk->fs->umask =3D READ_ONCE(current->fs->umask);
+> +		set_fs_root(tsk->fs, &root);
+> +		set_fs_pwd(tsk->fs, &root);
+> +	}
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Does routing every CLONE_INTO_RUNFD clone through copy_fs_struct(&init_fs)
+introduce unnecessary global lock contention and cacheline bouncing?
+
+copy_fs_struct(&init_fs) takes the single global init_fs.seq spinlock and
+increments init_fs.root and init_fs.pwd refcounts, only for set_fs_root() a=
+nd
+set_fs_pwd() to drop both references right afterward. Concurrent
+clone3(CLONE_INTO_RUNFD) callers into independent runs will serialize on
+init_fs.seq and bounce the global root dentry lockref four times per clone.
+Allocating and initializing a fresh struct fs_struct directly with root and
+READ_ONCE(current->fs->umask) would avoid this.
+
+[ ... ]
 
 > diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index 7650e2f04b571..a8df3d78534a8 100644
+> index a8df3d78534a8..6758bf7ce2804 100644
 > --- a/kernel/runfd.c
 > +++ b/kernel/runfd.c
-> @@ -376,6 +376,68 @@ long runfd_waitid(int upid, struct waitid_info *info=
-p, int options,
->  	return ret;
->  }
-> =20
-> +/**
-> + * DOC: pidfd_send_signal
-> + *
-> + * ``pidfd_send_signal(run_fd, sig, NULL, 0)`` attempts delivery once per
-> + * member thread group in a running run. Use ``sig =3D=3D 0`` to probe e=
-xistence
-> + * and permission without sending a signal. ``info`` must be ``NULL``,
-> + * ``flags`` must be ``0``, and the caller must run in an ancestor active
-> + * PID namespace.
-> + *
-> + * Permission is checked separately for each group. The call succeeds if
-> + * at least one group accepts the operation; others may have been denied.
-> + * If all attempts fail, the first error other than -ESRCH or -EPERM tak=
-es
-> + * precedence, then -EPERM if any group denied permission, otherwise -ES=
-RCH.
-> + */
-> +int runfd_send_signal(struct file *file, int sig,
-> +		      struct siginfo __user *info, unsigned int flags)
+
+[ ... ]
+
+> +int runfd_prepare_fork(struct kernel_clone_args *args)
 > +{
-> +	struct run *run =3D file->private_data;
-> +	struct pid_namespace *pid_ns =3D run->ns->pid_ns_for_children;
-> +	bool any_success =3D false;
-> +	bool any_perm =3D false;
-> +	int other_err =3D 0;
-> +	struct pid *pid;
-> +	int nr;
+> +	struct file *file __free(fput) =3D fget(args->run_fd);
+
+[ ... ]
+
+> +	ret =3D runfd_check_namespaces(run);
+> +	if (ret)
+> +		goto err_forking;
 > +
-> +	if (info || flags || !valid_signal(sig))
-> +		return -EINVAL;
-> +	if (!pidns_is_ancestor(pid_ns, task_active_pid_ns(current)))
-> +		return -EXDEV;
+> +	ret =3D runfd_check_namespace_use(run);
+> +	if (ret)
+> +		goto err_forking;
+> +
+> +	args->run_file =3D no_free_ptr(file);
+> +	args->nsproxy =3D run->ns;
+> +	args->user_ns =3D run->user_ns;
+> +	args->run_bootstrapping =3D bootstrapping;
+> +	return 0;
+> +
+> +err_forking:
+> +	if (bootstrapping)
+> +		runfd_abort(run);
+> +	return ret;
+> +}
 
 [Severity: Low]
-Should this return -EINVAL to match pidfd_send_signal() on pidfds, or
-document -EXDEV in DOC: pidfd_send_signal?
+This isn't a bug, but runfd_prepare_fork() mixes scope-based cleanup helpers
+(__free(fput) and scoped_guard()) with goto-based error unwinding
+(goto err_forking) in the same new function.
 
-In kernel/signal.c, the pidfd path in pidfd_send_signal() returns -EINVAL
-when !access_pidfd_pidns(pid) fails for the same ancestor PID namespace
-check.  DOC: pidfd_send_signal describes the ancestor requirement and
--ESRCH/-EPERM semantics, but does not mention -EXDEV.
+> +int runfd_finish_fork(struct kernel_clone_args *args,
+> +		      struct task_struct *p)
+> +{
+> +	struct file *file __free(fput) =3D args->run_file;
+> +	struct run *run =3D file->private_data;
+> +	struct pid_namespace *pid_ns =3D run->ns->pid_ns_for_children;
+> +	int ret;
+> +
+> +	args->run_file =3D NULL;
+> +	args->nsproxy =3D NULL;
+> +	args->user_ns =3D NULL;
+> +	if (!IS_ERR(p)) {
+> +		if (args->run_bootstrapping)
+> +			wake_up_all(&run->waitq);
+> +		if (current->nsproxy->time_ns !=3D run->ns->time_ns)
+> +			timens_commit(p, run->ns->time_ns);
+> +		return 0;
+> +	}
 
-> +	if (READ_ONCE(run->state) !=3D RUNFD_RUNNING)
+[Severity: Medium]
+Can waking waiters before timens_commit() expose an uninitialized timens
+vvar_page to a concurrently spawned child?
+
+runfd_copy() publishes RUNFD_RUNNING during copy_process() and
+runfd_finish_fork() wakes run->waitq before timens_commit() initializes
+ns->vvar_page. Inside timens_set_vvar_page(), ns->frozen_offsets is checked
+locklessly on entry and set to true before timens_setup_vdso_clock_data()
+populates the page:
+
+CPU0 (bootstrapper)               CPU1 (concurrent caller)
+runfd_copy()
+  run->state =3D RUNFD_RUNNING
+runfd_finish_fork()
+  wake_up_all(&run->waitq)
+                                  runfd_prepare_fork()
+                                    sees RUNFD_RUNNING
+                                  copy_process() -> p2
+  timens_commit(p1, ns)
+    timens_set_vvar_page()
+      lock(&timens_offset_lock)
+      ns->frozen_offsets =3D true
+                                  runfd_finish_fork()
+                                    timens_commit(p2, ns)
+                                      timens_set_vvar_page()
+                                        if (ns->frozen_offsets) return;
+                                  wake_up_new_task(p2)
+                                  p2 faults ns->vvar_page  <-- uninitialized
+      timens_setup_vdso_clock_data()
+      unlock(&timens_offset_lock)
+
+If p2 maps ns->vvar_page while it is still zeroed or partially written, vDSO
+clock_gettime() can return {0, 0} for coarse clocks or torn offsets for
+monotonic and boottime clocks. Deferring RUNFD_RUNNING publication and
+wake_up_all() until after timens_commit() completes (or using release/acqui=
+re
+ordering on ns->frozen_offsets after populating vvar_page in
+timens_set_vvar_page()) would close this race.
+
+> +	ret =3D PTR_ERR(p);
+> +	if (args->run_bootstrapping) {
+> +		runfd_abort(run);
+> +		if (ret =3D=3D -EINVAL && !args->set_tid_size &&
+> +		    (READ_ONCE(pid_ns->child_reaper) ||
+> +		     (READ_ONCE(pid_ns->pid_allocated) & ~PIDNS_ADDING)))
+> +			ret =3D -EBUSY;
+> +	}
+> +	if ((ret =3D=3D -ENOMEM || ret =3D=3D -EBUSY) &&
+> +	    !pidns_is_adding(pid_ns))
 > +		return -ESRCH;
 > +
-> +	scoped_guard(rcu) {
-> +		read_lock(&tasklist_lock);
-> +		idr_for_each_entry(&pid_ns->idr, pid, nr) {
-> +			struct task_struct *task =3D pid_task(pid, PIDTYPE_TGID);
-> +			int err;
-> +
-> +			if (!task)
-> +				continue;
-> +
-> +			err =3D group_send_sig_info(sig, SEND_SIG_NOINFO, task,
-> +						  PIDTYPE_MAX);
+> +	return ret;
+> +}
 
-[Severity: Medium]
-Can in-flight forks by PID 1 miss signals here when PID 1 ignores them due
-to SIGNAL_UNKILLABLE?
+[Severity: Low]
+Can calling runfd_abort(run) before inspecting pid_ns misclassify ret on a
+failing bootstrap clone?
 
-CPU0 (PID 1)                      CPU1 (caller)
-copy_process()
-  hlist_add_head(&delayed.node,
-    &current->signal->multiprocess)
-                                  runfd_send_signal()
-                                    read_lock(&tasklist_lock)
-                                    group_send_sig_info(SIGTERM, ...,
-                                      pid1, PIDTYPE_MAX)
-                                      __send_signal_locked()
-                                        prepare_signal() -> false
-                                        goto ret  <-- skips multiprocess
-                                    read_unlock(&tasklist_lock)
-  write_lock_irq(&tasklist_lock)
-  shared_pending =3D delayed.signal <-- misses SIGTERM
-  attach_pid(child, PIDTYPE_TGID)
-
-Because PID 1 has SIGNAL_UNKILLABLE set, sig_task_ignored() returns true
-for non-kernel-only signals with SIG_DFL even when force is true.  In
-__send_signal_locked(), prepare_signal() then short-circuits to ret before
-the type > PIDTYPE_TGID loop updates t->signal->multiprocess.
-
-The forked child does not inherit SIGNAL_UNKILLABLE and is not yet
-attached to PIDTYPE_TGID during the IDR walk, so it starts having missed
-the signal.  When runfd_send_signal() is called from inside the run's own
-PID namespace, force is false in send_signal_locked(), so even SIGKILL and
-SIGSTOP are skipped on PID 1's multiprocess list.
-
-> +			if (!err)
-> +				any_success =3D true;
-
-[Severity: Medium]
-Can this break out of the loop early when !sig && !err?
-
-When sig =3D=3D 0, group_send_sig_info() only runs check_kill_permission()
-without delivering a signal, and once any_success is set the function
-unconditionally returns 0.  Continuing the scan holds global
-read_lock(&tasklist_lock) across every remaining PID in pid_ns->idr and
-needlessly triggers LSM hooks and GFP_ATOMIC allocations in
-audit_signal_info_syscall() when syscall auditing is active.
+If a bootstrap call fails in copy_process() with -EINVAL (for example,
+CLONE_AUTOREAP with a non-zero exit_signal), runfd_abort() resets run->state
+to RUNFD_NEW and wakes any waiting clone3(CLONE_INTO_RUNFD) caller. That
+woken caller can immediately allocate PID 1 or exit before the failing call=
+er
+reads pid_ns->child_reaper, pid_ns->pid_allocated, and pidns_is_adding(),
+turning its -EINVAL into -EBUSY or -ESRCH. Finalizing ret before calling
+runfd_abort(run) would avoid this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D20
+629-1-jarkko@kernel.org?part=3D21
