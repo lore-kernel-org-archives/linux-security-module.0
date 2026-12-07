@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668071;
-	b=Iauti4K/QG4IbjaGCVSiayS9pA2w+tpVpk3tsw6ahkeUwLE6SeiKYQmIcexP//Df8n+J
-	 akYl3g2lo3qkPpHYS2TXiHimQ23EAGanaarmY88yv1/lqq7dz1LGbAMJKoAyr2jDBD7nv
-	 4Vf+zgcTRRtO0uuGPF0C9inMHHiLUXab1PYyO5AMvot5rHzwp1dcMtEb1IpibA0FC3868
-	 J258jEG3iUGO64EMjGg2ZNmKdRks44LiXJhXCKuLDPfHo4AOmlwF3aW+VIPqqWQ6qc+iX
-	 1+STSTaxICk7hOUpnS8Hkg7/m6w/D2oLujOzQO3/WClnHDO1B4+QmJoNuorYPZo/Inw==
+	t=1796668322;
+	b=hPfWJ9Uer2FLuJwnnaACUMgQK7xAOMkWhhgw3ohqF2nMy3jzoGXG7HUXhq0z1ZIz7Z33
+	 Sp0B9zGmwZIuOmE4otN2RxdsPeBRjQHn6YJzq+6rwD8HelsHz4XGqUeLzlS11670MBJia
+	 T8ZujRtD1uwcTbM4ISAOwcLV3637yJ8awvCKKouOGJJGJw3uyvumAkUGgNw+mFs7U7l9w
+	 JjGGyXf6s4pz9VoJ1KQZ/1NUGw7fqeUu6kehE3qDM5+EugpA88M8h3Z5Y5Tt9RnJoFPbH
+	 SRrxmsDXlIGk8IhEyRu8cnkC3Ke2IscW2znXPOhOhZCKk899V8CqbcTFcs1W17uVEuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668322;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0iUbMzOkFvx3arRCBadFlySlocLxzsT2xThyPiScYk0=;
-	b=5O0oZND5WG5lg/z4DGOhxdsp5ltZe21k9kSe4TG/U5Y0DYfpVNCcytD1NKba6po2ffrF
-	 xlBZzYKR4LmiETpVfL4yRWdgSjxfwe7fEtErpQnyeEj4rTuKK7tBfkX3a4LGthrw9450d
-	 CpTUHJ4xCb7dQhlVFiIJmSXkN68AkHwR2wmtOgXl6fnwZgXe92wgTeFOVhhrsZGbxmHsa
-	 6t8FwoRMuaTs7Rpie1HfEVx4tg6cZTdnlEB0jqxJsW/dwJPq2JYtosHO2F5oPMtr6Z67u
-	 O9KwB7rTnQokZXGWEYNWpVMXXeFYXtk8d0V8Uo6PnVVZsG+eRunpX+NKvbxsND79K0g==
+	bh=L1LpuIflN8J7D4ZXWi+GkGXjBTXbMP/V0tq8h969pAw=;
+	b=f6UEMssC3Z/rs9SgSQ3TUyBar3Gfn2SC9IHaxYOLO6iwI9hcnq/SzlKhCAvmkNiJNhR9
+	 qH40l3pq3cQF0WEnRUBraAbyiLET6IzvkJfKi190dri5Xjdagt8ROcjuriDaQ9MKL1DpQ
+	 bALt+nugqonGhku7dOyAsmF2BkzVVcjiIzwKIoW/6Z5qVKlK5s2BxyqG//sk/yWIbsoTw
+	 DiGpfLMI4sEa8cyFVwMfTSkDdFAf8UhQGUlbXOFu0HUGfxu3mFpOKBW7CNruZCCVHEmDy
+	 pmSE4PvB4tPW4S3OSURAEtJ0FniRq0TrpjYv4uZ3HD8Pi90rT8Qx//PsZgHl9D+Xclg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huBF0Bx7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkXBp4zx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC48606A31D
-	for <linux-security-module@vger.kernel.org>; Mon,  7 Dec 2026 18:27:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED26D606A32F
+	for <linux-security-module@vger.kernel.org>; Mon,  7 Dec 2026 18:32:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huBF0Bx7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEEBB1F00936
-	for <linux-security-module@vger.kernel.org>; Mon,  7 Dec 2026 18:27:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkXBp4zx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C84B1F00A04
+	for <linux-security-module@vger.kernel.org>; Mon,  7 Dec 2026 18:32:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668070;
-	bh=0iUbMzOkFvx3arRCBadFlySlocLxzsT2xThyPiScYk0=;
+	s=k20260515; t=1796668321;
+	bh=L1LpuIflN8J7D4ZXWi+GkGXjBTXbMP/V0tq8h969pAw=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=huBF0Bx7ZCowuSf+5/w1UGcYuS7Tbr2gYzijUGDcoDLZgavKpQQpDeeYwiY/ulpTR
-	 ToipuLCMRTSquu1Vq9oYhhnQygFuPIYT6p+dBd/w05SuBFYIAHGzOXLwd6AB2n+mZF
-	 bvDrRYiOyXnAoa+WMtTuvWOwH0vLBwFkpfY4NNh83pAoznJdiK6m5/xS7KoykEPrtt
-	 BdFKM6k6pS1rTzOmMq0pqUWDyUsRC/WF7Ry9Q17w+X1NmHBJkdSkPy7qcK9M/rmJlG
-	 qGkKqwtD/TvJfp6qE1KGjOPXM4AOrX8dA1SQDk6v1686V3XY87b+PncT3ssEZ+MIYN
-	 VXcn9Il27ZvUQ==
-Message-ID: <sashiko-outbox-254727@kernel.org>
+	b=jkXBp4zxD6Khco2E4C5tmlPijp2o5oBdsGBCA2akNG89q9z98eW4GbnVf2KfLubsc
+	 eUKwyvnRoBwEL25K2HxcU4DwWZrA7oVjgVDD90kU5BDD7IPwP7RqsDO+97vk1XWS4x
+	 iMMX4qkw23EwkLGw0k/gsZUJx5X/X5kapCxjPYzAQa/lcFop+08W25eie9U++E4d3e
+	 LKnfaHrHHi/zLmD/DjqC1mBlTC81XpchIOCzC2ntNbwNFLNEVq1uZOn1U5eKmOWzMl
+	 egTAhsbM9gEbPhdcf+IOmhLs8IWXJDpsEXnz0p7sfzSx3MjiJE7vksUnMkdZcbqf1F
+	 eFbMYZiUNXVQg==
+Message-ID: <sashiko-outbox-254739@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] landlock: Document delegation through io_uring
- personalities
+Subject: Re: [PATCH v2 0/2] landlock: Document the threat model
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261207171850.2666336-2-mic@digikod.net>
+In-Reply-To: <20261207171850.2666336-1-mic@digikod.net>
 References: <20261207171850.2666336-1-mic@digikod.net>
- <20261207171850.2666336-2-mic@digikod.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:27:50 +0000
+Date: Mon, 07 Dec 2026 18:32:01 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -60,72 +58,14 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] landlock: io_uring doc omits SQPOLL sq_creds and shared-ring
-  caveats
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit 809909983541b78e47853430ffe034d9a042c122
-Author: Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
+- Patch 2: no issues found.
+- Patch 1 ("landlock: Document delegation through io_uring perso..."): 1
+  potential issue (1 Medium)
 
-landlock: Document delegation through io_uring personalities
-
-This commit adds a "Delegating io_uring requests" subsection to the
-Landlock userspace documentation explaining how a thread can register an
-io_uring personality so another thread can open files under the saved
-Landlock domain.
-
-Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
-Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
-
-> diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/use=
-rspace-api/landlock.rst
-> index 7cc5fde482623..5a1b99e89e31c 100644
-> --- a/Documentation/userspace-api/landlock.rst
-> +++ b/Documentation/userspace-api/landlock.rst
-
-[ ... ]
-
-> @@ -688,6 +688,21 @@ both before and after the enforcement.  It is also p=
-ossible to pass such file
->  descriptors between processes, keeping their Landlock properties, even w=
-hen some
->  of the involved processes do not have an enforced Landlock ruleset.
-> =20
-> +Delegating io_uring requests
-> +----------------------------
-> +
-> +A sandboxed thread can register an :manpage:`io_uring(7)` personality
-> +with ``IORING_REGISTER_PERSONALITY`` to let another thread open a file
-> +on its behalf.  The submitting thread selects the personality in the
-> +submission queue entry.  Any applicable Landlock checks on the open
-> +use the domain saved at registration.  Sharing the ring FD does not
-> +select a personality or change the submitting thread's domain.
-> +
-> +Register the personality after enforcing the intended policy.  A
-> +personality registered earlier retains its original credentials;
-> +selecting it does not apply Landlock restrictions added since
-> +registration.
-
-[Severity: Medium]
-Should the statement about sharing the ring fd be qualified for
-IORING_SETUP_SQPOLL rings and rings with less-restricted personalities?
-
-io_sq_offload_create() saves ctx->sq_creds at setup time, and
-__io_sq_thread() runs requests under ctx->sq_creds.  Since Landlock
-does not implement the uring_sqpoll LSM hook, a sandboxed thread with
-a shared or pre-sandbox SQPOLL ring can run requests under that domain.
-
-Landlock also does not implement the uring_override_creds LSM hook
-checked in io_init_req().  A sandboxed thread holding a shared ring fd
-can therefore explicitly select any less-restricted personality
-registered on that ring.
-
-Without these caveats, sandbox authors may share an IORING_SETUP_SQPOLL
-ring or a ring carrying less-restricted personalities across trust
-boundaries, or set up an IORING_SETUP_SQPOLL ring before sandboxing.
+A detailed review has been sent as a separate reply to patch 1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207171850.2666=
-336-1-mic@digikod.net?part=3D1
+336-1-mic@digikod.net
