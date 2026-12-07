@@ -1,70 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674746;
-	b=i3xg0TfB7nTIrs5W7cG1dHbLPNYSPN0+oefm9Ep7yX/W6tGRHCYx2oxw/loIibHGjcz3
-	 De5AS+BvqIbzsalaRk4aB4OAcg5oOYRqpbaZN57HyzBnA79nVPlen5Bmm5vvgNyq4Ar/T
-	 D9k6boH47Q1YWm7jEJOdaPrCxTpR6eX6D635ikbRrfx2yPOXtXyGYh/OA8PIEzLuGVGzb
-	 PSY6Qva/KOe/VwjzWFTjp+EU+478XJZA9v5rLFuP2nHcceMpOB4ANnrJbx6GrQ0Jasv0t
-	 grAkRVEiZWkR7/CqrAxjhRopHHvAVQuYhxPQM1JZi7R30CHScZSdMFZPYamtWxA/gjQ==
+	t=1796674906;
+	b=xH0pLctY9Gapt28SspfbKyRnj/OpVgEp4iNx7nUaZGvth8Fkq+NsZz9FEFkoHYmfrRHR
+	 QuFn94zXX2JH0oHHCXJ8zdE+LuChXvXWQL4V2Zpuljk3VoXjtaXFzRsCB9o7dYp/yaLd3
+	 KrDcyZeFk+qaSi65qEamJBb1tbuYJ/5w4ZoNJVVsU3dEs/L03o3HTiXUN+GCL7zw6qc2l
+	 0TsXc8T/L6RT28yKW/AxA9rfU+4dNbVt7CgcNNkZoie4TvVRSWDw9YH2jGGp1dMsRQR5f
+	 Asb7+Q29hDhfwn0MuV8+KnezPfITlwOKfqQl5iF//uaUJ7HFGzQsrzXwpjcWbnSTzcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674906;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=aqZUQEBva4HjXIUrzyX1PrnWhfpwm8kHUDdGbK1CVjQ=;
-	b=sT1hkVQP3DhDVitpP3J0rh7Il+KocHEZkvkKnA7+oDQfpZExvEQOlcZCYJ4N5QJrEfjg
-	 VIuA5pkJSfgDyJKJtfnP/k2gTo4tNkxHq16yzcZ4gO9YWNgL/0SC0S6cOZXCuRFND2Mm2
-	 7ER9tex26XZCLUNAq3gsROANmR8Ds8uyZR6pNUlnwsHk5AOmh46aagT8OMHnJpRGZLKci
-	 SOycL1N322b8dPXAzUmwPsddECcGdLgRcCnm7S0e5KT4QQtZCUrdXHjojY0H34Tn/AknH
-	 VYq7HgsEfWcIuFeIDDfR2B3ilx0D7sismDX4RoZpWOU/0dGx17M4zRuSoclIKGvYm0w==
+	bh=0/tKv5qEOHxGa9UyML15IMZN7ZhixOd+aCnhy9PzkNs=;
+	b=z1Y7UY3fMIT/ApWdvsFqiiJ7dQj+vGhGy/AGSrigPPhXf4fvwAeJEvC4W3ZF8a7ZloNY
+	 kliHofYVkFJe6TBPe4EK9sC9OnqiQLAZkpQ0acxfhj/pj5oV11wsofEBOWTw1bhC7vsUd
+	 5nV4f/1XWxDcbUd4pJ+d0AhXsVbRiLSTrwDpI7OuCIDAVw/UyCZSMRIPDrs49hJsFptWc
+	 /Y5q9R6eetxlFyYjM2Fl9ESoIOp+JYdQptjJjVtyiktHEZ3b/Lx9ltdB9orSnCOxCRgvz
+	 FYydZtdVF1YYJOnw27QGplkKPshnVYZqtt1W371kiDRt4EU57fm5R6paCHsNy7aBJjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcxg3W8g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+P98faa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7253606A31D;
-	Mon,  7 Dec 2026 20:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2615606A31C;
+	Mon,  7 Dec 2026 20:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcxg3W8g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 460001F00936;
-	Mon,  7 Dec 2026 20:19:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+P98faa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46D821F00936;
+	Mon,  7 Dec 2026 20:21:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674745;
-	bh=aqZUQEBva4HjXIUrzyX1PrnWhfpwm8kHUDdGbK1CVjQ=;
+	s=k20260515; t=1796674906;
+	bh=0/tKv5qEOHxGa9UyML15IMZN7ZhixOd+aCnhy9PzkNs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jcxg3W8geepm9qMvscaiCMgjDRpz6R9cp5r73882eoMax1R20XllcTBUdYCDSDGvr
-	 zPPGTtc4n+FrL1nQxkMW2QDg5luwG7+ryGtSXZaX4fLbTmoghS7g3EuFjcHKZWpFKB
-	 aAqaXeg8mU5c4Zd3t57dTtTJUijHIW/oxm0r0Uvu8JyaGaImk/NiV3x9v6tNd0tuj4
-	 0LO4kyLV47HN2kUz0fmLo727rVNQpeQHI0M4n0MaHMkrMCl7Qtm8Fx9Gn7R3+fCQK2
-	 LFg8Z5FY5misKP9ekEhQmxk2r7P7/81cNt8WRCgfL7ofOgBZXL8O7ybS9adBpDhkEv
-	 2wkWgqAQYrCyA==
-Message-ID: <sashiko-outbox-254996@kernel.org>
+	b=J+P98faaJ5RlpbxiUvfJ+d9BZj45WUmHVNzPOzrInuSylE/3L/MLto8sixlpxZ0wQ
+	 HgFXGsdQ+OAUtCJcRfeNqfK8x/nu/0HaBqSduTDAQk9lCOByU8T0x5Y2jsTaMBIMSA
+	 h+lh3kseA0EbO9WE07TnTrm/9faml7I31m66p+WEk+15agAte67h0utCDnCbliw2FD
+	 tzwl9dP2JPX4R6UEY9YdcXzERrwOqXL7WVxRhdsSTWUPgZsbcs4yQtil2tZ9G3gJ4l
+	 tBqL2xIxogrQZeJYX5+y/iz7YpGzIcx916D2nufiF/R1LBmIiflyECqWkIfm2eFedQ
+	 7r+K3dy6/SzuQ==
+Message-ID: <sashiko-outbox-255005@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 12/14] KEYS: trusted: Verify embedded TPMKey policies
+Subject: Re: [PATCH v7 14/20] digest_cache: Optimize digest lookup for
+ directory digest caches
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-security-module@vger.kernel.org, "Alec Brown" <alec.r.brown@oracle.com>, "Alexandre
- Courbot" <acourbot@nvidia.com>, "Alice Ryhl" <aliceryhl@google.com>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Benno Lossin" <lossin@kernel.org>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Boqun
- Feng" <boqun@kernel.org>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Daniel
- P. Smith" <dpsmith@apertussolutions.com>, "Danilo Krummrich" <dakr@kernel.org>, "David
- Howells" <dhowells@redhat.com>, "Gary Guo" <gary@garyguo.net>, "James
- Bottomley" <James.Bottomley@HansenPartnership.com>, "James Morris" <jmorris@namei.org>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Jonathan Corbet" <corbet@lwn.net>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Mimi Zohar" <zohar@linux.ibm.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Paul Moore" <paul@paul-moore.com>, "Peter
- Huewe" <peterhuewe@gmx.de>, "Randy Dunlap" <rdunlap@infradead.org>, "Ross
- Philipson" <ross.philipson@gmail.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Tamir Duberstein" <tamird@kernel.org>, "Trevor
- Gross" <tmgross@umich.edu>
-In-Reply-To: <20261207163555.1045690-13-jarkko@kernel.org>
-References: <20261207163555.1045690-1-jarkko@kernel.org>
- <20261207163555.1045690-13-jarkko@kernel.org>
+To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>
+Cc: linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, selinux@vger.kernel.org, bpf@vger.kernel.org, "Petr
+ Pavlu" <petr.pavlu@suse.com>
+In-Reply-To: <20261207145329.405000-12-roberto.sassu@huaweicloud.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-12-roberto.sassu@huaweicloud.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:19:03 +0000
+Date: Mon, 07 Dec 2026 20:21:45 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -74,137 +63,201 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] keys: TPMKey PolicyPCR and PolicyCounterTimer parsing violates
-  TPMKey spec
-- [Medium] keys: trusted: authPolicy triggers TPMPolicy actions before
-  rejection
-- [Medium] keys: trusted: tpm2_policy_step() ignores locality
-  intersection state
+- [Medium] digest_cache: eager dir_slots allocation retained on error or
+  empty directory
+- [Medium] digest_cache: failed dir entry permanently defeats
+  dir_entries_added fast path
+- [Medium] digest_cache: duplicate file_cache entries in
+  digest_cache_dir_htable_add()
+- [Medium] digest_cache: dir htable reverses and breaks seq_num lookup
+  precedence
+- [Low] digest_cache: Kconfig DIGEST_CACHE_DIR_SLOTS lacks
+  INTEGRITY_DIGEST_CACHE dep
+- [Low] digest_cache: Kconfig DIGEST_CACHE_HTABLE_DEPTH lacks
+  INTEGRITY_DIGEST_CACHE
 --
 
-commit 2b52fb0cc8f49527bbe3afc3d7dbd38a101e9c17
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+commit 9b786641dee07b81a32311de1459023f43d2d36a
+Author: Roberto Sassu <roberto.sassu@huawei.com>
 
-KEYS: trusted: Verify embedded TPMKey policies
+digest_cache: Optimize digest lookup for directory digest caches
 
-This commit parses embedded TPMKey policy sequences of up to eight
-commands, validates their operands, and verifies the resulting SHA-256
-policy digest against the key's public area.
+This commit adds a hash table to directory digest caches to index file
+digest caches by their digests, avoiding a linear scan over all directory
+entries during lookup.
 
-> diff --git a/security/keys/trusted-keys/tpm2key.asn1 b/security/keys/trus=
-ted-keys/tpm2key.asn1
-> index d15dfcf593a5e..16d7f1f871ef3 100644
-> --- a/security/keys/trusted-keys/tpm2key.asn1
-> +++ b/security/keys/trusted-keys/tpm2key.asn1
-> @@ -15,11 +15,11 @@ TPMKey ::=3D SEQUENCE {
->  	privkey		OCTET STRING ({tpm2_key_priv})
->  	}
+> diff --git a/fs/digest_cache/Kconfig b/fs/digest_cache/Kconfig
+> index 9fb9781a55eaf..c044582e64796 100644
+> --- a/fs/digest_cache/Kconfig
+> +++ b/fs/digest_cache/Kconfig
+> @@ -50,3 +50,20 @@ config DIGEST_CACHE_TLV_PARSER
 > =20
-> -TPMPolicySequence ::=3D SEQUENCE OF TPMPolicy ({tpm2_key_policy})
-> +TPMPolicySequence ::=3D SEQUENCE OF TPMPolicy
-> =20
->  TPMPolicy ::=3D SEQUENCE {
-> -	commandCode	[0] EXPLICIT INTEGER,
-> -	commandPolicy	[1] EXPLICIT OCTET STRING
-> +	commandCode	[0] EXPLICIT INTEGER ({tpm2_key_policy_code}),
-> +	commandPolicy	[1] EXPLICIT OCTET STRING ({tpm2_key_policy_params})
->  	}
-> =20
->  TPMAuthPolicySequence ::=3D SEQUENCE OF TPMAuthPolicy ({tpm2_key_auth_po=
-licy})
+>  	  The format is flexible enough to introduce more fields without
+>  	  changing the TLV parser itself.
+> +
+> +config DIGEST_CACHE_DIR_SLOTS
+> +	int "Number of hash table slots in a directory digest cache"
+> +	range 1 65536
+> +	default 16384
 
-[Severity: Medium]
-Can an unsupported authPolicy blob now fail in tpm2_key_policy_code()
-before tpm2_key_auth_policy() runs?
+[Severity: Low]
+Should DIGEST_CACHE_DIR_SLOTS have "depends on INTEGRITY_DIGEST_CACHE"?
+Because fs/Kconfig sources fs/digest_cache/Kconfig unconditionally, Kconfig
+currently prompts for this option and writes it to .config even when
+INTEGRITY_DIGEST_CACHE is disabled.
 
-TPMAuthPolicy reuses TPMPolicySequence for its policy field, and
-asn1_ber_decoder() invokes tpm2_key_auth_policy() only after decoding
-TPMAuthPolicy's children.
+[Severity: Low]
+Similarly, DIGEST_CACHE_HTABLE_DEPTH earlier in fs/digest_cache/Kconfig
+(added in commit "digest_cache: Add hash tables and operations") is also
+missing "depends on INTEGRITY_DIGEST_CACHE" and is exposed when
+INTEGRITY_DIGEST_CACHE is disabled.
 
-If the first TPMAuthPolicy branch contains more than
-TPM2_MAX_POLICY_COMMANDS entries, tpm2_key_policy_code() mutates
-ctx->policy and aborts with -E2BIG instead of returning -EOPNOTSUPP,
-regressing error reporting for unsupported authPolicy keys.
-
-> diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/tr=
-usted-keys/trusted_tpm2.c
-> index a8bcb40bd50e8..fae89855e7a3b 100644
-> --- a/security/keys/trusted-keys/trusted_tpm2.c
-> +++ b/security/keys/trusted-keys/trusted_tpm2.c
+> diff --git a/fs/digest_cache/dir.c b/fs/digest_cache/dir.c
+> index 05c9ccf809022..a6ccc6b1a03a0 100644
+> --- a/fs/digest_cache/dir.c
+> +++ b/fs/digest_cache/dir.c
 
 [ ... ]
 
-> +static int tpm2_policy_hash_pcr(struct sha256_ctx *hash, const u8 *param=
-s,
-> +				size_t len)
+> @@ -114,6 +121,10 @@ int digest_cache_dir_add_entries(struct path *digest=
+_list_path,
+>  	};
+>  	int ret;
+> =20
+> +	ret =3D digest_cache_dir_htable_init(digest_cache);
+> +	if (ret < 0)
+> +		return ret;
+> +
+>  	dir_file =3D kernel_file_open(digest_list_path, O_RDONLY,
+>  				    digest_cache_cred);
+>  	if (IS_ERR(dir_file)) {
+
+[Severity: Medium]
+Does allocating dir_slots here pin 128 KiB to 512 KiB of unused memory for
+empty or failed directories?
+
+If kernel_file_open() or iterate_dir() fails with a permanent error,
+digest_cache_init() sets INVALID_KEEP and leaves the failed digest_cache
+(and its dir_slots) pinned on dig_mark->dig_owner until inode eviction.
+The same happens for an empty directory, where
+digest_cache_dir_lookup_digest() returns early on list_empty() without
+touching dir_slots.
+
+Deferring digest_cache_dir_htable_init() until after iterate_dir() succeeds
+with at least one regular file would avoid this, since
+digest_cache_dir_htable_free() already handles a NULL dir_slots pointer.
+
+[ ... ]
+
+> @@ -157,6 +178,8 @@ digest_cache_dir_entry_create(struct file *file_user,
+>  			      struct digest_cache_dir_entry *dir_entry)
+>  {
+>  	struct digest_cache *cache, *entry_cache;
+> +	unsigned int cur_added =3D INT_MAX;
+> +	int ret;
+> =20
+>  	cache =3D digest_cache_create(file_user, dir_path, dir_cache->path_str,
+>  				    dir_entry->name, dir_cache->seq_num);
+> @@ -177,6 +200,17 @@ digest_cache_dir_entry_create(struct file *file_user,
+>  		return entry_cache;
+>  	}
+> =20
+> +	ret =3D digest_cache_dir_htable_add(dir_cache, cache);
+> +
+> +	spin_lock(&dir_cache->lock);
+> +	if (!ret)
+> +		/* Pairs with atomic_read_acquire() in dir lookup digest. */
+> +		cur_added =3D
+> +		  atomic_inc_return_release(&dir_cache->dir_entries_added);
+> +
+> +	dir_entry->cur_entries_added =3D cur_added;
+> +	spin_unlock(&dir_cache->lock);
+> +
+>  	return cache;
+>  }
+
+[Severity: Medium]
+Can a single non-digest-list or invalid regular file in the directory
+permanently defeat the dir_entries_added fast path?
+
+digest_cache_dir_iter() counts every DT_REG file in dir_num_entries, but if
+digest_cache_create() returns NULL (or digest_cache_dir_htable_add() returns
+-ENOMEM), dir_entries_added is never incremented.  Then cur_added =3D=3D
+digest_cache->dir_num_entries in digest_cache_dir_lookup_digest() can never
+become true, so every cache miss falls back to scanning dir_entries,
+acquiring dir_cache->lock per entry, and retrying digest_cache_create() on
+the failed entry.
+
+> diff --git a/fs/digest_cache/htable.c b/fs/digest_cache/htable.c
+> index 7c011cf6fe112..60ac5f21e97f5 100644
+> --- a/fs/digest_cache/htable.c
+> +++ b/fs/digest_cache/htable.c
+
+[ ... ]
+
+> +int digest_cache_dir_htable_add(struct digest_cache *dir_cache,
+> +				struct digest_cache *file_cache)
 > +{
-> +	const size_t sel_offset =3D sizeof(u16) + SHA256_DIGEST_SIZE;
-> +	size_t offset =3D sel_offset + sizeof(u32);
-> +	u32 count;
-> +	u8 size;
+> +	struct digest_cache_entry_dir *entry_dir;
+> +	struct digest_cache_entry *entry;
+> +	struct digest_cache_htable *h;
+> +	unsigned int key;
+> +	u32 i;
 > +
-> +	if (len < offset || get_unaligned_be16(params) !=3D SHA256_DIGEST_SIZE)
-> +		return -EINVAL;
+> +	list_for_each_entry(h, &file_cache->htables, next) {
+> +		for (i =3D 0; i < h->num_slots; i++) {
+> +			hlist_for_each_entry(entry, &h->slots[i], hnext) {
+> +				entry_dir =3D kmalloc_obj(*entry_dir, GFP_KERNEL);
+> +				if (!entry_dir)
+> +					return -ENOMEM;
 > +
-> +	count =3D get_unaligned_be32(params + sel_offset);
-> +	if (!count || count > TPM2_MAX_POLICY_PCR_BANKS)
-> +		return -EINVAL;
+> +				entry_dir->cache =3D file_cache;
 > +
-> +	while (count--) {
-> +		if (len - offset < sizeof(u16) + sizeof(u8))
-> +			return -EINVAL;
-> +		offset +=3D sizeof(u16);
-> +		size =3D params[offset++];
-> +		if (size > TPM2_MAX_POLICY_PCR_SELECT || size > len - offset)
-> +			return -EINVAL;
-> +		offset +=3D size;
+> +				key =3D digest_cache_hash_key(entry->digest,
+> +						CONFIG_DIGEST_CACHE_DIR_SLOTS);
+> +				spin_lock(&dir_cache->lock);
+> +				hlist_add_head_rcu(&entry_dir->hnext,
+> +						   &dir_cache->dir_slots[key]);
+> +				spin_unlock(&dir_cache->lock);
+> +			}
+> +		}
 > +	}
-> +	if (offset !=3D len)
-> +		return -EINVAL;
 > +
-> +	/* PolicyPCR hashes the selection before the digest, unlike the wire. */
-> +	sha256_update(hash, params + sel_offset, len - sel_offset);
-> +	sha256_update(hash, params + sizeof(u16), SHA256_DIGEST_SIZE);
 > +	return 0;
 > +}
 
-[Severity: High]
-Does tpm2_policy_hash_pcr() expect raw TPM2_PolicyPCR wire parameters
-instead of the draft-bottomley-tpm2-keys commandPolicy layout?
+[Severity: Medium]
+Can digest_cache_dir_htable_add() insert duplicate digest_cache_entry_dir
+nodes for the same file_cache into the same dir_slots[key] bucket?
 
-Under draft-bottomley-tpm2-keys, PolicyPCR commandPolicy starts with
-TPML_PCR_SELECTION followed by an optional raw pcrDigest without a
-2-byte length prefix.  A standard blob from openssl_tpm2_engine starts
-with TPML_PCR_SELECTION.count and fails here with -EINVAL.
+struct digest_cache_entry_dir only stores the file_cache pointer, so when
+multiple digests in one file hash to the same slot (for example, a 65536
+digest file with the default 16384 slots, or smaller
+CONFIG_DIGEST_CACHE_DIR_SLOTS down to 1), each collision adds another
+identical entry_dir.  This wastes slab memory and causes
+digest_cache_dir_htable_lookup() to repeatedly search the same file_cache
+under rcu_read_lock() on a miss.
 
-TPM2_CC_POLICY_COUNTER_TIMER in tpm2_policy_step() has the same
-mismatch: it requires a 2-byte TPM2B_OPERAND length prefix before
-operandB, whereas draft-bottomley-tpm2-keys omits it and derives the
-operand size from the OCTET STRING length minus 4.
-
-[ ... ]
-
-> +	case TPM2_CC_POLICY_LOCALITY:
-> +		if (cmd->len !=3D sizeof(u8) || !*params)
-> +			return -EINVAL;
-> +		sha256_update(&hash, params, cmd->len);
-> +		break;
+Deduplicating (file_cache, key) before allocating and inserting would bound
+each file_cache to at most one entry per slot.
 
 [Severity: Medium]
-Does TPM2_CC_POLICY_LOCALITY hash the raw locality byte instead of
-tracking and intersecting the session locality across steps?
+Does using hlist_add_head_rcu() here break the ascending seq_num lookup
+precedence established by digest_cache_dir_iter()?
 
-Per TPM 2.0 Part 3, repeated TPM2_PolicyLocality commands intersect
-standard masks (1..31) with the prior locality and hash the result.
-For overlapping masks such as 0x03 then 0x06, this hashes 0x06 instead
-of 0x02 and rejects a valid key with -EINVAL.
+Prepending places later-loaded, higher-seq_num file digest caches ahead of
+earlier, lower-seq_num ones in dir_slots[key].  When two digest lists share
+a digest, digest_cache_dir_htable_lookup() returns the first match from head
+to tail, switching the returned cache (and its verification metadata) to the
+higher-seq_num list once it is indexed.
 
-Conflicting locality commands, such as disjoint masks or mismatched
-extended localities (>=3D 32), also pass operand validation instead of
-being rejected before replay.
+In addition, digest_cache_dir_lookup_digest() returns immediately on a
+dir_slots hit before scanning unindexed entries in dir_entries, so a
+higher-seq_num cache can shadow a lower-seq_num entry that failed
+digest_cache_dir_htable_add() or is still being indexed.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207163555.1045=
-690-1-jarkko@kernel.org?part=3D12
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207144609.4014=
+39-1-roberto.sassu@huaweicloud.com?part=3D14
