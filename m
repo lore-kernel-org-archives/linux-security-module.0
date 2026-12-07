@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629457;
-	b=Cnw7OfSwW39yIDbXG18n6SA4zQh4dwhYvWweCwy66IPaFRjtwldVVQE6B7oG7mQm+PLi
-	 LYFoWDZZ/DHbxrhEDrKr1nQ+on1GhGpwUf18BDLxzhoAmF2ZvdftddpleAx6V2I0yDJcr
-	 ffogBLNGs2VTGH/rPEiQK9+tZ7b/BX2Uf8TrT9P6LKq7hRVbFjPOoIzfVmFCy9fyDjOt2
-	 U2uEMZuE9GV/9oaQfTUNwyJn/b3sHiLeRfL+X6tApuI4hKF/E/vc4EgV5U129XB1CZ1Tj
-	 OgQOf0Ugt7QWtmz6r5nkW6n+Zr+LhhKcaLet9OAunJnj4Zrx2vvWa60uCMrIbo7QZTA==
+	t=1796630645;
+	b=MydmBFYTv0/m4BDwkhcF1k8RbBzdzDapk45lhBlIaFklNQMGB7kZx+M33zWjRMOGX5eU
+	 WHyUG0kDkSUIEHyZ+0h4p+Xr5vBA99OD9qv5iM7MjyQkeSgvDpk3J+mHu723jVUudmH/0
+	 0qZgExtDWXR0R+CFIGc+k+8AMkEQSCzXSkaqRtbQW0oHgsjozGuHMmipXzGRSm26Xq7En
+	 klnfZAjjk9o4AX2rhl0fKPEyM4fxTlG/BGHItSe/nXDyEnbi+e8cai2UJq1rPY0HlOYDC
+	 cvt4igjShgcx/GGDGtjBaESEFY2bF8ehOGDfyYaWFLla27Q1vl8i+DPWou0GPNGlsSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630645;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=JYbesI1ovp7i3zgi2VE7iwjUViwALtUpbYmRSX4gObY=;
-	b=uSHw+360sC2xZhc1lbBOlrEKRuF7zAb5CBX6AIyH59Hku9z9cjPJETSQhFFbiNxQhhra
-	 pRwOljFXm1I3FB0FQb1amOU0ScA8OAmMtxLBzXi9u4TyxzK7oD7r1YFwUQpu7o1EExmHR
-	 3g/2gWxIuc3gIdlTnSxRR1u40hS3weuy0DSWU00TXW+f3sl4Nwn8Ft61i2Y4lf5G/j4J1
-	 nyqlb+GeAEeKX9Robx6uEhuHSPYiFgD3LRu9IfiN0LczGdeZ8T3N7nzXRdeJwHHFnyHQY
-	 UwZ1JuaAlDpbw5AQqA2a7DvC/ankGytjwqw+waOxD2Kw6BIRYwvgzjTGn2jutdsn9kA==
+	bh=NDNHTP5MQjpZTS0rLEwfp8uYNKp2WCAhqjZ5m4Z2KPA=;
+	b=wwAwepNYXssqMV0vrgkgkrLKyq2FkfbwhYLWzhF6V0sWsCOXgG5IU5ZI536tDpUHjw/Z
+	 /IgIWLB9Kx520uRrVq6jbKIxoM+7FiTwdecnA1zA3RZwkj/kM7YMY1UaEjGcQx1p3wGIG
+	 LQzKU8njRsESezvsinIE5n7Loafm4Sn4PUyKEOgpm4T3V3bS9PMFAPRKuTiYjyFl3/Pg4
+	 jV5akXWXeT8Dv9esf5N7KbJrVaD4dhME6jnFdOeNyFzgT3AZlFZNtEmdPF3gNrKhSsh6f
+	 FVjDRjwDtKpb6vY6cF0w0GFr281oLkMX1MwGo19xLksJkBA8XuApUIW38JUlmQoQIrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwFkbICQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzvAgMyL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB83606A330;
-	Mon,  7 Dec 2026 07:44:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8535E606A330;
+	Mon,  7 Dec 2026 08:04:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwFkbICQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15C901F00A12;
-	Mon,  7 Dec 2026 07:44:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzvAgMyL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9A51F00A07;
+	Mon,  7 Dec 2026 08:04:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796629457;
-	bh=JYbesI1ovp7i3zgi2VE7iwjUViwALtUpbYmRSX4gObY=;
+	s=k20260515; t=1796630645;
+	bh=NDNHTP5MQjpZTS0rLEwfp8uYNKp2WCAhqjZ5m4Z2KPA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MwFkbICQdYnmTW5qzd836G8yKE5j+y5t0vPQvdN8nj0OAZdeF7PD2lEoyObOiQlRN
-	 fFlwjMNYZLu5LUb6fXuqniVAnUHQf0JOPP/U0toSugAq48x+mlKBhejmxahGV1FP9b
-	 KtyV5V5bStnEJh1q7ZCqlzMrHq895/Dw6SivOxcK5wNRSNsOF1byziKxoG3PKEpkXA
-	 WPiJr+th7b53dJiRdjsj4Lv9d51Ovtxn7DF4204Sw30uCthVo6RZpXFMLN/XANjWmv
-	 EWVSGVA1KK8TWqWggSv4GokVDl8B5p22jRk2otXJBxR796y72XVTvPaq6Fy2zVj2Zm
-	 IWACNKLmSFb1w==
-Message-ID: <sashiko-outbox-253502@kernel.org>
+	b=dzvAgMyL/nzhtSBDEYUXPnNHzXNACnqa4GxSc+bZ1V/4CLT0TKTogTMKg/i9W2tvA
+	 5fdFVqZuA4Rnlu8dxZKrZGZGNtGTxZt4/yTcYDO84L8GNJicQhEem88KvXOFI8dfQc
+	 LB1PB2LXBRdBr8VnL/fT4Us9VhVWpHaT/8Gg/Skt/TEhuSAlPzgSnoxOi+vZWsJNoM
+	 nuP9eRwgLRxABWofJLF7fneEmF1QHAcPOqz6C9B4FiJqA32ZCzqQCwGAKPdnR9Gczw
+	 SmHsZDGX17ypT3R6jWLiKt9/VOEv6HozO0KUmaIu/qrwhSjReY8qs6m7fQgxsG75+F
+	 XuHBl8PAqQlug==
+Message-ID: <sashiko-outbox-253533@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 11/29] security: Add namespace_use hook
+Subject: Re: [RFC PATCH v11 12/29] landlock: Use the common namespace use
+ hook
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -76,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-12-jarkko@kernel.org>
+In-Reply-To: <20261207044042.3902629-13-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-12-jarkko@kernel.org>
+ <20261207044042.3902629-13-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:44:14 +0000
+Date: Mon, 07 Dec 2026 08:04:02 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -91,64 +92,120 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] security: move_mount_mntns() bypasses new
-  security_namespace_use() hook
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] landlock: move_mount_mntns() misses security_namespace_use()
+  check
+- [High] landlock: fsconfig_set_run() bypasses namespace_use hook
+- [Low] landlock: hook_namespace_use() reports enter for non-entry paths
+- [Low] landlock: stale hook_namespace_install() comments after rename
 --
 
-commit 5d1cea08fcc17ad2afc9b1bfa3308e8e5a8f4bf1
+commit 4c91d6e5a3399b9a4de33863202791356039b863
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-security: Add namespace_use hook
+landlock: Use the common namespace use hook
 
-This commit introduces the namespace_use LSM hook taking only struct
-ns_common, calls it from security_namespace_install(), and marks it
-sleepable for BPF LSM programs.
+This commit moves Landlock's namespace enforcement from the
+namespace_install LSM hook to the common namespace_use hook and updates
+the related comments.
 
-> diff --git a/security/security.c b/security/security.c
-> index c93c94103d2e5..edef3bb3b9399 100644
-> --- a/security/security.c
-> +++ b/security/security.c
-> @@ -3431,6 +3431,20 @@ void security_namespace_free(struct ns_common *ns)
->  	ns->ns_security =3D NULL;
+> diff --git a/security/landlock/ns.c b/security/landlock/ns.c
+> index 3d443599b16f4..44999f21e1637 100644
+> --- a/security/landlock/ns.c
+> +++ b/security/landlock/ns.c
+
+[ ... ]
+
+> @@ -135,15 +132,14 @@ static int hook_namespace_init(struct ns_common *co=
+nst ns)
+>  	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_CREATE);
 >  }
 > =20
-> +/**
-> + * security_namespace_use() - Check permission to use an existing namesp=
-ace
-> + * @ns: the namespace being used
-> + *
-> + * Check permission before allowing an existing namespace to be used, su=
-ch as
-> + * by installing it via setns(2).
-> + *
-> + * Return: Returns 0 if permission is granted, otherwise < 0 error code.
-> + */
-> +int security_namespace_use(struct ns_common *ns)
-> +{
-> +	return call_int_hook(namespace_use, ns);
-> +}
+> -static int hook_namespace_install(const struct nsset *const nsset,
+> -				  struct ns_common *const ns)
+> +static int hook_namespace_use(struct ns_common *const ns)
+>  {
+>  	return check_ns_type(ns, LANDLOCK_REQUEST_NAMESPACE_ENTER);
+>  }
 
-[Severity: Medium]
-Should move_mount_mntns() also call security_namespace_use()?
+[Severity: Low]
+Should hook_namespace_use() still report LANDLOCK_REQUEST_NAMESPACE_ENTER
+for non-entry callers?
 
-In fs/namespace.c, move_mount_mntns() checks CAP_SYS_ADMIN in
-target_mnt_ns->user_ns, then resolves paths under the foreign mount namespa=
-ce
-and calls vfs_move_mount() without invoking security_namespace_use(ns).
+landlock_audit_denial() and trace_landlock_deny_permission_namespace()
+both emit namespace_op=3Denter for LANDLOCK_REQUEST_NAMESPACE_ENTER, even
+when a denial comes from a non-setns() path such as RUNFD_SHARE_NSFD.
 
-security_move_mount() does not cover this: it runs only after path lookup in
-target_mnt_ns, does not trigger bpf_lsm_namespace_use, and Landlock's
-hook_move_mount() returns 0 when no filesystem access rights are handled.
+Documentation/admin-guide/LSM/landlock.rst and
+Documentation/trace/events-landlock.rst still define namespace_op=3Denter as
+specific to setns(2).  Either the docs should be updated to cover all
+namespace_use denials, or non-entry paths should report a distinct op.
 
-As a result, a process restricted by a BPF LSM namespace_use policy or a
-Landlock ruleset denying CLONE_NEWNS can still mutate a foreign mount
-namespace via move_mount(MOVE_MOUNT_T_MNTNS | MOVE_MOUNT_CLONE).
+> =20
+>  static struct security_hook_list landlock_hooks[] __ro_after_init =3D {
+>  	LSM_HOOK_INIT(namespace_init, hook_namespace_init),
+> -	LSM_HOOK_INIT(namespace_install, hook_namespace_install),
+> +	LSM_HOOK_INIT(namespace_use, hook_namespace_use),
+>  };
 
-Calling security_namespace_use(ns) in move_mount_mntns() after the
-CAP_SYS_ADMIN check would close this gap.
+[Severity: High]
+Does move_mount_mntns() bypass hook_namespace_use() when operating on an
+existing mount namespace fd?
+
+In fs/namespace.c, move_mount_mntns() checks ns_capable() on the target
+mount namespace without calling security_namespace_use(ns).  A confined
+process denying CLONE_NEWNS can attach mounts into that namespace via
+MOVE_MOUNT_T_MNTNS | MOVE_MOUNT_CLONE when handled_access_fs is unset.
+
+Even with handled_access_fs set, move_mount_mntns() runs mnt_ns_get_root()
+and filename_lookup() inside the forbidden namespace before
+security_move_mount() runs.  Calling security_namespace_use(ns) before
+mnt_ns_get_root() would close this bypass.
+
+[Severity: High]
+Can fsconfig(FSCONFIG_SET_RUNFD) also bypass hook_namespace_use()?
+
+In fs/fsopen.c, fsconfig_set_run() checks only ns_capable() before
+rebinding fc->net_ns and fc->user_ns and calling fc->ops->set_ns(), where
+proc_set_ns() and mqueue_set_ns() rebind PID, IPC, and user namespaces.
+None of those paths invoke security_namespace_use().
+
+An unprivileged confined task with a run fd can call fsopen("mqueue", 0),
+fsconfig(FSCONFIG_SET_RUNFD), and fsconfig(FSCONFIG_CMD_CREATE) to attach
+to a superblock in denied namespaces, and mount it via fsmount() when
+CLONE_NEWNS is allowed.
+
+Calling security_namespace_use() for each foreign namespace bound in
+fsconfig_set_run() and the ->set_ns() callbacks would prevent this bypass.
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/s=
+elftests/landlock/ns_test.c
+> index 52206ad94ecad..8baced1cd794b 100644
+> --- a/tools/testing/selftests/landlock/ns_test.c
+> +++ b/tools/testing/selftests/landlock/ns_test.c
+> @@ -768,10 +768,9 @@ TEST_F(ns_create, clone3)
+>  }
+> =20
+>  /*
+> - * setns exercises the namespace install path: validate_ns() ->
+> - * security_namespace_install() -> hook_namespace_install().  This is a
+> - * different LSM hook than creation, so it must be tested separately for=
+ each
+> - * type.
+> + * setns exercises the common namespace use hook via
+> + * security_namespace_install().  This is a different LSM hook than crea=
+tion,
+> + * so it must be tested separately for each type.
+
+[Severity: Low]
+There is a second comment in tools/testing/selftests/landlock/ns_test.c
+above TEST_F(setns_cross_process, setns) that still refers to the removed
+hook_namespace_install().  In security/landlock/ns.c, the @ns kernel-doc
+line for check_ns_type() also still says "allocated or installed".
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D11
+629-1-jarkko@kernel.org?part=3D12
