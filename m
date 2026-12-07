@@ -1,58 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652294;
-	b=JcbDm3cgIyzCHLM9eXzDtBdASfASxQFHqu3o+gZ/gDdJUb/doCkz4rqL7p6zBibVL2Yh
-	 1tMa0mLFb10+UjQne1g4VHr5HrBob7qYPRk2i7TQ40AFFdBtlC1mngZ7IrNJlQrVBVVDS
-	 0A+S0tNqT+V7MQ0TPhwYXW/w6VR2mFo887GMOE9diwFFeALaB8JEtNtC96YKzOOiyQPSL
-	 O+eEYY79DYfbr1tLiI4qogFKW9WtT8j4Eqzdhk9qv7V78o6asX2hTcELA9QPzHZsyhO9P
-	 QoShN9PzUerkrEXjCUoX+dIx+FTcEpyAKLH67U04Q0qJ6teyO45jXva46MNgiQxeXQg==
+	t=1796652595;
+	b=LzSfHQlpxL+5skwj9mDAvBPuRpaFZEtx6SMj/ELUOd5TLO/5GEWnYSiQvzbshvpK4Av1
+	 E7gEHCaHOa99y9pJZmWy+wUwafcFDw9eW0iTXxoSKE35f/Uten5gXgjHRNaoiQ26ccKJb
+	 L8XWhXEYofEqgv78PonNssFFxLC1uGvJDG1Z8EQGMrAoQvpOyAWe++WVO4AMY09RzFXDp
+	 AzCRvJ6A+QTZBknfnv9mQoLPjyQdEVcaDrE0DTyRlLo8wPuw+tND5/Q2ZO4BKCpI6W7f/
+	 9XHGeDR/mWCu5fHC2FDzom6wHnOZHCrAp60Ji7sEg+4CVIrEMfEpsuGFbMmkwdTGaMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652294;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1tBFfeoaKQ9FKIiRS8WkbJjU6fJM/kIGMZ0I2zSYsT8=;
-	b=P4QBjtT/c3Q8yt8eVN3++I7F9pmm2HGpeUQCP7kiTfdsERl2q9YQREiNmcWRU1g9Xrtg
-	 ZEgF2+xx3Ntc5FlwiJqRbmt2SBYx5GEMq/qsUgerswwvS3TtHHxBLhw9kEQJrPgXFrUSS
-	 3AN6fLApz5f+DKDgkazolNfYW0p7Ikwfbv4vFLWnTgf07Lzkj5dUyYVn1W2brpEfueTYt
-	 NZjlphAExq1sEU/wRxNJNkzRIgD1uK0JSKz1jig++By0XSb9yQPd/68hMH5Nzds3EF3vh
-	 OxFv8OPP0yCp2DmVOZmJ05/+bXmAIG73V/Gp+WXELhdGvduzcWS1Etg+XmOrvQMSo3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652595;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=lU209V0SatxIlVgP1CJUbdd+88BpDAW/Bb4ibK/DJ+E=;
+	b=Ib/d9l1rt3poiDlo1SYthoxv7AkBYUNx2+8ZF0AcWINpFykmmfUAPpzQWwvfR6kyK/LO
+	 WAxWQGDpWEZ6bxbHmzYto3P+j5QXCQaRLCeJiNV5WcDxd6ftnxx7bpRckJktyEWPfIp+E
+	 zEqQMTkfAXHSPX5i201tJxpGA+Tk0+p0i/gzyV+cbqbNG/2ca9Z1pjEu5s2tvvlx1Ws4/
+	 HTHuS2viUIf1EA7KLgwUopcOsTIFeGEyY0xMx5YvztsslcQ2+pNxvyGOg13yPGlnsvBdu
+	 qOz8EoCSupyImzetrYyAszwnm+BqaKJRfygI+XWqv++5ksd1nOVdJVicDz0NUCj/MSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYKsOhuP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFx2P0b3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8366C606A68D;
-	Mon,  7 Dec 2026 14:04:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA8A606A31D;
+	Mon,  7 Dec 2026 14:09:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYKsOhuP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 142A01F00936;
-	Mon,  7 Dec 2026 14:04:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFx2P0b3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59501F0093B;
+	Mon,  7 Dec 2026 14:09:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652294;
-	bh=1tBFfeoaKQ9FKIiRS8WkbJjU6fJM/kIGMZ0I2zSYsT8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VYKsOhuPSVExjf/8wOvu2WOYdwvP/0jgE0uq6HGueBjXoEuj4U1oDF/2L0kIXt7FO
-	 W981Rt5hkn9OW3ZTFCrBaxly0Jfawwe4qis9HL8qEhpokuwY0fzsOV5WN3JBkn2m/Q
-	 hB+OxpWLvoZU3vFeafl6I61fOrgGIbMyrFS+qLUjudkbu/UML7y4RQIk6uFhZSyIId
-	 7mYYb7anHs+LyBLHL1+EOuhQB+fInSFau1x+OVLMl+1MeyW9NtVTyWjlx8YeXgcrI9
-	 g3Thf9t9qgDRM95gN2WOvJrso9dKjEA8VXtTLpnLvy00HNhpCp2vdVAvSB8u9wHq5o
-	 h8Ej9/1Kb48FQ==
-Date: Mon, 7 Dec 2026 14:04:49 +0000
-From: Simon Horman <horms@kernel.org>
-To: Linkui Xiao <xiaolinkui@126.com>
-Cc: Paul Moore <paul@paul-moore.com>, netdev@vger.kernel.org,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	James Morris <jmorris@namei.org>,
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Linkui Xiao <xiaolinkui@kylinos.cn>
-Subject: Re: [PATCH net] netlabel: fix a race in
- netlbl_unlhsh_condremove_iface()
-Message-ID: <20261207140449.GJ192805@horms.kernel.org>
-References: <20261127092325.3563681-1-xiaolinkui@126.com>
+	s=k20260515; t=1796652595;
+	bh=lU209V0SatxIlVgP1CJUbdd+88BpDAW/Bb4ibK/DJ+E=;
+	h=From:Subject:Date:To:Cc;
+	b=TFx2P0b3PkigFlSSowwQ7dpLAaPYpiZszltgoECbDq5Xb931v5/vbLpXfRPaged5f
+	 BPYsc5T4jdA9v6RzPebiKb+RNK+uW+qnwAxlPIld6kUp5WNwhiyp5SZqeqieBr2ujX
+	 Ebr1SGcC3ym4ZO+N8MbmYz/webLvewW5XUnaAU2yElCiamNIr7+vtjIXyxn2q4wdr1
+	 KFdTd/I+PFXTEVSRxCwlOxxfxbSXsMI//9dRNkdxVkMDvOfBKOZTBs4r9fKSrX1GEt
+	 MS5a4/YclhAvKLF4LB/a60mwBgU+D832In7LlMzhFAWinR9vvyfx2vLCkYb5dkFmGj
+	 MkOKCq4PCrW3A==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH v2 0/4] landlock: serialize TSYNC without exec_update_lock
+Date: Mon, 07 Dec 2026 15:09:33 +0100
+Message-Id: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -62,37 +53,124 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127092325.3563681-1-xiaolinkui@126.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zXMSw7CMAxF0a1UHuOoBAgSW0EM8nFpaOWguPxUd
+ e8kRQyv9XxmEMqRBE7NDJmeUWLiEnrTgO8tXwljKA261WarW4OvlAccLYcx+QEn+bDHoLv9Ibg
+ dHY2F8nnP1MX3qp4vv5aHu5GfKlUXzgqhy5Z9X08VVX9UraiqE1iWL4eDPG2iAAAA
+X-Change-ID: 20261206-work-landlock-tsync-d2f45db3e76a
+To: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Lee Seong Hyeon <ihopenre@gmail.com>, Oleg Nesterov <oleg@redhat.com>, 
+ linux-kernel@vger.kernel.org, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5598; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=d6nPfUltKRpKWlPVi8BQOkg+DFFFQakOBbhiCqrJq18=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFr4mtpeSXx8mLr5NROS2H+zVjoWeuHuutemJ7
+ gLuXb0xNiuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxa+JgAKCRCOsFbVPuyx
+ LYR/EACnIDNZZ7qK0BPgzyfIxtSrF6jGIy0N8SXr9FvrFad/ntZGLgIpRwiY5xQNxrDKmuqwnD0
+ fGo0mw5gN1PbnAPsm4km98RbruPG4KxAwe9irZ4xnC1Y4jofr2jVdkq99UDsnaISkWB8byoF4wS
+ asIMZ69hFK6eRClXwg2thGGDb+2Od85d5oOjvakaIH05aUzhceVrugc1nrNe+mG5XZ60Bd4HZ42
+ bbjlPtYJBPoSQvom6ihM+v3Sw3O7Ovs/FlHTueVHRUarABHhjJkuQIoxSbbmyMel4CmIQplQBeH
+ rrwgtglqkjnwOF9u04NJEXIcq16F4ncbPeqVSOFNQX2xu/IAcWhIPxBVvIslQHKXjASk1BHQMSL
+ Qg24Zi0RRofY1v5+mITPdM8x6LpSVU3AQF9CGnBub82AdZFPAE1NX9uolWjs385imXMBc0D19WD
+ pW5fqkCfUEXbWNppiUuBL2sEno6aYA8Stb9pbQSB6ZXPfNj+d/9rL11UvY1kSswwJpCUxz72sqC
+ jS0XNu4hqR9IDIHCQ7h9fhtGJhWc0b5kmMMsWn5TITM6JbnyYIZMbdb/YGiQIfJyAAMTqm/8j7b
+ wctxPmqQ7wONgxJ/428LWr/LjNyLrsY7k8cYzi7WbmvpxRF1HYEbeAN3R/83/B21jyGOSSQjEtk
+ MaHFuUekX5RACUw==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-On Fri, Nov 27, 2026 at 05:23:24PM +0800, Linkui Xiao wrote:
-> From: Linkui Xiao <xiaolinkui@kylinos.cn>
-> 
-> netlbl_unlhsh_condremove_iface() unlinks an interface entry and queues it
-> for freeing without checking ->valid, so it can do both a second time for
-> an entry that somebody else has already removed.
-> 
-> netlbl_unlhsh_remove() looks the entry up under RCU, drops the lock,
-> removes the address entry and only then calls condremove_iface().  If a
-> NETDEV_DOWN notifier runs in between it takes netlbl_unlhsh_lock, clears
-> ->valid and does list_del_rcu() plus call_rcu() on the same entry, and
-> nothing serialises the notifier against a STATICREMOVE doit, which only
-> holds genl_lock.  The second list_del_rcu() then dereferences the
-> LIST_POISON2 that the first one left in ->prev, and the second call_rcu()
-> queues an rcu_head that is already queued, so the entry is freed twice.
-> 
-> The default entry can hit the same thing without any notifier: smackfs
-> reaches netlbl_unlhsh_remove() through netlbl_cfg_unlbl_static_del() and
-> is not serialised against a concurrent STATICREMOVEDEF, so two callers can
-> each remove one address from the same entry and both find it empty.
-> 
-> Check ->valid before unlinking, the way netlbl_unlhsh_netdev_handler() and
-> netlbl_domhsh_remove_entry() already do.  Everything that invalidates an
-> entry does so under netlbl_unlhsh_lock, so the check is reliable.
-> 
-> Fixes: 8cc44579d1bd ("NetLabel: Introduce static network labels for unlabeled connections")
-> Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+Landlock's TSYNC holds exec_update_lock for writing until every sibling
+thread ran its task work. That can take forever and in the meantime
+every reader of exec_update_lock blocks. The current implementation
+is suboptimal and so is the other proposal as Linus pointed out.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+So here's another option. The loser doesn't have to spin. TWA_SIGNAL
+wakes TASK_INTERRUPTIBLE sleepers and signal_pending() reports
+TIF_NOTIFY_SIGNAL. So the loser can sleep interruptibly and get kicked
+out once to run the winner's task work and then go back to sleep until
+the winner is done. That's no different from an execve() that gets
+interrupted in prepare_bprm_creds().
+
+The whole serialization mechanism doesn't need to be visible outside of
+Landlock. The TSYNC operations in flight are tracked in a small
+hashtable keyed by the signal_struct. The entry lives on the caller's
+stack so there's nothing to allocate.
+
+I started with the hashed waitqueue Linus suggested. It works but
+thread groups that share a bucket walk each other's losers on every
+wakeup. So the losers queue up on the operation itself and when it ends
+the first one is handed the rest of the queue.
+
+I looked at cred_guard_mutex as well. It works but ptrace_attach() takes
+it. So strace -p and friends would wait for a TSYNC that may never
+finish and a debugger that stopped one sibling before attaching to the
+caller deadlocks. And seccomp takes it killably for its own TSYNC so a
+sibling doing that would never run Landlock's task work. So no.
+
+While looking at this I noticed that the siblings wait for the commit in
+TASK_UNINTERRUPTIBLE. That trips the hung task detector as soon as a
+sibling sits in vfork() for long enough. An interrupted caller that has
+to wait for siblings that already dequeued their task work does the
+same. I'm fixing both while at it. There's also a selftest with a
+sibling in vfork().
+
+So I've tested this with lockdep and KASAN kernels against
+(1) mainline
+(2) the other proposal
+(3) a cred_guard_mutex variant
+
+                                |    base     |    v3    | cred_guard_mutex |  This Series    |
+--------------------------------|-------------|----------|------------------|-----------------|
+ root's /proc/<pid>/stat,       |             |          |                  |                 |
+ pidfd_getfd, process_vm_readv  | block 4.5 s | <=0.3 ms | <=0.3 ms         | <=0.3 ms        |
+ during a 5 s TSYNC             |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ TSYNC while kcmp+userfaultfd   | spins, 2.7  | 0.1 ms   | 0.1 ms           | 0.1 ms          |
+ holds the lock 3 s             | s CPU       |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ realtime loser, default fair   | ~950 ms     |          |                  |                 |
+ server                         | spin per    | same     | sleeps           | sleeps          |
+                                | round       |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ realtime loser, fair server    | livelock    | livelock | completes        | completes       |
+ off                            |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ hung-task reports              | yes         | yes      | yes              | none            |
+--------------------------------|-------------|----------|------------------|-----------------|
+ debugger stopped a sibling,    | ok          | ok       | deadlock         | ok              |
+ then attaches to the caller    |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ sibling already in seccomp     | ok          | ok       | deadlock 5/5     | ok              |
+ TSYNC                          |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ 5000 threads, 64 concurrent    | 42-45 s     | 46 s     | -                | 2.4 s           |
+ callers                        |             |          |                  |                 |
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+Changes in v2:
+- Abort the whole operation when a sibling gets killed unless the
+  calling thread already decided to commit.
+- Queue losers on the operation itself instead of a hashed waitqueue.
+- Close unused pipe ends in the selftest and handle vfork() failure.
+- Link to v1: https://patch.msgid.link/20261206-hasst-kalium-vergolden-0c5b7efcf7bd@brauner
+
+---
+Christian Brauner (4):
+      landlock: don't sleep uninterruptibly in the TSYNC task work
+      landlock: wait for the TSYNC siblings in TASK_IDLE
+      landlock: serialize TSYNC without exec_update_lock
+      selftests/landlock: add a TSYNC test with a sibling in vfork()
+
+ security/landlock/tsync.c                     | 186 +++++++++++++++++++++++---
+ tools/testing/selftests/landlock/tsync_test.c | 110 +++++++++++++++
+ 2 files changed, 274 insertions(+), 22 deletions(-)
+---
+base-commit: 5dff0c81e94cd72d52bdfbb6044462c1be10f8d0
+change-id: 20261206-work-landlock-tsync-d2f45db3e76a
 
