@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644955;
-	b=uhdrUOnfsCdMBksib997IcYZQLOTrz3GC8mHk7DYQdM5tc7pP3ARhJPRis6n8S3h+TWz
-	 g0oZ68MI/jW46dxKZclTo4UEaf66LFbQxdxM6WvYTGJG4mBJcX/7lEXABm9cs0LICYZSu
-	 JHPXt9YP2887RaSEURZkliT/EfqeYS0uncRoAR7JAFDdV/A/M8v5JeDbH9dvAdH4uYSOQ
-	 EQP2DYTCG3IcyTwgQUt7pBxQ2sYs9m1cK1Hq0FoESZF2qmGPQGXBVwWA+KNRI52Y2QedD
-	 QB6tR875dFFMhgejNzR0N5Tc4GN0U5yBpvclGT+Myno/+jcdfpRiQhctnHK0y8kYKAw==
+	t=1796646580;
+	b=5bUaU5EuCo3QdFI1hNV16wPTeE/d4QJld9YBzIDGsz8foNP7LYnG5z73T2MFZWziSp5D
+	 a8u+DGTd6gPIg38Y9O+0a2OqEKllXG9u2IeLtTF+2urqGArthruR7y7JPsC57pcWIjLfc
+	 4Lsia3ZkxvPyYdZ79o6UDCieJ5fCoRd5mdpHgNVCYAGs2CJ9tDjMDE+mY4JvCdE9OAWr0
+	 ZSm/ogQ5oVmBgHOqXmUx0dRamz/jfzpIFACEhm0tyaFweu6BvYg7AjRGn4UCoOhFIG2sw
+	 MK9+71u2MHleIcVpMdxc1CxPPeG2Vk6EvWyvhbsFZ+VT1xsEsxUUQc5zTFk6gONsj5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646580;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=hSop5Gya4DYJSCXj2Z4UMuU6plT23aj5GH+v/YFnOD0=;
-	b=LnXXfcF+21huzayAkBBBpQD2WWtRTaENFciYO2AQeep72OYquqlFLhCQadToGNzY+LHK
-	 4P5uBQaGNQgP+ESuhnzX+atYXEt79hCMAEHfd6xjW3AG9dDE0ZEz0AQwubi0iRurPq0eB
-	 9sAw8neZzULof8NGReP6WB2SmKsQ1EUxBsTZKTPiYkNj0rBnaIaqt+t8Tx/cbP5eYOEGb
-	 263TXaom3qjLLv49Ik+DVzFniaJ346pKIrgiyoQEAIn2TAoC4n2EKEEQ+vqmHFguGE1GK
-	 P1Wek9AQyUH29Ysgu9ShPqlGCgHSAZk3sSumvSqt8oNlOASHREH3LgwpWXR0xdW/vNQ==
+	bh=3XbdkZN6GXDSxszx5uf8rSohtVn8+q5AGcsmjh9tnhY=;
+	b=sQaPr7r/zb7scb+KNcUTpm2agH6DjeaxMvaV9GrU25YLbQIljAn6dy0O0iiqH3Scun4o
+	 Krn5yAmMkG6c6jRJAWtnpc10NQ7DxOM67Z9Z/+v+3EJOykC3gvy66XDr1I7dLQvSNxheN
+	 4Z5uf9pRVQmV4NlXfTdttjJYO5qHi4EFGU94ofQM9+WKKe/lOj+ex9ZjXs1DDzsxoPsa7
+	 kwn6GoBzNF9REQPP3Vj5Y/61O1hyQwHRzamivq83uBB79QyRLrAfa8GhkuaRkIKMjbIIl
+	 uhN0PM4ad7p8QF9JJuvjuNnAQxpHu2aCWPwBTxhn2zkDZPXNBHR8kX8E/eCaxLz2knw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MM9824Y2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS8t0ssE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42E2606A33C;
-	Mon,  7 Dec 2026 12:02:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C83606A31D;
+	Mon,  7 Dec 2026 12:29:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MM9824Y2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EBAB1F0093B;
-	Mon,  7 Dec 2026 12:02:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bS8t0ssE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71171F0093B;
+	Mon,  7 Dec 2026 12:29:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796644954;
-	bh=hSop5Gya4DYJSCXj2Z4UMuU6plT23aj5GH+v/YFnOD0=;
+	s=k20260515; t=1796646579;
+	bh=3XbdkZN6GXDSxszx5uf8rSohtVn8+q5AGcsmjh9tnhY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MM9824Y2bhSVYDaxvzvLEgGyATvuEY/8GER/g2D+zUwH2OUpkBsu6FhxFdf3mlQkA
-	 Nx1UbXbe81NEIiuinq4QBBvABbYxEc4MgAb3JUO74NXz+H7T6xE6wiVL8vFbQ9Ajh8
-	 KkfXYCvDCEk/Bm4Cq8s8LuxgBktFHVNla7+0dZt7D3jG+y/B/6NrN2pY1eYrw9LjZq
-	 v8udArHXH2HZhoLGJoUwAm6aiNgrOwfRuqk+FZajlJkL8jCG5ot5rYt2YFJy9SVXC9
-	 F89GxX9uNc7U/Y6N9VCWOfu/iMYb5NFl5d6B5bsLzBTnzji67LN+gFIrDtvG1irG7S
-	 Gxg2SHxKcuM6w==
-Message-ID: <sashiko-outbox-253966@kernel.org>
+	b=bS8t0ssE520aQO1bartwtPofv6cR+tJKHcyKNkocz77zUFmLpyMiRFjwGPK1Lu9pm
+	 Vi7HtpcNEBRELPh3RFYyeLf4BebwAp2/+LqhSXwD0UHZzhfCGVRxPtfMwANydCZual
+	 La4qp+uob9FfYP35ClGf6Tw97+1uEUsQFUXtN/M85VGBuP/7ISfIhPBNe+I3AWuQer
+	 N+/j1cKigmz+qNHJ2UDOvmgvc23l4paDOCAh7+Ynf5T9aLdIxGDms6NA+UQtEk4O05
+	 1+hQ7uNFpvs864Rfe/7ONhRCG5ilSK6dksJrTu3QRlu+zYH2cfCnVYS3JQeApT7YeN
+	 gRbvAU4YtjEhw==
+Message-ID: <sashiko-outbox-254017@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 24/29] ipc/mqueue: Implement ->set_ns()
- fs_context operation
+Subject: Re: [RFC PATCH v11 25/29] security: Mediate run creation and entry
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -77,12 +76,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-25-jarkko@kernel.org>
+In-Reply-To: <20261207044042.3902629-26-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-25-jarkko@kernel.org>
+ <20261207044042.3902629-26-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:02:29 +0000
+Date: Mon, 07 Dec 2026 12:29:36 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -92,58 +91,157 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ipc/mqueue: mqueue_set_ns() omits security_namespace_use()
-  check
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] security: struct run is private to kernel/runfd.c and opaque
+  to LSMs
+- [Medium] security: missing runfd_free LSM teardown hook paired with
+  runfd_alloc
+- [Medium] security: missing LSM mediation in runfd_get_nsfd() and
+  fsconfig_set_run()
+- [Low] runfd: redundant runfd_free() split from runfd_put() in
+  runfd_create()
 --
 
-commit 4ff0d9eba6f2039643026917b7f92669193c4c3d
+commit 81c81d6eb738c8f0930f04b877c7202650dfc5ac
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-ipc/mqueue: Implement ->set_ns() fs_context operation
+security: Mediate run creation and entry
 
-This commit implements mqueue_set_ns() to switch ctx->ipc_ns and
-fc->user_ns to a target run's IPC namespace, skips capturing the caller's
-IPC namespace during reconfiguration, and marks mqueue with
-FS_RUNFD_MOUNT.
+This commit adds the runfd_alloc and runfd_clone LSM hooks to mediate
+run creation in runfd_create() and process spawning into a run in
+runfd_prepare_fork(), and registers them for BPF LSM programs.
 
-> diff --git a/ipc/mqueue.c b/ipc/mqueue.c
-> index 322c3dd98c447..b9856d7c80f6b 100644
-> --- a/ipc/mqueue.c
-> +++ b/ipc/mqueue.c
-> @@ -400,6 +400,17 @@ static struct inode *mqueue_get_inode(struct super_b=
-lock *sb,
->  	return ERR_PTR(ret);
+> diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+> index 8ab37fead9063..7382031c59960 100644
+> --- a/include/linux/lsm_hook_defs.h
+> +++ b/include/linux/lsm_hook_defs.h
+> @@ -481,3 +481,8 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_de=
+vice *bdev)
+>  LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bd=
+ev)
+>  LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
+>  	 enum lsm_integrity_type type, const void *value, size_t size)
+> +
+> +#ifdef CONFIG_RUNFD
+> +LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
+> +LSM_HOOK(int, 0, runfd_clone, struct run *run)
+> +#endif /* CONFIG_RUNFD */
+
+[Severity: Medium]
+Should struct run or read-only accessors for it be exposed in a public
+header such as include/linux/runfd.h?
+
+struct run is currently private to kernel/runfd.c with no LSM security
+blob, and include/linux/security.h only forward-declares it.  In-kernel
+LSMs therefore receive an opaque pointer and cannot inspect the run's
+namespaces, flags, or state, limiting these hooks to BPF LSM programs.
+
+[ ... ]
+
+> diff --git a/kernel/runfd.c b/kernel/runfd.c
+> index 6758bf7ce2804..fa36995687be1 100644
+> --- a/kernel/runfd.c
+> +++ b/kernel/runfd.c
+> @@ -98,11 +98,8 @@ struct run {
+>  	enum runfd_state	state;
+>  };
+> =20
+> -static void runfd_put(struct run *c)
+> +static void runfd_free(struct run *c)
+>  {
+> -	if (!c || !refcount_dec_and_test(&c->usage))
+> -		return;
+> -
+>  	if (c->ns)
+>  		put_nsproxy(c->ns);
+>  	if (c->init_pid)
+> @@ -114,6 +111,14 @@ static void runfd_put(struct run *c)
+>  	kfree(c);
 >  }
 > =20
-> +static int mqueue_set_ns(struct fs_context *fc, struct nsproxy *ns)
+> +static void runfd_put(struct run *c)
 > +{
-> +	struct mqueue_fs_context *ctx =3D fc->fs_private;
+> +	if (!c || !refcount_dec_and_test(&c->usage))
+> +		return;
 > +
-> +	put_ipc_ns(ctx->ipc_ns);
-> +	ctx->ipc_ns =3D get_ipc_ns(ns->ipc_ns);
-> +	put_user_ns(fc->user_ns);
-> +	fc->user_ns =3D get_user_ns(ctx->ipc_ns->user_ns);
-> +	return 0;
+> +	runfd_free(c);
 > +}
 
-[Severity: High]
-Should mqueue_set_ns() call security_namespace_use(to_ns_common(ns->ipc_ns))
-when ns->ipc_ns differs from current->nsproxy->ipc_ns?
+[Severity: Medium]
+Is a paired runfd_free LSM hook needed here when a run is torn down?
 
-fsconfig_set_run() only checks ns_capable(fc->user_ns, CAP_SYS_ADMIN) and
-does not invoke security_namespace_use() on the target IPC namespace.
+Because struct run has no security blob or BPF local storage, a BPF LSM
+policy that tracks per-run state in a map from runfd_alloc to enforce
+decisions in runfd_clone gets no notification when runfd_put() frees the
+run (including if anon_inode_getfd() fails in sys_runfd()).
 
-A confined process holding a run_fd for a foreign IPC namespace can mount
-its mqueue superblock via fsopen("mqueue", 0), fsconfig(FSCONFIG_SET_RUNFD),
-fsconfig(FSCONFIG_CMD_CREATE), and fsmount().
+That leaks map entries and causes stale policy aliasing when the slab
+reuses the freed struct run address, similar to the gap addressed for
+namespaces in commit "security: Call namespace_free hook without a
+security blob".
 
-Operating on the returned mount fd with openat() and unlinkat() gives full
-POSIX message queue access in that namespace, bypassing Landlock
-LANDLOCK_PERMISSION_NAMESPACE_USE and BPF LSM namespace_use policies that
-deny CLONE_NEWIPC.
+[ ... ]
+
+> @@ -625,10 +630,14 @@ static struct run *runfd_create(unsigned int flags)
+>  	c->ns =3D ns;
+>  	nsproxy_ns_active_get(ns);
+> =20
+> +	ret =3D security_runfd_alloc(c, flags);
+> +	if (ret < 0)
+> +		goto err_free;
+> +
+>  	return c;
+> =20
+> -err_put:
+> -	runfd_put(c);
+> +err_free:
+> +	runfd_free(c);
+>  	return ERR_PTR(ret);
+>  }
+
+[Severity: Low]
+Why is runfd_free() split out of runfd_put() for runfd_create()'s error
+paths?
+
+runfd_create() sets c->usage to 1 before any error path, and runfd_put()
+only decrements it to zero and calls runfd_free().  Without a
+security_runfd_free() call in runfd_put() to skip on failure, the split
+has no behavioral effect and is not mentioned in the commit message.
+
+[ ... ]
+
+> @@ -820,6 +829,10 @@ int runfd_prepare_fork(struct kernel_clone_args *arg=
+s)
+>  	if (ret)
+>  		goto err_forking;
+> =20
+> +	ret =3D security_runfd_clone(run);
+> +	if (ret)
+> +		goto err_forking;
+> +
+>  	args->run_file =3D no_free_ptr(file);
+>  	args->nsproxy =3D run->ns;
+>  	args->user_ns =3D run->user_ns;
+
+[Severity: Medium]
+Can a caller denied by security_runfd_clone() bypass it via
+ioctl(RUNFD_GET_NSFD) and setns()?
+
+runfd_get_nsfd() returns nsfs descriptors for the run's namespaces via
+open_namespace() without calling any runfd hook or
+security_namespace_use().  A caller with CAP_SYS_ADMIN in run->user_ns
+can extract them and enter the run via setns() or alter ID maps.
+
+Similarly, fsconfig_set_run() binds an fs_context to the run's
+namespaces (and via fc->ops->set_ns() to proc's pid_ns or mqueue's
+ipc_ns) without calling security_namespace_use() or a runfd hook.
+
+move_mount_mntns() also attaches or clones mounts into a foreign mount
+namespace without calling security_namespace_use(), bypassing Landlock
+LANDLOCK_PERMISSION_NAMESPACE_USE policies that do not handle
+filesystem access rights.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D24
+629-1-jarkko@kernel.org?part=3D25
