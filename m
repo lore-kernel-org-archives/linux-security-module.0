@@ -1,48 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677137;
-	b=P/37G1zz8QsZBqv5WTk7i4MMYsJEt1lQw8HAFvsqkO7rKwdW1JaPtaLeneZbKg7B1y9V
-	 qvZPJzzYdrlNVj+76AZmzEKXwj48irflU+ty13Vgp8S0Z05Ibngr0wVbR0w25yEsbp7G9
-	 wk0zVbPGuN5k2rKa9VybCD2w7p+853bksjGHUeyvsmMGbI3nkDEWeVsl6zfIb+I4N9RQc
-	 oiTyhJ0jSJbAG2eztWOYJzQVKlS/HRei4c7rdwgOGq+162uWlkfneQaAB7AiWnE5/pmXe
-	 fJLkoaYAvQrIuIf+XdvtK4P7xpulTj0TWsoJR3rmDc1utor01iPLGMVU2o0pJl+94AA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677137;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Hkx7Qzga7HLPaR9yR0aI7T7ABUnIDYTwrFPeFisnYto=;
-	b=O+vv97mee3MfIYRTtUq9qS8jKpd3RnOA+9Dp40p8sYtxQTC/l0tQhOoNPxB//kUOPCOf
-	 TVhE2BFAhGY4L+Ql2jcAjhS68nXWufvqEkJhaKNyrh1UhP2LEtiYPF9pBODg8yR89egSB
-	 NMM3u8hSzYTlLjfEuGacMpxYLcCJkdlh58aoFjnwUL61kkr+NYjwyPSm3cyfc8tWkxtH2
-	 qQLItErXcZnhnTvK6MaWKfhqQyK2u7GQ8QAQA93CGPpxZukvXbtxG1W2reHWEvoF8V09z
-	 kltpXn9uREDXi4zf8btrMQlmVhrSZYXRvZxW3H3GCEOw1DCxAgSr9GtwcSNSF4K1wrw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiSkz5RH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796677144;
+	b=Omy2QBXl2KdNHiFZFCmHquXut7zYcYbRlvriWqXoR8Z3MF0sEBs5FJsNKqUV+5D4ybLl
+	 /3gvrb6AVofxsQybyT+3ofilAj4lhqg+1nYBsB8N9ctiIcuAwr3t9ikUysImiPePt7w9U
+	 +XHvNqdS8UKZTD4meUQWmguBfTEQnJRHIBpXXLKg6MwgVMCQkUyPUs6iG62UljvuPAStd
+	 5aIFbO5/pUjEA2sn7rqMcKlPe194fJilAhfs+8A6iyYoDCrounJv3bqg5jatAZi9xFGM/
+	 mrLDZOJtqgSpVmbEEZ4RpkUhIq7v6iBpvbPe5uVvcM0evWopoo3oQSzbc3qT+LGWErA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677144;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
+	b=Id1p+2UwoZ6o+EAS+Zhggtl/IiZPbcHMtFqakwqp33WxNsr6bg4y8zaGsHMiKgVlPhgq
+	 4KkShpvTUASLmEuRvhmswJg3GDrBCjLbdzWouRN62ukeC563LYl6eajg2nwsSd5WZBX9L
+	 b91gGrKJFaAnp/wmkJJvV+0yZ4LrQY4iJ5cxmhI7dJTBfcAt5J8lM8dOcLO0QQk9NZwy/
+	 ifTjIouKnZd3MnzSH6mHAv9p2kud7C18Fon0HXKRkf0d0MzwqoyAeXeeJkDETksZ1UzAl
+	 dw4tFt9hkaVAeNQOjIECbTtsW9ljSvkHJX5WYWcnkSP7xO8i7Z5RgTFyCZ18gBZ44Cw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b="C/eKaKF0";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97785606A31C;
-	Mon,  7 Dec 2026 20:58:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBAA2606A333
+	for <linux-security-module@vger.kernel.org>; Mon,  7 Dec 2026 20:59:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBAA2606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiSkz5RH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C57E11F00936;
-	Mon,  7 Dec 2026 20:58:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677137;
-	bh=Hkx7Qzga7HLPaR9yR0aI7T7ABUnIDYTwrFPeFisnYto=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JiSkz5RHg0y/0tl+iHp5W1f80dMfJv4K0SUFJ3VakhQ1V+pzuG9PRYaF5usblbgBj
-	 fvxe5L0lDlqxoCiYCYJC3ntOGGnzE6V82w3DZPR9wDp6JHmFKrbMCRciSjaCzy3Yfz
-	 uVTH/veA90FU1diJI5NV7eE56dGskupFXzBTxEkBfzN3bUjtKG0zpRZsEb8LWSk3kj
-	 Ejwjg43jCdp4aJCURkniU3lkNe1qaGtx2x+fqrMavIn/5o+C47/AHAaYyJ6OfwufQ6
-	 2YaxEjd5Do6dFUyfDgXqFhv8DsHPkDCBesab2+xm01rDnrAI89ivEA6velUtMN/1kw
-	 Y08SkjqDau/YA==
-From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 07 Dec 2026 21:57:15 +0100
-Subject: [PATCH RFC v2 10/21] lsm: add security_bprm_revalidate_files()
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=C/eKaKF0
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-89d6bd67045so143731b3a.0
+        for <linux-security-module@vger.kernel.org>; Mon, 07 Dec 2026 12:59:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796677143; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lOsnZ29W+1qxdarVPwbRLOe1fNEYMk1F/5XYy0fv7c6qMduOCFQcBelU8UhCx1YcUi
+         9QII0gLOZwPH67Z1+Fa5lK9mLoRnBULbYV8ThEsqI8/N0huhSDEczNTKGI7Rl4rAE8Ei
+         c08O3rXa0Ql5qrFrjRfSKmA/wez9Z5Eno2b7FV6w5cB/H3lSuQmrP113zmO95TxCwbFS
+         jhJVGusctaoo/J+1ZQ8De/tb5yFpgXeAJEQAT/on6YQPP8kNGNriz8D1W4f6E0M/kT3x
+         zJGLtLrg5tfOqSK0+t0uFs24Ur+d1zK2Wn8jJ+iLe43eg7Nz6/y/tZwCGgTsf+Mys3mh
+         Sd/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
+        fh=G8cyXpbhp0/t6B+vGFARygnOeZGx2bcS6Gz28g93EsU=;
+        b=nBLQYVp59LgfuQQ+5UudrVodkPykBT+s/dSrKfvJh8hz9KhFGCOJZj7j2SyvbBKrzn
+         mnmHF1isQVJ57RnurBKYfxjJd/ZCSF1pKv6A4xUDMe9gBlVcrulygBlSNoNx07WSX9nq
+         mBSDxW7dj0Bckn/Mg3yONR9snCD3JfnVdeWWzf3UJTJrr0rxdf6PUQLAOBgGLIY25LpX
+         lRl6ZIIioxg+PlJi9uvtucFZQJXyEd/fY8X+vhhpR/AfqwErbE0a8c8a77t2mWJYaMhg
+         Z5BCS244G22betu7MiqD9s7m/icjOM3RKkATUsbfxA3k8f2JmoOTBEQjSRWMupO/qD/x
+         jdDw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796677143; x=1797281943; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
+        b=C/eKaKF009PYfWgucZM/ZwTZniF5/3UDTCG7jgaKug49ODZQSdFfrfwFjFM+8y0NbB
+         XAgQEi6YRMEecQFpMxsuNv1uNAD27WuGboy+fLyhnaxC6CTSt8d3GcVflzdaCF4tcGj0
+         TGlmg0U6CSdIgMuoSm0RQiyu2PrNoT6M9C4bJD57zUC7pWuVjKNkKHU2pW5rVUHPjnqD
+         Lr8vmDLIPzQvW8zKx4c+VCDPPUXoIwhn0QlnaEWygt/FIquNVpSgYhGXZuvNGEqdUqE2
+         vPEE2yWBcl+BjcwZ4zsduQltIz1cII4RFkIQv37Z4V6jlaXnoDu8OOpjYi/+8/b08xFA
+         gkkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796677143; x=1797281943;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T1bPqur4k+bjfXZTfUvInQ4qOJ0UkjgfxghIbraSFTw=;
+        b=H8AjgmRMbQKBDMQQBlBy3PujFLt7XHOcbGgJrljqLI2x8FR3w3rcPQVRxs+ucPuUmU
+         D+HIowLJvvnV3UNG+ph6uRpUDDkGAbaI5GJoj4FDCzA3IaHTF0wk327uk9OY8pzcnK+I
+         igSWcWcjtcU7Moqb0hjPK5OmwzWGlrjcm4KSPmqXr+UwFwGTc3UICHkgl5KZpzaZ3sFc
+         5EmDDU6pN90lJgsGNjvd83FtHykMlXyspgjzJk/buzDoM3IduLUuEC6Ro5rjYTkTxw5h
+         q0F+hqvFqwBOtzH7FUYE/sS8netQwThhCcpiVYi7kVACPj6eiKPPGpouD01t0AY831zZ
+         00zA==
+X-Forwarded-Encrypted: i=1; AL+hErGQzw5P6nL3Z6tP5LhiY/qlMImfKd3Rc8AmsgoTcaleboXKwP0iTFK71Zr81s0/zrS4zxkqz/nUGEK64c7xfnIM7TRN5dE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzKIPVBr/ijBEesSkxdY9leHqy+6lRIE1KdqV9K3GQu4qHXVQg
+	gqw1NDDOFENr6t5S/vGua8JmtPb3QYNILKF7wHKpo4qjrH1kWnNSNgvefJG/SovrHB9qbsVK4zy
+	fbzaz0mHhOdXWROJ56htsZFPuqGoj+uhtNyPR3yz6
+X-Gm-Gg: AZFdTZd7p0UKP7EMoFxeXxnaZpQn5WGJOLco3Wqn3jrgjn9uEckqTM3hhWyewQ/i7cX
+	S5k3I7zRi7+TR5JEPFXkNiTGi2QWwpaOrHBYYo+GT81GV6Tokk+D2VkwTEun3oefCJ9qmZdphfV
+	bKOyBs2lLPzcDsIy31jGW+JUfgWi9+uosbDsggFj3BVIeEXkdphIdJs7yaafHRM2uxq+4yImNCh
+	HtqEsavS7pttEKSowJ3Int58WpaA5ilOuYOMg6WMgEypOv6JN+w96nrSe3K7UJPV/+jziR8DgGG
+	fqhubzo6gpuZnzCCZlgX2p6JrSPNNDaatbG4d+MjygZp96isWe3P5xnd5CrIQ1GzbB7AyiRm/wR
+	szLfl55gVJvT5bapBtlM4BUJXW2L3dfe3fgA0RcGjrvorPlcWiCuRuJdXTIVUTZth+rWB
+X-Received: by 2002:a05:6a00:4c13:b0:8c6:37f1:16cb with SMTP id
+ d2e1a72fcca58-8e3a07cef35mr411739b3a.47.1796677143116; Mon, 07 Dec 2026
+ 12:59:03 -0800 (PST)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -52,315 +104,181 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-work-exec-update_lock-v2-10-74de97910ece@kernel.org>
-References: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
-In-Reply-To: <20261207-work-exec-update_lock-v2-0-74de97910ece@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Jann Horn <jannh@google.com>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
- selinux@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-mm@kvack.org, 
- linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
- David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12036; i=brauner@kernel.org;
- h=from:subject:message-id; bh=+H0eaKW1DTKxUzu50OjXaisQDoK/VQKQKX3zgkuHOhU=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrFx3LAYSMR1CXRNTFUFnAvb1FEm4dButoWKGij
- KrN9EfLD7aJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxcdywAKCRCOsFbVPuyx
- LUSTD/9+orszEecnmoh/yVnTmlCBfEyOv6kuQUzfITdIyt3sMJxm4uYDTLE6TMI/scPAjzDGp0V
- C2GlXOev+byfF8KnAkuuEB4eKOEt1rEqsC5x0mXM7GrMTu7V9E9XHd8ymFf7KbDgpVwUZkHzp0k
- hghoM/SmGiuGx1a5DAQft9qzyNZnq1TXQw4VTH+/OTcr5UEt1IQOGHIMMVOdI9tPoRfbHWFXSY2
- 0VgRKdlMz5gTq8sXfZq7eFzy5UQv/Y5NeVsD0AItJC5FK6lDLCl3QzD9f1FgBZlXq6hVR7QPVdI
- ih1PxrqGvJL3HPYmYrNxwmMR0nMDnBEI/j+h7MRXcam4kpNmrtHh6ODbeJ7tHES5ttU1a2wgcTO
- mSeEicOiRBmxlvgmCacePu39T4sOsdMTLvHRQ1THplWK0AHdZ1rcdadkM3ao6lbzwyZoNAPyKUA
- Ss02IqYr4gugb92CwjMDFbKvvreeoi5lRmk8cwTht/Tod23oluj74tWCY3D1aQbzY9FtQVJU3+T
- 46PeVbsYQsLr34XnZ0HJ5E+AbahNAOMN03N31I3FmGLwTtCvx9W59uxaS/bBNsw0uV3C0n0Ex+8
- Fk6rWHzjiDqiO+AA/br2MLOyMSc0CRfc6HZQfUpRVhlPDlQ8p4pi8vu87RZ1oNQv15jV53aBwGu
- yradg+KKAUqZibA==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+References: <CAHC9VhSDYwekbzzZB3LwQG=hVVX0-wfFg0i2n2Y_MuyAtv7OWA@mail.gmail.com>
+ <20261204163412.988198-1-luca.boccassi@gmail.com> <axNi4aU78yaigWx-@google.com>
+ <DNCELO8NT5RN.PNBJWTFAIKO@gmail.com> <20261205-wimpel-mitmachen-wachsen-c767aabe9f96@brauner>
+ <CAHC9VhSzO7e16yPdEVRP20ZcJ08zy9v=YJeV0L5ypT4Hf4On1w@mail.gmail.com> <20261207-vornahm-vorenthalten-schnecken-a2527081eb13@brauner>
+In-Reply-To: <20261207-vornahm-vorenthalten-schnecken-a2527081eb13@brauner>
+From: Paul Moore <paul@paul-moore.com>
+Date: Mon, 7 Dec 2026 15:58:51 -0500
+X-Gm-Features: Aa3M54pV3H5V0NEvtzLfwkWlIWSsr14EgGz2wLOxpw6LEHhmQDN6b_XEeNHOFQ8
+Message-ID: <CAHC9VhTQmHQ7jaEKzaUG5fAeQNQZaqsxjt=A7OcVUXNqw7enKg@mail.gmail.com>
+Subject: Re: [PATCH v2 bpf-next 0/4] af_unix: Allow BPF LSM to filter
+ SCM_RIGHTS at sendmsg()
+To: Christian Brauner <brauner@kernel.org>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	luca.boccassi@gmail.com, andrii@kernel.org, bpf@vger.kernel.org, 
+	casey@schaufler-ca.com, daniel@iogearbox.net, eddyz87@gmail.com, 
+	gnoack@google.com, haoluo@google.com, jmorris@namei.org, 
+	john.fastabend@gmail.com, jolsa@kernel.org, kpsingh@kernel.org, 
+	kuni1840@gmail.com, linux-security-module@vger.kernel.org, 
+	martin.lau@linux.dev, memxor@gmail.com, mic@digikod.net, 
+	netdev@vger.kernel.org, omosnace@redhat.com, sdf@fomichev.me, 
+	selinux@vger.kernel.org, serge@hallyn.com, song@kernel.org, 
+	stephen.smalley.work@gmail.com, yonghong.song@linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-SELinux and AppArmor revalidate the controlling terminal and the
-inherited files during exec when the security context changes. Files
-the new credentials aren't allowed to use are replaced with the null
-device or closed and a controlling terminal they aren't allowed to use
-is dropped. Currently, they do this from the bprm_committing_creds hook
-which begin_new_exec() calls with exec_update_lock held.
+On Mon, Dec 7, 2026 at 8:21=E2=80=AFAM Christian Brauner <brauner@kernel.or=
+g> wrote:
+> On Sun, Dec 06, 2026 at 09:28:57AM -0500, Paul Moore wrote:
+> > On Sat, Dec 5, 2026 at 6:42=E2=80=AFPM Christian Brauner <brauner@kerne=
+l.org> wrote:
+> > > On Sat, Dec 05, 2026 at 01:21:47AM +0000, Alexei Starovoitov wrote:
+> > > > On Fri, Dec 04, 2026 at 05:07 PM Kuniyuki Iwashima <kuniyu@google.c=
+om> wrote:
+> > > > > What has been changed then ?  Any context ?
+> > >
+> > > What I objected to last year was that
+> > >
+> > > a) only having lsm support wasn't good enough. We also needed to be a=
+ble
+> > >    to turn this off completely without it.
+> > > b) fds cannot magically disappear or the fd list cut short as this
+> > >    messes up the order. With -EBADF in the slot, an opt-in and a flag
+> > >    the order is fine and it's transparent.
+> > >
+> > > > bpf lsm can do a part of this filtering already:
+> > > >
+> > > >   hook                 runs in  socket types      limit
+> > > >   -------------------  -------  ----------------  -----------------=
+-------
+> > > >   socket_sock_rcv_skb  sendmsg  dgram, seqpacket  silent drop of th=
+e skb
+> > > >   file_receive         recvmsg  all               final fput() in r=
+eceiver
+> > > >
+> > > > unix_dgram_sendmsg() calls sk_filter() after unix_scm_to_skb().
+> > > > So socket_sock_rcv_skb sees the receiver and UNIXCB(skb).fp.
+> > > > unix_stream_sendmsg() has no such hook.
+> > >
+> > > We woulde us it in at a bunch of cases. Two immediate ones that we
+> > > already tried writing:
+> > >
+> > > (1) System services that have to accept fds from unprivileged peers
+> > >     but must never end up holding certain types of files. FUSE files =
+are
+> > >     an obvious example but there's an a lot more.
+> > >
+> > >     SO_PASSRIGHTS doesn't help because we need ot receive some fds.
+> > >     Filtering in recvmsg() doesn't help either because by then the
+> > >     receiver may hold the last reference and has to put it.
+> > >
+> > > (2) Request filtering. A service is sent sockets or pidfds with xattr=
+s
+> > >     set on them and wants to reject the ones for requests it doesn't
+> > >     want to handle based on those xattrs (they can be read locklessly=
+).
+> > >
+> > > sk_filter() is a good place:
+> > >
+> > > * we're in the sender's context
+> > > * we know the receiver
+> > > * the files haven't been queued yet
+> > >
+> > > The crucial part for is that a file we reject is dropped right there =
+and
+> > > never makes it to the receiver otherwise the receiver will be
+> > > responsible for cleaning it up which can be abused for a targeted DOS=
+.
+> > >
+> > > So file_receive() doesn't work for this. socket_sock_rcv_skb throws o=
+ut
+> > > the whole skb so it doesn't work either. We need to be able to filter
+> > > for fds we expect and want.
+> > >
+> > > The receive side has most of the pieces already since we did a lot of
+> > > work in that area in 2025. Ever since SO_RIGHTS_NOTRUNC a file that a=
+n
+> > > LSM denies in recvmsg() keeps its slot and gets the errno instead of
+> > > truncating the array naturally preserving the order and thus allowing
+> > > very targeted drops while leaving the array itself alone.
+> > >
+> > > So what we need is:
+> > >
+> > > * a per-file verdict in sendmsg() for all socket types, after
+> > >   unix_scm_to_skb() and before scm_stat_add():
+> > >   - unix_dgram_sendmsg() next to sk_filter()
+> > >   - unix_stream_sendmsg() and queue_oob() for the skb carrying the fd=
+s
+> > >
+> > > * the file needs to be dropped right in sendmsg(). It can never show =
+up
+> > >   in the receive queue, the inflight accounting of the gc graph
+> > >
+> > > * recvmsg() puts -EBADF into the dropped slots and raises a new MSG_*
+> > >   flag so the receiver knows fds were dropped. It can't be MSG_CTRUNC=
+ as
+> > >   that will result in an abort in userspace.
+> > >
+> > > * receivers without SO_RIGHTS_NOTRUNC don't expect holes, so for them=
+ a
+> > >   drop fails sendmsg() with EPERM like SO_PASSRIGHTS does
+> > >
+> > > Given that last time there was opposition to the idea of letting lsms
+> > > modify data there's no need to pursue an lsm implementation.
+> >
+> > While removing a portion of the data passed, e.g. dropping a passed
+> > file descriptor, isn't something we want to support in the LSM layer,
+> > but reassigning a file descriptor to a null/dummy/EBADF/etc. file
+> > based on a security configuration is reasonable for a LSM and
+> > something at least two of the LSMs do today; albeit not quite as
+> > needed/described above, but I see no reason why that couldn't be
+> > added.
+>
+> Silently dup()ing the file descriptor to /dev/null like selinux does
+> during exec is not enough and it's also a cause for subtle data bugs.
+> The reason selinux can't do this during exec is that it is not ok to
+> just silently lose a file descriptor so dup()-ing to /dev/null is the
+> best shot.
+>
+> For SCM_RIGHTS it is the correct behavior though because the caller can
+> learn at _receive time_ what fds were dropped. It must inspect the
+> array. After exec you cannot require a task to re-evaluate it's
+> non-cloexec file descriptors.
+>
+> So for SCM_RIGHTS dup()-ing the fd to something else is worse because
+> instead of the other side immediately realizing that a file descriptor
+> didn't get sent it will end up using a file descriptor that is a sink
+> potentially dumping a bunch of important data into /dev/null without
+> ever realizing that.
+>
+> So we want to keep the array in tact, inform the other side that fds
+> were dropped and raising -EBADF in the position in the array. If that's
+> acceptable that's great, if not then that's also ok and then we can
+> proceed with a bpf only solution.
 
-Closing a file calls into the filesystem's ->flush() method and that may
-block for a long time. For the same reason commit e780259b54e6 ("exec:
-do_close_on_exec() before taking exec_update_lock") moved the closing of
-close-on-exec files in front of exec_update_lock.
+I only mentioned the existing AppArmor and SELinux fd dup'ing to show
+that there is precedent for the LSM manipulating the file descriptors.
+As I mentioned, the existing manipulation isn't quite the same as what
+you are describing here, but I still believe there is broad precedent,
+and I don't have a problem supporting that in the LSM.
 
-Add a new hook that is called after the close-on-exec files have been
-closed and right before exec_mmap() takes exec_update_lock. At that
-point we're past the point of no return, all other threads are gone and
-the file descriptor table isn't shared anymore. So nobody but the task
-itself can install new files or acquire a new controlling terminal until
-the new credentials are committed. And nothing between the new hook and
-the bprm_committing_creds hook touches the file descriptor table.
+As far as the SCM_RIGHTS fd passing access control is concerned, from
+a LSM perspective it would be preferable if the -EBADF fd substitution
+was done in the socket/SCM code based on a decision made in the LSM
+hook as opposed to the individual LSM hook callbacks being responsible
+for the substitution.  Not only does this ensure a consistent behavior
+for blocking the passing of SCM_RIGHTS fds, it also opens the door to
+granting visibility of the SCM_RIGHTS fds to all the enabled LSMs who
+want it (of course this would require the hook to behave slightly
+differently than the typical fail-fast behavior seen in most hooks).
 
-LSM audit records take the comm from current. So far the revalidation
-ran after the task had been renamed and its denial records carried the
-comm of the new program. Keep it that way and rename the task right
-before the hook is called. Both happen after would_dump() so a denial
-record from its permission check still carries the old comm with the old
-credentials. The task_rename tracepoint moves with the rename as it
-reads the old name from the task.
+However, if there is no general agreement on how to handle the
+rejection of a SCM_RIGHTS fd, e.g. -EBADF, then we would have to move
+that code into the LSMs.  I tend to believe that would not be the best
+approach, but in this particular case it isn't something I feel strong
+enough about to raise an objection.
 
-The PERF_RECORD_COMM record has to stay where it is though. Events with
-enable_on_exec are only enabled by perf_event_exec() and disabled events
-don't get the record. So perf record would lose the comm of its
-workload. Let __set_task_comm() skip the record for exec and emit it
-after perf_event_exec() as before.
-
-Allocate the new exec state before the task is renamed so that only a
-fatal signal can fail the exec between the rename and the mm switch.
-
-Note that the new comm is now visible while the task still has its old
-mm and that an exec that is killed while it waits for exec_update_lock
-dies under the new comm.
-
-The hook has no users yet. SELinux and AppArmor are switched over
-separately. Note that bpf lsm programs can attach to it like to any
-other LSM hook.
-
-Fixes: 6650527444da ("proc: protect ptrace_may_access() with exec_update_lock (part 1)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- fs/exec.c                     | 84 +++++++++++++++++++++++++++----------------
- include/linux/lsm_hook_defs.h |  1 +
- include/linux/security.h      |  5 +++
- security/security.c           | 28 +++++++++++++--
- 4 files changed, 84 insertions(+), 34 deletions(-)
-
-diff --git a/fs/exec.c b/fs/exec.c
-index 87b78fce609d..29c81c39bc3e 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -840,18 +840,15 @@ EXPORT_SYMBOL(read_code);
-  * held for writing. The replaced address space is stashed in
-  * bprm->old_mm for setup_new_exec() to release outside the lock.
-  */
--static int exec_mmap(struct linux_binprm *bprm)
-+static int exec_mmap(struct linux_binprm *bprm,
-+		     struct task_exec_state *new_state)
- {
--	struct task_exec_state *exec_state __free(put_task_exec_state) = NULL;
-+	struct task_exec_state *exec_state __free(put_task_exec_state) = new_state;
- 	struct mm_struct *mm = bprm->mm;
- 	struct task_struct *tsk;
- 	struct mm_struct *old_mm, *active_mm;
- 	int ret;
- 
--	exec_state = alloc_task_exec_state(bprm->user_ns);
--	if (!exec_state)
--		return -ENOMEM;
--
- 	/* Notify parent that we're no longer interested in the old VM */
- 	tsk = current;
- 	old_mm = current->mm;
-@@ -1094,6 +1091,9 @@ static int unshare_sighand(struct task_struct *me)
- /*
-  * This is unlocked -- the string will always be NUL-terminated, but
-  * may show overlapping contents if racing concurrent reads.
-+ *
-+ * exec renames the task before perf_event_exec() has enabled the events
-+ * that want the new name, so it tells perf itself later.
-  */
- void __set_task_comm(struct task_struct *tsk, const char *buf, bool exec)
- {
-@@ -1102,7 +1102,8 @@ void __set_task_comm(struct task_struct *tsk, const char *buf, bool exec)
- 	trace_task_rename(tsk, buf);
- 	memcpy(tsk->comm, buf, len);
- 	memset(&tsk->comm[len], 0, sizeof(tsk->comm) - len);
--	perf_event_comm(tsk, exec);
-+	if (!exec)
-+		perf_event_comm(tsk, false);
- }
- 
- /*
-@@ -1124,6 +1125,7 @@ static struct file *bprm_identity_file(const struct linux_binprm *bprm)
-  */
- int begin_new_exec(struct linux_binprm * bprm)
- {
-+	struct task_exec_state *exec_state __free(put_task_exec_state) = NULL;
- 	struct task_struct *me = current;
- 	struct files_struct *files = NULL;
- 	int retval;
-@@ -1217,11 +1219,52 @@ int begin_new_exec(struct linux_binprm * bprm)
- 	if (bprm->have_execfd)
- 		would_dump(bprm, bprm->executable);
- 
-+	/*
-+	 * Allocate the exec state before the task is renamed so that only a
-+	 * fatal signal can fail the exec between the rename and the mm
-+	 * switch.
-+	 */
-+	exec_state = alloc_task_exec_state(bprm->user_ns);
-+	if (!exec_state) {
-+		retval = -ENOMEM;
-+		goto out;
-+	}
-+
-+	/*
-+	 * Rename the task before the LSMs revalidate the inherited files so
-+	 * that their audit records carry the new name.
-+	 *
-+	 * If the original filename was empty, alloc_bprm() made up a path
-+	 * that will probably not be useful to admins running ps or similar.
-+	 * Let's fix it up to be something reasonable.
-+	 */
-+	if (bprm->comm_from_dentry) {
-+		struct file *comm_file = bprm_identity_file(bprm);
-+
-+		/*
-+		 * Hold RCU lock to keep the name from being freed behind our back.
-+		 * Use acquire semantics to make sure the terminating NUL from
-+		 * __d_alloc() is seen.
-+		 *
-+		 * Note, we're deliberately sloppy here. We don't need to care about
-+		 * detecting a concurrent rename and just want a terminated name.
-+		 */
-+		rcu_read_lock();
-+		__set_task_comm(me, smp_load_acquire(&comm_file->f_path.dentry->d_name.name),
-+				true);
-+		rcu_read_unlock();
-+	} else {
-+		__set_task_comm(me, kbasename(bprm->filename), true);
-+	}
-+
-+	/* Let LSMs revoke inherited files the new creds may not use. */
-+	security_bprm_revalidate_files(bprm);
-+
- 	/*
- 	 * Release all of the old mmap stuff
- 	 */
- 	acct_arg_size(bprm, 0);
--	retval = exec_mmap(bprm);
-+	retval = exec_mmap(bprm, no_free_ptr(exec_state));
- 	if (retval)
- 		goto out;
- 
-@@ -1269,29 +1312,8 @@ int begin_new_exec(struct linux_binprm * bprm)
- 
- 	perf_event_exec();
- 
--	/*
--	 * If the original filename was empty, alloc_bprm() made up a path
--	 * that will probably not be useful to admins running ps or similar.
--	 * Let's fix it up to be something reasonable.
--	 */
--	if (bprm->comm_from_dentry) {
--		struct file *comm_file = bprm_identity_file(bprm);
--
--		/*
--		 * Hold RCU lock to keep the name from being freed behind our back.
--		 * Use acquire semantics to make sure the terminating NUL from
--		 * __d_alloc() is seen.
--		 *
--		 * Note, we're deliberately sloppy here. We don't need to care about
--		 * detecting a concurrent rename and just want a terminated name.
--		 */
--		rcu_read_lock();
--		__set_task_comm(me, smp_load_acquire(&comm_file->f_path.dentry->d_name.name),
--				true);
--		rcu_read_unlock();
--	} else {
--		__set_task_comm(me, kbasename(bprm->filename), true);
--	}
-+	/* The task was renamed before exec_mmap(). Tell perf now. */
-+	perf_event_comm(me, true);
- 
- 	/* An exec changes our domain. We are no longer part of the thread
- 	   group */
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 87d9d06710cb..c1bb7501d530 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -52,6 +52,7 @@ LSM_HOOK(int, 0, vm_enough_memory, struct mm_struct *mm, long pages)
- LSM_HOOK(int, 0, bprm_creds_for_exec, struct linux_binprm *bprm)
- LSM_HOOK(int, 0, bprm_creds_from_file, struct linux_binprm *bprm, const struct file *file)
- LSM_HOOK(int, 0, bprm_check_security, struct linux_binprm *bprm)
-+LSM_HOOK(void, LSM_RET_VOID, bprm_revalidate_files, const struct linux_binprm *bprm)
- LSM_HOOK(void, LSM_RET_VOID, bprm_committing_creds, const struct linux_binprm *bprm)
- LSM_HOOK(void, LSM_RET_VOID, bprm_committed_creds, const struct linux_binprm *bprm)
- LSM_HOOK(int, 0, fs_context_submount, struct fs_context *fc, struct super_block *reference)
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 40831fab5470..e1a85b2f7005 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -360,6 +360,7 @@ int security_vm_enough_memory_mm(struct mm_struct *mm, long pages);
- int security_bprm_creds_for_exec(struct linux_binprm *bprm);
- int security_bprm_creds_from_file(struct linux_binprm *bprm, const struct file *file);
- int security_bprm_check(struct linux_binprm *bprm);
-+void security_bprm_revalidate_files(const struct linux_binprm *bprm);
- void security_bprm_committing_creds(const struct linux_binprm *bprm);
- void security_bprm_committed_creds(const struct linux_binprm *bprm);
- int security_fs_context_submount(struct fs_context *fc, struct super_block *reference);
-@@ -753,6 +754,10 @@ static inline int security_bprm_check(struct linux_binprm *bprm)
- 	return 0;
- }
- 
-+static inline void security_bprm_revalidate_files(const struct linux_binprm *bprm)
-+{
-+}
-+
- static inline void security_bprm_committing_creds(const struct linux_binprm *bprm)
- {
- }
-diff --git a/security/security.c b/security/security.c
-index c50f833d55a6..79e8c2fe6329 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -834,6 +834,26 @@ int security_bprm_check(struct linux_binprm *bprm)
- 	return call_int_hook(bprm_check_security, bprm);
- }
- 
-+/**
-+ * security_bprm_revalidate_files() - Revalidate open files during exec()
-+ * @bprm: binary program information
-+ *
-+ * Revalidate access to the controlling tty and the open file descriptors of a
-+ * process being transformed by an execve operation, based on the old
-+ * credentials pointed to by @current->cred and the information set in
-+ * @bprm->cred by the bprm_creds_for_exec hook.  Files to which access will no
-+ * longer be granted may be closed or replaced.  @bprm points to the
-+ * linux_binprm structure.  This is called after the point of no return, once
-+ * the file descriptor table has been unshared and close-on-exec files have been
-+ * closed, but before exec_update_lock is taken, as closing a file may block in
-+ * the filesystem.  The task has been renamed already, so audit records carry
-+ * the comm of the new program.
-+ */
-+void security_bprm_revalidate_files(const struct linux_binprm *bprm)
-+{
-+	call_void_hook(bprm_revalidate_files, bprm);
-+}
-+
- /**
-  * security_bprm_committing_creds() - Install creds for a process during exec()
-  * @bprm: binary program information
-@@ -842,9 +862,11 @@ int security_bprm_check(struct linux_binprm *bprm)
-  * transformed by an execve operation, based on the old credentials pointed to
-  * by @current->cred and the information set in @bprm->cred by the
-  * bprm_creds_for_exec hook.  @bprm points to the linux_binprm structure.  This
-- * hook is a good place to perform state changes on the process such as closing
-- * open file descriptors to which access will no longer be granted when the
-- * attributes are changed.  This is called immediately before commit_creds().
-+ * hook is a good place to perform state changes on the process such as
-+ * resetting resource limits.  It is called with exec_update_lock held so it
-+ * should not block on a filesystem.  In particular, it must not close files.
-+ * Use the bprm_revalidate_files hook for that.  This is called immediately
-+ * before commit_creds().
-  */
- void security_bprm_committing_creds(const struct linux_binprm *bprm)
- {
-
--- 
-2.53.0
-
+--=20
+paul-moore.com
