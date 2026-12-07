@@ -1,114 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673136;
-	b=Qlp+IhKpvmmtT9VwXXgT3a6stNIWCshaPlcWCgBwxIvDJHyloHdbANrhdEf0JEe8lxPb
-	 bPVLk7ar2vVb93q131a3j+fE+foD2RRe2Z9NMJFa64Cz0dwAagR7LFnspQSuQQ2BTUfhZ
-	 SFciZ+OkvpOL43anaflkNZ4JZWgP4D6KQKi3GuO6ZlW+JvnkJz+uNqoTzsmd+iJRAB2yg
-	 ax0bw7YSVnTxTk1BiC9n7zgEderp6a+EDNEuehcz6rirxksSxa8A7+10e0AGo0Cp3mmuY
-	 d5mfgpHL3eiUloroGEvSk0g6RD3ctG0pAvunoTgtNCo1aqt5Gjl2wm+KNU0TWi8OFIg==
+	t=1796673270;
+	b=ZTAH1qyL8j5QkQ3/yOUSv9r5e2XBT71KcB0a+ruIQUzW139sXvowX3gS7cNWsvDXWljA
+	 M3u6Y4mvE+zYqI0Pjrg3zxYOo6OQdft2x9vR2rdEY2wzBCg10dwTxVt9O0yvlyAsKfrwU
+	 BwOBOPcDNbXXAi/eDffiwupAwEgLxjHvfZthCElU81Btz3vWCFDZsg2kvfYAHI5V6orDS
+	 auqUmMHCZ5V08a/Yt1rJCE4NOOQYlxX1pcVhj1OiWkyrMcs+wtlrqy+O4RmoO30f1t7Zj
+	 CapHvN0Zb1VEx7u/QUlxqqG/UCWLn7/r2agbOhH/m7Vuxw067OkiLFTY9yyW7tMmBNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673136;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
-	b=s+gGRox45mqUnzW0TSPKntOx/GkQ6XtciftRb5zXKf6UUgApKSuQQMRT9d5Y8Hzg3xkH
-	 5dcE/k/XO57YsAUAgd1Eaxw3fY2Vs0ruC13i0o+y9GvH11YXyAZjrdKFUNqUIHl0yugpD
-	 M7cmDGnlv7TtLWfLcK5vJIStQIb24olZtmJnQfZ5AMsTh92gHzEjZuxNpajuA9UCrukXh
-	 SLaxwyl/w7O4JNhyt998/3S47+D1e4oWGFHdAefdWWq/KPRvmqjWVYeJdZmPWn3pGvS5/
-	 bzP5YZ4hJ/afkS5ag9BwVWBSAaXjeLxa6XW4kDbum43Hfw9lmsiGnb6URwEoxolIAZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673270;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=9Af50O94hcLt+z39U89199PVicZMI/V+34enYBQPQH4=;
+	b=MudO3lwOjOqqmxaZp/OEN6jxMgmuwQiZClg2QKk9gCLauqPag027dfeICG4Ec6cQoNtr
+	 JCLSVtbx2iymAEXZrgYgqRc65i8q94gNKIVyqP3KyQPSE+2LssaTWaaWW9ErDB6r8N4F5
+	 Zpi8WnELex226S6hbZ2XTK40fMApvI3w+k51RIhWEfNEYtHlA2GzUud4cYhj3nh8ayGJt
+	 pKhSFkNR6AY6LpUV8m82IsbTnRdgmgUtisIdKA2tEz9fmVpDZwHBIwHdx1NAKdkqZayKK
+	 fBVnprC3wWzGcoVAGKTJqwnYskeG24eCsaLIoA4OCbgv+7H49rn5F01gKVr8DBvHtTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=uM+FnJ52;
+	arc=none smtp.remote-ip=83.166.143.174
+Received: from smtp-8fae.mail.infomaniak.ch (smtp-8fae.mail.infomaniak.ch [83.166.143.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EDB2B606A31C;
-	Mon,  7 Dec 2026 19:52:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04B7606A31C
+	for <linux-security-module@vger.kernel.org>; Mon,  7 Dec 2026 19:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A04B7606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAjDzPPm
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CAD351F00936;
-	Mon,  7 Dec 2026 19:52:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673135;
-	bh=SVOagT9TGplfRsc55hiIH3mGlsNJNM+9Y5ScFvkgQ7g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MAjDzPPm3k6e/vbsdItTUoSZgXKXpRCWKW0DbH4iXKgdIBLLhVywxQBdiPLzkm5Bd
-	 dieiNBy4LkREq+sUL5T0jO7+d0demwW54Gc3dJl/WrDFnIrEKWcnDHj7f31UORtKPT
-	 HlOvOG5Q34gjie1w9A93PZ4vkxRNrasu6UN9Vo5V1j7cXaf1gD0OI9hGx/PeLddV9N
-	 +vG9VrvXFaOl5kJc5cF4aufudQRFIwWeQD/ite4YrqXRkfeA6992TZmkNepuikPpXZ
-	 I82Kbh6QmO3FHsn+no/rrxUh63bJI8M+dhKOxzH+HSLdaww+oghE3RVJkLrzmxfite
-	 dhvXKklVNo9NA==
-Date: Mon, 7 Dec 2026 21:52:11 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
- userspace API manual
-Message-ID: <axcOa43CJu14IM6S@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-29-jarkko@kernel.org>
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=uM+FnJ52
+Received: from smtp-3-0000.mail.infomaniak.ch (unknown [IPv6:2001:1600:4:17::246b])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjt8r3FpFzc5m;
+	Mon,  7 Dec 2026 20:54:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796673260;
+	bh=9Af50O94hcLt+z39U89199PVicZMI/V+34enYBQPQH4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=uM+FnJ52JJ9rP9RadU9jGd9ajTvafbqmQPNKThMq2ilmuyiNK1UXfM/HVp+fhsKbI
+	 xud36e88WnjKNev4yQtxc1z3yUYwTpO40TRJe7r7R9NAYwfjXfYzs62shY8H+nyaE6
+	 z+iF1hhN4iRZTWNMGRAgk0oeyS1wHKhmIgcp5DS8=
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjt8q3mYDzmJJ;
+	Mon,  7 Dec 2026 20:54:19 +0100 (CET)
+Date: Mon, 7 Dec 2026 20:54:09 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>
+Subject: Re: [PATCH v2 1/2] landlock: Document delegation through io_uring
+ personalities
+Message-ID: <20261207.ohtai1Chu9oo@digikod.net>
+References: <20261207171850.2666336-1-mic@digikod.net>
+ <20261207171850.2666336-2-mic@digikod.net>
+ <sashiko-outbox-254727@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -118,43 +66,81 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207044042.3902629-29-jarkko@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-254727@kernel.org>
+X-Infomaniak-Routing: alpha
 
-On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
-> Add a page that pulls in the existing runfd kernel-doc, describes how
-> NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
-> up a run, and link it from the userspace API index.
+On Mon, Dec 07, 2026 at 06:27:50PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] landlock: io_uring doc omits SQPOLL sq_creds and shared-ring
+>   caveats
+> --
 > 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> commit 809909983541b78e47853430ffe034d9a042c122
+> Author: Mickaël Salaün <mic@digikod.net>
+> 
+> landlock: Document delegation through io_uring personalities
+> 
+> This commit adds a "Delegating io_uring requests" subsection to the
+> Landlock userspace documentation explaining how a thread can register an
+> io_uring personality so another thread can open files under the saved
+> Landlock domain.
+> 
+> Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
+> Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
+> 
+> > diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+> > index 7cc5fde482623..5a1b99e89e31c 100644
+> > --- a/Documentation/userspace-api/landlock.rst
+> > +++ b/Documentation/userspace-api/landlock.rst
+> 
+> [ ... ]
+> 
+> > @@ -688,6 +688,21 @@ both before and after the enforcement.  It is also possible to pass such file
+> >  descriptors between processes, keeping their Landlock properties, even when some
+> >  of the involved processes do not have an enforced Landlock ruleset.
+> >  
+> > +Delegating io_uring requests
+> > +----------------------------
+> > +
+> > +A sandboxed thread can register an :manpage:`io_uring(7)` personality
+> > +with ``IORING_REGISTER_PERSONALITY`` to let another thread open a file
+> > +on its behalf.  The submitting thread selects the personality in the
+> > +submission queue entry.  Any applicable Landlock checks on the open
+> > +use the domain saved at registration.  Sharing the ring FD does not
+> > +select a personality or change the submitting thread's domain.
+> > +
+> > +Register the personality after enforcing the intended policy.  A
+> > +personality registered earlier retains its original credentials;
+> > +selecting it does not apply Landlock restrictions added since
+> > +registration.
+> 
+> [Severity: Medium]
+> Should the statement about sharing the ring fd be qualified for
+> IORING_SETUP_SQPOLL rings and rings with less-restricted personalities?
+> 
+> io_sq_offload_create() saves ctx->sq_creds at setup time, and
+> __io_sq_thread() runs requests under ctx->sq_creds.  Since Landlock
+> does not implement the uring_sqpoll LSM hook, a sandboxed thread with
+> a shared or pre-sandbox SQPOLL ring can run requests under that domain.
+> 
+> Landlock also does not implement the uring_override_creds LSM hook
+> checked in io_init_req().  A sandboxed thread holding a shared ring fd
+> can therefore explicitly select any less-restricted personality
+> registered on that ring.
 
-As the next step I will reintroduce kselftest because only now it is
-has an anchor, and I know how it should be in order to make any sense.
+Well, I didn't want to be too specific wrt the current io_uring
+features, but the doc indeed needs to be clearer to avoid such report.
+I'll send a v3 soon.
 
-It'll be a model-based test with randomized runs and printed seed for
-replayability. I'll figure out a common sense model that intersects
-with the majority of the runfd.rst constraints.
-
-Then, idea of runfd() will have implementations:
-
-1. The kernel source code.
-2. The specification.
-3. The kselftest model.
-
-The invariant is that they must be always in-sync while still being
-fully decoupled. Redundancy is good if it has a different viewpoint.
-They essentially give the rails for a long-term feature life-cycle.
-
-Right after this, I plan to wire and verify the following software
-packages:
-
-1. K3s: A VM test.
-2. bootc: A VM test in an installation use case.
-3. Chromium browser: A bare-metal test. Does not make sense to do all
-   the effort and not test Chromium properly.
-
-If any of the above packages hit the wall, there's no reason to continue
-this effort. Let's do the science lab and see how it goes.
-
-Br, Jarkko
+> 
+> Without these caveats, sandbox authors may share an IORING_SETUP_SQPOLL
+> ring or a ring carrying less-restricted personalities across trust
+> boundaries, or set up an IORING_SETUP_SQPOLL ring before sandboxing.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261207171850.2666336-1-mic@digikod.net?part=1
+> 
