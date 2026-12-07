@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634739;
-	b=XWjqgXaYqLWm3dv+CGRL/2iMxaHXg2qjVxBDk9mBBoLwsUJVFGy612dXp2rl72k/0282
-	 3jPYxu3llCDYe4OVrgCVdkEhA3aHF3fskYkIeuWog52IRyPt3OSkWC3uBRTJ6ndHR31n2
-	 x8s+pZWwGUOlClfQimsjK9HjXJQu7V9Z//gEJKfQLMUuJPh1H2+djoVJ8/8xwPPr6jSr2
-	 2UXcFq5952QiTObdQQp7/Yk3VLPHzGvot1UdFSCWQoG4vVEPompR155A85FQ5ES0gAA+f
-	 BR3s2bMC883L5O8Zmi8W0627rxge61gKAJSfQIxe19x5mINausLebudZZ8dbimdkVWQ==
+	t=1796638646;
+	b=oaAENurqdW1gwrMdXzBJbqOwqoHl/VkEO1vFNVQIYvUMoJY6SdJIBZu2XLbh4179/8Xv
+	 9rbgJYWBerrMeBbaYZmpSQJ9mSjLmkowhmVRn6VjInp6M6mSx8vpmiZ0QCFaqi7VZTdRv
+	 iaGRz5Lz4JRD5CF+5m+QKc+ARXfzWUy1krNO5HNPK4tG+poRwE+0D33Kzrb/giLNJNzl0
+	 zMLLcmdziguciE9ho9DdE73ZKVFF33TIXdgZEzFKozCed6qFEZJVwKSCSS8lXu0QaYmZ1
+	 gdGYAeWx7Q90yKAd+9k60zcLLn5M4vbef70j/ZPkUeDAGvID0Cd6dvHZwdvJtiYz6og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638646;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0JVddoBKB8lMrx2DSrHvLboYmnuH3wJhUftBCekWEKc=;
-	b=NFouwIKt+suxyd37sT3/yPB36eHt/KhagPllw8iHpfmAZIbdQ0MvkrOAw9fBYQotZHu/
-	 ANgMnILsETY1RNSM/sTJJDuh+rVAurHaK/U5CxMiTiuP4B2suBnqZ8Tm5yFngnkMB5lXi
-	 WF0ZzCJdJxd6HHbkDSK0Je/yeaEwmkt1bNb9chYgU8/hLRDNIr8pF3PUj7TxVqBaoQOOJ
-	 m7S1gQJfa0oDpnmjjRGy+5lLEgjHHPJyEKiA6fmrRAA6jqZRXUlFMc3jB4EWtVKj9Vh5Y
-	 6o4ww7/KGZ9Qf7bkRGwAZy7WPSwkHN/vnaAuNVP08Bqxu25CUtrFjz6/k8VeCj1fX9Q==
+	bh=KxTMZnVFnGdQHPVEso7kKQ9if60q8IPuhRj+JJHPuB0=;
+	b=3b3fERGHIe9rSfjJ/376zbejM69dFDSmvt7DveWJb37UfgM2ju5Ss+7WOTCvkx3oBmEs
+	 o38iSHeHxDGp0s5lTTLEPq+ADdB1GWaLmzrbDAfmsIk/aCuh6HQeIIcho3PHUTUE2bEYr
+	 2KrVKA8BNIGMmmtdwsOo6BcowUXejafJmXeQUsA2ocGRpqiHwy6T0eoLtTP6EElKVu42z
+	 FnHrz0RHYnnaQ0NeSPkePb2k58Udogt+l5aVC956CLy4OPF/5sFRW3Pn1Ye2w56E4BX+U
+	 HsoKuNNPcnAvSCDvdWuzCP2UpbAaLyV9DvuwXTk3jjqlAHw2rdn7i93UIpxU3mHO3EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax9eQGGg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCpU198K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CBE606A31D;
-	Mon,  7 Dec 2026 09:12:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B229606A31D;
+	Mon,  7 Dec 2026 10:17:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax9eQGGg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E205C1F00A14;
-	Mon,  7 Dec 2026 09:12:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCpU198K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558001F0093B;
+	Mon,  7 Dec 2026 10:17:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796634739;
-	bh=0JVddoBKB8lMrx2DSrHvLboYmnuH3wJhUftBCekWEKc=;
+	s=k20260515; t=1796638646;
+	bh=KxTMZnVFnGdQHPVEso7kKQ9if60q8IPuhRj+JJHPuB0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ax9eQGGgW+daLjG02xglVmBmEtRmru4YpcmYTP2FJiJb7msOeq6Hhwl2EphGQC0gZ
-	 E7ve1M5amX666s7xIvmskd0mxqwIxWuOZd2PeEIYmJ7gbQMLPpTYaYV8kqTORrffap
-	 HChkKZUbyuVVXnw3reX4pTBizhj8WCFfzj/Uogwq30fwJFNmV9PS3QfUGFITajzBHQ
-	 d+tkRm6Mn5AcdUjeC+EjjCzYsO8qrs72MMCRV+B1v8tHBr5+OMnbddlCqQIix3y3WJ
-	 3Y+Ov1lYueKY+btVv+bFBmEHTqR91dQL4yTnHOulFdAh4wJULto3Rgop56PD3wxrgI
-	 sEPQLz9vtmV3g==
-Message-ID: <sashiko-outbox-253665@kernel.org>
+	b=BCpU198K3a/Xv2IdKtj8V/UJZ2BELPbgMuKbpNj056sQF1qciHFqdjtQVROaFd7+Q
+	 S2TvCovUn619XQlXV1C+E5Rionk2XbDMbBEBtnbTRbGzO4Av/wjc+LVYhcI4o/pRSk
+	 2gdK13Tyupd9keC/u/i6LUBM6lBmY8PmNxqshs+RP6NuKtWKnbJs/6b52A/XnxotJE
+	 h/QryRHUB6cfZXMIxe+EvUDv51qLkdwzNC/cR8nyTIJQnI1CE9AI9qGRgbtIRWnU5o
+	 H3sXArwLEWUv4H/29UBW9SeYMj02H16aipgRllo19WqUYYZWRm6fpjdpOy1OEkmqGR
+	 1//SoNORQ67gA==
+Message-ID: <sashiko-outbox-253777@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 16/29] runfd: Add runfd() system call
+Subject: Re: [RFC PATCH v11 19/29] exit: Support P_RUNFD in waitid()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -76,12 +76,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-17-jarkko@kernel.org>
+In-Reply-To: <20261207044042.3902629-20-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-17-jarkko@kernel.org>
+ <20261207044042.3902629-20-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 09:12:16 +0000
+Date: Mon, 07 Dec 2026 10:17:21 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -91,71 +91,159 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] runfd: runfd_create() unconditionally allocates replaceable
-  namespaces upfront
-- [Low] runfd: missing GFP_KERNEL_ACCOUNT for struct run in
-  runfd_create()
+- [Medium] runfd: deferred fput in runfd_waitid() can deadlock
+  RUNFD_AUTOKILL
+- [Medium] exit: P_RUNFD overloads waitid() with non-reaping UAPI
+  semantics
+- [Low] runfd: missing linux/errno.h include in include/linux/runfd.h
+- [Low] runfd: unused linux/freezer.h include in kernel/runfd.c
 --
 
-commit 6a341150e27f5a6dfc5325543f722d636326559f
+commit 38f7f355afbf47a4b9c2ad662145af98dc81de1c
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-runfd: Add runfd() system call
+exit: Support P_RUNFD in waitid()
 
-This commit adds the runfd() system call, which allocates a struct run
-with a fresh user namespace and new mount, PID, UTS, IPC, network,
-cgroup, and time namespaces, and returns an anonymous-inode file
-descriptor.
+This commit adds the P_RUNFD idtype to waitid() and wires kernel_waitid()
+to runfd_waitid() so callers can wait on a run file descriptor until it
+reaches RUNFD_DEAD and read init's exit status without reaping it.
 
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index 395af2a117e16..c74b7e8e270c3 100644
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-> @@ -190,3 +190,111 @@ void runfd_exit(struct pid_namespace *pid_ns, struc=
-t task_struct *tsk)
+> diff --git a/include/linux/runfd.h b/include/linux/runfd.h
+> index b3f425b64baae..910cbcd07fed0 100644
+> --- a/include/linux/runfd.h
+> +++ b/include/linux/runfd.h
 
 [ ... ]
 
-> +static struct run *runfd_create(unsigned int flags)
-> +{
-> +	u64 clone_flags =3D CLONE_NEWNS | CLONE_EMPTY_MNTNS | CLONE_NEWPID |
-> +			  CLONE_NEWCGROUP | CLONE_NEWUTS | CLONE_NEWIPC |
-> +			  CLONE_NEWNET |
-> +			  (IS_ENABLED(CONFIG_TIME_NS) ? CLONE_NEWTIME : 0);
-
-[Severity: Medium]
-Should runfd() allow callers to opt out of allocating replaceable
-namespaces (cgroup, UTS, IPC, network, time) upfront?
-
-Unconditionally setting all five flags in clone_flags charges each
-ucount quota before RUNFD_SHARE_NSFD (from commit "runfd: Add
-RUNFD_SHARE_NSFD ioctl") can replace them.  If user.max_net_namespaces is
-0, copy_net_ns() fails with -ENOSPC even for a host-networked run.
-
-Similarly, a Landlock domain that denies creating any one of these
-namespace types rejects runfd() with -EPERM in hook_namespace_init(),
-even when the caller intends to stay in its current namespace.
-
-Even when permitted, shared-namespace runs allocate throwaway net and IPC
-namespaces only to drop them into cleanup_net() and free_ipc, where
-rcu_barrier() delays dec_net_namespaces() so bursts can spuriously hit
--ENOSPC.  Opt-in flags to inherit them would keep flags =3D=3D 0 isolated.
-
-> +	struct user_namespace *user_ns;
-> +	struct nsproxy *ns;
-> +	struct run *c;
-> +	int ret;
+> @@ -39,6 +43,12 @@ static inline void runfd_exit(struct pid_namespace *pi=
+d_ns,
+>  			      struct task_struct *tsk)
+>  {
+>  }
 > +
-> +	c =3D kzalloc_obj(*c, GFP_KERNEL);
+> +static inline long runfd_waitid(int upid, struct waitid_info *infop,
+> +				int options, struct rusage *ru)
+> +{
+> +	return -EINVAL;
+> +}
+>  #endif /* CONFIG_RUNFD */
+> =20
+>  #endif /* _LINUX_RUNFD_H */
 
 [Severity: Low]
-Should struct run be allocated with GFP_KERNEL_ACCOUNT?  The companion
-namespace objects allocated immediately below (nsproxy, user_namespace,
-and the new namespaces) are all accounted to the caller's memcg, leaving
-struct run unaccounted per open runfd.
+Does include/linux/runfd.h need to include linux/errno.h for -EINVAL in
+the !CONFIG_RUNFD stub?  Right now it only includes linux/types.h, so
+including the header standalone when CONFIG_RUNFD is disabled fails to
+compile.
+
+> diff --git a/include/uapi/linux/wait.h b/include/uapi/linux/wait.h
+> index 85b809fc9f118..fc36f4e12d6e9 100644
+> --- a/include/uapi/linux/wait.h
+> +++ b/include/uapi/linux/wait.h
+> @@ -18,6 +18,7 @@
+>  #define P_PID		1
+>  #define P_PGID		2
+>  #define P_PIDFD		3
+> +#define P_RUNFD	4
+> =20
+> =20
+>  #endif /* _UAPI_LINUX_WAIT_H */
+
+[Severity: Medium]
+Should P_RUNFD be exposed as a waitid() idtype when its semantics diverge
+from the rest of waitid()?
+
+For P_ALL, P_PID, P_PGID, and P_PIDFD, WEXITED without WNOWAIT reaps the
+zombie and consumes its exit status.  runfd_waitid() instead leaves the
+status reusable on every call and accepts WNOWAIT as a no-op, while
+rejecting non-NULL rusage and standard waitid() options.
+
+Because kernel_waitid() short-circuits P_RUNFD before
+kernel_waitid_prepare(), IORING_OP_WAITID also fails with -EINVAL for
+P_RUNFD unlike the other P_* idtypes.
+
+When pidfd needed repeatable, non-reaping exit status retrieval from
+non-parents, fs/pidfs.c kept waitid(P_PIDFD) reaping and paired poll()
+EPOLLHUP with an extensible PIDFD_GET_INFO ioctl.  Since runfd already
+reports EPOLLHUP in runfd_poll() and has runfd_ioctl(), a RUNFD_GET_INFO
+ioctl would avoid locking in an inconsistent waitid() UAPI.
+
+[ ... ]
+
+> diff --git a/kernel/runfd.c b/kernel/runfd.c
+> index 065112119c106..7650e2f04b571 100644
+> --- a/kernel/runfd.c
+> +++ b/kernel/runfd.c
+> @@ -19,6 +19,7 @@
+>  #include <linux/wait.h>
+>  #include <uapi/linux/wait.h>
+>  #include <linux/file.h>
+> +#include <linux/freezer.h>
+>  #include <linux/fs.h>
+>  #include <linux/anon_inodes.h>
+>  #include <linux/runfd.h>
+
+[Severity: Low]
+Is linux/freezer.h needed here?  wait_event_freezable() is defined in
+linux/wait.h (already included above), and nothing in kernel/runfd.c uses
+any declarations from linux/freezer.h.
+
+[ ... ]
+
+> +	{
+> +		CLASS(fd, f)(upid);
+> +
+> +		if (fd_empty(f) || !runfd_is_file(fd_file(f)))
+> +			return -EBADF;
+> +
+> +		f_flags =3D READ_ONCE(fd_file(f)->f_flags);
+> +		run =3D fd_file(f)->private_data;
+> +		refcount_inc(&run->usage);
+> +		/* Don't pin the file across the wait: release may kill init. */
+> +	}
+
+[ ... ]
+
+> +		ret =3D wait_event_freezable(run->waitq,
+> +					   READ_ONCE(run->state) =3D=3D
+> +					   RUNFD_DEAD ||
+> +					   READ_ONCE(run->state) =3D=3D
+> +					   RUNFD_NEW);
+
+[Severity: Medium]
+Can deferred fput() when leaving the CLASS(fd, f) block deadlock
+RUNFD_AUTOKILL if a peer thread closes the last control fd concurrently?
+
+In a multi-threaded process with a shared file table, CLASS(fd, f)(upid)
+takes a reference on the struct file.  If another thread closes the last
+fd before the block exits, fdput() drops the final reference via
+__fput_deferred(), which queues ____fput -> runfd_release() onto current's
+TWA_RESUME task_work:
+
+CPU0 (waiter)                      CPU1 (peer thread)
+runfd_waitid()
+  CLASS(fd, f)(upid)
+    file->f_ref: 1 -> 2
+                                   close(run_fd)
+                                     fput_close_sync()
+                                       file->f_ref: 2 -> 1
+  fdput(f) -> fput(file)
+    file->f_ref: 1 -> 0
+    __fput_deferred()
+      task_work_add(..., TWA_RESUME)
+  wait_event_freezable()           <-- sleeps with ____fput queued
+
+Because TWA_RESUME only sets TIF_NOTIFY_RESUME, wait_event_freezable()
+does not wake up or run task_work_run().  runfd_release() never fires
+SIGKILL on init, leaving waitid(P_RUNFD) blocked until externally
+signaled.
+
+Dropping the verified runfd file reference synchronously (for example via
+__fput_sync()) or draining task_work before waiting would avoid this
+deadlock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D16
+629-1-jarkko@kernel.org?part=3D19
