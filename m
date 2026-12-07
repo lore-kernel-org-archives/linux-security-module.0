@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621373;
-	b=5CwJWScA51ZqcOiKSefCd3rQutAiNGXMuSKMpVOiA+Ymnet3wvYPsW6q/YI43hOaKpcv
-	 ZXpHaZnsd9GuJqDdn/O+WJrZbbHOwa6L8MgobddRptq9LkRNmH7XUIjgcimTN4Kq3F9Xr
-	 sVbpTHax8+sNaqnQ3BEfObRieoue/GhTj6ezAjqfpv9NrgK285skdMVJQeIJtP6nKUxMj
-	 nGCbs0wyL/Za2yJzRA3/TONkz59dD7T/NfvyjANay/bvIiMPpJG1sC1RFaiheCjTqTkWD
-	 W6qy7ViltrhH9J+ybPcXPIo1TwKejlDhcD62SzS+E5QYsOM0nXH9fWJ6+SJ1kAeZOOg==
+	t=1796622457;
+	b=MjMYXmvlww40bMYqhBtO6DcOeKtVImSHFqdqmlC0gKyZuRBHTacQLje495zmgT01ne1x
+	 sYW1MkTLH33ECWBmNToYcBYo5r5UuK+bLMlx9pW333Tt7WQqAgPDoURtTrGFseltwK4TZ
+	 Bti8KslaZWjF57s6u3IfvkjnU1Ni5d/u1WYhgKLV7ikoGOksH58wGX73NDYRPygV2FSjT
+	 cbC4DD0Mx++0MvmB6MDF5Z6qiLrGocYqjN91byb5o7ULwy9ncIameJr3RjrYz5hLAypq7
+	 5Pn16Pt6nn3whKBEkRGyatn/K4rNNp6qnxaFNsjamCYFNgd7uf0BTYHpmJdo2dYKDGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622457;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=69ZKR0ag2UxGQfAtTdugkZg/BHnLQEInrP3SJtbTtZ0=;
-	b=imXmBWTiNLJnOvb48kGuChN9oVVtYkdm1t6qKo7VJnC07yklXZVqCMIkNVRvyAkkULTy
-	 dl4uFKJbLvGwtau3H1+I6cmfzV6+8aQRd2tga/idxgxrnyENTvXyJG112kxY7wRlIpOR7
-	 NyjdB2JS3U4lKBXMv6+ALH09Frw4WwV7cAVFp/roPE07b2Ixqc8w6rbFzzBPFLOJ//fyY
-	 21BXQGhjInWjX9XogMKMHTUdX258drv0hINqYSTHavAjzpVtIzJY9D8MhQiRJLnc8NHLk
-	 RPThfy5+16x8NFjJNjm1vbOWqxBi/g3ICysf44UwObbrw+Gx5bld3dJF541EIg6t4bA==
+	bh=9K4TN3GPTfLWSLdaKOAxj5xJmYIvGFD3hv0VFGX9Jqw=;
+	b=AIPZCtzN2guWVWW/GsvVzQSB48JgwPK267v3N3hbxUmJrdVcPw7NBHBWeUOFM2dp6MYK
+	 2a8XsmcGNDU1vOShGU6nC/Y1jcF7D1JDpeOAXxMmVZnFXjI9X2qxrXLG7vFlneoYXPKTG
+	 O0Nmn4lRypI4u+3K7QgnR69EO34VRebEXfAXnC62UlBYi5/VXjLWrdLxCxD1kGg9tTtGd
+	 ac1zyiZpV5GTP8ZRVAdIYPKVUY/l6CksdFC8EtuCkYao96InfEPg5LyyTuUVixKni1t0/
+	 fw7HT1+LSjh6JGMKzWbAamw5wmxHSq+/HwSmBLbaa1G8RRLebWigaQEKSPRltoF778Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cd7WvD2P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPbUgavi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79016606A336;
-	Mon,  7 Dec 2026 05:29:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BFEA606A31D;
+	Mon,  7 Dec 2026 05:47:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cd7WvD2P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14C5D1F0093B;
-	Mon,  7 Dec 2026 05:29:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPbUgavi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F881F00936;
+	Mon,  7 Dec 2026 05:47:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621373;
-	bh=69ZKR0ag2UxGQfAtTdugkZg/BHnLQEInrP3SJtbTtZ0=;
+	s=k20260515; t=1796622457;
+	bh=9K4TN3GPTfLWSLdaKOAxj5xJmYIvGFD3hv0VFGX9Jqw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cd7WvD2P9eH96uMORZMOsQVrontFT+URqi+pkx0nFDuGJNP2MWq1C7wPIJlFuZj9V
-	 R8hbrzwT9o7Q9vhoLwBWk/YcbldttZofe+aJmVm9e82ZVxqfu9c729nt0TFBgg42Oj
-	 JOqknUGSiS1jfeKoPaQKWk0NlWtbzBie6Ci9M0SUeA9Akc56e6TFDVdoNiOO2mOMxt
-	 f4//zny0LxGtifx5g8NKvI6ufpJF5k853xhDvxHkJfW89wHNIxFH+m+1eNFmChXbcT
-	 xQCUA7pksjnY846jQuIX1ZUvaSP6UiVpWUIgiXwnL9CCoUd1aToMUjymUdKuSbDOUH
-	 2kEOnuIxFpppg==
-Message-ID: <sashiko-outbox-253360@kernel.org>
+	b=MPbUgavigvOI0Ww1hbUGE9SqLOAjRf/ohWcXMBqjbVBdwZYrdJmcp0J7dHDtd1R4M
+	 0yPxPp3eCUITYbyK0WHwLcCUDUYs6UnnpdQPBHMmiCTNwji6MTUFi3VD2VDAtGKzZe
+	 7kVIXwcRDOfU+73EOuAd6BekoGt3mA/6Bda03Sta2QGX7qdqce0h0pDEYvz65tpBmy
+	 5MspcoFkKYkDb+1DWu/Dz+dtqPTecCQCKuDWXla03PLmP4S78/06MJ4eg+G6snRBSa
+	 rfaanHVZua/NAG7av7/yWEzMwsVyExPX21XJ2HQvIxTJVWQmh2CYGr/4HE3+F0m/Rb
+	 kJrCwYk0t5mjA==
+Message-ID: <sashiko-outbox-253374@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v11 03/29] mount: Add mnt_ns_get_root()
+Subject: Re: [RFC PATCH v11 04/29] mount: Enforce mount_too_revealing() for
+ foreign mntns
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -76,12 +77,12 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261207044042.3902629-4-jarkko@kernel.org>
+In-Reply-To: <20261207044042.3902629-5-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-4-jarkko@kernel.org>
+ <20261207044042.3902629-5-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:29:30 +0000
+Date: Mon, 07 Dec 2026 05:47:34 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -93,80 +94,54 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mount: mnt_ns_get_root() can return knullfs cover on
-  concurrent unmount
+- [Medium] mount: global mount_lock spinlock held across O(N)
+  mnt_already_visible() walk
 --
 
-commit df0fb427619d94b7350dbc9c8697379ae13812a6
+commit ea9fd14cc74980a6aa15e987e194e8419384437b
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-mount: Add mnt_ns_get_root()
+mount: Enforce mount_too_revealing() for foreign mntns
 
-This commit adds mnt_ns_get_root() to resolve the live root path of a
-mount namespace via vfs_path_lookup() from mnt_ns->root, returning
--ENOENT if nothing is mounted over the initial root.
+This commit enforces mount_too_revealing() checks when the caller lacks
+CAP_SYS_ADMIN in its current mount namespace, rejects chrooted callers in
+foreign mount namespaces, and takes mount_lock while inspecting mount
+flags in mnt_already_visible().
 
 > diff --git a/fs/namespace.c b/fs/namespace.c
-> index aecd05ac01705..e762174ea2e13 100644
+> index e762174ea2e13..8039935db8d85 100644
 > --- a/fs/namespace.c
 > +++ b/fs/namespace.c
-> @@ -6708,6 +6708,34 @@ static void mntns_put(struct ns_common *ns)
+
 [ ... ]
-> +int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root)
-> +{
-> +	int err;
-> +
-> +	err =3D vfs_path_lookup(mnt_ns->root->mnt.mnt_root, &mnt_ns->root->mnt,
-> +			      "/", LOOKUP_DOWN, root);
-> +	if (err)
-> +		return err;
-> +	if (root->mnt =3D=3D &mnt_ns->root->mnt) {
-> +		path_put(root);
-> +		*root =3D (struct path){};
-> +		return -ENOENT;
-> +	}
-> +	return 0;
-> +}
+
+> @@ -6590,6 +6590,7 @@ static bool mnt_already_visible(struct mnt_namespac=
+e *ns,
+>  		return false;
+> =20
+>  	guard(namespace_shared)();
+> +	guard(mount_locked_reader)();
+>  	hlist_for_each_entry(mnt, &ns->mnt_visible_mounts, mnt_ns_visible) {
+>  		const struct super_block *sb_visible =3D mnt->mnt.mnt_sb;
+>  		struct mount *child;
 
 [Severity: Medium]
-Can mnt_ns_get_root() return the internal knullfs cover mount here instead
-of -ENOENT or the live root?
+Does holding mount_locked_reader across the entire mnt_already_visible()
+walk introduce avoidable contention on the global mount_lock spinlock?
 
-When vfs_path_lookup() falls back to ref-walk, __traverse_mounts() runs
-each lookup_mnt() step without holding mount_lock across iterations.  With
-a stack M0 -> M1 -> M2 over mnt_ns->root (M0 on empty directory D0, M1 on
-D0 with root D1, M2 on D1), a concurrent rmdir can leave a cover on M1:
+mount_locked_reader acquires read_seqlock_excl(&mount_lock), taking the
+host-wide spinlock with preemption disabled across both the outer
+ns->mnt_visible_mounts loop and the inner mnt->mnt_mounts child walk.
 
-CPU0                                CPU1
-mnt_ns_get_root()
-  vfs_path_lookup(..., LOOKUP_DOWN)
-    __traverse_mounts()
-      step mnt_ns->root -> M0 -> M1
-      (path =3D {M1, D1})
-                                    vfs_rmdir(D0)
-                                      __detach_mounts(D0)
-                                        umount_tree(M1, UMOUNT_COVER)
-                                          M1, M2 marked MNT_UMOUNT
-                                          leave_cover(M2) on M1->mnt_covers
-      lookup_mnt({M1, D1})
-        __lookup_mnt() -> knullfs   <-- returns internal cover
-  root->mnt !=3D &mnt_ns->root->mnt
-  return 0 with root =3D knullfs
+In a namespace with many procfs/sysfs or child mounts (up to
+sysctl_mount_max), this serializes concurrent userns mounts and contends
+with all system-wide mount_lock writers and exclusive readers.
 
-Because __lookup_mnt() returns knullfs when it hits a cover in mnt_covers
-on an unmounted mount, __traverse_mounts() stops there and
-vfs_path_lookup() returns 0.  The equality check against &mnt_ns->root->mnt
-misses it and returns 0 with root set to the read-only internal nullfs.
-
-In clone3(CLONE_INTO_RUNFD) (commit "fork: Support CLONE_INTO_RUNFD in
-clone3()"), this installs knullfs as the new child's root and pwd,
-stranding the process in an empty read-only mount where every lookup fails
-with -ENOENT.
-
-Resolving topmost_overmount(mnt_ns->root) under guard(mount_locked_reader)(=
-),
-as current_chrooted() does, would avoid stepping into knullfs.
+Since namespace_shared already keeps the mount lists and MNT_LOCKED
+stable, could mnt_already_visible() sample mnt->mnt.mnt_flags per
+matching mount with a lockless read_seqbegin()/read_seqretry() loop on
+mount_lock instead?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207044042.3902=
-629-1-jarkko@kernel.org?part=3D3
+629-1-jarkko@kernel.org?part=3D4
