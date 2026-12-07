@@ -1,79 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675055;
-	b=XIQjhcMUpSgOrW4TidE6lLb04/q0SVZ1MYhmfmQQGFCHDEH/bykx3/vhgyydey2/Ndsg
-	 7vaedurmOxVX8J6ERZmuSwDHxDKuVDHPadhFqtjKKHwMB4T5xrD1Tsu3Ko9vzTJjQIKKc
-	 Isci7z6AaGjY8JvpuR9ckqcmYaxLEWLlXkD/22Zxx4trY2lAjCrf43/xXBwma9waKTcIi
-	 Aqd0lxVa0Tg040ftc+zqA87O/1t500MpgO0GA+uiBecOHFfjZYoZKwOacPV3JYUdGZqAl
-	 heFsoLGUxbJxxKn/ZC5etEJYUUQS16c5oe4cWfRI7RC3ctk9eYytC609l94F9NCRKAw==
+	t=1796675694;
+	b=Q4zj6ymQeTjBbF49kpLCM55s4Fm97xvp/uP3znlbJCT2JEbaZhZtTBllcU7QUKEu/fzn
+	 lOdZTO915X3lFHcbtik4hcDeMA1YDsiTrYikCNY3rYlljiKlxAlOd3hrx7586I25cWN1N
+	 hC4KD8DzchpKe1NFkqkGV1JuaEkws0f0mxjwcWXS1MNVadPtSPVSFiqNgH+9BG7d1N5UL
+	 ut85K2WaV6ibpCDpE1YprHOscd5C3ffzknu4bhRgPimvF3N5/ZLUvqdO17cj4lwx4KdNX
+	 xgnWr7VgB1chyp9GVbh5n5yFnRlEwosaiIVWfvFtsJtFzwJfgGg5cFHWOMQnJSLIXmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675055;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Infomaniak-Routing;
-	bh=cn0bAjt537zW8AgZZJMUwIHtTC2sPN2+YuPQToe2zpY=;
-	b=JCrYwwagl5pzZPYUwRhmRZPNLwqapVHoVxZNAAAg1pkQ6KB5Qv7VSEezpZmo/FIu90wZ
-	 DEimfon14BkLwvxcDCe0Lnf/duNTTpd1wBdaP2dD5rHr+mrXiZ24CYl+fRBp2/6v8GZZ/
-	 gu/EOf+xXYylnK919imxPPW/5QXxV8rkPhCmd40V0Z5wkDEobWAa7hpN9rh9WRqlJ8eJp
-	 hZ+0R45r7Q9Sa7oXfNiBlQI6OyCUw2i095sN/f6i4wBJ84cM4vF8dEhFtjUKw7zAtiFLf
-	 Qtn0+JlZbtAULHvsRLeotcjHI61ujSrs4WmbuE7EaQgSdygZoMNRM2dpqDENbkrMLbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675694;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=G0ohVeHIaO6qDxcBOZIHsQ/XRkrgBS6LjelQzO7Y1Jo=;
+	b=3osVLVitQNS133yZqlvsLqKuFEUwSbrPcRtSb2liUViqfF8sy62FVBU8SapdUYtSr+5a
+	 fEQamUEzo9N0vBqiHZS9pdD/fbOuOQMLGD7mZzDUPfLGiObpcmjK2HRUIh5TjHZBfFGZ7
+	 axswxQBhmtRzVbChI5XXjX/F7Z15/qIyQvg21zjLIQJj8ZkqI8vtBy00wzhRKiJfPxMwa
+	 hALJ74ear/imCu8ns+67rFvgyQ8qiGHQj3TYX5vpo3chkmVzH6XfspWimM4AJiGdoGC3t
+	 ZNpElgdupSuJpUnr/0y5hC7vsu6ExfpeXuSR2GsVX2WI6VqbA92cG2WaalB3TfU3k9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=JeMkNkXz;
-	arc=none smtp.remote-ip=185.125.25.11
-Received: from smtp-190b.mail.infomaniak.ch (smtp-190b.mail.infomaniak.ch [185.125.25.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gawmMlY0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B854606A688
-	for <linux-security-module@vger.kernel.org>; Mon,  7 Dec 2026 20:24:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B854606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB8B606A32D;
+	Mon,  7 Dec 2026 20:34:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=JeMkNkXz
-Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch [10.7.10.108])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjtqC2RPWzvdF;
-	Mon,  7 Dec 2026 21:24:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1796675046;
-	bh=cn0bAjt537zW8AgZZJMUwIHtTC2sPN2+YuPQToe2zpY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=JeMkNkXzS24JbH3sZfUGR3z2dHL8Yu8f76aNP1NSE0GbejGsLQbpzA3oUq0J5Q4xK
-	 OGVbNKWZu3QtL22okojrC37+Bl+JxH881MCVVi+ZeKMy+ttXGLM2f1oYRY3KeAQMlq
-	 W9dre54RfS3l3QGEBAlv4DDHWobDkExxh11WAJew=
-Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjtq92D74zRvK;
-	Mon,  7 Dec 2026 21:24:05 +0100 (CET)
-From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
-Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Bryam Vargas <hexlabsecurity@proton.me>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jann Horn <jannh@google.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Justin Suess <utilityemal77@gmail.com>,
-	Kees Cook <kees@kernel.org>,
-	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Matthieu Buffet <matthieu@buffet.re>,
-	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
-	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
-	Paul Moore <paul@paul-moore.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tingmao Wang <m@maowtm.org>,
-	Ubisectech Sirius <bugreport@ubisectech.com>,
-	Willy Tarreau <w@1wt.eu>,
-	landlock@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: [PATCH v3 2/2] landlock: Document the access-control threat model
-Date: Mon,  7 Dec 2026 21:23:48 +0100
-Message-ID: <20261207202349.2805999-3-mic@digikod.net>
-In-Reply-To: <20261207202349.2805999-1-mic@digikod.net>
-References: <20261207202349.2805999-1-mic@digikod.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gawmMlY0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50AD41F00A06;
+	Mon,  7 Dec 2026 20:34:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796675694;
+	bh=G0ohVeHIaO6qDxcBOZIHsQ/XRkrgBS6LjelQzO7Y1Jo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gawmMlY0PybPKYUFgwt2h8IrCBycGqhabnGP4oNUqWX87eN6RO15qgBpIwX0x9nnw
+	 FzYrWEG4hdgkqGETZZBr5jNaMQR+AicfRzCeby4jfPjPnPcOi8Kd3+/NnAu9RodoQ4
+	 O3+W9V3JbyVcxeKrNzKExEjWMy2aG5geW5sHaPfAOk8w0XAEVfOyVRltLi1KPT8MfR
+	 LeuzJsD7XPKbE7SdgL+YflYDJB2P+8A9E54yOUImrO308bxbccnddifHZ3YQRwLnil
+	 RUutyhVH58ILrHRPDWxYC/mibiAYifivkCTvpJR03qhk+RBDybX3O2oPD23AkAazJR
+	 cvqvE6lroZCOA==
+Message-ID: <sashiko-outbox-255031@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 13/14] KEYS: trusted: Replay embedded TPMKey policies on
+ unseal
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org, "Alec Brown" <alec.r.brown@oracle.com>, "Alexandre
+ Courbot" <acourbot@nvidia.com>, "Alice Ryhl" <aliceryhl@google.com>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Benno Lossin" <lossin@kernel.org>,
+ =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Boqun
+ Feng" <boqun@kernel.org>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Daniel
+ P. Smith" <dpsmith@apertussolutions.com>, "Danilo Krummrich" <dakr@kernel.org>, "David
+ Howells" <dhowells@redhat.com>, "Gary Guo" <gary@garyguo.net>, "James
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "James Morris" <jmorris@namei.org>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Jonathan Corbet" <corbet@lwn.net>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Mimi Zohar" <zohar@linux.ibm.com>,
+ =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Paul Moore" <paul@paul-moore.com>, "Peter
+ Huewe" <peterhuewe@gmx.de>, "Randy Dunlap" <rdunlap@infradead.org>, "Ross
+ Philipson" <ross.philipson@gmail.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Tamir Duberstein" <tamird@kernel.org>, "Trevor
+ Gross" <tmgross@umich.edu>
+In-Reply-To: <20261207163555.1045690-14-jarkko@kernel.org>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
+ <20261207163555.1045690-14-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:34:52 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -82,202 +74,128 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Infomaniak-Routing: alpha
 
-Landlock restricts a task's ambient rights, as described in the original
-submission [1].  An enforcement report needs to distinguish a missing
-check from use of authority already granted or an operation that the
-policy never restricted.  The general kernel threat model does not
-describe that boundary for a Landlock domain.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KEYS: trusted: mix of __free() and goto unwinding in unseal path
+--
 
-TCP and MPTCP illustrate why this distinction matters.  The TCP rights
-apply to TCP sockets, not MPTCP sockets, even when an MPTCP socket
-communicates with a plain TCP peer.  Extending the TCP rights to MPTCP
-could turn operations allowed under existing policies into denials.
-Separate rights let Landlock extend coverage incrementally without
-changing what those policies restrict.
+commit 1248f48b20c9f08dc4f97e8ebe9483e4101b611b
+Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-Document how to identify the applicable restriction and subject.  A
-missing check on one operation differs in impact from losing an
-inherited domain, and other mechanisms may still deny the operation.
-Link to the userspace guide for file descriptor rights and credential
-selection.  Retitle the document to reflect its focus on Landlock's
-security design.
+KEYS: trusted: Replay embedded TPMKey policies on unseal
 
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Günther Noack <gnoack@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Willy Tarreau <w@1wt.eu>
-Link: https://lore.kernel.org/r/20210422154123.13086-1-mic@digikod.net [1]
-Closes: https://github.com/landlock-lsm/linux/issues/64
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
----
+This commit replays verified TPMKey policies in a kernel-owned TPM
+session during unseal, flushes the session on all exit paths, and
+rejects updates to policy-bearing trusted keys.
 
-Changes since v1:
-https://patch.msgid.link/20260707210336.2060040-1-mic@digikod.net
-- Classify the documented operation rather than its effect alone, and
-  cover loss of restrictions without an explicit domain transition
-  (pointed out by Noack).  Distinguish intentional TSYNC policy
-  replacement from such loss.
-- Classify a missed check as under-enforcement even if another mechanism
-  denies the operation.
-- Describe per-category permissions alongside access rights and scopes.
-- Make the TCP example hinge on the socket protocol, and explain why
-  separate MPTCP rights would preserve existing TCP policies.
-- Distinguish an open file from a new open relative to a directory FD
-  (suggested by Noack).  Refer to the userspace guide for file
-  descriptor rights and io_uring delegation.
-- Clarify that userspace chooses best-effort fallback; the kernel
-  rejects unknown handled rights.
-- Keep impact brief and drop the sandbox-construction guidance and
-  duplicated limitations and logging details.
----
- Documentation/security/landlock.rst      | 94 +++++++++++++++++++++++-
- Documentation/userspace-api/landlock.rst |  4 +
- 2 files changed, 94 insertions(+), 4 deletions(-)
+> diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/tr=
+usted-keys/trusted_tpm2.c
+> index fae89855e7a3b..85f30d3542963 100644
+> --- a/security/keys/trusted-keys/trusted_tpm2.c
+> +++ b/security/keys/trusted-keys/trusted_tpm2.c
 
-diff --git a/Documentation/security/landlock.rst b/Documentation/security/landlock.rst
-index 98c2e7139e8d..934bff3a6c21 100644
---- a/Documentation/security/landlock.rst
-+++ b/Documentation/security/landlock.rst
-@@ -3,12 +3,12 @@
- .. Copyright © 2019-2020 ANSSI
- .. Copyright © 2026 Cloudflare, Inc.
- 
--==================================
--Landlock LSM: kernel documentation
--==================================
-+=========================
-+Landlock: Security design
-+=========================
- 
- :Author: Mickaël Salaün
--:Date: November 2026
-+:Date: December 2026
- 
- Landlock's goal is to create scoped access-control (i.e. sandboxing).  To
- harden a whole system, this feature should be available to any process,
-@@ -29,6 +29,92 @@ constraints can be added.
- User space documentation can be found here:
- Documentation/userspace-api/landlock.rst.
- 
-+Threat model
-+============
-+
-+This section concerns policy enforcement.  Vulnerabilities in Landlock's
-+implementation, like those in other kernel code, are also subject to
-+Documentation/process/threat-model.rst.
-+
-+What Landlock protects
-+----------------------
-+
-+A Landlock domain is the policy enforced on a thread.  It is attached to the
-+thread's credentials, inherited by its children and preserved across
-+:manpage:`execve(2)`.  Its restrictions come from the rulesets enforced in
-+successive layers:
-+
-+* A layer declares the access rights or permissions it handles.  Its matching
-+  rules grant exceptions to the restrictions, for example to open files beneath
-+  a directory or to exercise a particular Linux capability.  For a given
-+  access, the grants from matching rules in one layer form a union.
-+* A layer can scope an outgoing interaction.  For example, it can restrict
-+  signals sent to other processes to recipients in the domain it creates or in
-+  descendant domains.
-+* Some restrictions are implicit.  For example, a sandboxed tracer thread can
-+  only establish a tracing relationship with a target thread in the same or
-+  a descendant domain, regardless of the rights its rulesets handle.
-+
-+The domain allows the intersection of the accesses allowed by its layers.  A
-+thread cannot regain access by enforcing another ruleset on itself.  Threads of
-+one process share an address space and are not security boundaries.  A
-+successful sys_landlock_restrict_self() call with
-+``LANDLOCK_RESTRICT_SELF_TSYNC`` replaces the sibling threads' policies with
-+the caller's resulting Landlock policy rather than adding a layer to theirs.
-+
-+Authority already held
-+----------------------
-+
-+Adding a layer does not revoke rights already attached to an open file.
-+Those rights stay with the open file when its descriptor is inherited or
-+passed to another process, even one in a less restricted domain (see
-+:ref:`landlock-fd-rights`).  In contrast, opening another file relative to a
-+directory descriptor is a new access: the descriptor identifies where to
-+start lookup, not which files the task may open.
-+
-+Landlock can restrict a caller's access to a service's socket, but work
-+performed under the service's own credentials is subject to the service's
-+policy, not the caller's.
-+
-+For asynchronous work, the submitting thread and the credentials that govern
-+the request can differ.  For example, an io_uring file open can use a
-+registered personality's saved credentials (see
-+:ref:`landlock-io-uring-credentials`).
-+
-+Classifying a report
-+--------------------
-+
-+Identify the documented operation and the Landlock restrictions that should
-+have applied to it, including which credentials should have governed it.
-+Consult :ref:`userspace-api/landlock:Kernel interface` for the scope of each
-+control.  A Landlock restriction applies to the operation it covers regardless
-+of which system call performs it.  For example, the TCP connect right covers
-+connecting a TCP socket, even implicitly.  It does not cover connecting an
-+MPTCP socket.
-+
-+* **Under-enforcement:** Landlock fails to enforce an applicable restriction,
-+  even if another mechanism ultimately denies the operation.  Unexpected loss
-+  of an inherited restriction is also a security bug, even without an explicit
-+  domain transition.  The sibling synchronization described above is
-+  intentional.  Holding a capability does not exempt a task from an applicable
-+  Landlock restriction.
-+* **Over-enforcement:** Landlock denies more than its contract requires.  This
-+  is a compatibility bug, not a bypass.  An intentional implicit denial is
-+  not over-enforcement.
-+* **Not restricted:** A policy can leave a covered operation unrestricted if
-+  no explicit or implicit restriction applies.  An operation outside
-+  Landlock's documented coverage for the running ABI and kernel configuration
-+  is a coverage limitation.  Best-effort sandboxing is a userspace choice:
-+  the kernel rejects unknown handled rights (see
-+  :ref:`userspace-api/landlock:Compatibility`).
-+
-+For an enforcement bug, distinguish a missed check for one right from loss of
-+an entire domain; other access controls, including DAC and other LSMs, still
-+apply.  Follow Documentation/process/security-bugs.rst for security reports
-+and Documentation/admin-guide/reporting-issues.rst for ordinary bugs.  For
-+coverage requests, see :ref:`userspace-api/landlock:Current limitations` and
-+the `Landlock issue tracker <https://github.com/landlock-lsm/linux/issues>`_.
-+
- Guiding principles for safe access controls
- ===========================================
- 
-diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-index 0fa4bfb4817e..d09d30d25ab0 100644
---- a/Documentation/userspace-api/landlock.rst
-+++ b/Documentation/userspace-api/landlock.rst
-@@ -669,6 +669,8 @@ for writing, sidestepping the ``LANDLOCK_ACCESS_FS_TRUNCATE`` right.
- 
- The truncate right is associated with the opened file (see below).
- 
-+.. _landlock-fd-rights:
-+
- Rights associated with file descriptors
- ---------------------------------------
- 
-@@ -688,6 +690,8 @@ both before and after the enforcement.  It is also possible to pass such file
- descriptors between processes, keeping their Landlock properties, even when some
- of the involved processes do not have an enforced Landlock ruleset.
- 
-+.. _landlock-io-uring-credentials:
-+
- Sharing io_uring rings
- ----------------------
- 
--- 
-2.56.1
+[ ... ]
 
+> @@ -776,64 +779,73 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+>  static int tpm2_unseal_cmd(struct tpm_chip *chip,
+>  			   struct trusted_key_payload *payload,
+>  			   struct trusted_key_options *options,
+> -			   u32 blob_handle)
+> +			   const struct tpm2_policy *policy, u32 blob_handle)
+>  {
+>  	struct trusted_key_tpm *private =3D options->private;
+> +	bool auth_value =3D policy->auth_mode =3D=3D TPM2_POLICY_AUTH_VALUE;
+> +	u32 policy_handle =3D private->policyhandle;
+> +	struct tpm_buf *buf __free(kfree_sensitive) =3D NULL;
+> +	unsigned int min_len =3D payload->old_format ? MIN_KEY_SIZE : 1;
+>  	u8 blob_name[TPM2_MAX_NAME_SIZE];
+> -	struct tpm_buf *buf __free(kfree) =3D NULL;
+> -	unsigned int data_len;
+> -	u16 blob_name_size =3D 0;
+> +	off_t offset =3D TPM_HEADER_SIZE;
+> +	u16 blob_name_size =3D 0, data_len;
+> +	u32 param_len;
+>  	u8 *data;
+>  	int rc;
+> =20
+> -	if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC)) {
+> +	if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC) || auth_value) {
+>  		rc =3D tpm2_read_public(chip, blob_handle, blob_name);
+>  		if (rc < 0)
+>  			return rc;
+>  		blob_name_size =3D rc;
+>  	}
+> =20
+> -	rc =3D tpm2_start_auth_session(chip);
+> -	if (rc)
+> -		return rc;
+> -
+>  	buf =3D kzalloc(TPM_BUFSIZE, GFP_KERNEL);
+> -	if (!buf) {
+> -		tpm2_end_auth_session(chip);
+> +	if (!buf)
+>  		return -ENOMEM;
+> +	tpm_buf_init(buf, TPM_BUFSIZE);
+> +
+> +	if (policy->count) {
+> +		rc =3D tpm2_start_policy_session(chip, auth_value, &policy_handle);
+> +		if (rc)
+> +			return rc;
+> +		rc =3D tpm2_policy_replay(chip, buf, policy, policy_handle);
+> +		if (rc)
+> +			goto out_session;
+>  	}
+
+[ ... ]
+
+> @@ -889,18 +899,31 @@ int tpm2_unseal_trusted(struct tpm_chip *chip,
+>  			struct trusted_key_payload *payload,
+>  			struct trusted_key_options *options)
+>  {
+> +	u8 *decoded __free(kfree) =3D NULL;
+> +	const u8 *blob =3D payload->blob;
+> +	unsigned int blob_len =3D payload->blob_len;
+> +	struct tpm2_policy policy =3D {};
+>  	u32 blob_handle;
+>  	int rc;
+> =20
+> +	if (blob_len && blob[0] =3D=3D (ASN1_CONS_BIT | ASN1_SEQ)) {
+> +		rc =3D tpm2_key_decode(payload, options, &policy, &decoded, &blob_len);
+> +		if (rc)
+> +			return rc;
+> +		blob =3D decoded;
+> +	} else {
+> +		payload->old_format =3D 1;
+> +	}
+> +
+>  	rc =3D tpm_try_get_ops(chip);
+>  	if (rc)
+>  		return rc;
+> =20
+> -	rc =3D tpm2_load_cmd(chip, payload, options, &blob_handle);
+> +	rc =3D tpm2_load_cmd(chip, payload, options, blob, blob_len, &blob_hand=
+le);
+>  	if (rc)
+>  		goto out;
+> =20
+> -	rc =3D tpm2_unseal_cmd(chip, payload, options, blob_handle);
+> +	rc =3D tpm2_unseal_cmd(chip, payload, options, &policy, blob_handle);
+>  	tpm2_flush_context(chip, blob_handle);
+> =20
+>  out:
+
+[Severity: Low]
+This isn't a bug, but both tpm2_unseal_cmd() and tpm2_unseal_trusted() mix
+__free() cleanup with goto-based error unwinding (goto out_session and
+goto out).  Kernel Cleanup API conventions advise using either scope-based
+cleanup or goto unwinding consistently within a function.
+
+In tpm2_unseal_cmd(), buf is also declared with __free(kfree_sensitive) =3D
+NULL at the top of the function and assigned unconditionally later with
+kzalloc(), rather than defining and initializing it in a single statement
+at the allocation site.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207163555.1045=
+690-1-jarkko@kernel.org?part=3D13
