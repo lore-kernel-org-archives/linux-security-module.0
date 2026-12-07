@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796657475;
-	b=fFxFzVa8wlEjb/7wolZ2LWAxl106SZHPot6zbPrq5XVC6fs1HrtZNfbXWp8GU25c5sPi
-	 11D8slyGPWUcT30M5GqUPbFmFiaflwZoWh/bev1LaX/7p2jo4sRqRcKGshMg2JREEBiIQ
-	 zcnK0Y4eFLcb+usvkfYc3SfXFjbc74RZUMPg03bNEMvJrNgQzAv8Ye2DshTwf3X7XuCT2
-	 iBf/02cgqPRjlUybZ78nVoFB/khvHh8lidMuBTtG1Fmm73Aj09Q4+Ok9Pqsvwh8NPiJlY
-	 Ai2P2mxssbRp0LiYPExu/DrrJa5sBgjCEoh22V6910GG7Fh4dTamoVG9nxeZChB3VEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657475;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
-	b=YCTj3dOQzUNI1vAY9u3tt+pYikU+EMjvMQbBVX450TSriJRcRX/AWsMql//gowtFLzwH
-	 N+1Ye8yR4WfopwN1fo6c1tfbe+GOOHRokE7qevq4D+yJSjftcMiw+d7pOEfxs/zCtHfED
-	 AQsx8uEb7V7Uc5RYsXAVqWOgBJYiB/SYhoz1z9Yb8moU8+hzpoqkxAS18Njd4zTXz6yHe
-	 MKfB/m4p+OsFthS6M5QmxLUyigQXjOlBVdOBPyBqa2XdUgs6IawPlsvBGeZtsSXeLW4jI
-	 DhxEh+lt+0hc+XavsnBqayAk4HBJ6zNKgFSHTWMqGjw9PzKmZmgxJQlfblH4J5QnVQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gu3UOK0q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796658517;
+	b=OD4eKX/CWCoalxBlnfuHg2LQagTodwvl9jfLOLBx11qO6BupehZO75nUp35VyNtWk4Au
+	 d+swFx2iccTT1aJHtCmfuXou5ATbJ6/fqDePKWQ8H2rI/sgYxWGkSKPBg3GMgoUd7D5+f
+	 J2S2uxi/eEnKcvwDvKyrkg2OrIMw7YjFaMtq/aqEwbiIHndgYvnEWwk7hrPRaFqDhPxsN
+	 +Oi/o5YS+ritHJ8MU3kTwg+XgWuLvCpwXZ5tuxo1ac7MhTyfbVzTu90eCm3zfRRweeGxN
+	 EI4CaWvl+svJPd9fRlrht7t9kAvftIiKLgFEu95oA6ELNNkW/j8T7zLmchkBTASR2Yw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658517;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/8Cq03P8XPN+MXW+3cj4MiwdInzAXkJalf+Z/A6TQuw=;
+	b=j/690PWs+4oFBmXCS2lzvHGAcmsl/Y7EcP/kt7phm+ylo4PYkbXlpYIiqriocPlEnxtx
+	 Jdyi7y//06PdS6XBkWW/txljSx25uOwxJvigrGXwYdUQ810opyFX4R6AlT4d9Pkg1B4c0
+	 gA7Cy2DthLy1BVW4gIoNmwUjVeE44TDgF5YIogTjVYke6ce2c4Q+TsMJ+aw+ZvBVSgpWi
+	 JLs7nwOIwDsboNf46X3X6XwoRNY6Hr6+NKEvJI8UVR2Rp25CX/RJZ800DV+7TAVZuew6Q
+	 eyY6h9Z+u3Azpgi5jL7Fdzm/rw6N0YflFDz6hOoM7K4CmIpCTEkuXoAp5pT20bRbFPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="obgSsR/O";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B008606A693
-	for <linux-security-module@vger.kernel.org>; Mon,  7 Dec 2026 15:31:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B008606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BED606A31D
+	for <linux-security-module@vger.kernel.org>; Mon,  7 Dec 2026 15:48:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gu3UOK0q
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso4612944a12.2
-        for <linux-security-module@vger.kernel.org>; Mon, 07 Dec 2026 07:31:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796657473; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nVevb2GW4R8nX+cC3sgQEna9ZeLxpVlAclLjkaNthWoCXkmdejKGmozZnCQ932welM
-         dFztE7/hcN5XOYB+j2X2Qn5U9PT6m7Nw9t9LnjuQa14t2+YtOfyPJBbK4qChBdB8nV2m
-         2iWe4i4SY3/vEh64OBxWhRloVo93ZhhLdGczg8r5JPAeOvMeF6PgbwA6WeaxoDsBmfi2
-         hWZ0kBvQRT9/wug8U0b0aHwdf6V34dHLWnT1tfUNwdm9mxIbTq4FQPYVKxaaUUxHePHw
-         LWLxJOu0LNPBuNJ/qjTuaoIiKGkYsJNasnZqX7UaDOw9YZ6xB5UJFtAXoj4qWCcsZIMv
-         YycQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
-        fh=QQVP3wCaOijOy7BI8ha7J3ni3rmafNCUdL326C0ip9M=;
-        b=pwWa1pXzXIca3UTEBlFE6frepurqHPiS2eZznmbSTvrVjHaT1+R+/wEcQToIr/FGi4
-         0sFUTRr7pXef4sS4WLSk7USzzWeQkyhpVP2W5yTw/8QpnlGlYJ4QvQwwTx+fPsnRoct1
-         SBdZ/tOImqKo1PrQdR+oYFV8PwmW6S9KM48Hjp+Gv/mL632Awze4WZhGzkLu/VJjCzvQ
-         MZkLuCkuXKKJgQz0rxpFp5frZp41u5Y9Nmd5B4T33r0s9K/L2Pd9RotTibfeFiii1Ope
-         o9JW5bXQk/5AoX5TThJpRLuqisfZmF/0t8k947CJQxBWOFyP9Hl7qrQ6Ma7XSneQBhzf
-         DrTw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657473; x=1797262273; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
-        b=Gu3UOK0q3xookYu2uT180H8T8TnBJ6cunxOB2Yg7zPgmS1H3V4+RIk9H/oRpmKWpXt
-         ox2q2hxMWrG2uHOrLNq53Mm6ouZap1JecQOH5ZVd9xkoqJcL38ybkSrhZkO1olB9+t41
-         miTG6bb032EHxB8/FmF9pwi5J3k4DVlX44lwLzH1QKu67vOd68vyqbLOKmb16UROgQiZ
-         xSpVpyqeZ9+bhrzkn0PD9DWTSs/bcFDVL1TPpXIoUQFqIcP9z14EeeS5VWj0DiNjVpDP
-         hnNbuwf2YHGQxwO7c+Dc21VWiqerDS0qzyVQNna/ptJsyRLgsYA+rAfEa/+XtpiStr+f
-         rRvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657473; x=1797262273;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=utvhWFrGeLyjPiEyV3gyWGhTOY/1yTTsyb0XULDx/sY=;
-        b=HAeZRxAWYn1F7XmBFcP2f88vx07w7a/Msstkp1C5zMuZ/DZSa8HqL7sRWEJ31nnnbM
-         nlZCfwWIjwcv0AAGjBfUyC9dm4OVnTZTP8JWZxLfUSzrbC0jan5GpVZK4dbsgWnypKDD
-         0I/u60WRwrGHoWW8y4JnXnZyxoGX/jhL6cifjCsZKAEazha0ialbOzxAKoD2018FEAXS
-         T/e5yEPLka22QcXLyAqpdCXAeSFiYGg+fybj54NxVyJHdmvALY41TFXKf7py0xZCzA3A
-         kABDVkb9RE3reCrAzK0YWS2JCItILL59dK7n0HMPSnuNCTJ9p5ASqekClFEqwy1zOOsE
-         PA9Q==
-X-Gm-Message-State: AB4q+uGXKifbcWbfVpFMLXjPMSDr8qF/k3H+gUF25FRWvrcI3ZScJkfT
-	Ic7jgumbMEwbTG7ilU4Rujsj/y4mUJUsBq/+EXrZ9A7hf5dN6yiIXX8EgdAcSLt7bBx28w2Dcmn
-	nTMps7/1XCYd/iYR74crgUaXPYu4iRU1W6A==
-X-Gm-Gg: AZFdTZfzHggxUYC4eiLzbWofgGxfp/huyyFV3gYUa303Bdwj3E2QiBMVzqGWUFJDw8+
-	iErVQf9Qv7Vn6iWRf6zllAmFx8ImqyHXVz+MIuqBxj/kAhIg49/YCios/1uChp/HDSoYVe1eGUD
-	PDupQW9BPHMd3qZtreXoYBLcgIzO1wH9L7XQ11lOmXxYIynySS6eLWtwl5JyZEtSa3+jalHrS9y
-	t23s327NrpRXuzokbqrf4Vit64N6uVJ0LBg1IPKGFbrdWroO97KqYhBlvUVK2SZEIAATsDxHNgA
-	GImjD04E2KuSOhCzDSMpgl3LW+z9ycyIiDtdvlAVpcCwBkLTaMt21HwJPyKODWl+L1+PtnEv4PV
-	+WaUXwI52O9qqdeVqN9eh0sjV+/I6Ho6gmrM+aEMdl9PK09K6252aAcZrgOeEMEs70LeNr1CWR9
-	q1KUdIwAznOGUemg6cZieV0/+Zkr7UOZJvIcGs8Q1ao0lh94HGbA==
-X-Received: by 2002:a05:6402:2713:b0:6b8:7e86:3e90 with SMTP id
- 4fb4d7f45d1cf-6bcc2254933mr6524952a12.38.1796657472425; Mon, 07 Dec 2026
- 07:31:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obgSsR/O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 994C21F00A11
+	for <linux-security-module@vger.kernel.org>; Mon,  7 Dec 2026 15:48:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796658516;
+	bh=/8Cq03P8XPN+MXW+3cj4MiwdInzAXkJalf+Z/A6TQuw=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=obgSsR/OjL2Gqy5zqrwqWztJPGO47FMnGAxi3NNIhx3vGvZo+bdciJxxmU9N+aIws
+	 8EkMpAGgYkAGmZeke4yikayS5ww1IwPyjJkH8XHEwNIQCyf5Acb0zHaiE9uAJlYCgt
+	 f18etqpXs1jVC8J77dgB4CI2jp/bNpprSDCyUPGzxdG9rwc+dJQHJwAMgQSn+L0XMi
+	 szUvGWc82P5HENOpT/47MoI4YumttjWfHwGoB/LoJtZBj7J0qun3NL36Ny1yXegFBN
+	 M4X1/H+C9NQKqsZ5ybrXR6+o3+wfvKfapm6wU3xm26MuxWQweLndAmA1qBfc1wHSPf
+	 kYzl4/T0TAFhA==
+Message-ID: <sashiko-outbox-254387@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/4] selftests/landlock: add a TSYNC test with a
+ sibling in vfork()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: linux-security-module@vger.kernel.org
+In-Reply-To: <20261207-work-landlock-tsync-v2-4-c81abb696388@kernel.org>
+References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
+ <20261207-work-landlock-tsync-v2-4-c81abb696388@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 15:48:36 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -102,46 +59,122 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
-In-Reply-To: <20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org>
-From: =?UTF-8?B?7J207ISx7ZiE?= <ihopenre@gmail.com>
-Date: Mon, 7 Dec 2026 22:31:00 +0700
-X-Gm-Features: Aa3M54rZe2OWJsGpute8yxiYytYpZgr6cnnAbDg1OEfj-8PjPZFHYP1VSFUuFAA
-Message-ID: <CANTrAmxg9CGpJMB3pmEPvYvtUSF6kqkSQGdFxbzsLbhTGFSU9A@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] landlock: serialize TSYNC without exec_update_lock
-To: brauner@kernel.org
-Cc: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	torvalds@linux-foundation.org, stable@vger.kernel.org, mic@digikod.net, 
-	gnoack@google.com, oleg@redhat.com, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Hi Christian,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] landlock: -ERESTARTNOINTR leak in
+  landlock_restrict_sibling_threads()
+- [Low] landlock: static tsync_buckets init creates 64 separate lockdep
+  classes
+--
 
-I applied v2 on top of mainline 20eef29b7c84 (tsync.c and tsync_test.c
-are identical to your base there) and ran my original reproducer again
-(x86_64, KASAN, 2 CPUs under QEMU/KVM). A uid 1000 process calls
-landlock_restrict_self(TSYNC) while a sibling sits on the parent side of
-vfork(), and root reads its /proc files during the wait.
+commit e07bf454f24cfdd72c4c772f715c556971645fe8
+Author: Christian Brauner <brauner@kernel.org>
 
-Unpatched, /proc/<pid>/stat, io and syscall block in
-down_read_killable() until the vfork child exits. With v2 they return
-right away while TSYNC is still waiting, landlock_restrict_self()
-returns 0 once the vfork child exits, and there are no KASAN or WARN
-splats:
+selftests/landlock: add a TSYNC test with a sibling in vfork()
 
-[poc] while TSYNC waits:
-[poc] read /proc/143/stat: returned (exit 0)
-[poc] read /proc/143/io: returned (exit 0)
-[poc] read /proc/143/syscall: returned (exit 0)
-[poc] read /proc/143/status: returned (exit 0)
-[poc] read /proc/143/cmdline: returned (exit 0)
-[poc] landlock_restrict_self returned 0 (ok)
+This series reworks Landlock TSYNC to avoid uninterruptible sleeps and
+exec_update_lock serialization, and adds a vfork() selftest.
 
-tsync_test passes 13/13 including the new sibling_in_vfork, and the
-Landlock KUnit suites pass as well.
+> diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+> index cfa73a2a67cad..9a5d3e7c14ce3 100644
+> --- a/security/landlock/tsync.c
+> +++ b/security/landlock/tsync.c
 
-Tested-by: Lee Seong Hyeon <ihopenre@gmail.com>
+[ ... ]
 
-Thanks,
-Lee Seong Hyeon
+> +static struct tsync_bucket {
+> +	/* Protects the operations in the bucket and their waiters. */
+> +	spinlock_t lock;
+> +	struct hlist_head ops;
+> +} tsync_buckets[1 << TSYNC_HASH_BITS] =3D {
+> +	[0 ... (1 << TSYNC_HASH_BITS) - 1] =3D {
+> +		.lock =3D __SPIN_LOCK_UNLOCKED(tsync_buckets.lock),
+> +	},
+> +};
+
+[Severity: Low]
+Does static initialization of tsync_buckets[] with __SPIN_LOCK_UNLOCKED()
+create a separate lockdep class for each bucket?
+
+In commit "landlock: serialize TSYNC without exec_update_lock",
+__SPIN_LOCK_UNLOCKED() leaves each bucket lock's dep_map.key NULL, so
+register_lock_class() assigns each static element address its own lock
+class.  This consumes 64 lockdep classes (128 on CONFIG_PREEMPT_RT, where
+the inner rt_mutex_base wait_lock key is also NULL) and prevents lockdep
+from tracking dependencies across buckets as a single class.
+
+Initializing the bucket locks in a loop with spin_lock_init() at init time
+would give all buckets one shared lockdep class, as recommended by
+Documentation/locking/lockdep-design.rst.
+
+[ ... ]
+
+> @@ -621,19 +756,26 @@ int landlock_restrict_sibling_threads(const struct =
+cred *old_cred,
+> =20
+>  	/*
+>  	 * We now have either (a) all sibling threads blocking and in "prepared"
+> -	 * state in the task work, or (b) the preparation error is set. Ask all
+> -	 * threads to commit (or abort).
+> +	 * state in the task work, or (b) the preparation error is set. Decide
+> +	 * and ask all threads to commit (or abort).  A sibling that gets killed
+> +	 * while it waits for this aborts the operation only if it gets there
+> +	 * first.
+>  	 */
+> +	err =3D atomic_cmpxchg(&shared_ctx.preparation_error, 0, TSYNC_COMMIT);
+>  	complete_all(&shared_ctx.ready_to_commit);
+> =20
+>  	/*
+>  	 * Decrement num_unfinished for current, to undo that we initialized it
+>  	 * to 1 at the beginning.
+> +	 *
+> +	 * The siblings use shared_ctx on our stack, so we can't bail out.  A
+> +	 * sibling that already dequeued its task work may first run other task
+> +	 * work for as long as it likes, so don't trip the hung task detector.
+>  	 */
+>  	if (atomic_dec_return(&shared_ctx.num_unfinished) > 0)
+> -		wait_for_completion(&shared_ctx.all_finished);
+> +		wait_for_completion_state(&shared_ctx.all_finished, TASK_IDLE);
+> =20
+>  	tsync_works_release(&works);
+> -	up_write(&current->signal->exec_update_lock);
+> -	return atomic_read(&shared_ctx.preparation_error);
+> +	tsync_op_end(&op);
+> +	return err;
+>  }
+
+[Severity: Medium]
+Can landlock_restrict_sibling_threads() leak -ERESTARTNOINTR to userspace?
+
+In commit "landlock: don't sleep uninterruptibly in the TSYNC task work", a
+sibling woken by SIGKILL in restrict_one_thread() writes -ERESTARTNOINTR
+into preparation_error.  Because complete_signal() wakes threads one at a
+time, an earlier sibling can set preparation_error before TIF_SIGPENDING is
+set on the TSYNC caller:
+
+CPU0 (signal)         CPU1 (sibling)          CPU2 (TSYNC caller)
+complete_signal()
+  signal_wake_up(S)
+                      restrict_one_thread()
+                        wait_for_completion_killable()
+                        atomic_cmpxchg(..., -ERESTARTNOINTR)
+                                              atomic_cmpxchg(..., TSYNC_COM=
+MIT)
+                                                -> -ERESTARTNOINTR
+                                              return -ERESTARTNOINTR
+                                              __exit_to_user_mode_loop()
+                                                !TIF_SIGPENDING
+                                                <-- -ERESTARTNOINTR leaks
+  signal_wake_up(C)
+
+Without _TIF_SIGPENDING or _TIF_NOTIFY_SIGNAL set on current,
+__exit_to_user_mode_loop() skips arch_do_signal_or_restart(), so the
+kernel-internal -ERESTARTNOINTR (-513) escapes to userspace or a ptracer.
+
+Calling restart_syscall() when err =3D=3D -ERESTARTNOINTR would set
+TIF_SIGPENDING on current and close the race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-work-landl=
+ock-tsync-v2-0-c81abb696388@kernel.org?part=3D4
