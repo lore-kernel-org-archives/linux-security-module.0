@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759812;
-	b=HoDi9GY1NFddpoMA8LgX/6GKojS3C5+VbmoujvzTqPjaDEtmfYRLfI8VFIUNButCuYZQ
-	 s2MsSK4ldIipi5SHXoULnApeWZoUq/ETg6gZKHh5f+g0h6KJkgOK4eZaEj2SCvOnKJQH8
-	 MqRQsMYQ0JmsydL30FO/91eERUiBJRLIAh0LKLbBhk+GApsNcCOKYxTxKDeceeD1N4w68
-	 KTMHucGpsLD/V4kZWUxxnF/a5jWOqCKuHpx6XfU41Nd1KMCqaCu/Dqok1TR2eDVBfB0k3
-	 nvZTyiaMiSuhEaSK3Mqus8Haz6pp3Fp0RkXJWWxnLyplcW5IeNVw84yQzrV+JQ+VBLA==
+	t=1796760449;
+	b=tVP6Zlc1riaQXehtiOLxFa8r1TZHih1BKkcUvpX8NYuLaOKhtjmwBzgLFjWt0yzp/YTd
+	 ErIIOvfgnwfmVb6n0IRrZv6Ow13CbUucREiTPcKw1dh6dbTuKb0s2pS3eBIYJ6pp5gmR1
+	 /tvKRHsTkKY5Bm5V6/5q3NWSl5HETMOzb3hiu3DZ1dnuR7LmPPC1RAnE2h+0wgQD2RT5S
+	 heZQ/2UJmYGXtS2p0UbHpOyxhcvptZsRW0wJF3X3kDkyLS87oLsu4owcf5114Jp/mqmZB
+	 9yD5E51mi+VaWxJTmd8IoYR4nUaNfLR0ekHQrC7+QB2diAqPfjm1ZNRW4vrggpJCBQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759812;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:X-Change-ID:To:Cc:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-Id;
-	bh=tm594tK8nZWw80O0+004Rump+qjVXQc/u63R8qG0ggM=;
-	b=YfXpLDyshyOw1leb2goWF5gl53X/A3TkP+nk/jNpZDr3e9JXHOppLjT9bGCt5d9G24qP
-	 TbS1VlsLQWNXnq6w/r5Owtf8RYBnWiGWqJGaUbjYPxFVUGIvmIypanux/xPfrRNsURRFU
-	 cS/mjg2rjXPfMV1PiR7obsvYHRIlnWO+n6M2Vzmnf7+UMxq8FRxGCU8jXQBe4yn0qNfIr
-	 kV4udAOrcm2VSYbgd5ZSod/Os4cOZYfuXyCTlvgXYIRdeleCr39900SzXEl1IjxkhqLSi
-	 QKr7ErerbQl1ZhJO7maLgFb4gmuiNqlJxTScZ8KwzLuwU4j393he5ZKy01HcfosOq3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760449;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=j6L5L249dk7wrKSA3gZ1bhuSWvPEQreco1mWsFHIvkY=;
+	b=PAh7CN3vySo4aV+39b88hig5HFTrmPoSheK01MXD/LtdWgHghz3Tgi07cn022PpO9Phc
+	 Faoot2q3siCAy63rMdy8gI2Q5FJouZqkVCfHlEFoDm5ukHP7vu64nhPpm77U//zDaL2R4
+	 16ZKnls8U6qBdydpQAKHat/TZkW62GExreExIdaA/f9J5z7+z66nNEWqOFnyqXN/Taq7A
+	 u/gnhoacGM3lXZNvRNi9qM59JHHr2NOA5P3OopZCyvD2d/R6PKGJrEA0oq1N8wMNqQVLs
+	 Yu6Ri8EP0vkBwXOA60rphdYxVpHmtIEdEDvW9VlA1b8pNoOjEOKPdg39ZchjPsWdhLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cressey.dev;
-	spf=pass smtp.mailfrom=cressey.dev;
-	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=FvsBfTKZ;
-	arc=none smtp.remote-ip=95.215.58.68
-Received: from mta1.migadu.com (out-68.mta1.migadu.com [95.215.58.68])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhQIZ39F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBB40606A31D
-	for <linux-security-module@vger.kernel.org>; Tue,  8 Dec 2026 19:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBB40606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cressey.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cressey.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B170E606A31D
+	for <linux-security-module@vger.kernel.org>; Tue,  8 Dec 2026 20:07:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=FvsBfTKZ
-X-Envelope-To: linux-security-module@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DqIwZRVvp7M9euaTI+hPLiOYRoGBHBmvWqBD19mSAao=;
- c=simple/simple; d=cressey.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796759808; v=1; x=1797364608;
- b=FvsBfTKZfuW+WnVR4975r//uSGu1OlEIlBF6hoNwgANelev4pMcv/b2yV3e8d8I9oaPHUyH4
- 1b5HXh7bhZp+Ck4u1Tpej7L9SGkTtnSHfcgg0Ydu2EwfzXLIjCKkR1x/tzVuU9C1wakEQ38CQbW
- D0hdCqF7TnLpbYK9y9AAtJExstpSj3WtTo7GQm38EYm1PpaP4s21EvEgmCvOpWcCYsizSFLm5Ye
- wvpuIAO9yCMvlEiHbvao0Fx5FBlJEr6FAlI7r6j2gr9fI5wxDQhNlWyeTRpCt/jvq/eY9K5qLZH
- N7C3TD3VVDL/aGk90cMQB0njfpmIS80FXgfrDwRGl+y5g==
-X-Envelope-To: linux-security-module@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 24fdf377cd17f2a4;
-	Tue, 08 Dec 2026 19:56:48 +0000
-X-Mizu-Trace-ID: 24fdf377cd17f2a4
-X-Migadu-Flow: FLOW_OUT
-From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH] cred: annotate struct group_info with __counted_by
-X-Change-ID: 20261202-cred-group-info-counted-by-d79851da8c72
-To: Paul Moore <paul@paul-moore.com>, Kees Cook <kees@kernel.org>
-Cc: Serge Hallyn <sergeh@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- linux-security-module@vger.kernel.org, linux-hardening@vger.kernel.org
-X-Mailer: b4 0.15.2
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhQIZ39F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3382A1F00936
+	for <linux-security-module@vger.kernel.org>; Tue,  8 Dec 2026 20:07:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796760449;
+	bh=j6L5L249dk7wrKSA3gZ1bhuSWvPEQreco1mWsFHIvkY=;
+	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
+	b=XhQIZ39F48yt0YXC6LsZYgFrIJTrReqP94Bnn02uNXAep9a0f521KseHHN3sXlQs6
+	 DGdXSDkjcqvBEQ75NJCzXRgJjexIN78zIExQbUiIKw2XSXnSnEIjr+gGnzS3S2CR6+
+	 NSgBFSvjufRd3ri6lC48d62MGvaM/hMgvA8SjQWtkRUVb9VuJbNwc3bdjS28QoLiAj
+	 LVudH7zU/ezbdA5mtJFAYb8rMI0X9WGaaVm4eqeOgRDyc393mYndoueUYK106ZcSzo
+	 BPLDeGW1Rdlc3/OjY562j5iWGyHyZyUfY5RUyAyvIUKwe6E/Z/UrktiqB6Dulg0DwH
+	 FJ16yvzP5uyGg==
+Message-ID: <sashiko-outbox-257384@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] cred: annotate struct group_info with __counted_by
+Reply-To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org
+In-Reply-To: <20261208-cred-group-info-counted-by-v1-1-11163d3c0bde@cressey.dev>
+References: <20261208-cred-group-info-counted-by-v1-1-11163d3c0bde@cressey.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -65,59 +58,18 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Date: Tue, 08 Dec 2026 11:56:39 -0800
-Message-Id: <20261208-cred-group-info-counted-by-v1-1-11163d3c0bde@cressey.dev>
+Date: Tue, 08 Dec 2026 20:07:28 +0000
 
-groups_alloc() allocates gid[] with gidsetsize elements and stores the
-same number in ngroups. The static instance, init_groups, has no
-elements and a count of zero. Annotate gid[] with __counted_by(ngroups)
-so that CONFIG_UBSAN_BOUNDS can check indexes into the array at run
-time.
+> groups_alloc() allocates gid[] with gidsetsize elements and stores the
+> same number in ngroups. The static instance, init_groups, has no
+> elements and a count of zero. Annotate gid[] with __counted_by(ngroups)
+> so that CONFIG_UBSAN_BOUNDS can check indexes into the array at run
+> time.
+>=20
+> Signed-off-by: Ben Cressey <ben@cressey.dev>
 
-Signed-off-by: Ben Cressey <ben@cressey.dev>
----
-At v7.4-rc5, searches of the tree find no writer of ngroups outside
-groups_alloc(), and no other struct with both __counted_by and
-__randomize_layout.
+Sashiko has reviewed this patch and found no issues.
 
-With CONFIG_UBSAN_BOUNDS, groups_search() gains bounds checks, which
-slow faccessat2() calls that need a group search. With 16 groups, the
-largest slowdown for one search is from 204 to 211 ns per call. With
-65536 groups, it is from 232 to 242 ns. For a path that needs nine
-searches, it is from 522 to 552 ns with 16 groups, and from 661 to 725
-ns with 65536. The timings are from Clang 20 and 21 builds in KVM guests
-on a Xeon 8375C and Graviton4. GCC builds were not timed.
-
-Tested under QEMU TCG with CONFIG_UBSAN_BOUNDS on x86-64, i386 (Clang
-20) and arm64 (Clang 22). The x86-64 builds included
-CONFIG_RANDSTRUCT_FULL with Clang 20 to 22 and GCC 15 and 16.
-setgroups() and getgroups() with 0 to 65536 groups drew no report.
-Neither did AUTH_SYS NFS loopback mounts on x86-64 and arm64. Some users
-of gid[], such as ksmbd and Ceph, were built but not run. Not booted on
-bare metal.
-
-Code and text developed with LLM assistance.
----
- include/linux/cred.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/include/linux/cred.h b/include/linux/cred.h
-index 49c26af373490..f37ed994b7aca 100644
---- a/include/linux/cred.h
-+++ b/include/linux/cred.h
-@@ -28,7 +28,7 @@ extern struct task_struct init_task;
- struct group_info {
- 	refcount_t	usage;
- 	int		ngroups;
--	kgid_t		gid[];
-+	kgid_t		gid[] __counted_by(ngroups);
- } __randomize_layout;
- 
- /**
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261202-cred-group-info-counted-by-d79851da8c72
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-cred-group=
+-info-counted-by-v1-1-11163d3c0bde@cressey.dev?part=3D1
