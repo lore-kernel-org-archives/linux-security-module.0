@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796743062;
-	b=rEptmcxi+V5F22q0nuqd3aXG3ESF4wD9TDbyBZuF/p/IknjmJ8zKHbBW7trokdUjxVnm
-	 nNBi3pHT02p5zd28AeEosojxwBBSHyTgqop/eczwons2KzWOcg9cZ91x1i/nUMP8YQ5WY
-	 HsMG2//m8cAxKX/boUai2RqqeD1kvk+nNrlbBCu7gTCP4esCMjB1EgRI7QyCRd+1NemkI
-	 FkfUqQcxVpMwJ0IVLwKnfSIi2LMbkqq6CSdKaXel3/26rlKK0b58+obUTYrzg+234GjX3
-	 VIs5zr+hwfZ/2zlJgYRnxi+XklEMpvUqhO0eFaTRfH99fKBOeuTgz0rw3TjDHrb7XJg==
+	t=1796743387;
+	b=2gWZZgKhShNKvDOSPN3sesdU5lXwAv9Up9JBBD01/jc4aS7MVsJNFEXz7EnBtBOawSGY
+	 abHomJDlFAM1bAImlrLNOnsbKtEVGwnnSaTrGvM2qzUigDeZHDyNbhwALrnrFjPyNaGGq
+	 4rGde5vgEQBVVm0hfTRHvSuaX1mkyb8HJ7JZrzQcQ3DchsDIy8pyzYcMHa1MO5PpkJhhL
+	 zBWqxsC+vzketSPEKOVvVZ4K2/U2tpf0nGqwmWnBPDYMtMD6+7geRpnrzwr98BIwsfLI2
+	 3oTbAWptPmVK9/agvxqvBCCD8cyGmj6aAFRA069tudnZ5IJ4apcHlz+7ESj9wYQnYlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796743062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743387;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FUErg1rvzxZA3PY7+rG5uzRzjNb66ORA/uw1gQbidTM=;
-	b=49CjBipn2NmMZwdLbIhkQNOz8H8O9yCGxZP3y/B0Jj4NIea/exM0fPJtUo9p+WWZo1hf
-	 4sMc+Z8bJ7Bz1+Ft0ml7J8NHBfhy87DuiCDbupqg5EonRIDOIJze9WsACv6NkPTPt2zEG
-	 1kLB1Ut5CI5bXMDt160fVqay50XKFQzs4BrofuQxhvJfTTUI5IUVfxgStEhLvdrZAXV3b
-	 elEk+8pPbo7kdPLKm0C1SAxnYNqeDOEjnWBlwZB/6mdGtHHWGBnFFhJCeokaj8BjcLVq6
-	 IB744MwhskKvmwYUoclCydmS30ZRpQpm5K3Wu0vbuiKmqtHnxmawdGkNL2gPThxMaRg==
+	bh=dc+sBLsXhAYcK+FdPcKGcOp2W7Tk4U1K3VF4wMAO720=;
+	b=egfjx+QCZo8+ND3KosCFtFsS5dmI5GzsaL3w0mOCYLjl3wTkDsTHHqoVN1l6vbnS2DVd
+	 8dgADdKtDebYcnWnL02gX/LZzKdg0Wca2ZaNKY340iWh+EMJP5kNm0YYvkrmjuUUbhIkt
+	 bkfuRDS9WxX2ON66Rb/X0NDXON6fN4LSzhp/GXLiofBvYudwhAc9RB74hxLDPqNTSGEk3
+	 o8cPxA1yIPEt08UZ6ryVeHu7/X8CX6AAjRd0ajhU6wI4J3MhKzEn3Ciomph1jUFqOUSIU
+	 FToK6Mxn4XQqcvpZqqJa5W7IAB98mAdQ5OR7P8skHa6DOWqLrek1Uvj1otF7olMSTYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EoVfDopm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CB4HjuFB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02238606A330;
-	Tue,  8 Dec 2026 15:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E142560A3824;
+	Tue,  8 Dec 2026 15:23:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EoVfDopm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD5031F00936;
-	Tue,  8 Dec 2026 15:17:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CB4HjuFB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8760A1F00A1B;
+	Tue,  8 Dec 2026 15:23:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796743061;
-	bh=FUErg1rvzxZA3PY7+rG5uzRzjNb66ORA/uw1gQbidTM=;
+	s=k20260515; t=1796743386;
+	bh=dc+sBLsXhAYcK+FdPcKGcOp2W7Tk4U1K3VF4wMAO720=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EoVfDopmdfSvSgnLdSxKyYkXH3IX/XizbCaFSqvAgHi7SwEQz6CaWQKAQhbf13stI
-	 6qcU6YbQBnP4Dka+Qo8pbyoZNvgOGBnmxvE33OtVRm5KxWeqgkIYUa3NGiIg6JW/yE
-	 9GN0Nct33/w2xC2ah/lBupk7K0pGIH44G8x4bDF7JUAdcwBaP7OZ+4zuK7UP9hHxTK
-	 8iz125nvZ0lA47Ehy0ZNwA1Wl4wkoolEU2WCjeXf7HanvfWi3jlvLxSAoiPywrpI2c
-	 BE9k9OVCl2DwX5mLpUfhi+iSHoANKxXQBGIc9fcGeN3RJcSiJJRUHj0zECv2O+7NsH
-	 nMCG52h7A7M2w==
-Message-ID: <sashiko-outbox-256872@kernel.org>
+	b=CB4HjuFBYkMQGicshMtLD6I+VA0jwtDPcS/nos2w4/Ph3DdjGcgwPBb7LpynflHtA
+	 GU6j7UPt3x4b43dqS8FxUfxT8/wfYCVLJRyJSpXI1Ky+qdn0ujbQqtb6orB1uslMIO
+	 CHJiEP1F620+ASTLGlRg9qY8SRrvwjlcxzP8QWsdMJq0xn8PF+6s+OclSh2Uu+3zPL
+	 N1XuAaB1X7zF+kezPLAZRVsZqliMF+lLlf14cUDOPQg1ye5gKNgiDhsA630qvm93u7
+	 VuQNeg4EuYOJu3hfisrPrivg9RSfOt1u6zaM2PddxAJTwht3zUHxteCKpaBLvPOMvi
+	 FszlL889DmCZg==
+Message-ID: <sashiko-outbox-256882@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v12 17/30] runfd: Add RUNFD_GET_NSFD ioctl
+Subject: Re: [RFC PATCH v12 25/30] security: Mediate run creation and entry
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.org, "Aleksa
@@ -77,9 +77,9 @@ Cc: bpf@vger.kernel.org, linux-mm@kvack.org, linux-security-module@vger.kernel.o
  Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Valentin
  Schneider" <vschneid@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Yonghong
  Song" <yonghong.song@linux.dev>, "Zygmunt Krynicki" <zygmunt.krynicki@canonical.com>
-In-Reply-To: <20261208144501.1176622-18-jarkko@kernel.org>
+In-Reply-To: <20261208144501.1176622-26-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261208144501.1176622-18-jarkko@kernel.org>
+ <20261208144501.1176622-26-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -91,51 +91,62 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:17:38 +0000
+Date: Tue, 08 Dec 2026 15:23:02 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] runfd: missing linux/proc_ns.h include breaks build in
-  runfd_get_nsfd()
+- [Low] security: security_runfd_alloc() delegates failure rollback to
+  caller
 --
 
-commit 1f9e91c970fe79e1a639ecb574de64a54d054d61
+commit 15bc0b2464e99691344cb07a0ef59134ac63a84f
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-runfd: Add RUNFD_GET_NSFD ioctl
+security: Mediate run creation and entry
 
-This commit adds the RUNFD_GET_NSFD ioctl to open an O_CLOEXEC nsfs file
-descriptor for a member namespace of a runfd, exposing open_namespace() in
-include/linux/nsfs.h.
+This commit adds the runfd_alloc, runfd_free, and runfd_clone LSM hooks,
+wires them into run creation, teardown, and clone3() entry, registers
+the hooks for BPF LSM, and exposes read-only accessors for a run's
+namespaces and creation flags.
 
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> index fae612eab7c0d..36e127fe1a657 100644
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
-
-[ ... ]
-
-> +static long runfd_get_nsfd(struct run *run, unsigned long nstype)
+> diff --git a/security/security.c b/security/security.c
+> index b7d57ca7197e3..a9be3bc01f7de 100644
+> --- a/security/security.c
+> +++ b/security/security.c
+> @@ -5820,3 +5820,46 @@ void security_initramfs_populated(void)
+>  {
+>  	call_void_hook(initramfs_populated);
+>  }
+> +
+> +#ifdef CONFIG_RUNFD
+> +/**
+> + * security_runfd_alloc() - Check permission to create a run
+> + * @run: the new run
+> + * @flags: creation flags passed to runfd()
+> + *
+> + * Check permission before a new run is created via runfd(2).
+> + *
+> + * Return: Returns 0 if permission is granted, otherwise < 0 error code.
+> + */
+> +int security_runfd_alloc(struct run *run, unsigned int flags)
 > +{
+> +	return call_int_hook(runfd_alloc, run, flags);
+> +}
 
-[ ... ]
+[Severity: Low]
+Should security_runfd_alloc() call security_runfd_free(run) internally
+when call_int_hook() returns non-zero?
 
-> +	if (!is_current_namespace(ns)) {
-> +		ret =3D security_namespace_use(ns);
-> +		if (ret) {
-> +			ns->ops->put(ns);
-> +			return ret;
-> +		}
-> +	}
+Other paired object-lifecycle wrappers in security/security.c (such as
+security_namespace_init(), security_file_alloc(), and
+security_task_alloc()) roll back earlier stacked LSMs inside the alloc
+wrapper on failure.
 
-[Severity: Medium]
-Does this dereference of ns->ops fail to build with CONFIG_RUNFD=3Dy?
-
-struct proc_ns_operations is only forward-declared by the headers included
-in kernel/runfd.c, so ns->ops->put(ns) fails with an incomplete-type error
-and breaks git bisect at this commit.  Moving #include <linux/proc_ns.h>
-here from commit "runfd: Add RUNFD_SHARE_NSFD ioctl" would fix the build.
+Delegating rollback to the caller forces runfd_create() to keep a
+separate err_security unwind label, and security_runfd_alloc()'s
+kernel-doc does not state that callers must call security_runfd_free()
+on error, creating a leak hazard for future callers.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208144501.1176=
-622-1-jarkko@kernel.org?part=3D17
+622-1-jarkko@kernel.org?part=3D25
