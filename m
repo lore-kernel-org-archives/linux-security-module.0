@@ -1,145 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720130;
-	b=JktzAdRJGG12Nna1Nq0tVYhNC5daTJd9MOToe/H+7SaQFTZour5yePkpo3m5vShleI/0
-	 GxwAXqEGKvEjHayQtcTdSHfSgO4RsZGiv2MJsnIiN8EUP0W1Huxh1I3D2LylE04TpUGtD
-	 tn1gi6hXxzyl9Ff8KibEfk0QpMbzbzDEn9hbTJHPkmJko1r13LsqLXY+uutaEtzQ+pkS/
-	 wNGYkjbqjC11MwnRh/V4kWNCrjrrq0tJKXHccVrlAe0hRbS/m34+kH6xBV5jd5SMDQYFT
-	 4RUwDl4v8okEJWjVi2lRAlt8MZaUHtTVKQfI9VywNrhfXSNgklpEkO5Ut1po0/dzKaw==
+	t=1796731493;
+	b=i325kvP214MUSz7Bx3HK48ePZwOs3t/4Vbmp89EyzO0pt90KhC34weXc2fZHXQrQmS4F
+	 rfolG6AC+klRpD3Pg29zhHppc8s9v74FjY0o/yNRcg84h0Hqi3+kZt3enkfiFn42VOhHa
+	 Em1nzCpjE2lHGbiMtifY9q9X0MbvhiUuvkMkS2VLIpqY62xyoo1VTmgeLi14PsLJ6ZMp8
+	 KZe74Ls8IqIWSgWlBB6PdQ2+J5Ge8ksviOPapvEsr3sT82RiL3lvrbEkcXCbqeTkoQSNL
+	 DwWJoV4IhBiEHmLqxj0XL8VDkbw854PpJwQ1vaFlwMjedNv+BoMNrwhxC4sEqHihmkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720130;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
-	b=o45bCF7fhD21kyLrDjh8IbXzqqt5yyLK5YO9sdG/DWUCxBw9lCPuOOaLWMyjFNwQxCl3
-	 hOr8W3T8fmLibQwsEq4R8dv7t4pXSGD7SQzNVa+MXH/WA+1z3FWqnS3cWs3uF/KXmIJHq
-	 wx2ZhKjKnhzME4INYF8F5wP96ot3RFGNeQSSHUpBCw3O42md9lISiL+catNKI4Ba+OLT9
-	 k9PtOLHRT/XyWtcBekteL7mKmt/AvM/UzyRYPc7unreKgz0NYHDoIAiikqWdj8cT7N5oq
-	 +OdGwKeGVb25vT/apcUtLI8Ga1KPvtSmH006SZSneV53j9nzkbf1xl8Gf9xIck/3WMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731493;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yiP7/p2c+Dau8noSD8O11GNpl3L+fp7Qp+qJr3oMiPg=;
+	b=4UmAOivxr7/VDtQcMWGzL+DjlJIhOGHto2J3ku69hhQ+zsZc3c696C1Ih3/jYqroY9jK
+	 JEJktk1BlVStibQr+6H12uJpWN+AQzQ0T9opqQ69J2UwXRmavYHVEmmpioP0YflRbm+Dm
+	 Nr1YV54x0Tf2MJrdOPWnAj060uEpzkUxpFfR8i1n2F49+0RZtvfggqE7pd3mgcbXY2Y52
+	 ++O29bRRxc0sg3smif7jFPA52OwN2yGR1rRkCV5G1yy8/RTKDIZPCcNtAWRL6417RfQgM
+	 ANpDlKWa78Jo+FCY264HO4TRFZeoAlR0me2dC73UdOMTDAYNiqWuvkzudj0+RZb+GgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+AwdVHR;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IeWhl4/Y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C8B606A334
-	for <linux-security-module@vger.kernel.org>; Tue,  8 Dec 2026 08:55:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C8B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DD4606A31D;
+	Tue,  8 Dec 2026 12:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+AwdVHR
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38190551625so5781553eec.1
-        for <linux-security-module@vger.kernel.org>; Tue, 08 Dec 2026 00:55:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796720129; x=1797324929; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
-        b=q+AwdVHRius8tDAeVKTyjmaYYOGs1/SlmITZMuKKrxG76yuKt+WUEEZpfDyHKFoTlQ
-         h8Yz+NfHAX9xHa1lqB9kqZFSh8kulZBHDBNsqfLWRjbuBYc35zwMQbbmW1fnpQXnKg9d
-         6darqmRZKdPt/1zg3x6tp2V4bHSGgrghs1ERuMwKpdeMPgfzIb/GtesW4Pri8cPCo9Jm
-         +55RpzqkA04J4VAdTm2Q98DC/2sECk4W6jXgVWIDPZnrpQZSPK4oLCwTJhLFRALpPkOf
-         9a4BDRXVs3HLydE4lWlS61WXLhjs6VxyzHbAciUJENpycG2hPEypVJd5TtYRYNwoLy32
-         BC3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720129; x=1797324929;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
-        b=OKOTnIUR9ZeDWhPo20XyHQCXv29cE+FQgQeb6BVy0crXcjthBjUbGNp4agUEeFPaZW
-         r9OYF71AmwFZKd9Eh+Ouq6tFsqKMCMpk8JrHPG2Hd4gdMND0mdNW7JMQzNOv6MFvChPb
-         A2XJ+/Sd0gsKex2z7GvMpNeX39yLel0gL9js1oqhhreci8YqnhqaslQhBFQl4XUA7Y4I
-         gK0RqoylS4tFk0DRSMhJJwKpVcxjUZQWw+yXa2cfL4TT0GPUxgaZD9UYsKg53ws5dYJH
-         MpWOhlY6jeoWgx176koVPe3UZyt6aXUo2NP25F1m+ycejHSdvq83cdS97EB3iX81qL/B
-         9sPQ==
-X-Forwarded-Encrypted: i=1; AL+hErGNcatGtEPGJ3pan5MSARpm8q9X/R4oYei4+2qC9c59pDbKqHyTj/iPA5v8y3qD58js4rZw25LAR9iDOz52jp2DDh3sYhI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhZIy11INho/qF3W9XZlzVtX3Ym7mvFyzzxJO+6OGguMmdmju4
-	KYpw9cjtxrotjCyWg2nAwLHXcvXZoHkpreQh8nTZufP6NhwHO9tHdGo=
-X-Gm-Gg: AZFdTZfWIUXrmVrCBhcPgeBjEgwWt3OS2BRm3693aELBUTuxDxssMNf3XDH5AOdYyb8
-	8aLXcLxY7DwGYfId0+t8KogVn4Fa0s6Mh/HjK6dUbCNDXty10FY7CiP8eEh+9+3S2OTSyP2M12J
-	VW9xXPspqgqNDzR9UDZHv96gH60QOQ5rsrYTcJvpE9XEHfVNy5Mplop7AszWme7zoS2HEIrCEiJ
-	mZ8PvyPw1iUCs9CgN6VBfRkHwvjz4kqyqwgZNhhkSUj8S/2tOXpN9SyVDadfMEW7UpUO82Q4Ciq
-	WAkzrQxmcj1NErxQu45VnLM2ZP3n6cG6zViVSdAuXwf/3KCmLJnCgQfr5GqIHwXz0YU5MoGrba9
-	JDWaE9kapc8Vy8c1KoEf9Gdfb6w9GmPBXMWy3Lix4JlfOMu812nwhQI5wInJOrKgRJAH8/fciSn
-	L3Zhovbu2dzXEPRYzkcPYyq9WMh8QGNPEH3vN97+FES8vM9g7/4eNxi3OaudjzG8aIvHzt0cGaf
-	EI/OZRB9C3vSHbD5rHkn+18keNCMBZ8kDKhFIIbTRbslWTmQMn3w2H2HlAjsjVoywjLnBpVAtLN
-	je0v347zzwGSlR70KBKi3i+vQAZO84RpFRrHtHMCqpp1NWieGDaKRm7hAIi+UnaIFg==
-X-Received: by 2002:a05:7300:6d2c:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38751fe24b0mr18970076eec.2.1796720129270;
-        Tue, 08 Dec 2026 00:55:29 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.69.127])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm56475527eec.19.2026.12.08.00.55.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 00:55:28 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: jic23@kernel.org
-Cc: alexandre.belloni@bootlin.com,
-	andy@kernel.org,
-	asahi@lists.linux.dev,
-	atharvatiwarilinuxdev@gmail.com,
-	bhelgaas@google.com,
-	bp@alien8.de,
-	brgl@kernel.org,
-	dave.hansen@linux.intel.com,
-	dlechner@baylibre.com,
-	dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com,
-	griffin@kroah.com,
-	hansg@kernel.org,
-	hpa@zytor.com,
-	ilpo.jarvinen@linux.intel.com,
-	j@jannau.net,
-	jarkko@kernel.org,
-	jmorris@namei.org,
-	keyrings@vger.kernel.org,
-	lee@kernel.org,
-	lenb@kernel.org,
-	linusw@kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux@roeck-us.net,
-	mfd@lists.linux.dev,
-	mingo@redhat.com,
-	neal@gompa.dev,
-	nuno.sa@analog.com,
-	paul@paul-moore.com,
-	pavel@kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	pv4k@odayny.com,
-	rafael@kernel.org,
-	roberto.sassu@huawei.com,
-	serge@hallyn.com,
-	sidemantoine@gmail.com,
-	sre@kernel.org,
-	sven@kernel.org,
-	tglx@kernel.org,
-	wim@linux-watchdog.org,
-	x86@kernel.org,
-	zohar@linux.ibm.com
-Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
-Date: Tue,  8 Dec 2026 03:55:06 -0500
-Message-ID: <20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261206225510.5bda292a@jic23-hlaptop>
-References: <20261206225510.5bda292a@jic23-hlaptop>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeWhl4/Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7391F0092B;
+	Tue,  8 Dec 2026 12:04:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796731492;
+	bh=yiP7/p2c+Dau8noSD8O11GNpl3L+fp7Qp+qJr3oMiPg=;
+	h=From:Subject:Date:To:Cc;
+	b=IeWhl4/YE74PWN72hTIJfKJH+rx4JjahYQ/SPhxUU2hE7ERWg2CsmGLPj8qSuVFcm
+	 zdxKwZWT1JkibqpTlqH/tcFflYKeHDSfx9q+c0iFDLHiB1CRk6b7ooAkIjLfSNHoTX
+	 kMZMveE9yQs5ZTT5sL8ScSbYnWUHKJWE1JhoadiTwePJGCzt/76dlHb/X3NEtGZeIB
+	 X5yoq/Hn98wzMgU7dTDzSAR+2eNEEvligShiZXx4zxBsoUApR2O/w7gcj/+n6TEG00
+	 sXWDW+YwCTuS8r/j+6WjPhdGGA5qE9V3/2Lq9ktPH2HsBRUD9hnOATu/Qq+0vMbjrx
+	 H0qOnOFzbvIpA==
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH v3 0/4] landlock: serialize TSYNC without exec_update_lock
+Date: Tue, 08 Dec 2026 13:04:26 +0100
+Message-Id: <20261208-work-landlock-tsync-v3-0-1ae3f5699eff@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -149,17 +53,134 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22OzQ6CMBAGX4X07BIsWtCT72E49GeBCmnNFlFCe
+ HcphpvH2Xw7mZkFJIuBXZOZEY42WO9WyA8J0610DYI1KzOecXHkmYC3pw566UzvdQdDmJwGw+v
+ T2agcCyHZ+vkkrO1ns96rH4eXeqAeoioulAwIiqTTbTxFabpL002axkmctjYMnqatcORRuccUf
+ 2NGDhno8iiVEheRl+WtQ3LYp54aVi3L8gVHDyHK9AAAAA==
+X-Change-ID: 20261206-work-landlock-tsync-d2f45db3e76a
+To: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Lee Seong Hyeon <ihopenre@gmail.com>, Oleg Nesterov <oleg@redhat.com>, 
+ Jann Horn <jannh@google.com>, linux-kernel@vger.kernel.org, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6056; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=PzrLSz4+K/JTykBOWWZy1BKHNNsq0zKhNK7USyHCYS4=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrF/JY88xSubB7GGZeC2I7aVEAFIqt/RE/Jn8of
+ OEqC0jRLpqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxfyWAAKCRCOsFbVPuyx
+ LV6dD/4wIadq3knLfhr8WNTK9p4x9gECXSkGLX6exCokt/h1Ng1d2DxtqGmvJwpP313QJymKY/U
+ wiGnJ9L3K2XwtpG7Udt+Womx1Q/HdjCi97Z1Kx3vkZeFSXeIFwPVOL6zowv4rk+oP3zGeWqT1AS
+ oToXUUJ5ucfePrn6qgZ8dJuaB5MN+gMGRu2q8Zn9vAqk5xI17ozz73o9BvMxHYbnGA+JJnAwYZ9
+ 0xMmiQL9c/jvnLyRoK1TFisLbNNlrAyGaZ9HeV5mOMb7EPQVu48+aAH4As3rkkx8aqITILBNot8
+ QlPrqAfOP64Z1bh1l1PYRvlU1j9rh0wnzZwH65PTtu7fk0d7Tb9lFxbVAn+TIxVtOUzHrfUy7AB
+ v0BUMZEY8nUUir3R0SGXAn5Ivr7Uo6TzVzRPuAXAgqkIKSWZR4E09XlInA1xP8ccEriv65RxMVE
+ g7QzKy+NaYwqFnfSxAFtINIlSlxC5Jmf5aqvcwWTlpy5uTUOMvB0zrCWY8INEWZ42cnNc3sEBcm
+ x3D7Yfn4vHQplzcf3VfJpUYz1hiOONJ+tVEV5whUF//B4DLqRUJVbYJwBfB+xKMBaW6x/LoBPAQ
+ PtAl5NBL/o8fvTEMjEu7hCLBoR0KN/9v4zR/fjieNU19BtqVlWzya2BkHZX1xh6OmTz1C9GAJ1N
+ ZN/GHctEOFIwyuA==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-> This turns up quite a bit with devm_ actions added to unregister it again.
-> Can we perhaps consider a standard devm_blocking_notifier_chain_register().
-> I would be a little more complex as it would need to allocate storage for
-> the two pointers needed to unregister but not too hard and there
-> are a lot of devres examples that do this to copy.
-> 
-> If that's for some reason not acceptable outside this driver you could
-> still have a local version.
+Landlock's TSYNC holds exec_update_lock for writing until every sibling
+thread ran its task work. That can take forever and in the meantime
+every reader of exec_update_lock blocks. The current implementation
+is suboptimal and so is the other proposal as Linus pointed out.
 
-I agree that this should be a devm_ action but IMO it should be a separate patch
-outside of this patchset, as it does not really make sense for a generic change to
-be in a driver addition.
+So here's another option. The loser doesn't have to spin. TWA_SIGNAL
+wakes TASK_INTERRUPTIBLE sleepers and signal_pending() reports
+TIF_NOTIFY_SIGNAL. So the loser can sleep interruptibly and get kicked
+out once to run the winner's task work and then go back to sleep until
+the winner is done. That's no different from an execve() that gets
+interrupted in prepare_bprm_creds().
+
+The whole serialization mechanism doesn't need to be visible outside of
+Landlock. The TSYNC operations in flight are tracked in a small
+hashtable keyed by the signal_struct. The entry lives on the caller's
+stack so there's nothing to allocate.
+
+I started with the hashed waitqueue Linus suggested. It works but
+thread groups that share a bucket walk each other's losers on every
+wakeup. So the losers queue up on the operation itself and when it ends
+the first one is handed the rest of the queue.
+
+I looked at cred_guard_mutex as well. It works but ptrace_attach() takes
+it. So strace -p and friends would wait for a TSYNC that may never
+finish and a debugger that stopped one sibling before attaching to the
+caller deadlocks. And seccomp takes it killably for its own TSYNC so a
+sibling doing that would never run Landlock's task work. So no.
+
+While looking at this I noticed that the siblings wait for the commit in
+TASK_UNINTERRUPTIBLE. That trips the hung task detector as soon as a
+sibling sits in vfork() for long enough. An interrupted caller that has
+to wait for siblings that already dequeued their task work does the
+same. I'm fixing both while at it. There's also a selftest with a
+sibling in vfork().
+
+So I've tested this with lockdep and KASAN kernels against
+(1) mainline
+(2) the other proposal
+(3) a cred_guard_mutex variant
+
+                                |    base     |    v3    | cred_guard_mutex |  This Series    |
+--------------------------------|-------------|----------|------------------|-----------------|
+ root's /proc/<pid>/stat,       |             |          |                  |                 |
+ pidfd_getfd, process_vm_readv  | block 4.5 s | <=0.3 ms | <=0.3 ms         | <=0.3 ms        |
+ during a 5 s TSYNC             |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ TSYNC while kcmp+userfaultfd   | spins, 2.7  | 0.1 ms   | 0.1 ms           | 0.1 ms          |
+ holds the lock 3 s             | s CPU       |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ realtime loser, default fair   | ~950 ms     |          |                  |                 |
+ server                         | spin per    | same     | sleeps           | sleeps          |
+                                | round       |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ realtime loser, fair server    | livelock    | livelock | completes        | completes       |
+ off                            |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ hung-task reports              | yes         | yes      | yes              | none            |
+--------------------------------|-------------|----------|------------------|-----------------|
+ debugger stopped a sibling,    | ok          | ok       | deadlock         | ok              |
+ then attaches to the caller    |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ sibling already in seccomp     | ok          | ok       | deadlock 5/5     | ok              |
+ TSYNC                          |             |          |                  |                 |
+--------------------------------|-------------|----------|------------------|-----------------|
+ 5000 threads, 64 concurrent    | 42-45 s     | 46 s     | -                | 2.4 s           |
+ callers                        |             |          |                  |                 |
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+Changes in v3:
+- Let the siblings wait in TASK_IDLE instead of killably and drop the
+  commit decision word (Mickaël).
+- Initialize the bucket locks at boot so they share one lockdep class.
+- Pick up Lee's Tested-by for patches 2-4 (patch 1 changed).
+- Link to v2: https://patch.msgid.link/20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org
+
+Changes in v2:
+- Abort the whole operation when a sibling gets killed unless the
+  calling thread already decided to commit.
+- Queue losers on the operation itself instead of a hashed waitqueue.
+- Close unused pipe ends in the selftest and handle vfork() failure.
+- Link to v1: https://patch.msgid.link/20261206-hasst-kalium-vergolden-0c5b7efcf7bd@brauner
+
+---
+Christian Brauner (4):
+      landlock: use TASK_IDLE in the TSYNC task work
+      landlock: wait for the TSYNC siblings in TASK_IDLE
+      landlock: serialize TSYNC without exec_update_lock
+      selftests/landlock: add a TSYNC test with a sibling in vfork()
+
+ security/landlock/setup.c                     |   2 +
+ security/landlock/tsync.c                     | 152 ++++++++++++++++++++++++--
+ security/landlock/tsync.h                     |   3 +
+ tools/testing/selftests/landlock/tsync_test.c | 110 +++++++++++++++++++
+ 4 files changed, 259 insertions(+), 8 deletions(-)
+---
+base-commit: 5dff0c81e94cd72d52bdfbb6044462c1be10f8d0
+change-id: 20261206-work-landlock-tsync-d2f45db3e76a
+
