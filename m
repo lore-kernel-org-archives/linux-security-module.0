@@ -1,147 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701577;
-	b=FvneY5Q3yn5EDXcGBoGh0IEzXtczOE0BEbO/gNWN3RMwaWKUiwzlAD6kOalX9EK34WqC
-	 nxDLsUJ2njSybw2jRyg9PbyAnozrSN8xpf+3L1f1z2w9QdpXrJd86UTcIrcJp4m7sRpRF
-	 8R8Zki5nqXt2eAX9PnqUvw/Df7h+gQrWGvbhQm/cGcn2R+2//p695L6eu2OaBHbFiF8GI
-	 331K4TqsZBJLTUxjgYizgeILRX9BD0MFus2/nDURIoXGptl2CY7/jz1LloPf+hmIP2L2y
-	 xwJ8J36vhT9zmP1sAkS6mXJFQ2lONwT6zWwi3Qe16w8h7PaYD/XjKviobsjB4dokx+w==
+	t=1796704431;
+	b=gFrat0P9igYf3patoNZRMLybFTIG73plCNYcmEOvZ9n0WGlx215tq4jfT2OBxNlRpDCk
+	 84Wq02rSgi2HgGoFFRHmcf64KheUqA/XIqMbOZWv8xH8GbRCXWNyIHDc9znT1bIqYujFM
+	 90Mg0JVw8oQWbDRl5b3hCUQ4jjOL0tVejw7StTCwaUs1b/oSplCt2uty5dwuLxGh7gbFj
+	 0GxXCF3+BKYbmvM/afP072c0swAqrFb7Xv1q4PhNUSc2YP9OPl0kl/CnJ3H0ZwyWskTj1
+	 LDRX0WU0RUmUy0xm+q/8C0MohWmNvBSezqP7oC4XLEjbleeks8nF7Z/oSnTZgaliBng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-	b=ojhHD0lb+uHuGeRRE7e/9FwxsZckzTeLt7l08Y0uVKdf8kePHPW96d3zvX41RQUfgS63
-	 ITtVUa9hq7APOgW2NT7SEw6e/fc49cVppWjPG1bNJCGS1mx+cKVHzBsIy4eLVM7ThspYS
-	 ++VnpxhXFO4vBoPIE7W0XBSfq+mCoZnegFXF3z88uWzcuMgGKaH6q5jIsXE0OMnGQAh6v
-	 nuxGUnrJcHAn53A4JsxI/6jRh1RZ7XiiRFp9kVibxBHyFvRvPLRm3PlU04V+2nStLGc/4
-	 a9kIgPXQQZT0OWe/xRvLE2oLEDEbHtUgXzzsvL+I8StHgh6iViC5PycY7Os9J+Z/VFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796704431;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FUA98oWrP0oljmgn9qI1Inwb+T/8BqgWtukI4fhrpy4=;
+	b=FhR+OUp6zzKpnXukJVm7bXgecm4S9y1Dd4PzoFCG3OpIF2a7Xtq6cE7Gc5CEq9RsyRKU
+	 jZWMczoMHPsAMuPQkdjwuvTF6iwy3yNRujsl7CXJR/IzccZAQCh8iN2/Jux0J0edIr7cl
+	 mgA76rTxty9EvVoRKqXQCvrF9lzqpvrErgwcGnjMIpYWZzmFKAPHv5EMRJfwR2VVfJHva
+	 I0gdFVOSYwr7VjyLtMKJUfZCQKY2xUFMwOxPyq4a+l/EGecULyyM65saSagf13shWoqBx
+	 DTa965E1zROgdeHYcyoUpY9tFSJyxJpjOxOLtwjAp7lNlbDWYlLtO4iKiaxzfIF02ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZUgLuuoE;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQVXoA5j;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1280D606A334
-	for <linux-security-module@vger.kernel.org>; Tue,  8 Dec 2026 03:46:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1280D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 721D9606A31D;
+	Tue,  8 Dec 2026 04:33:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZUgLuuoE
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a357b1c649so2338600f8f.3
-        for <linux-security-module@vger.kernel.org>; Mon, 07 Dec 2026 19:46:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796701575; x=1797306375; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-        b=ZUgLuuoEi73lIcAred1mS4SzrWxWUJM72TdZA5lOl926Kjsy0VenSIrTa6UvJVysLT
-         NpivbxgAW6+rDX/URWb4X+YPIyqR+qYZO0UnVFnAi4+j7aooHF4T1Yr5+0nrUrik/1Ig
-         5LwUmsG88JenczX4txVc8lcxNxIYe9l32Aa5I=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701575; x=1797306375;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-        b=zngv+V+ZKNQbF9pZwd9Dj7jEFPacBxDQTy+pLrSu3KSHxijMXnIkf6MDNiG7r2MZq8
-         Uk0yK0YkCT5nj5FSd6/jTILDPBX0OQLk29CGK1ECilyvPVU2rJr0j2ZLHKOb9hsU/qch
-         b32a5ErhVcPU1AOAtgMtOy850EbHaSh0xQpxSJnYSLLEkG3pDX3C9hD/mDCdukRGcJjC
-         jUl9RsJnv+/WiSkHLIx7r349IgCfKuo06tEcAqzfJ7+OSee21YjxsFiimBa93I7udbVS
-         Aa2CbqZ/vvb5dl+liHIRT5RgAVkijux1c2qWvvwYDOn1vEyNp8QYPV2DaovMXTIBpa6I
-         IFJg==
-X-Forwarded-Encrypted: i=1; AL+hErEqGyeUy7/xFf/K7Nd/XS1tuI25PN/tCKGlgtMksLnLxT4KYAtckrveiq99yKW8isQdar7Trv2zPOsR5WIMJzJYegkazso=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNLbIBcH8lxkhacmK7PlGUdNkw+9HHUqcKIFvcVZjs+pfFNRiy
-	mdZ3wRMoTIMQ6V5Ok36W9jlHnwij9Pfu57lHCZ61gsYF7Q23T0AX6Pl5avI7IypMvCc=
-X-Gm-Gg: AZFdTZfv+NQh2dLRgrsifCblbh72zrAyi/bTtadBJL0iD5e6U8ic1SxL3u13CMBRE1J
-	izOS1dEbqv9S5SOAvTMSDpr4izl9+SUldV1ky4377xbUvXV9ZyOmoyvpOHFWCJfGTqm0vghXkln
-	QRMKqA7smDPlLSXnrL1f3ykOVAOLKcokfo1ejyfAjP/kyoyjUDiDPlHcyw28tLAzzz0YjxuMwjI
-	V7qT1zPHnFN4IGWRtTDP0d0fD8xz/E7MYS8pW643FV9LKeTelkY31GMq3fqF3tryZscJhGt0kdl
-	GbtFh+/Y0f5sRslFQzujLN9Y4hEAZQUx9r/IY6M/HC8kNZsHthSGkxctVhq4Q283OdqZcKyWvOG
-	Xc+ePuy9xV9IfegF2tE170wSPA/W48h2xVx75+UhcmlpQ6UtVAHlO40Khsc9VnFbqwzKStbp+47
-	5vulGjXWi2KeBGJLOxRa0s578IQFMmF0EvBKHD0ndwWLA//6sA1NkKryh0CGRGSgvy7bRbcNo4w
-	zCdLr1+OS4CWyQfXkp1bYkjatkvzKGViqUxcNC4v+FQHfepNVnWl5vh33U1BmOu8PIPrEpasbHL
-	vqylyiwDgKdzHz0sU5i5YglRuKqOOSbOlH/G1FIpuPzwmmqrid3YUgWqR7yI8jHD6UOWw9Kq3sE
-	w9WoNYT/ZSRmyDVxEAok1snChW3zlXz4FeLUhv0GOhHIsc+VPZYLPf7aJHuRsrqnDJYDoNqdoOB
-	OLgKuiH0D80+RFwj3bPUcRzATMgsmCxDZgQraVwfiJqkdaWrlx9CXpEg0okqo9
-X-Received: by 2002:a5d:5888:0:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4d1e8dbcc7bmr24127695f8f.9.1796701575279;
-        Mon, 07 Dec 2026 19:46:15 -0800 (PST)
-Received: from [172.18.0.2] ([37.120.207.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc422sm4900297f8f.37.2026.12.07.19.46.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:46:13 -0800 (PST)
-Date: Mon, 07 Dec 2026 19:46:02 -0800
-Message-ID: <fc20abc860f63154161465bcb7b0185ec90e1f59.1796692823.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796692823.git.chris@chrisdown.name>
-References: <cover.1796692823.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v3 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
-To: Andrew Morton <akpm@linux-foundation.org>,
-    "Liam R. Howlett" <liam@infradead.org>,
-    Lorenzo Stoakes <ljs@kernel.org>
-Cc: Jeff Xu <jeffxu@google.com>,
-    David Hildenbrand <david@kernel.org>,
-    Vlastimil Babka <vbabka@kernel.org>,
-    Jann Horn <jannh@google.com>,
-    Pedro Falcato <pfalcato@suse.de>,
-    Mike Rapoport <rppt@kernel.org>,
-    Suren Baghdasaryan <surenb@google.com>,
-    Michal Hocko <mhocko@suse.com>,
-    Kees Cook <kees@kernel.org>,
-    Andrey Vagin <avagin@gmail.com>,
-    Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-    Shuah Khan <shuah@kernel.org>,
-    Oleg Nesterov <oleg@redhat.com>,
-    Masami Hiramatsu <mhiramat@kernel.org>,
-    Peter Zijlstra <peterz@infradead.org>,
-    Jiri Olsa <jolsa@kernel.org>,
-    Thomas Gleixner <tglx@kernel.org>,
-    Ingo Molnar <mingo@redhat.com>,
-    Borislav Petkov <bp@alien8.de>,
-    Dave Hansen <dave.hansen@linux.intel.com>,
-    "H. Peter Anvin" <hpa@zytor.com>,
-    Andy Lutomirski <luto@kernel.org>,
-    Catalin Marinas <catalin.marinas@arm.com>,
-    Will Deacon <will@kernel.org>,
-    Mark Rutland <mark.rutland@arm.com>,
-    Huacai Chen <chenhuacai@kernel.org>,
-    WANG Xuerui <kernel@xen0n.name>,
-    Paul Walmsley <pjw@kernel.org>,
-    Palmer Dabbelt <palmer@dabbelt.com>,
-    Albert Ou <aou@eecs.berkeley.edu>,
-    Alexandre Ghiti <alex@ghiti.fr>,
-    Heiko Carstens <hca@linux.ibm.com>,
-    Vasily Gorbik <gor@linux.ibm.com>,
-    Alexander Gordeev <agordeev@linux.ibm.com>,
-    Christian Borntraeger <borntraeger@linux.ibm.com>,
-    Sven Schnelle <svens@linux.ibm.com>,
-    Vincenzo Frascino <vincenzo.frascino@arm.com>,
-    Paul Moore <paul@paul-moore.com>,
-    James Morris <jmorris@namei.org>,
-    "Serge E. Hallyn" <serge@hallyn.com>,
-    Jonathan Corbet <corbet@lwn.net>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    linux-mm@kvack.org,
-    linux-hardening@vger.kernel.org,
-    linux-kselftest@vger.kernel.org,
-    linux-doc@vger.kernel.org,
-    linux-security-module@vger.kernel.org,
-    linux-trace-kernel@vger.kernel.org,
-    x86@kernel.org,
-    linux-arm-kernel@lists.infradead.org,
-    loongarch@lists.linux.dev,
-    linux-riscv@lists.infradead.org,
-    linux-s390@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    kernel-team@meta.com
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQVXoA5j
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 540D41F0092B;
+	Tue,  8 Dec 2026 04:33:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796704431;
+	bh=FUA98oWrP0oljmgn9qI1Inwb+T/8BqgWtukI4fhrpy4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BQVXoA5jrEhHFFhwkp3/7qMuLkC1fDU3cEX2DhUdtVd4EUWEx0tqvC/g2oftpj10w
+	 RCYQmb7YsJcDVIMF+MJpdJW/Q1yupmAb3yxQo3vBWtEbqvL3qqlmFkRvmUzyE0P6I9
+	 /Lj+8YrV1p1VhTKcb5E2pHXokHsY/Vgu+U/WgCDULe2EhKFzfPHzkFAElMiGQlF43k
+	 aEpb7AgThhhCC6Pb7dquKFSar60a+qZdNZ9V0OzEPky+iFHzfVu/8pxr00yDiyMqkS
+	 J98x+9/sdgrMnAY9kWowLJdyEEN+JRWvTZfsSWNwM4t5skxFMPV1p+qyWBOT/Jfmiq
+	 aI8iIjG302soA==
+Date: Tue, 8 Dec 2026 06:33:46 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
+Message-ID: <axeIqsTHv6AAanbp@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-22-jarkko@kernel.org>
+ <axcSYFV-Cjia8tPy@kernel.org>
+ <axcTRvhNbcwpRFoN@kernel.org>
+ <axdC6M8UwEnO5HLN@kernel.org>
+ <axdGSc8zaKpiUYSB@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -153,173 +123,151 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+In-Reply-To: <axdGSc8zaKpiUYSB@kernel.org>
 
-CONFIG_MSEAL_SYSTEM_MAPPINGS seals each process' system mappings, such
-as the vDSO, when they are created. These are read-only or execute-only
-mappings which every process trusts, so sealing them means that a memory
-corruption bug which can pass a bad pointer to mprotect(), mremap() or
-munmap() can't be used to make them writable, or to move or replace
-them.
+On Tue, Dec 08, 2026 at 01:50:38AM +0200, Jarkko Sakkinen wrote:
+> On Tue, Dec 08, 2026 at 01:36:12AM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Dec 07, 2026 at 10:12:59PM +0200, Jarkko Sakkinen wrote:
+> > > On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
+> > > > On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
+> > > > > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
+> > > > > safely mutate process-wide filesystem state in place before spawning a
+> > > > > child into a target namespace set.
+> > > > > 
+> > > > > Add CLONE_INTO_RUNFD and struct clone_args.runfd
+> > > > > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
+> > > > > whose root mount has been installed. Transition the run from
+> > > > > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
+> > > > > process so it becomes PID 1, serialize concurrent entrants on waitq
+> > > > > until bootstrap resolves, and admit subsequent callers into the running
+> > > > > PID namespace until teardown begins.
+> > > > > 
+> > > > > Derive child credentials from current, require CAP_SYS_ADMIN and
+> > > > > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
+> > > > > namespace, preserve caller umask, reset dumpability when exec_state
+> > > > > originates outside the target user namespace, commit time namespace vvar
+> > > > > mappings after copy_process() succeeds, and look up the live mount
+> > > > > namespace root. Call security_namespace_use() for each namespace of
+> > > > > the run that current is not a member of. Restrict companion flags to
+> > > > > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
+> > > > > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
+> > > > > 
+> > > > > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
+> > > > > teardown scan between PID allocation and publication can miss the
+> > > > > child. For forks that cross into a different PID namespace, also
+> > > > > check the ancestors because the caller may not be visible to the scan.
+> > > > > For same-namespace forks, rely on fatal_signal_pending() for ancestor
+> > > > > teardown as before. Reuse the ancestor check in runfd.
+> > > > > 
+> > > > > Co-developed-by: David Howells <dhowells@redhat.com>
+> > > > > Signed-off-by: David Howells <dhowells@redhat.com>
+> > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > > > 
+> > > > My current standing with clone3() is that it depends:
+> > > > 
+> > > > 1. If a container is a task_struct with extra jingles attached, clone3()
+> > > >    is actually by force majeure way to go. In the case runfd(), there
+> > > >    is nothing but task_struct's. Some of them are pinned with runs
+> > > >    but they are still task_structs.
+> > > > 2. If a container is an object that is not a transmutation of a
+> > > >    task_struct i.e. but instead a parallel entity, using clone3()
+> > > >    is by force majeure forbidden. Then it absolutely makes sense
+> > > >    to have something PIDNS_EMPTY.
+> > > > 
+> > > > What is quite interesting neutral observation about Cells and runfd()
+> > > > and somehow intriguing is that they are completely disjoint. I.e.  you
+> > > > can have both features in the same kernel image without them fighting
+> > > > with each other (tested with few minor tweaks). It's just fascinating
+> > > > how you can end up from so completely different angles to two different
+> > > > features aiming the similar goals with no much at all intersection.
+> > > > 
+> > > > Considering just how complex both are, I just think what are the odds
+> > > > of this happening but that's how it is. There goes my lottery...
+> > > > Anyway, for what it is worth you could have them as independent
+> > > > defence layers too.
+> > > > 
+> > > > That proves at least the claim I originally had i.e., that I'm not
+> > > > doing the same thing as Cells BUT without weighting over another.
+> > > > This is actually really favoring property for both patch sets.
+> > > > 
+> > > > I.e., just formally speaking, I've not formally stepped over anyone's
+> > > > toes ;-) I've done zero lines of code of that. Weird.
+> > > 
+> > > And for this reason I can also say that I'm eagerly waiting for new
+> > > Cells series and can help on making it better because these are not
+> > > formally competing features.
+> > > 
+> > > It's benefical to pursue these orthogonal ideas further.
+> > 
+> > I think I got one model think of this now.
+> > 
+> > runfd() is an isolated layer and after more deeply studying Cells,
+> > it is a migratable envelope.
+> > 
+> > The problems where Cells hits the wall are:
+> > 
+> > 1. It's a mixed bag. With a better scope everybody would get it,
+> >    and then it would makes sense.
+> > 2. Because Cells tries to solve all container problems in a
+> >    single feature it is hard to migrate into, and will not fix
+> >    the threat scenarios associated with coding agents at scale.
+> > 
+> > By taking "isolation" and "migration" into disjoint pieces the
+> > role of Cells becomes quite obvious.
+> > 
+> > Here's an imaginary example:
+> > 
+> > 	int cellfd = cell_create(-1, 0);
+> > 	cell_configure(cellfd, CELL_SET_FD, "budget", cg_dfd, 0);
+> > 
+> > 	int run_app = runfd(0);
+> > 	ioctl(userns_fd, NS_SET_IDMAP, &idmap);
+> > 
+> > 	int run_sidecar = runfd(0);
+> > 	ioctl(run_sidecar, RUNFD_SHARE_NSFD, netns_fd);
+> > 
+> > 	cell_configure(cellfd, CELL_ADD_RUNFD, "app", run_app, 0);
+> > 	cell_configure(cellfd, CELL_ADD_RUNFD, "sidecar", run_sidecar, 0);
+> > 	cell_configure(cellfd, CELL_CMD_SEAL, NULL, 0, 0);
+> > 
+> > 	struct clone_args args = {
+> > 	    .flags  = CLONE_INTO_RUN | CLONE_CLEAR_SIGHAND,
+> > 	    .run_fd = run_app,
+> > 	};
+> > 	pid_t init_pid = clone3(&args, sizeof(args));
+> > 
+> > Please don't nitpick, I think it demonstrates the high-level idea
+> > reasonably well.
+> > 
+> > This way we can (A) patch the Internet, and (B) by pratical means
+> > get everything that everybody wants in much more stable overall
+> > construction.
+> > 
+> > I thought I was insane booting up kernel with with Cells + runfd()
+> > but this is what that experiment unpurged. I think this is progress.
+> 
+> Correcting myself: I was wrong about "asymmetric advantage" because it
+> would be formally impossible. I also quantitatively now see why Cells
+> makes sense, and why it is useful.
+> 
+> I don't know. There's been noise yes but for the overall good getting
+> so obsessed with this brought more good than harm. Do I regret
+> embarrasing myself: yes. Would I change the course of event if I
+> could: absolutely not.
+> 
+> The isolation problem has been on my lips for so long so that I couldn't
+> help it, and this is the outcome of opening the gates I suppose.
+> Sometimes crazy is good too...
 
-However, sealing can only be chosen at build time, and it breaks
-software which moves or modifies these mappings. This is not ideal,
-since hosts which want sealing and hosts which run such software then
-can't share a kernel.
+I'll write a new Cells storyline to the cover letter based on this.
 
-For example, at Meta, we build sealing into the kernel for our VM hosts,
-and we'd like it on as much of the rest of the fleet as possible. The
-problem is that the rest of the fleet also runs things which it breaks.
-As one example among many, Reverie (which our deterministic execution
-tool, Hermit, is built on) patches the vDSO of the processes it traces
-by injecting an mprotect() [0]. So right now the hosts which want
-sealing need their own kernel image, and this option is one of the
-things which forces that.
+It is quite cool that Cells can technically do whatever, and I mean
+really whatever, given the success of my combined image ad-hoc test.
+They are harmonic features in that way.
 
-So, to improve this, let's add no_mseal_sys_mappings. That way one
-kernel can be built with CONFIG_MSEAL_SYSTEM_MAPPINGS=y, keep sealing on
-by default, and turn it off only on the hosts which need it. Kernels
-built without the option are unchanged.
+fdrun() is really a task_struct serving entity and it exactly does a
+well-defined PID 1 launch. It is and should be a separate and isolated
+focus, and low interaction in both directions. This is also a useful
+security property.
 
-Since sealing can now be turned off at boot, MSEAL_SYSTEM_MAPPINGS also
-no longer needs to depend on !CHECKPOINT_RESTORE. The option is off by
-default and already documents that it breaks CRIU, so let's drop the
-dependency. For the same reason, the documentation no longer needs to
-say that it can't be enabled universally.
-
-Link: https://docs.rs/reverie-core/latest/reverie/vdso/index.html # [0]
-Reviewed-by: Jeff Xu <jeffxu@google.com>
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- Documentation/admin-guide/kernel-parameters.txt |  7 +++++++
- Documentation/userspace-api/mseal.rst           |  9 +++++----
- mm/mseal.c                                      | 12 ++++++++++++
- mm/vma.h                                        |  5 ++++-
- security/Kconfig                                | 12 ++++++++----
- 5 files changed, 36 insertions(+), 9 deletions(-)
-
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3ae98..3d01876de9d9 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -4606,6 +4606,13 @@ Kernel parameters
- 
- 	nomodule	Disable module load
- 
-+	no_mseal_sys_mappings
-+			[KNL,EARLY] With CONFIG_MSEAL_SYSTEM_MAPPINGS, don't
-+			seal system mappings such as the vDSO. Sealing them
-+			breaks software which moves, unmaps or modifies them,
-+			such as CHECKPOINT_RESTORE (CRIU), UML, gVisor and rr.
-+			See Documentation/userspace-api/mseal.rst.
-+
- 	nonmi_ipi	[X86] Disable using NMI IPIs during panic/reboot to
- 			shutdown the other cpus.  Instead use the REBOOT_VECTOR
- 			irq.
-diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
-index 060c9829306b..0efdc5469085 100644
---- a/Documentation/userspace-api/mseal.rst
-+++ b/Documentation/userspace-api/mseal.rst
-@@ -143,12 +143,13 @@ Use cases
- 
-   If supported by an architecture (CONFIG_ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS),
-   the CONFIG_MSEAL_SYSTEM_MAPPINGS seals all system mappings of this
--  architecture.
-+  architecture. The ``no_mseal_sys_mappings`` kernel command line parameter
-+  turns this off.
- 
-   WARNING: This feature breaks programs which rely on relocating
--  or unmapping system mappings. Known broken software at the time
--  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--  this config can't be enabled universally.
-+  or unmapping system mappings. Software known to break with it
-+  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+  and rr.
- 
- When not to use mseal
- =====================
-diff --git a/mm/mseal.c b/mm/mseal.c
-index 7a8ac66dc215..271b44e628c5 100644
---- a/mm/mseal.c
-+++ b/mm/mseal.c
-@@ -7,6 +7,7 @@
-  *  Author: Jeff Xu <jeffxu@chromium.org>
-  */
- 
-+#include <linux/init.h>
- #include <linux/mempolicy.h>
- #include <linux/minmax.h>
- #include <linux/mman.h>
-@@ -16,6 +17,17 @@
- #include <linux/sched.h>
- #include "internal.h"
- 
-+#ifdef CONFIG_MSEAL_SYSTEM_MAPPINGS
-+bool mseal_system_mappings_disabled __ro_after_init;
-+
-+static int __init early_no_mseal_sys_mappings(char *buf)
-+{
-+	mseal_system_mappings_disabled = true;
-+	return 0;
-+}
-+early_param("no_mseal_sys_mappings", early_no_mseal_sys_mappings);
-+#endif
-+
- static bool range_contains_unmapped(unsigned long start, unsigned long end)
- {
- 	VMA_ITERATOR(vmi, current->mm, start);
-diff --git a/mm/vma.h b/mm/vma.h
-index f519d13e119b..82245fbdf250 100644
---- a/mm/vma.h
-+++ b/mm/vma.h
-@@ -799,9 +799,12 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
- }
- #endif
- 
-+extern bool mseal_system_mappings_disabled;
-+
- static inline bool mseal_system_mappings(void)
- {
--	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
-+	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS) &&
-+	       !mseal_system_mappings_disabled;
- }
- 
- #if defined(CONFIG_STACK_GROWSUP)
-diff --git a/security/Kconfig b/security/Kconfig
-index a773985726a3..3af1b94665fb 100644
---- a/security/Kconfig
-+++ b/security/Kconfig
-@@ -53,7 +53,6 @@ config MSEAL_SYSTEM_MAPPINGS
- 	bool "mseal system mappings"
- 	depends on 64BIT
- 	depends on ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
--	depends on !CHECKPOINT_RESTORE
- 	help
- 	  Apply mseal on system mappings.
- 	  The system mappings includes vdso, vvar, vvar_vclock,
-@@ -64,13 +63,18 @@ config MSEAL_SYSTEM_MAPPINGS
- 	  No specific hardware features from the CPU are needed.
- 
- 	  WARNING: This feature breaks programs which rely on relocating
--	  or unmapping system mappings. Known broken software at the time
--	  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--	  this config can't be enabled universally.
-+	  or unmapping system mappings. Software known to break with it
-+	  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+	  and rr.
-+
-+	  With this configuration option set, the feature can be disabled
-+	  with the no_mseal_sys_mappings boot parameter.
- 
- 	  For complete descriptions of memory sealing, please see
- 	  Documentation/userspace-api/mseal.rst
- 
-+	  If unsure, say N.
-+
- config SECURITY
- 	bool "Enable different security models"
- 	depends on SYSFS
--- 
-2.56.1
-
+Br, Jarkko
