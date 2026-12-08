@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796765258;
-	b=F/MO+RC4SPqZVTqCimubXP6HOFOa8gplv8c5fpGJ541Q+AGe0Es3jlWCrkSxhkMvnj13
-	 LOFM98OwHjlUybIMXzRYR8nokThu55HtINuJb71RM6+VB9ZhKfHZJ1V3p9Ea9+Dm0gIrI
-	 QJUtiOj6QNXIdlPzbPqxFLFgxGHxkXhMFNKJ6yJkAHUp6724ea1WJPI0yqhjDB659FkQ+
-	 fAwYZnczyHJEvMyUJSw2hs6HTLfnPOBXNgfW0K6FyxJA/YJg8eFyIsRB7Ajxiq/tt1Au2
-	 PbEnbcET6EXxbwxK3K7TxlZewgNFOH1edMLHKCwW+kvTgGOyGC9/rPEWjzF1kvHHdvQ==
+	t=1796765833;
+	b=yAdfPZUbl1f68m1mFZXgSTZQ4N/Eacp/GMcs/fsnEqI9Tx7OZRNfqb2AFlKOQAyRe1E+
+	 ZHW+zWIAow1HnOaUm91Q6+82EM9LAqvT+Hxls5YfnnetJMFqbwNgH7S7WXtGviiFsMTGB
+	 jEc/ZoYozdx/wntV1acBTrFwuwDhSOgefmWRn64kBhK/EPRHzq8Yw0ys4/LOWVfxRx4vw
+	 6d6adV9VxZ+YwMHCDWV+K3/xS3Ff44LlwuhiweNph/SbClADLoituJRi8dOml+oKMTQVz
+	 YZ/d1Q9LNgcoN2z8DE9TBNLUkHpqGZlLJ2YLfJQEBoPlWWlgxwN/V87C7CtjXklX/hw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765833;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-	b=i5fy/tF4vn2IYo9mNnfag5c7wLcAC1Un2qP4qPKZmJ5iJjCfgqWPmgE65Mae8y3Kzg7I
-	 b0XoIU0eLj2rDvgL7zG12lspt0D8c0R5+6KkpUDKZix6qkzqbQmAP+Pi/Qv2hafHtPCjT
-	 N8G5x006BMBUg4Sa7s+6UbKv4lc40kwXDaPOpkRopDsnph46p0lWoIXs7OuCTOwYatdm8
-	 iVLCweksmb8HC327Nd+XLk9dtBLEs3QckGoKAWu4moAV/Yx+YOovv1wxO+2vzp/NaRDLT
-	 45a1VD8kEhpsd5bSu3QeieXc+HN33AfQLj6/2rgHfxvn1+DRvW7auaAAR98XAlfKqjg==
+	bh=odFdfWFJPpjP5V//7IIK9DtkfjCud4qL3Gwk4JyPrKY=;
+	b=YeYJld/DYIaO14fHI4ySajw1mDFFWDRi26w/e3HtPv81J5gfN0O8bqwxDSuKHrHkOHl9
+	 1FU9U1mxO76scMHtAPnaHVJyFb8E3r62a/VvbmeGZSzUL9NKTr+gkv5vpeIs22rmvp8so
+	 0Q39xPhKLvB3tvbDn0i3obHw1zIGNfytaAJ4yPnBwGSCTFAZ5Q5AEwiFXFkPOl/Xrxotx
+	 H+t/W13VEtLUMQ7iWCpZqmB0jIFqBmoQKOBX9va9eQOIwE0/EmTuCPRzsn2wRjqXELQi0
+	 l/GXaAGbh5yPIXnZCgLLdPZfm/xeBwGsTVuUsH7ZBg6SqKDpZF4so6TrqFUticw9YVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=paul-moore.com;
 	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=MN2rY5M6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b="IyPLt/Xk";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435A6606A330
-	for <linux-security-module@vger.kernel.org>; Tue,  8 Dec 2026 21:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 435A6606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D721606A339
+	for <linux-security-module@vger.kernel.org>; Tue,  8 Dec 2026 21:37:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D721606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=MN2rY5M6
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f03f3631b2so1925595ad.2
-        for <linux-security-module@vger.kernel.org>; Tue, 08 Dec 2026 13:27:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796765257; cv=none;
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=IyPLt/Xk
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f3f8e00920so1476275ad.1
+        for <linux-security-module@vger.kernel.org>; Tue, 08 Dec 2026 13:37:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796765832; cv=none;
         d=google.com; s=arc-20260327;
-        b=WpMePxrwnUGimI33Ln62rP34kTqZsMgltaleP8vV8yl8IbCzFJhGfhfd4EAAT8q0bJ
-         h0cOs6doJ3NgA0b3d/G9kebiMa/bosGDz7WQLMYdvC6yKONRuP8A/TE6NUKOkaJvCQo5
-         WRvqrZOGgUt5ORQOP4s/2wn/Ou17NoJPou/Uv6QNQgC2mGbX3QEX1SfJvrzmkDl+7PvS
-         pLSMh5Acn1W/VamSKkEOwIt+kRHtcPm40IWQ/Tikzq0Lvt4Ph8aXymQske6MDCqaUxJ2
-         8akb72UaT2eMiKw7Kz40GOmjNrd7YlBC5nPegdo/YdC/6HhXPK6WlWfnlckUqrvEDNt0
-         Wl4g==
+        b=jcHo1UMgzjsuRQA74OhcwSIbyJz4d5BOQn796VfxbVg9+z0vF27IIiV7bm4TQjoWXF
+         TbBk2fsLhNIvPb5G8egwR81HNCRujX+XXTYtIYXGBPUIJQfHVJMLV6iLt3jsrxcAVrng
+         b4bcH5diDn2o1IQBEm9T2HYBNW3NSJwnfj8jh1raP7+TVxKH25Pq94d4+s9Y73S/S2tn
+         iw6m9uhQrln/uyuXXjcn04hGgoBaHxJF5UM0JXPiD03V4zPxGIvmm6SDjiDui+sWCo+c
+         srze4oS1XR9jgrqyahqUzmvNffoBtyezW/NwOwV/aC9JprrWlbT8UwVT6e3ZfTqvk8mJ
+         LejQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-        fh=hpRkSY4NhvIdekM9DcPPO/lnEdDPZLulbxVQXIls7xU=;
-        b=MJZUyq4GydULEfMq5BpviJhwUsYvqWnpq/CcUJLbVKxI4ZqXRctWgSiENyTCcgYO7t
-         X1ST73n7pQKy4DT7n982oou27IVv+X9D4akQwb35sw9keH7//7SPl+99KJaJmrd3sCDZ
-         rM/aLf97JNIJnG5mh3ILvdBCbZMxukbfBVVL0l9UjDLgiJ4rWne2k1scZe9p9iWDxwnQ
-         1VOJTO+Xr3pQiSsYWtdXz83YDeqrKiPryTUYkGy/P5aMWvBIVghVadV8tpuyxvRVB6+j
-         0/njEJarolwgT/f5LE8Zs/71zq1kyRskYkpBs9sipfczk4fKlOQ9sJXGrYhPSoKwQLZ+
-         Ppag==;
+        bh=odFdfWFJPpjP5V//7IIK9DtkfjCud4qL3Gwk4JyPrKY=;
+        fh=L1LXMGgGSh2Q4XE2OyDRuGC/YwjKeo1ewz80zAreIl8=;
+        b=mCOGRt/9f8xH4syA8qTXF5Y6v3Q+2eEs0PaVYlkEYNccSrcQK2/hf3s6Gw73rOFGzl
+         tK4n9zZQkiFZtO/ZEL10i2uTs7MwWi57XdRofWrfgEf+DPd3GyXBYCGaV5/v6AgOIiWy
+         8ey9vsfd+f64bMGNX5QA1y1GCqz6R/dpit4Q/SL6eYJKBOnNaU8+QKd3jcu9l81VJI1O
+         D64WW1m9eeSU4crNwuoxvkxXCGu81R56FZ8+NgVlKoBtfYTn4hLewSYN+FMcRqEu9zep
+         zWr4iKHa1p6XqNVHe4hsEDRBIBQS8q8wW6uXyZNeJN4PgLXg7+nYlKOxS9aMHXg1sQ4U
+         J9fw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796765257; x=1797370057; darn=vger.kernel.org;
+        d=paul-moore.com; s=google; t=1796765832; x=1797370632; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-        b=MN2rY5M623mwPqfm4jsfMjnZfC089gonUFCxgbmYEcxeoQnQJg6xEOnKKwdUhJkAFc
-         R/KKCNnxdpi9EKKzzd5uJq2arBfcz/P0V9x3Nj43gZXlRCXONV+paULgG9pX1syLKFOY
-         pr4QvHWDqrqxVWDaXKwIpmr57UMbSuK0IN5WXQKbifQD+zNampGbOiwr4Y0mY6qaQtDW
-         gMN4ZB51tQlYX2x4MHsqrIkuqDOyDT+GBeaQ1z9YMgCuiZSsGTrff70evFniwoXg+bQ5
-         55d3nEHTKEh0KkIOL0oIlTKbBHvv7TFzXaVtn+yuO+pdudIsJ2T9+vbXe1pPH8hkTRHI
-         ITjQ==
+        bh=odFdfWFJPpjP5V//7IIK9DtkfjCud4qL3Gwk4JyPrKY=;
+        b=IyPLt/XkbFncc3z5CqaiXhMaoLvcXYfSaeJ+5FwLNgP1bHOMA/hSndNmNax9RYzl/t
+         IvTf1x37vV5tnpfTuCHKzY7AilyS+4ymUp4pTiLmGFFOWNIzNGX8ENnio6p9f6OInsKi
+         jdHGc5OJ6ShJe1+vQhB5DdQ9hiLtuKc6Ui7KEKcPMh8k4slVeNrzvobKkPr0ix9B9Y/y
+         mUlyMXnnAmoe6qFrxon7a5Av4j1bCBIbNZw+5DTMbIdrDtvFeWyM3WVsxwWRJ7b2TgAX
+         YvtEqkcyxhLPZtklb/TzFkYR4KJ9FZjxHk7OFFCj15dj0LsR5RARK8oOiO2OudynQADO
+         BtJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796765257; x=1797370057;
+        d=1e100.net; s=20260707; t=1796765832; x=1797370632;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=E0aHxPBHXFINElM8ZM0uYq34egtkwWgibSFIjdkUapg=;
-        b=WC15aThrGTDdIP4Aprz6/o7RmYTXF5M66TuX0CzKhgeZX2GIbnwXA2ZmHEux3jer17
-         HCnYSCnWuW1MsDeydvPMJcFwMM8oDSc5H5Xl/9Meu1E1SkBnxOYY7VPXEREc/XKH9Qz1
-         pEcGaGjKiXKJ5M2LcPye9H99DdbJdLC/D2Qnu2seQJAh0wRt95jlbpScP4KB5uwkeRUE
-         W6COvcKLwckU59ldYwI6LRbRebtp2emM19ZKpm/6nF5E9jjzSh1wVQH4SW1OY+0/gvvJ
-         3kqyBr+62R/Uw80ekLszUS8tv4k8EHO+AWCoHQDaSG2LRzqJaESH+KghWJiyDvldGBvP
-         cpbQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtMLRAUa1jtmb9sy8WPVZ0Q83n54g5Sx4T9c58icjmZYxXm7fBg4lcn+eu3849qvi4iw1mGpGUEXAy74wb5X7fd4C+iog=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHgGZ14k1eKRnho+MB3LddHTKGnnWPQSiuTAtSJFIBxqknaCh5
-	OByF3bKyIUKvuOFlzwfv77NaZ8OLISdnSK2xSPHsbnGvXIa1FdUZzU8PlIJ6z1jQXo1h1sWV0hy
-	vs1O/+mKhvSi/PgBpUGR3igeRDRCL7KgWA0Ncnq92
-X-Gm-Gg: AZFdTZdFQW7ClRaE3ozNsp5Iz7EatvCfqPntWCsCntnvUD5A0qj88h6v9HSMeh5u7hG
-	Y3V3EPD06tOn+SNzLaQOWQ583hBDvnMJEMFajp4F8LiXklfpfJ3CR+G/RZZer8DMHNXlzfH+iTy
-	JEOQh+g95TaMJYyarVuBAJ3Gahe2Ztgkn2DelXG0pVe6HZeUatOEOM0VCEV2ceqZZLEEKKwKlgv
-	yTftTidyMn+kAGtxI57kZc/xK7sHSUBFxVSzj+2UUZcAaW8R2mOuFmvffhyupXl1fXTIRNJq6ER
-	T+6ncVvWgFHTB8b04qWdeFhEZzeERiBgcFkgnpH/YwizX9VAhZDyRp5E+2yZjBYQgYbBiaxMJVh
-	ghagdV/HdwJdK/FRAO9G3srvRhDyso4mnD4u1PGwkew5jPvcRsRQSuSiceeG6K4ylafIU
-X-Received: by 2002:a17:902:da90:b0:2ef:fb5c:36d8 with SMTP id
- d9443c01a7336-2f42c5373b3mr5643315ad.29.1796765257618; Tue, 08 Dec 2026
- 13:27:37 -0800 (PST)
+        bh=odFdfWFJPpjP5V//7IIK9DtkfjCud4qL3Gwk4JyPrKY=;
+        b=WgHZ8w5hxdtXiLKRtC49SgHuytCSfWFw2Hbcm2bhGpA7vpcqZ5uiUNCZRlpscQchv3
+         KXQinoQr/ZIx5HaYpC1Ifs1lUvZyXsa9rAnOpCu1qZA9IBebaGhI66wsS4mz2EvW+l0J
+         vj8a65Q9Q5GOQaNNfTpRGt2TAReNvEbb/KCCVfHLhUEfDxfMtYuoTxbKGfvKtlyu0+LL
+         Ya9NynoD3MMvtX0jkG94NaYu6Jfk2Lzv744k4Ie8iLdt8to74Nnrp1gq4o4cOgjuGn9/
+         wJn4SRbHhkSNnkxUmImQzvbsjgWd/eyqJfA81I5teY3ae1C27d49Uad3XgDF73J2wLJW
+         UOWw==
+X-Forwarded-Encrypted: i=1; AL+hErGtT6xWJMwi1xFQ65MQt6VVIglyjpM9divWLz/hliTldf+YcCLXHSQ6MX8VfiZTAZtgk/nMzUXkF2bURYzm+ENTlBKb4oE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGB+pmIc3KgwJPsHJbCxzVwCYMxmGHLkYoOLV9qAqOy9vLz3HgW
+	D7hoWEZP0uyX6Amn521z9sTH20kyghlSpxgmeN9f0jiqQOjMEQq9HDvK23wAqj/6w6nbPYJJDRD
+	AHB8DNFtUHPdAvLaNWmINi/6TKudFQ5KMa3OAlcpA
+X-Gm-Gg: AZFdTZe4hwY+bABtfpY0DSqKvo3N5nf6+nhuBB6COfgdTIu4b0lLeWYzgpKIWztT3Xw
+	W09JVXc/isOJ5NaCjktVmTu6ktzgzrII2nXY1IlZBGyWkJO5FFxD72ZTCfNcMDFQ1iqIewPd5dv
+	VzVMJ1R2RczGznkPncUR9zjW+i4PN6vYZAPwaxY3ww9reG68CpTWkojE4BsY7P0dp/jYXMIcoxD
+	MXm+g8bei7MR68pJMqu7vnKfSU+c9MtuL838wzMPYzqEhyf61/gIKXWGcHvtKX6uCdl2LxNtlmc
+	o1fZjVYme+9wh8IH2owdSjDk9We1+d5MBPdeCj63Q1LqrqIfxxkxx2VPnn0m4UemMiqhIoUKwXP
+	SDSZGFWuEH3+9LXFdOWXI0esG+A2HKJijFgrzoYsGBHK4cAEkkNC49WuCXdEpC+62mGZB
+X-Received: by 2002:a17:902:f291:b0:2f3:ff8d:10fa with SMTP id
+ d9443c01a7336-2f42c58b877mr3098845ad.36.1796765832386; Tue, 08 Dec 2026
+ 13:37:12 -0800 (PST)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -104,61 +104,130 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127092325.3563681-1-xiaolinkui@126.com> <20261127092325.3563681-2-xiaolinkui@126.com>
-In-Reply-To: <20261127092325.3563681-2-xiaolinkui@126.com>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com> <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261207145329.405000-9-roberto.sassu@huaweicloud.com>
 From: Paul Moore <paul@paul-moore.com>
-Date: Tue, 8 Dec 2026 16:27:23 -0500
-X-Gm-Features: Aa3M54o2kGFoSh-YK7Px5ZgqaeEMJjqSrsxSP6bNjO44FBXA5y7ftxu5ZztCF78
-Message-ID: <CAHC9VhQqFM0cu0hXbSaxXbn2LgWWefkc0m-1ymhmc-+=A2YvOQ@mail.gmail.com>
-Subject: Re: [PATCH net] netlabel: fix duplicate IPv4 entries in the
- staticlist dump
-To: Linkui Xiao <xiaolinkui@126.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, James Morris <jmorris@namei.org>, 
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Linkui Xiao <xiaolinkui@kylinos.cn>
+Date: Tue, 8 Dec 2026 16:37:00 -0500
+X-Gm-Features: Aa3M54oQWLI2kT0fA5VcihjQJeV0x059coQjZHZFc4LAXIQBXjbZ8lO2rGtbJwo
+Message-ID: <CAHC9VhQYLnBMFKHxnc29sOuMXbujCHX=v4UXx3nF0nB9iiT3Yw@mail.gmail.com>
+Subject: Re: [PATCH v7 11/20] digest_cache: Populate the digest cache from a
+ digest list
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, mcgrof@kernel.org, 
+	petr.pavlu@suse.com, da.gomez@kernel.org, samitolvanen@google.com, 
+	atomlin@atomlin.com, akpm@linux-foundation.org, wufan@kernel.org, 
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com, 
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	selinux@vger.kernel.org, linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, 
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com, 
+	linux-integrity@vger.kernel.org, pbrobinson@gmail.com, zbyszek@in.waw.pl, 
+	hch@lst.de, mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com, 
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com, 
+	lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net, 
+	Roberto Sassu <roberto.sassu@huawei.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 4:24=E2=80=AFAM Linkui Xiao <xiaolinkui@126.com> wr=
-ote:
+On Mon, Dec 7, 2026 at 10:01=E2=80=AFAM Roberto Sassu
+<roberto.sassu@huaweicloud.com> wrote:
+> From: Roberto Sassu <roberto.sassu@huawei.com>
 >
-> From: Linkui Xiao <xiaolinkui@kylinos.cn>
+> Introduce digest_cache_populate() to populate the digest cache from a
+> digest list. Call it from digest_cache_init() if the inode is a regular
+> file.
 >
-> netlbl_unlabel_staticlist() keeps its dump progress in cb->args[]: the
-> bucket, the offset of the interface in that bucket, and the IPv4 and IPv6
-> offsets in that interface.  It clears iter_addr4 once the whole IPv4 list
-> of an interface has been walked, so if the skb fills up while the IPv6
-> list of the same interface is being dumped, cb->args[2] is saved as zero.
-> The next round resumes on that interface and dumps its IPv4 entries a
-> second time, which shows up as duplicated lines in "netlbl_unlabel -l".
+> It opens the file, adds a file/digest_cache pair to the digest_cache_file=
+s
+> xarray, so that digest_cache_from_file() can retrieve the digest cache fr=
+om
+> the file, and schedules a work to read the content (with new file type
+> READING_DIGEST_LIST, so that it can be mapped to a new hook in IMA; for n=
+ow
+> handle it in SELinux and IPE). Scheduling a work solves the problem of
+> kernel_read_file() returning -EINTR.
 >
-> This needs an interface that carries both IPv4 and IPv6 static entries an=
-d
-> a configuration large enough for the dump to span more than one netlink
-> message, but once it does the duplication is reproducible on every dump.
->
-> Clear both address counters when an interface is started instead of when
-> it is finished.  The skip counters still have to be cleared only after
-> their own list has been walked in full, otherwise the offset saved for th=
+> Once the work is done, this function removes the file/digest cache pair
+> from the xarray, calls digest_cache_strip_modsig() to strip a module-styl=
 e
-> interface where the previous dump stopped would also be applied to the
-> interfaces that follow it.
+> appended signature, if present, and finally calls
+> digest_cache_parse_digest_list() to parse the data.
 >
-> netlbl_unlabel_staticlistdef() dumps a single interface and never resets
-> these counters, so it is not affected.
+> digest_cache_strip_modsig() does not verify the signature, it just preven=
+ts
+> parsing from failing due to the unexpected data. Data verification alread=
+y
+> occurred during the kernel_read_file() call.
 >
-> Fixes: 866358ec331f ("netlabel: fix our progress tracking in netlbl_unlab=
-el_staticlist()")
-> Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+> The -ENOMEM, -ETXTBSY, -EBUSY, -EAGAIN, -EINTR and -ENOKEY errors are
+> considered transient and cause the INVALID_CLEAR flag to be set in the
+> digest cache, so that dig_owner is replaced at the next
+> digest_cache_create() call. The remaining errors are considered permanent
+> and cause INVALID_KEEP to be set, so that dig_owner is kept in the inode
+> mark and the population is not retried.
+>
+> Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
 > ---
->  net/netlabel/netlabel_unlabeled.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
+>  fs/digest_cache/Makefile         |   2 +-
+>  fs/digest_cache/internal.h       |  26 ++++++
+>  fs/digest_cache/main.c           |  37 +++++++++
+>  fs/digest_cache/modsig.c         |  67 ++++++++++++++++
+>  fs/digest_cache/populate.c       | 131 +++++++++++++++++++++++++++++++
+>  include/linux/kernel_read_file.h |   1 +
+>  security/ipe/hooks.c             |   4 +
+>  security/selinux/hooks.c         |   4 +-
+>  8 files changed, 269 insertions(+), 3 deletions(-)
+>  create mode 100644 fs/digest_cache/modsig.c
+>  create mode 100644 fs/digest_cache/populate.c
 
-This also looks good, thanks!
+...
 
-Acked-by: Paul Moore <paul@paul-moore.com>
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index 3f4a6ddee322..f294a47586e9 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -4528,7 +4528,7 @@ static int selinux_kernel_read_file(struct file *fi=
+le,
+>  {
+>         int rc =3D 0;
+>
+> -       BUILD_BUG_ON_MSG(READING_MAX_ID > 8,
+> +       BUILD_BUG_ON_MSG(READING_MAX_ID > 9,
+>                          "New kernel_read_file_id introduced; update SELi=
+nux!");
+>
+>         switch (id) {
+> @@ -4565,7 +4565,7 @@ static int selinux_kernel_load_data(enum kernel_loa=
+d_data_id id, bool contents)
+>  {
+>         int rc =3D 0;
+>
+> -       BUILD_BUG_ON_MSG(LOADING_MAX_ID > 8,
+> +       BUILD_BUG_ON_MSG(LOADING_MAX_ID > 9,
+>                          "New kernel_load_data_id introduced; update SELi=
+nux!");
+>
+>         switch (id) {
+
+Instead of just bumping the BUILD_BUG_ON_MSG() test, we should add a
+READING_DIGEST_LIST case to both selinux_kernel_read_file() and
+selinux_kernel_load_data().  In both cases the code would be just
+three lines, looking something like this:
+
+  case READING_DIGEST_LIST:
+    rc =3D selinux_kernel_load_file_file(file, SYSTEM__DIGEST_LIST);
+    break;
+
+... you would also need to add the "digest_list" permission to the
+system object class, but that's a one-liner in
+security/selinux/include/classmap.h:
+
+  { "system",
+    { "ipc_info", ..., "digest_list", NULL } },
 
 --=20
 paul-moore.com
