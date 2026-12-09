@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828052;
-	b=mPt4o3PYrKWbHRp3HWIH+VbK6A0QWMxEFl2Z2mABn5r3f+6KDVtstd2KgtnqDUed2Z3J
-	 eaa0/h4CzXGc5yFKDOgdHULxZ2q1yDstaRE5ze2KxqaQO/HCW+75Gc2CfZXkl0cI5dofD
-	 ovbPoFu585PD2gi0CqZuyqE2dnXMV9Otk4vtmTHYyPcc78ueNDCO/Zyt/nVUPS19b/WHp
-	 VN8vpAvhWlLV+HEhLKd0froPOUSRyea0spfqOQ8sWmcv88ldVp4Sx3jDLi5Q2igJOutEl
-	 BBdi90nQA5fw3k9njaNfLH3Ekmv+CnLL5uXASBRymEZXnlRFROuGzuxvpLJ8iaWYnSw==
+	t=1796828058;
+	b=g82cvLA/QqpINghrB9mfW0zO56DBjAIAU4PyLvCf7uryxKaHcnHB1M9sqjbZG/RcESTB
+	 nirAj5aPb1RGuYs8Ho8MnRCXUtvXHj/cgSFGsVphLpon33vW2NXLGZKQzRpTA//UiwEU2
+	 /9PpUDQ6cR9r+RMLXob2RhBZuY27fQ4wnTgKcsWQmd4I9JMpYsLANfe+0m8KgeM9u8gx6
+	 obgZlIadZLnGuSt3V85bhHVf48zbJONOwQi/KXib3IQNQKBMNimuLcxml7mjkLHziByCu
+	 5Jo0P0yaIpGDivF1NfWIZwcNSnmncJ6pShIIyIi/d7hnVWHh3qFTEC+IEjqmLh0jK/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828058;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=J3s0SUuAnZjLSOIM25zJN/QCtdV3TW1WtHfc2PzftPI=;
-	b=YTKsIfhIRxKQ8JRQqWCgSw8SguY1AouuoTkqwr9PocPEQej9XVvSV+5dlAP17kCORczx
-	 J0IBQE/01lwDzuR2W4clygL7u5b8IPvTBvaYdnb04C/C/l0DVds2La67mEE8IiXnDuMYy
-	 lOhhoogZsMaKoLv0zIyZQRPCwNpzsDvaMCcPh05IdE8HBN/j4TGM/XNhWlQZnC8e4r78Z
-	 XBDrRcvYGoOKftFoRAEnwwja3vXKHmNmTlqf9amIDqGOYN335Gr/MiPhjG3RcerJetPA+
-	 FVBDwLaqS7HtYkCWR8TVsiFomDMZKAmpSPHlwIHeqYOPVZaoRXHGEDRNq9j5C+XNo2Q==
+	bh=rj+qUVmQu4v+2o67Xc6RY/kx2MPrKU8XP0t+QNStudA=;
+	b=IHux4VDJyf8rSbGh3wsCdhfzKrSRVSRXNhUrnPvJeRbSmVr4Yu+DZIvJPMkwKVKsEiMH
+	 w9HzyVQtcYbUjfLwuO42qJejJuCvCQt0kuFHQh//dg3xI2QsRuGjjPcfuibK/w6Jri4k/
+	 Rm2tDq+WbLvxANfi8shBBvK7HMrz/YZngP2XBKX5RVVPS6wyzBXVdS1r5K6wCvcKSlDgs
+	 zpDWgkIEbT7JB3qEZggtoZegJUu2lVgJ+I5LgJEhc4CWmD+wqfmi61+SMN4OhTMM4Ojc9
+	 HS1OAvOcP2El2/+UdceUAgeiAl9sNOpspXgBYp7UXzPMrMKW/zcu5wADP2vPX+C4uFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfQyNGMc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOZGEd9L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BE5606A68D;
-	Wed,  9 Dec 2026 14:54:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F87606A6BB;
+	Wed,  9 Dec 2026 14:54:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfQyNGMc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 223301F00A1C;
-	Wed,  9 Dec 2026 14:54:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOZGEd9L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD0DF1F0092B;
+	Wed,  9 Dec 2026 14:54:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828052;
-	bh=J3s0SUuAnZjLSOIM25zJN/QCtdV3TW1WtHfc2PzftPI=;
+	s=k20260515; t=1796828058;
+	bh=rj+qUVmQu4v+2o67Xc6RY/kx2MPrKU8XP0t+QNStudA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=kfQyNGMcjW2qiN6+qaAV/w8/A0jjccsji5oRUuSIEzF0iESnS0Q/AmyeJBBsbOeBg
-	 oDwZ/7FloxrAAFsS9lGIauoki5DILmM9MnijRInqR7zzUQ9u/8DKpmmUnFMEJ5KJdg
-	 foCjF96Tru1BFmAwVDQaS/tOV/bUlbFKaew1Ole9lP1dOVXJsCaLmARjXxEqeo5PKz
-	 mbZaQa+nEYE1A6mdv8Ffk+i9aclw62KriUGrCW5LqiZtEniG83yRWbWR9HvOW1dbUg
-	 O97c9WncQVGAPf2PgXetD9Y5GW10sa/rPRyKy60zs5Uqea3bLDmmExBwivekopcpA0
-	 QNrmbpsszlozw==
+	b=FOZGEd9LSJh6nVQGG7febWss28vCzxOF0vMcUGrtcZJkP2OOX26+qGnB9SgNFnTLD
+	 5tk2+t26oZDQNLoFs/YPLuXj5j7XxGbO75IdrUYN2CTig8g8/yBNFEtcOTgqyvj1LO
+	 evzB3OkXua6MZxhMZPivtFLdcMj24Jt22ZrV5VlOwgHAQuGa1UOTJ+p0UbqAc0U6Am
+	 ToxLf2eiZvudTKGodfXJr51UT8n3UYrh+SXI+yUdKhuDTSDvkBDdGLUPF9OKPdkO5e
+	 kqp3dr8a1JSPvUs4P9nMUi6XhTU2lqH61VYR/jD/mmVO0ZQPtPyAnr3uPp/7hxfHxQ
+	 qs3yiPeYzGa/A==
 From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 09 Dec 2026 15:52:06 +0100
-Subject: [PATCH RFC v3 23/26] proc: look up map_files vma without
- exec_update_lock held
+Date: Wed, 09 Dec 2026 15:52:08 +0100
+Subject: [PATCH RFC v3 25/26] vfork: wake up the parent once the child has
+ left the mm
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-work-exec-update_lock-v3-23-c581732d7247@kernel.org>
+Message-Id: <20261209-work-exec-update_lock-v3-25-c581732d7247@kernel.org>
 References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 In-Reply-To: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -68,164 +68,168 @@ Cc: Jann Horn <jannh@google.com>,
  David Hildenbrand <david@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4343; i=brauner@kernel.org;
- h=from:subject:message-id; bh=iSpmaZVDptxFSg0JLLYXYolpfRTdIVQ8NhPiSsHE3pg=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWs4Js+ycy/oV+U2ULM7yV4ixRzUpOWGjZXRB
- 7fulM2eApyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrOAAKCRCOsFbVPuyx
- La2oD/9SwB0kYaSc1WhePoCLZwB1jklgcSt6nsazPpR972vwSnv1Y0kzZX+LVk+htA3ACYm3lKi
- odijNr8aC3+on/JacaC6qU0iHN+AKmICnEA44+yNl8b0agFNPix2Tofsw11Rw8LLIEMNX22pXYX
- fXNrBk43mZAASz7Ul6nQZSMIQIa/aRA+9G4rHu+YUrr9sH9SQPvFqOwv9CVv3rr6nw5jvITZKtr
- WmOn6yLSFAK5kltQXRj/kwofQqsrIGhzETG/ZaXCoN0Xp81sjwfnT4N3V7OQpFWOkWRNaD4tQG+
- DBz3N5fDE8FknjCTcRyG6J+m4d/RcIEofXUIWlNIn7RNl7i1rqkTd7D3pp34mg1uzFffZZGEj0o
- lUco9my483LdwSbEOchCrkia0UTYqcRau0NnmIrYg73Oe9A20cpZO+EGPXY52BYkJKgOEsBh0P8
- szGfyWVO/5yCQ6cpEjCRtveINwnHKSRb6eqARORugg+qZOPq97KtGXaXSNnO/OB3VVkiaHDhHx9
- JiikZFYBsT0D1JPnykzkHbW0KN7oKeuZTDt7/kUfGbhdc37U7HKF6EabJr8PJvV+32CcrJz1THm
- a2/zrAo2QGAr4z/dgZxWMOvtrncPGF78rS7zu8Tc0GaCObUG2D7Zj06jAgOa8X7+5MoDt6XSpcr
- 6BuwHLdFPlPRsiA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5379; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=wCup3ZdHnHosuBTN/9Wob1l0H920eW0+Qv37W2dW064=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrGWs7IBoAoC7JZSD2mFe3hb6COCdrWLsAWdM93
+ YOebDPCWcSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxlrOwAKCRCOsFbVPuyx
+ LcQVD/0Y7E8r+jzIzg96dHtSLZEjlEKDxOtkNWyP6AQ0Omo87Tj+FdAK5Qx1diEE3ZBYoq7iCP5
+ T0fN1PJlG6I6VGxg6fkIUMeL7tGPl08dFb0hk3WhJMcElVr5X0H1SixboRHcrsTHSKrsshiiqy4
+ btV13bFUeNNC4hZ9qv/4thD5aouuhpZmTAnpgGmQk+agEdDkN9ALo9aorTjnCbeviOyhiMkpkkV
+ iowAFiBT4eeHSMdhUi5zSDGDF1EDWo9YXtuBX+nZyodDRXd/HcMFTd9kv+84Kne9irw9abZW21M
+ SCa1lAPI5XywxUpRdoyltX4k7RLQlJA+kpYX+XwRg8O0H0+fP7GJe4KTE33YvnqFa6cFZKhao1C
+ bRZboB3Xu1w6Q+Ux1/Cf9xmx339fKk+rr3yNAJQTxJ2aiqkzFnIq31HbDryGZ+JOmTo8GaOAIrh
+ 7y6xAiYDBZdOMR1GyoNi6C3bSHhizKxKcjHe0cjTTIpGOoNped6hrliUzpr56hbliL4Z2vnKSiw
+ PTUDJm+W0oU3me6+v+dI/cVaoAc+4AN379xtb0Ae1sbPA1x6h3whQiomcLY6R0jxAsbLa8emcsp
+ iLTsFmaDgnQknheOg8R8bC3d2jiDkOV7jbaqOXWLeZ2+RG7Lf9F9kbh1ccejhDA328t+eGTtZww
+ A4kzkmCwihFjTHg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Since commit 6255da28d4bb ("proc: protect ptrace_may_access() with
-exec_update_lock (FD links)") the links in /proc/<pid>/map_files are
-resolved with exec_update_lock of the task held. To find the file
-map_files_get_link() looks up the vma and for that it waits for the mmap
-lock of the mm.
+A task that called vfork() sleeps until the child has released the mm in
+mm_release(). But exec_mmap() releases the old mm, then waits for
+exec_update_lock and only then switches to the new mm. And exit_mm()
+releases the mm and only then drops it. So the parent is woken up while
+the child is still on its mm.
 
-So whoever reads such a link makes an exec of the task wait for the mmap
-lock of its old mm although exec_mmap() doesn't take that lock anymore.
-And everyone else who wants to look at the task queues up behind the
-exec.
+It wasn't meant to be that way. When mm_release() was added in 2.2 it
+was called after the task had been switched away from the mm. exec only
+moved it in front of the switch in 2.5.56 because deactivate_mm() and
+the write to the child tid address need the old mm (cf. [1]).
 
-The lock is only needed for the access check and to get at the mm the
-check was made for. So only do that with the lock held and look up the
-vma afterwards.
+The release has to stay where it is as it can sleep in a page fault for
+as long as userspace likes. So take the wakeup out of mm_release(). Wake
+up the parent in exec_mmap() once the task has switched to its new mm
+and in exit_mm() once it has dropped the mm.
 
-The links don't go through call_proc_get_link() anymore so they don't
-need ->proc_get_link().
+While at it, fix the comment above mm_release(). It hasn't been called
+after the mm was removed from the task since 2.5.56.
+
+[1]: https://git.kernel.org/pub/scm/linux/kernel/git/history/history.git/commit/?id=03a85f8e25d52e15112eb5e146e2766337217ed5
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/proc/base.c | 67 ++++++++++++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 51 insertions(+), 16 deletions(-)
+ fs/exec.c                |  3 ++-
+ include/linux/sched/mm.h |  4 +++-
+ kernel/exit.c            |  7 ++++++-
+ kernel/fork.c            | 24 ++++++++++++++----------
+ 4 files changed, 25 insertions(+), 13 deletions(-)
 
-diff --git a/fs/proc/base.c b/fs/proc/base.c
-index 7685660c3624..dfc9e15b396c 100644
---- a/fs/proc/base.c
-+++ b/fs/proc/base.c
-@@ -2228,18 +2228,39 @@ static const struct dentry_operations tid_map_files_dentry_operations = {
- 	.d_delete	= pid_delete_dentry,
- };
+diff --git a/fs/exec.c b/fs/exec.c
+index 87ea944d3183..e709b64909a7 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -851,7 +851,6 @@ static int exec_mmap(struct linux_binprm *bprm,
+ 	struct mm_struct *old_mm, *active_mm;
+ 	int ret;
  
--static int map_files_get_link(struct dentry *dentry, struct path *path,
--			      struct task_struct *task)
-+/* Check the access and pin the mm with exec_update_lock held. */
-+static struct mm_struct *map_files_mm(struct inode *inode)
-+{
-+	struct task_struct *task __free(put_task) = get_proc_task(inode);
-+	struct mm_struct *mm;
-+	int err;
-+
-+	if (!task)
-+		return ERR_PTR(-ENOENT);
-+
-+	err = down_read_killable(&task->signal->exec_update_lock);
-+	if (err)
-+		return ERR_PTR(err);
-+	if (ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS))
-+		mm = get_task_mm(task) ?: ERR_PTR(-ENOENT);
-+	else
-+		mm = ERR_PTR(-EACCES);
-+	up_read(&task->signal->exec_update_lock);
-+	return mm;
-+}
-+
-+/* The vma lookup waits for the mmap lock so do it without exec_update_lock. */
-+static int map_files_get_link(struct dentry *dentry, struct inode *inode,
-+			      struct path *path)
- {
- 	unsigned long vm_start, vm_end;
- 	struct vm_area_struct *vma;
- 	struct mm_struct *mm;
- 	int rc;
+-	/* Notify parent that we're no longer interested in the old VM */
+ 	tsk = current;
+ 	old_mm = current->mm;
+ 	/* Clean up futexes and release the mm */
+@@ -894,6 +893,8 @@ static int exec_mmap(struct linux_binprm *bprm,
+ 		mmdrop_lazy_tlb(active_mm);
+ 	}
+ 	futex_exec_done(tsk);
++	/* We've left the old mm so a vfork() parent can run again. */
++	complete_vfork_done(tsk);
+ 	return 0;
+ }
  
--	rc = -ENOENT;
--	mm = get_task_mm(task);
+diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
+index d7c6a942aa7e..2adfba621713 100644
+--- a/include/linux/sched/mm.h
++++ b/include/linux/sched/mm.h
+@@ -158,9 +158,11 @@ extern struct mm_struct *mm_access(struct task_struct *task, unsigned int mode);
+ 
+ /*
+  * Remove the current tasks stale references to the old mm_struct on exit() and
+- * exec(). Cleans up futexes as well.
++ * exec(). Cleans up futexes as well. A parent that sleeps in vfork() is only
++ * woken up by complete_vfork_done() once the task has left the mm.
+  */
+ extern void mm_exit_exec_release(struct task_struct *, struct mm_struct *);
++void complete_vfork_done(struct task_struct *tsk);
+ 
+ #ifdef CONFIG_MEMCG
+ extern void mm_update_next_owner(struct mm_struct *mm);
+diff --git a/kernel/exit.c b/kernel/exit.c
+index 38de318a07aa..6120f0dc3b17 100644
+--- a/kernel/exit.c
++++ b/kernel/exit.c
+@@ -554,8 +554,11 @@ static void exit_mm(void)
+ 	struct mm_struct *mm = current->mm;
+ 
+ 	mm_exit_exec_release(current, mm);
 -	if (!mm)
--		goto out;
-+	mm = map_files_mm(inode);
-+	if (IS_ERR(mm))
-+		return PTR_ERR(mm);
- 
- 	rc = dname_to_vma_addr(dentry, &vm_start, &vm_end);
- 	if (rc)
-@@ -2260,7 +2281,6 @@ static int map_files_get_link(struct dentry *dentry, struct path *path,
- 
- out_mmput:
- 	mmput(mm);
--out:
- 	return rc;
- }
- 
-@@ -2280,17 +2300,36 @@ proc_map_files_get_link(struct dentry *dentry,
- 			struct inode *inode,
- 		        struct delayed_call *done)
- {
-+	struct path path;
-+	int error;
-+
- 	if (!checkpoint_restore_ns_capable(&init_user_ns))
- 		return ERR_PTR(-EPERM);
- 
--	return proc_pid_get_link(dentry, inode, done);
-+	if (!dentry)
-+		return ERR_PTR(-ECHILD);
-+	error = map_files_get_link(dentry, inode, &path);
-+	if (!error)
-+		error = nd_jump_link(&path);
-+	return ERR_PTR(error);
-+}
-+
-+static int proc_map_files_readlink(struct dentry *dentry, char __user *buffer,
-+				   int buflen)
-+{
-+	struct path path;
-+	int error;
-+
-+	error = map_files_get_link(dentry, d_inode(dentry), &path);
-+	if (!error) {
-+		error = do_proc_readlink(&path, buffer, buflen);
-+		path_put(&path);
++	if (!mm) {
++		/* kthread_stop() waits for this. */
++		complete_vfork_done(current);
+ 		return;
 +	}
-+	return error;
+ 
+ 	sched_cache_exit_mm(current);
+ 
+@@ -579,6 +582,8 @@ static void exit_mm(void)
+ 	enter_lazy_tlb(mm, current);
+ 	local_irq_enable();
+ 	task_unlock(current);
++	/* We've left the mm so a vfork() parent can run again. */
++	complete_vfork_done(current);
+ 	mm_update_next_owner(mm);
+ 	mmput(mm);
+ 	if (test_thread_flag(TIF_MEMDIE))
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 6d7ca36f2611..7981e9e14c84 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1412,10 +1412,21 @@ struct mm_struct *mm_access(struct task_struct *task, unsigned int mode)
+ 	return mm;
  }
  
--/*
-- * Identical to proc_pid_link_inode_operations except for get_link()
-- */
- static const struct inode_operations proc_map_files_link_inode_operations = {
--	.readlink	= proc_pid_readlink,
-+	.readlink	= proc_map_files_readlink,
- 	.get_link	= proc_map_files_get_link,
- 	.setattr	= proc_nochmod_setattr,
- };
-@@ -2300,7 +2339,6 @@ proc_map_files_instantiate(struct dentry *dentry,
- 			   struct task_struct *task, const void *ptr)
+-static void complete_vfork_done(struct task_struct *tsk)
++/**
++ * complete_vfork_done - wake up whoever waits for @tsk in vfork()
++ * @tsk: task that execs or exits
++ *
++ * A parent that sleeps in vfork() must not run before the child is off its
++ * mm. So this is called once @tsk has switched to its new mm in exec or has
++ * dropped its mm in exit. kthread_stop() uses this completion as well.
++ */
++void complete_vfork_done(struct task_struct *tsk)
  {
- 	fmode_t mode = (fmode_t)(unsigned long)ptr;
--	struct proc_inode *ei;
- 	struct inode *inode;
+ 	struct completion *vfork;
  
- 	inode = proc_pid_make_inode(dentry->d_sb, task, S_IFLNK |
-@@ -2309,9 +2347,6 @@ proc_map_files_instantiate(struct dentry *dentry,
- 	if (!inode)
- 		return ERR_PTR(-ENOENT);
- 
--	ei = PROC_I(inode);
--	ei->op.proc_get_link = map_files_get_link;
++	if (!tsk->vfork_done)
++		return;
++
+ 	task_lock(tsk);
+ 	vfork = tsk->vfork_done;
+ 	if (likely(vfork)) {
+@@ -1449,8 +1460,8 @@ static int wait_for_vfork_done(struct task_struct *child,
+  * mmput is called whenever we stop holding onto a mm_struct,
+  * error success whatever.
+  *
+- * mm_release is called after a mm_struct has been removed
+- * from the current process.
++ * mm_release is called when the current process is about to
++ * leave a mm_struct in exec or in exit. It's still on it.
+  *
+  * This difference is important for error handling, when we
+  * only half set up a mm_struct for a new process and need to restore
+@@ -1482,13 +1493,6 @@ static void mm_release(struct task_struct *tsk, struct mm_struct *mm)
+ 		}
+ 		tsk->clear_child_tid = NULL;
+ 	}
 -
- 	inode->i_op = &proc_map_files_link_inode_operations;
- 	inode->i_size = 64;
+-	/*
+-	 * All done, finally we can wake up parent and return this mm to him.
+-	 * Also kthread_stop() uses this completion for synchronization.
+-	 */
+-	if (tsk->vfork_done)
+-		complete_vfork_done(tsk);
+ }
  
+ void mm_exit_exec_release(struct task_struct *tsk, struct mm_struct *mm)
 
 -- 
 2.53.0
