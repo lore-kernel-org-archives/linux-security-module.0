@@ -1,113 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799699;
-	b=2EOb02o5pTkSsXHoM5rg2jimK/bYrcBVycCYDSAqhRrBjsSiKqbWyhORTAq+i9HWd2Bx
-	 /nSwmviyGJqN4UofZzrT4paD6vJq7GwzpdaRzXQuWvuKtGAEUDbFOTecHcghMGlYbwSWz
-	 Yhtzc8rGA2QmQ+7oQXmyqp7UvB7EVg4Y/mP7fz1W9JtkaVGliw51gimZLsrCx4+4xYcDm
-	 t5rW7kMDgfC0Enf5PbfqYcfLO/HGoq46YObPc2xyrpRfHOgvfv3V9Br+Hjm45lPI2grBU
-	 Yujfto/eKd9IAYZGlGnYEvybFGx72u8DogjVQSEJLn6+Pac25mgzidQxjoLx43NIkhA==
+	t=1796810294;
+	b=n+mPbbP6/G9MojZAkjA/K2IFkRdbdYHvjpId7dRWehuAu1Yn9HMJj7mrrDjPQviZqXuJ
+	 iFuCqmvmCN/pwqOuMJX74UZ4QvN4oFSrr4NGt/QXOF4k8SUCPTfz/Ag1S+Q0ivsP7MEdG
+	 1CSUD+niL+Bre6rWjrExDAnxyxsyEjVTxge81xGv6wxpJjBMdQzqE+wRUvTRGyVIIzajO
+	 JFUmIGMgHx3QMXYAbfXBWre+QN0wofV4jP+NdBbDenDlCIzEsjXFxysSKrMO4jZWbxY9L
+	 3GItte82BELn5TDyK76rlf3aBiIe9AwnuBJNtgwzFqmbCLmAegieKhkFkEqs2XUAGzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799699;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cdWfpy2tGaYuQJSuyqZrq1FShAA4Bb4QNUUD/HGDKMQ=;
-	b=eNUteZk413VtwgDXYr+49ePiCz5rULTXRvUKPViKT+t8xxBrCj3wfw8S/d6BCml1A7mI
-	 8E/0fz7RXklV3sKAvTsW7sG5k9JA7srhMdEwHgMJCOsLZy3B/DedT2li1S/xslU3USZH6
-	 8RfSPXoB7SmBkkeIhQAnLrB30MC9W4bPNWQPguBBP0i7CzofTZIbhQhWfwdfetWncbJ/4
-	 ZG6LlyGqUv5/quJ3XR/P15jkVt75GnIWi3MuwdYiK/DIJSAQ+huAEHQdR+VP99W0kAWxk
-	 CpTZLLhbhSLh4eQKw0BTqba7iQ339niaQr0CYg2rOkgIpXCkbZL4XrHK1ABWPYmemXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810294;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=CjAezUtJhg7KkDtTtH0Ofg6Ys9uIP/7lrEmsmc2C6Wo=;
+	b=0bZ1XlTHTXGReJWY6lt9W69iDtRuTr7KkXBmcHpfHOu+ayzpx1FL3s8NIB+4MDvnv2B0
+	 yX7ViN/jqaQmkSQYSyv9jZB/7wCSkWySbAV37jpVUCB3p+XttGV6KKr/suTyxsWW6YdVi
+	 Sowgd9C/cIEMIFV3cIVc3lnHfwW5a0VUPC+eRdEnnlqP6F/LqJ3sZXPxZhnGkNAcBNNSw
+	 RGb0SUmGhkCpn5NFjlodjgKhs5MMmPAfdjrRI8K37P43AZIGJWO7wFwCUhQjG3RFXIFvY
+	 UtWkaJAm0Kq6VIt47aBcXOmcPKEnNfUCucVO2ZF+QqUWhmqp/08WoFDN+KnOslAEQlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlUAlUex;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYRL5CD6;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3E0F5606A31D;
-	Wed,  9 Dec 2026 07:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25663606A32D
+	for <linux-security-module@vger.kernel.org>; Wed,  9 Dec 2026 09:58:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25663606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AlUAlUex
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 55B071F0092B;
-	Wed,  9 Dec 2026 07:01:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799699;
-	bh=cdWfpy2tGaYuQJSuyqZrq1FShAA4Bb4QNUUD/HGDKMQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AlUAlUexzV3OnTUescLvM6W++tHB+pPp8SyymijXwoau+1jllCWO4UGIMEn15M1/7
-	 p37mBEZc5ZjJlTs4//dcj90MBPj3n/PpcfNDxcSzo0xIiiKSUNYakI0sKBWBZFF0b1
-	 hodG+rzRj0cLa9GVZhvmokD4wmD+UPIUUD9+B6FqPcEcP+VhmvNddxkQT+ZqaUiYXu
-	 JGPYqM+zVyE1MqqS7c3YytJ9mWoluVzP+BcyZTIkdwN4utudhzbgbGOyreUGWGHD/p
-	 UDVMPpOeY2aQZxgL19fGXRWPZ7/jaIVGUEvi1IM4riL9OzbxgIg7hbBuu27WzLKqid
-	 sISsieEOxKcFQ==
-Date: Wed, 9 Dec 2026 09:01:34 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 14/30] runfd: Add core infrastructure
-Message-ID: <axj8zmW30QV7K2DE@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261208144501.1176622-15-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYRL5CD6
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e47347279so338230f8f.1
+        for <linux-security-module@vger.kernel.org>; Wed, 09 Dec 2026 01:58:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796810292; x=1797415092; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CjAezUtJhg7KkDtTtH0Ofg6Ys9uIP/7lrEmsmc2C6Wo=;
+        b=FYRL5CD6z0YC+3I0zvUT7vvgDMOLnB1/1VGay1Y9bYftYhzplm8rUca0HpQrF9I4CY
+         7rJxUvtjm7pXZ9JWd0y6nFm+jXzh+qKytKXGrjRvqbSlOznAn8SXXWAiGo8ddX/1wj30
+         aS6eTFr9u99lVbhs12ygLy8JMEvnHdg+ZPQvChZ3zWhSlnYjzMazpr7DE8YHpM3qOaYM
+         RLOWXpe4cpPl5Ku+o8Dqi13WraHXZpRUomRXaBeKE39ZVhRSYlB1pzVCuuB8wrtIk4l3
+         oCzSOzcG8M9HRQr+XcpfKFKh4awJhZumLxGsKxlKBZIlPV2s1M/WeZiYuj1wN+Y0QoXV
+         Cnwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796810292; x=1797415092;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=CjAezUtJhg7KkDtTtH0Ofg6Ys9uIP/7lrEmsmc2C6Wo=;
+        b=OYoN8oL/bWSROIm+QHs9La+yIHha1HSYaglaRKTo2Qxa1zYi9YUnhxlOUtbPEmg6Sq
+         D52j3FsEcyxHAf3FHQCG7G9wn0+A//aSgstV3Os31HLPtX/kEmIlrTTjmkbfSMzvYJML
+         7/6y3P4f5f4oQv984Sdx9lh1yIgCcwh/RjxdrqjPlLOpfBPsrMeWWrtKrg4iBctmuPYK
+         TfqCdJxH75mceXdJB5Z+YSFtv2jYnjua+hSg5Fw3KC2X/BUQ1OKgEZdAY5Vlj+S3RvpW
+         YqMCOb0De4Mee4kbwbrdcDUMRg0T4QLnnf4iYpZTC2tPhHS0cvrl//pmf+fVlJiBV1aC
+         ov/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFnCarY/8Y+uLr+9g2rJZSBC3sFetONnD4a6ZnujQRUwV8LOqxR+fTRwLgo423ePr8pyB0j2nHqnAuQkY+v5DE84FTYbTo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFr5otE/5b86As2fgtsHbg9GecvZbFZN9RCTmIDK0HgMSVVFIwd
+	oCExJ2uoRTUVQjzt8mLdkcl0o4Zff8aOeC3OwSXNxbc3QrxvXy7oVXBs
+X-Gm-Gg: AZFdTZek7ow5end/VSfMdIxxtwXye0+f7hNUM9XhQROHIMeK7mDFu1tTMnYpbnSgKId
+	FoHJAH5HLaHfHY+3GOh/j3SDfYwvUnL/W78TePvBn5BbjXPr2gqWVbWXqOJyJmsoLX8iNEImeqD
+	8xLNbRgD7yrqF3LWpU/xPb4r44y2n3H5zDN5hyCM/UuomNGeGvGEd9PDOHU1TXxXB4jsmR5CIvR
+	rfLlLlTpL1p+SfcziY36VowhcbGT1knNAB2MRP95c+WvNxt/ajho6DbFYMPZI1JS8FqUzmcaFfD
+	Lzl/7ndIFGQKSPLsS8rRc3VNJt18BWLCDrPRFfqqYC5N9do0BOPytvXl2uOvroR7u3WQRMODXQe
+	rRAyw2mSF8K/8PenFZ0HQg3hKdl3OayRVvgVvgQWeQsvCT1i0TPawacyqvGdjzMmJCVzqZ1Dvl7
+	oBquxzmdC6v5sp7esaz3y5QOUhsBHsQT3cwfh1RlUEd7iRCTB1SYPDDgQMVQ9FeG4347z3WZ4Pw
+	3Iav5ItUVadknZU2n5Em9JWUjKoXMPDSDaw6vAyg8r0KmOG+g9NutzEDKD9Z5xiDYVwny7J5nmZ
+	a9+3bzEYyE7Z5MP7lQp+rR+4BdelvZSqBRQsAlrm68CwLwZO7c/P
+X-Received: by 2002:a05:6000:2997:10b0:4a6:4f91:284c with SMTP id ffacd0b85a97d-4e049abfbc8mr3141521f8f.51.1796810292102;
+        Wed, 09 Dec 2026 01:58:12 -0800 (PST)
+Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0290061b6sm5003014f8f.34.2026.12.09.01.58.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 01:58:11 -0800 (PST)
+Date: Wed, 9 Dec 2026 10:58:06 +0100
+From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
+To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Bryam Vargas <hexlabsecurity@proton.me>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jann Horn <jannh@google.com>, Jonathan Corbet <corbet@lwn.net>,
+	Justin Suess <utilityemal77@gmail.com>, Kees Cook <kees@kernel.org>,
+	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Matthieu Buffet <matthieu@buffet.re>,
+	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
+	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
+	Paul Moore <paul@paul-moore.com>,
+	Shuah Khan <skhan@linuxfoundation.org>, Tingmao Wang <m@maowtm.org>,
+	Ubisectech Sirius <bugreport@ubisectech.com>,
+	Willy Tarreau <w@1wt.eu>, landlock@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] landlock: Document the risks of sharing io_uring
+ rings
+Message-ID: <20261209.e363682beece@gnoack.org>
+References: <20261207202349.2805999-1-mic@digikod.net>
+ <20261207202349.2805999-2-mic@digikod.net>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -117,68 +114,151 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261208144501.1176622-15-jarkko@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207202349.2805999-2-mic@digikod.net>
 
-On Tue, Dec 08, 2026 at 04:44:44PM +0200, Jarkko Sakkinen wrote:
-> Linux namespaces can be created and entered individually, but userspace
-> orchestrators lack a single control object that binds a full detached
-> namespace set and an init process lifecycle behind a pollable file
-> descriptor. Because this object manages process lifecycle, wait and
-> signal delivery, VFS mount delegation, and LSM state rather than
-> representing an nsfs namespace entity, model it as a distinct run
-> abstraction.
+(Adding Jens to the To: line -- could you please have a brief look at
+my reasoning about io_uring below and confirm whether that is
+correct?)
+
+On Mon, Dec 07, 2026 at 09:23:47PM +0100, Mickaël Salaün wrote:
+> Sharing an io_uring can expose saved credentials to other submitters
+> without changing their Landlock domains.  Warn sandbox authors about
+> sharing submission access and explain when to enforce policy so it is
+> reflected in credentials saved by personality registration or SQPOLL
+> setup.
 > 
-> Add struct run, its lifecycle states, reference counting, uAPI
-> flags, and anonymous inode file operations under CONFIG_RUNFD. Drop
-> active and passive namespace references on final release, send SIGKILL
-> to the run init thread group on final file release when
-> RUNFD_AUTOKILL is set, and report POLLHUP from poll() once the run reaches
-> RUNFD_DEAD.
+> Document the warning next to file descriptor rights to distinguish
+> sharing submission access from passing an already-open file.  Use a
+> file-open example to show how a selected personality can deliberately
+> delegate authority under its saved Landlock domain.
 > 
-> Make the existing clone3() architecture opt-out visible to Kconfig.
-> Do not offer RUNFD on architectures that cannot start its init.
+> This follows up on the standalone documentation patch by Noack [1] and
+> the discussion of delegation [2].
 > 
-> Co-developed-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
+> Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
+> Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> ---
+> 
+> Changes since v2:
+> https://patch.msgid.link/20261207171850.2666336-2-mic@digikod.net
+> - Warn that sharing submission access can delegate authority through
+>   registered personalities or SQPOLL setup credentials.
+> - Explain when to enforce the policy for both credential sources.
+> 
+> Changes since the standalone io_uring patch:
+> - Narrow the credential discussion to explicit personality selection for
+>   a delegated file open and explain why registration order matters.
+> - Place the subsection after "Rights associated with file descriptors"
+>   rather than under "Current limitations".
+> ---
+>  Documentation/userspace-api/landlock.rst | 26 +++++++++++++++++++++++-
+>  1 file changed, 25 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+> index 7cc5fde48262..0fa4bfb4817e 100644
+> --- a/Documentation/userspace-api/landlock.rst
+> +++ b/Documentation/userspace-api/landlock.rst
+> @@ -8,7 +8,7 @@ Landlock: unprivileged access control
+>  =====================================
+>  
+>  :Author: Mickaël Salaün
+> -:Date: November 2026
+> +:Date: December 2026
+>  
+>  The goal of Landlock is to enable restriction of ambient rights (e.g. global
+>  filesystem or network access) for a set of processes.  Because Landlock
+> @@ -688,6 +688,30 @@ both before and after the enforcement.  It is also possible to pass such file
+>  descriptors between processes, keeping their Landlock properties, even when some
+>  of the involved processes do not have an enforced Landlock ruleset.
+>  
+> +Sharing io_uring rings
+> +----------------------
+> +
+> +Sharing submission access to an :manpage:`io_uring(7)` ring can let
+> +another thread submit new requests that would be denied under its own
+> +Landlock policy.  This does not change that thread's Landlock domain.
 
-This needs +1 state:
+Phrasing nit: Replace "...can let another thread submit new requests
+that would be denied under its own Landlock policy" with "...can let
+another thread submit new requests on behalf of the thread that
+created the io_uring"?  (I assume that this is what would happen here,
+and it might be a bit more specific to say it like that.)
 
-diff --git a/kernel/runfd.c b/kernel/runfd.c
-index f2e0670d87ca..33aa1b599570 100644
---- a/kernel/runfd.c
-+++ b/kernel/runfd.c
-@@ -63,20 +63,23 @@
-  *			``RUNFD_GET_NSFD(CLONE_NEWPID)`` and
-  *			``pidfd_send_signal()`` are enabled, and
-  *			``RUNFD_SHARE_NSFD`` returns ``-EBUSY``.
-+ * @RUNFD_EXITING:	PID 1 is tearing down its PID namespace. New joins,
-+ *			PID namespace lookups and run-wide signals are rejected.
-  * @RUNFD_DEAD:	Terminal phase entered after PID 1 exits and the PID
-  *			namespace has killed and reaped all member processes.
-  *			``poll()`` reports ``POLLHUP`` and
-  *			``RUNFD_GET_EXIT_STATUS`` reports PID 1's exit status.
-  *
-- * State transitions advance from %RUNFD_NEW through %RUNFD_STARTING and
-- * %RUNFD_RUNNING to %RUNFD_DEAD, reverting from %RUNFD_STARTING to
-- * %RUNFD_NEW only if the initial bootstrap fork fails.
-+ * State transitions advance from %RUNFD_NEW through %RUNFD_STARTING,
-+ * %RUNFD_RUNNING and %RUNFD_EXITING to %RUNFD_DEAD. Only a failed
-+ * bootstrap fork reverts %RUNFD_STARTING to %RUNFD_NEW.
-  */
- enum runfd_state {
- 	RUNFD_NEW	= 0,
- 	RUNFD_STARTING	= 1,
- 	RUNFD_RUNNING	= 2,
--	RUNFD_DEAD	= 3,
-+	RUNFD_EXITING	= 3,
-+	RUNFD_DEAD	= 4,
- };
+> +Share submission access only if you intend to delegate that authority.
 
-This exposes also a majorcoverage gap in kselftest. It should have
-multiple artificial run happening concurrently, and probably with
-randomized start times.
+I was under the impression that "sharing submission access" is not an
+explicit step for io_uring, nor is it an enforcable security boundary,
+because write access to the ring's memory region is all that's needed
+to insert new submission queue entries?  Am I overlooking something?
 
-Br, Jarkko
+Yes, the *idea* is that most rings are used by a single thread, using
+IORING_SETUP_SINGLE_ISSUER (see io_uring_setup(2)), but that is only a
+performance optimization, not a security guarantee.  In my
+understanding, the kernel-side io_uring rejects io_uring_enter(2) for
+such rings, when the call comes from the wrong thread.  But that
+system call is only a nudge to the kernel to initiate processing and
+such -- the placement of submission queue entries happens entirely in
+memory beforehand, I believe?
+
+
+> +``IORING_REGISTER_PERSONALITY`` saves the registering thread's
+> +credentials as a personality on the ring.  Threads submitting to the
+> +ring can select a registered personality in the submission queue entry.
+> +With ``IORING_SETUP_SQPOLL``, the polling thread uses the credentials
+> +saved at ring creation when submitting requests, even if no personality
+> +is selected.
+
+Since IORING_REGISTER_PERSONALITY is a separate topic to the previous
+paragraph, maybe set these apart with a suitable paragraph lead-in here?
+
+Or just rewrite it in terms of bullet points, e.g.,
+
+  Operations submitted through io_uring might execute under different
+  credentials (and thus, under a different Landlock policy) than those
+  of the submitting thread.  Known cases include:
+  
+  * Cross-thread SQE submissions to an io_uring.  These will be
+    executed with the credentials of the io_uring creator (SQPOLL
+    case), or the credentials of the io_uring_enter(2) caller.
+  * Explicit credential management on io_uring using the io_uring
+    *personalities* feature.
+
+Maybe that would be enough?
+
+> +
+> +If saved credentials should reflect a Landlock policy, enforce it on
+> +the thread creating the SQPOLL ring or registering the personality
+> +before it does so.  Later restrictions do not update the saved
+> +credentials.
+
+Is it a guarantee that a SQPOLL uring won't execute SQE's on behalf of
+a thread calling io_uring_enter()?
+
+This paragraph feels like it is "advice for users", and as such, we
+could maybe word it more strongly:
+
+  If operations issued through an io_uring should reflect a Landlock
+  policy, it is suggested to enforce the policy across all existing
+  threads *before* setting up the io_uring.
+
+(This is a bit stricter than what is actually required.  Technically,
+the user could also do the enforcement single-threaded only, but that
+is in itself already something that we shouldn't encourage.)
+
+
+> +For example, a sandboxed thread can register a personality to let
+> +another thread open a file on its behalf.  For that delegated open,
+> +any applicable Landlock checks use the domain saved at registration.
+> +
+>  Compatibility
+>  =============
+>  
+> -- 
+> 2.56.1
+> 
+
+–Günther
