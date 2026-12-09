@@ -1,115 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796856383;
-	b=on+2nAnGRmrHAqE60XoW9Lsr4jASJArIgsrlf7H0ZoBQtYLNM+8wgg0bGvJ2mIz/wioZ
-	 SkjBuqR1KnsU/XAUa0F6d643uoBiBd7l4Pho7DzCjwr6Zf5vMUGEAYb92XAxqRgPuFTZV
-	 wB6CYvK5f+AeOR+tiCcc7CHZeg3xAfdRMNhCiGHAEXd9541OkI0DTcG+dwNvQN7mDofHA
-	 ze14b9QDhYfhZwMgPGwK5vdMcVcUhi7A68rY4RVjcqS1T+xaXCPIby/U8b7NylRWjDlrb
-	 k+AcrLrlvN6tU+Gczwu+oM+YgOmnQF+XW+pFlzK1hUWhCQvUNvZ4cn0nHtu93RqaE8Q==
+	t=1796856415;
+	b=G7Ez4EScPOBCnmn09o5Mh7FYS8IJZPjEIqs3C+Of/Fm6Sq3PI4tpd5HRVaws9ziuj2Bb
+	 vffyC/DAD5QIL90S/29g6XYZTcUDsEj/xJG2B+hpZksPAZS2UpSz3dsiQZZLp8RRNX/Wl
+	 LFLL5FtfN4UM/w5jEn9M4EzE2zxmLORlx0NULs6Pz0NHb5FPJFUyIQmj80IqVN5JlwJrT
+	 0wSk1QzYxwATAYLrRZXhW9aTkvxNexTN/oRZ2il6PU5KGsxQYE8bRapmcU6TBxrkiaz3+
+	 mLo665xAUCb4xrKHUkcPYnjrod4GIHWbjad0LxuRapipn+zYve7E7go6hn/rpvKVz+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856383;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wpi/4KwS4afOXeMYvJcpMZdx9CU/Ry/LzGiN1OBfKkw=;
-	b=NoRNZnlUDLgZzFVUhkLWqk4DBi+kYHfz7H58gnbT4A7Z9apHSttVEqkCgnHPtDrAnmXX
-	 k59W+Dufv73AUOQt95IIQbGNr/d29HUiTbrFx5/Jq785WsReGLYIl3e54QM3w8gn09bWV
-	 sfQvJYifs+Ww+aJA0sSVA8iqjvuRcRxfQqEYlyX0pCBNqkn6I12vBuiFVwDAcNfsoXfcl
-	 gh9//ntk24CTa9sWYdsjQDIRoFaejMRQEyvhebj15ssW25OeFCbGwEJJzCcxneoyTqmxO
-	 9FT8GVdSbkZcafpuMWX8O3X0tA89nYQtvsRSZPaqxdHKAAjzFTge4FfaZH3JozoRUFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856415;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=afofDBhttN5eXif24VGRF04Dtu6SLb4ZczUuOpcXEeI=;
+	b=uHi+Azc7LR1jEV6jhWygsB+/xmwQG+mbQyBap1zNq7BVzywGljb9HG+/zgPxHFlbkFSX
+	 dxrOKT2Q88GhgfFx4vZqaac0dNwLXv13TIhxyHomrQVz18xTsS1su2zZIjAKk8FhV9lOs
+	 zSbWteaiVYf8Jyhvrpkqhhy7ihHmWpMX4v/eNYAkIxLNR4w8DMDu+18rcWsK7TxXib3Fs
+	 iq8HsB+D/Xc1ivWC9GmBwlBSRMhHZJyLuXJYPqncUGi50670OTrgI5ZfhhuwK3wt+M6S6
+	 chNYaNfLU/6pcUsMvdTHhv0Vx2v8qXoxcYQUD8bGvYFvdizoUqxa2d/ZYmzjHCPQoAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maowtm.org;
-	spf=pass smtp.mailfrom=maowtm.org;
-	dkim=pass header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=djvTRT+U;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="hao/QBov";
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=csgz5uDg;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EF7606A31A
-	for <linux-security-module@vger.kernel.org>; Wed,  9 Dec 2026 22:46:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EF7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=maowtm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maowtm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F67606A32F
+	for <linux-security-module@vger.kernel.org>; Wed,  9 Dec 2026 22:46:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F67606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=djvTRT+U;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hao/QBov
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.phl.internal (Postfix) with ESMTP id 789E3EC03E1
-	for <linux-security-module@vger.kernel.org>; Wed,  9 Dec 2026 17:46:21 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Wed, 09 Dec 2026 17:46:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maowtm.org; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796856381;
-	 x=1796942781; bh=wpi/4KwS4afOXeMYvJcpMZdx9CU/Ry/LzGiN1OBfKkw=; b=
-	djvTRT+U/WbYEDB7II53MyLekjSxBPCr0mLzRZM1Y/Kyx1i59qftkb8G0b0qCRx7
-	zNP+RhqBQi+5hXQEAPs1fTC9b4WMK1KhtrfoWIF6fCyOuTHGeASRu9Jt9F/nw+gr
-	/tLJUTfEBwLzAc6OPxSusihFlgVIE8F+UXLEbVBQZxWINPLEYEDEuJXq4k8u5l37
-	dOeYZtSsGi3+4KLRHd8NH+lAFHSt9I9x2++890rnYC9kZBxbBPFGBJqHgyAw3JZC
-	QJgeOZSlGFTo6CIq6uSYkocJNHn4sDlsGQO98liJbyjtYzfdQpuT/LT7LNnLttP/
-	bEQyFMQfCPCTKvjjr76iww==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796856381; x=
-	1796942781; bh=wpi/4KwS4afOXeMYvJcpMZdx9CU/Ry/LzGiN1OBfKkw=; b=h
-	ao/QBoviG3K6whXwTdK/+LdSzfVgWBsSF07EQtVtjnpqqAa/m7+gQjLuNtPzo5yq
-	uG+cWgvaSz9mJuzZ4RCYOdY6ZkPeh2t4HWxIsiha4VaJVcAEGQSCX0dpxj/B3+cC
-	Qpev5a1vA6sUwRRlSzjKIh9xN9l+FbrFDoRaILoiYokjSEocq8APOoX+Z1vylLKy
-	tp170UNdC2JvbAS60ewpbIwhLLhlko52IIKICeaXlSIkvy1reHH6hSkXGvT5wZ6G
-	8nqiR2Y7yd/30mxnkHHCLMGQvFGdVmCuKSsmVr9g+6G87yXJnc9b29d5bXwlGhJE
-	s0pxuZ9bToSLiWwtE1jgg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=maowtm.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796856381; d=maowtm.org;
-	mf=PG1AbWFvd3RtLm9yZz4=;
-	rt=PGxpbnV4LXNlY3VyaXR5LW1vZHVsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Y1gjUTmrAkOpfU3mf3BmpPm4fox1/OsV8WzE86eHfiPfdj/
-	sT82S3XaMVu/TPW1fh98w97glXK381Jtxd/LnopJ1m1oWcz6V2CsUeRLDCG7oD5x
-	9DkFSejhZcHMjAy9b5ILOVuZg6ula4BzFgd7OeH1i0gAEePECfSqnUzeCllhKmS2
-	cMz+KqbmfGVCbmG4QBzVwYRCUZxo/eZguc6roPAnG3EtQ7g0YZQ8V0pq8exQdWze
-	X3HIHh4oGmQXRwKnu8n4ul2d3+fJ2pRj+4AsYI0G2Q+ujjCEueSqfycy97F0ZcE1
-	iB+vxx/Bf1pNOpAZMADQl4IwRSbNzUzC2CwLf5A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:B5eC/nq/2wNHtW06OQyAJA07I/YdJkjBITkFqkbGizc=:JIBw81UJU2euWugc9G744eNIciTvidZl8UiVfh9JDEE=;
-X-ME-Sender: <xms:PdoZa-8m5IPRWR2uI5YWrqpzkzx-W36EpgNAaGzLM-wxtXQORlA4GA>
-    <xme:PdoZa3qnb00C3VyDzg2pXeQWIBKJdTVPiI23CWRTg6xZzdvXhQYp6Enw4Fc5H8131
-    jJLFkSaBv3LqpVQYF2OWpt1mO8465OeLD2PAPvXC7alioYICdmz6OTD>
-X-ME-Received: <xmr:PdoZa_kys8-_c2pfu27uvp07crr2eZhZKE7TE1DIw12-MbfFkRTOeG_Z3MStr3l-necD_Dn13e-6qc46sw>
-X-ME-Proxy-Cause: dmFkZTF27Hf4n45PBwHkAFKuBbP+QIsYvmYUmXhrSZoDLVy/JC9gedjLsayIpRmxrdXCHz
-    M/2ssFBPkRCDD9x+lLzMj8EuAjpqpGIaQgpX6BeEzRRY1V+qi1RAI8aX+7cE7qGScee8mi
-    FJOWoKJja5f5bUP+pGxOCly+oUXL74U4qlVzG9hN2KkJtw+TMv/2G0m+8I9Qz1OlMJ81jG
-    vwYEqayuGzQnZphW77smX8gZ4gCtGpa36J0wLSR8jpzxNCOctqDtKmUrzqiutb6J5WvPvb
-    KQ+3SYp+vO3JHXeTfeAH35TKTOQ09+jQPnQ1R02uc6822AO3ASBmGWkiVnMlKD2ox0aJAz
-    hYsyN/TyhgBsLC/2ThIP4qFYT1H3aZgWC5ttFvAIuQm0vLW5RZpjgOR0+PHYysFrOHAX5w
-    7ExhODNhleldmyLsc2kdy4PvMUSOPC8ObutQ9gAtKRJpUx68+uvlFDkVqhtKHTJbD0Vnis
-    YRA3e+gkFFdjs2XqRIOFr/jkOPxXN7yV58XeyRIfrMzQWoEcv27gBQDar8dkGaF5AiQ4On
-    e/54trjzI/P/5sG9vF8x/4y9Zskk7BSOdu9EBJj/zAaEwUMTww/kZn8wztFIavvlBVqk75
-    xzpBuEIDbmytUr5Ev5o/a31hEYjhqtndz5f1Bb+6UxaTEwOvgakszg0QW18g
-X-ME-Proxy: <xmx:PdoZa2irFVLBcokgKqh8C9JeqZYUW62ee5jnJmTHr54hG5WwvaC7aw>
-    <xmx:PdoZa_fF3OeBXyK2HNqogxDsS9V6g-qYnsAkHsw0VWKfOtFUrqMdpg>
-    <xmx:PdoZa-ijfagYn0mMS8RBZDWNIs6oDoEZ5qyBksHuh-W7INJOwTtGxw>
-    <xmx:PdoZa_wIF0-fnlxAa35rQvh40IkcULXmK2mQrmUXFynAF9YV6UJ01Q>
-    <xmx:PdoZazKabHkeYQqsQ2KLE-kn6b4z9QVrai-1iwXZpVns7f1gqiQE61T2>
-Feedback-ID: i580e4893:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 17:46:20 -0500 (EST)
-Message-ID: <33c334a9-5e1c-40f1-91aa-913c2315c0d0@maowtm.org>
-Date: Wed, 9 Dec 2026 22:46:18 +0000
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=csgz5uDg
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so738953a91.1
+        for <linux-security-module@vger.kernel.org>; Wed, 09 Dec 2026 14:46:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1796856414; x=1797461214; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=afofDBhttN5eXif24VGRF04Dtu6SLb4ZczUuOpcXEeI=;
+        b=csgz5uDgs2laOPQZhMOWpTsRqTQFQZORukQZ9JIDhQcsgNrA3Bh0IDxzWT6nZtCkbv
+         Y0GuFPeHXYD3x0lYWV60e9ftFsbYKT3VNDyNfpjLGPBesBguoXvt2Ncsd9lWt0GlOJoQ
+         MI3pX2Q9UG23ZeaAm2iS1qpm5zLiWX6RvVB+VJGK5+BJ7yQuiz4b/t/ZkvQvawjmJiSs
+         An/DgZtsZnWzxwoIqy7s3p9BzEOKoVaIKLc9oCXbw3r15fxWj2lATNAdVro7AwfGzJnk
+         GDn0jFnct1q2HyjCP1cb/V3Iwp1qEw26RchFDkMnmD7qJGvjmqO11zBYKitmnkkcFAU2
+         FTKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796856414; x=1797461214;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=afofDBhttN5eXif24VGRF04Dtu6SLb4ZczUuOpcXEeI=;
+        b=rhV3JmmKJp6gKz5S1ogqUW7H4jVyVYV63EDJjL0eb2XAl4YUJEUVqEjscr41O3kCf/
+         gPrn/D3cMaT2lEMosWGLNUMuKT42EMQwDDolpiVAC6gKbAZQnr2Zi/8tFQlneqt2Banv
+         jcsbj1Q+zv+SKV+bAuDXk8gDiBPVC3IASDILJPFzLM0y38hn4TzOM9RKjF/Zk8Xgty+f
+         S9FY4QCfDOMaR7U9LQd4z0teUI9MoIuHMxWBFINVaXc3SmZ+/sf5XgdMq1nqAgrMIR3S
+         SfVkbC+8r+vgvp0FqoP3AYsrkzkGbM4o+lvVN1gLffVsUKrQgxv99FHWALw5XfyAMZMl
+         XJ+w==
+X-Forwarded-Encrypted: i=1; AL+hErF7Nwjs+w85RFZsjP+W+J09WPzQUJeHnhzr2np/0MWMLBgpRcCedeGi8K1CD+Cqjf2i8JiGXDAXi+BNpVfFh2I1XzbQr4c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uELzha1SpLrgVZOcWx+NJPYppi6xnu9Q+iuw9ixGmn8XFMkVcg8
+	boT/pNbpugrOlsTZ2smAK9V6MHslhhS9LUN1peLm52dM3UaAmfjTxMsFNbK+R5brSFTNzK82vf1
+	ydu/qQHvk4LrfM3a5pj60CzJtFMJcPBKT0kaRYUgAeuFAt2HZtWG5
+X-Gm-Gg: AZFdTZdpU3Fh6JmCHLwCD4QVcziVoMLILxpR9OBkduyLimG5aMNwow6rvTVl45ztX5n
+	AnOSywRKIcHFDOpIg5YssP+con3fEL3n2zYxam+Vh9JoKvvoUFGskIPfC6yCslOnpI6fSe1nlkM
+	yT9fpUg/lRrGdyvUCgF5cpogSy8Jfoy0nlv4vx8uVJAdvqRTY6RdPM/5jUbzPKDO0WAwDrfRoqC
+	yh6SE7TwyTUOZCl/FI8fFbljETySfbiAW2IPE+nRsA6MaU4bd6J8o6qCGy1zkSWDn9VUSsM2i1x
+	nrEWVG4PYq6nQJUMCdjf0LsaIzFhE+D7XFsBV1tYZBoO6h1H0Z67SOwpeo9yat3qFZnJmBuIiFW
+	gLQ5P3Eg8fNkz0QaCS0BihXndroE=
+X-Received: by 2002:a17:90b:1c06:b0:3b8:6d65:d43b with SMTP id 98e67ed59e1d1-3b86f70c2efmr4104201a91.50.1796856414285;
+        Wed, 09 Dec 2026 14:46:54 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8a0503291sm198419a91.8.2026.12.09.14.46.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 14:46:54 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Mat Martineau <martineau@kernel.org>,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 0/2] KEYS: Refuse two keyring cycles that are never freed
+Date: Wed,  9 Dec 2026 14:46:51 -0800
+Message-ID: <7ddda417-d788-418b-bdce-b36940c772c8@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -119,80 +99,37 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] landlock: Add "flags" to
- landlock_add_rule_{path_beneath,net_port} trace entry
-To: =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-Cc: =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>,
- linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev
-References: <20261209222158.105039-1-m@maowtm.org>
- <sashiko-outbox-259797@kernel.org>
-Content-Language: en-US
-From: Tingmao Wang <m@maowtm.org>
-In-Reply-To: <sashiko-outbox-259797@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/9/26 22:29, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] selftests/landlock: vacuous ruleset ID check in trace_fs_test.c
-> --
-> 
-> commit 6243daa0e224a233f61d3764f24dc9fd43ac4b55
-> Author: Tingmao Wang <m@maowtm.org>
-> 
-> landlock: Add "flags" to landlock_add_rule_{path_beneath,net_port} trace entry
-> 
-> This commit adds a flags field to the landlock_add_rule_path_beneath and
-> landlock_add_rule_net_port trace events so rule flags such as quiet are
-> explicitly reported.  It also updates the Landlock trace selftests to
-> check the new flags field and ruleset versions.
-> 
->> diff --git a/tools/testing/selftests/landlock/trace_fs_test.c b/tools/testing/selftests/landlock/trace_fs_test.c
->> index 64014ade3a0e9..4a521f25e4a71 100644
->> --- a/tools/testing/selftests/landlock/trace_fs_test.c
->> +++ b/tools/testing/selftests/landlock/trace_fs_test.c
-> 
-> [ ... ]
-> 
->> @@ -225,21 +226,85 @@ TEST_F(trace_fs, add_rule_path_beneath)
->>  	}
->>  
->>  	/* Ruleset ID should be non-zero. */
->> -	ASSERT_EQ(0, tracefs_extract_field(
->> -			     buf, REGEX_ADD_RULE_PATH_BENEATH(TRACE_TASK),
->> -			     "ruleset", field_buf, sizeof(field_buf)));
->> +	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "ruleset", field_buf,
->> +					   sizeof(field_buf)));
->>  	EXPECT_STRNE("0", field_buf);
-> 
-> [ ... ]
-> 
->> +TEST_F(trace_fs, add_rule_path_beneath_flags)
->> +{
-> 
-> [ ... ]
-> 
->> +	/* Ruleset ID should be non-zero. */
->> +	ASSERT_EQ(0, tracefs_extract_field(buf, version_1, "ruleset", field_buf,
->> +					   sizeof(field_buf)));
->> +	EXPECT_STRNE("0", field_buf);
-> 
-> [Severity: Low]
-> Can this EXPECT_STRNE("0", field_buf) check ever fail when the ruleset ID is
-> zero?
-> 
-> landlock_add_rule_path_beneath formats the ruleset field as
-> ruleset=%llx.%llu, so tracefs_extract_field() extracts "<hex_id>.1" into
-> field_buf.  A zero ruleset ID produces "0.1", which still passes this check
-> in both add_rule_path_beneath_flags and add_rule_path_beneath.
-> 
-> Comparing against "0.1" (or checking the prefix before '.') would catch a
-> zero ruleset ID.
-> 
+Two ways to build a cycle of keyrings that the cycle check lets
+through. The collector frees neither, so the keyrings stay
+allocated, and charged to their owner's quota, after the owner's
+last process has exited. Both take add_key(2) and keyctl(2) and no
+privilege. What is lost is the caller's own, up to its key quota, so
+I send this as an ordinary fix.
 
-Good point.  It's an existing issue and is not really that much of a
-problem so I'm not sending another one before review just to correct it,
-but if I am to send a v2 I will change this to "0.1" in both places.
+1/2: a link that closes a cycle through an invalidated keyring.
+     Since v3.13.
+2/2: a cycle made of one link and one restriction. Since v4.12.
+
+Both were reproduced on mainline d14d00a5fea1 and are tested there
+together (KASAN, panic_on_warn=1, and again with lockdep). The
+reproducers gave the same on 36727e33dc6a, without and with the
+series. They are not posted; maintainers can have them on request.
+
+This series was produced with an AI coding assistant and reviewed by
+the submitter.
+
+Andrii Tereshchenko (2):
+  KEYS: Check for link cycles through invalidated keyrings too
+  KEYS: Check for keyring cycles through restrictions
+
+ security/keys/internal.h |  2 +
+ security/keys/keyring.c  | 95 ++++++++++++++++++++++++++++++++--------
+ 2 files changed, 79 insertions(+), 18 deletions(-)
+
+
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+-- 
+2.53.0
+
