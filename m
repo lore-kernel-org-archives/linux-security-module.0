@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796857739;
-	b=eFqm9MzXj9cTP82VPzDh4/MOBAqRagRcU2g9L8JWFK5/p9fEbYsjvE5853AzrO2KD6xy
-	 hWA70Oh7jLQ+wuQ3aO1l+xThGnNCMIucKHpURNIEAf22JuGyIbqb3ZAIwx1HGOYi4yF3S
-	 EI7zf8Ga/P3ck9pR3LkpcGPiXUQbyuE3yDYvvLACPDUcNyv8FkMoKrG+JJNo5Pk/rShmU
-	 XjxaI6RQQO3izP2UJ7Aqm/eeJVl+5C1dpyYrhUV3BW3PGMt6OSlhSZL3lVC40lWm0KOV1
-	 2gAyMqIQBbUt9aBRnZ+awIVhe9C1tTq2aKbCxHIzLd9kXFGVgoi7+l+VwKR0y7DO8Lw==
+	t=1796858205;
+	b=havHuDh6L1IwOCHGXlhTK5k3n/YVoKtjskrg26jWjVQQeU9+t2wE69n43awGMS6YFzQj
+	 DrFN/NI4m2RZvfnB/onAh4BuHEKUUPIcUqvcwIw9OaLZEV4+4su+1W1fPCFL0iYFrmote
+	 NX5YStzky/bt8erzZbIlxgtfAdhVZJxucQDJTygYvvPIICGGZYFU0HyUzFUwUE8gRK53Q
+	 1CFYO6VdWdOv081pdXmy66gqc9nUfmaWqklzLxgAlLQUqO8jaPByKDqMCjA4sURjxdP5V
+	 YSPIYBPx5O1y7ZI72m7kLLMBH8ImWwhwuaVYOD4QiPb/zREIYtMaiZLl/sRffUU4LJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857739;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FrE6glOyqFcDLGZmT4dDAGphyJhWRYayUYr48MLOb0s=;
-	b=eIhKnm2MgL9U4Y8Y7JcNZgEfMG/YVblQafglaTqbuq/2q8Hx/SXJ5GXfK3R2eEagUlaB
-	 OYMQL1ZEf4PIttEDBc66oCNmTEPjecy1Kin+mQuC8WFJUchB6GvMvXQyvvCAXXpe+QRhg
-	 NjwZzBg1MuJQv/JEepN/XnxTi23ZadkfbWCusXmDkcb+7a1KMgUW61UPjSLttTeZNQxHw
-	 OoNEQnLQ/ktUQgSzXIdNKyxUZYzBPCKMimM4+oFnLYa1Tqn8+X7VZj3lvFZw17eP3/Rlu
-	 mwQhvqawNMUlb92aXPx5r0RjdH/GbNxWMtwp7e1ePi1OAKs7GsBzd6m7a+fWDZa5ctA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858205;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5+J3bXIMkztyi0fhvoxNhMT/5zcynNqm4MRTyKA65/g=;
+	b=Lcd6jfFS+F6PZyd0v+HZEbGhu7843o8PqIlBLuCH7qM4wYNRADHS6fsZ0/iKUoyvyZB6
+	 8GI9hhSucXDH+I1+aDsoOvyMeELxcYa3rBn1gCr3sk9HHdtE4VD99LdjhURKeH27aLvAN
+	 0bTfvfK0bRF5aHz90AZxMSel48wkIjxPBzKcbAfZkQPVX8Z8bSZZi9r2DmbmZ3DreHfhD
+	 SyLDHNGrIunSBYXHW0VYO2rnNxIIaK30bL0LyFAkzC8BoBRzTeqVJ4UQvoHZdiMTRfetE
+	 7zbDRtQgkL3NipHTh/yt/Yt4P6xRGBa0NRB7EBpMPMu/nvnuv7nUr7R5g3TASinA4IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwy27ykL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTcji2wJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48DC606A31A
-	for <linux-security-module@vger.kernel.org>; Wed,  9 Dec 2026 23:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6898F606A31A;
+	Wed,  9 Dec 2026 23:16:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwy27ykL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996021F0092B
-	for <linux-security-module@vger.kernel.org>; Wed,  9 Dec 2026 23:08:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTcji2wJ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C15441F00936;
+	Wed,  9 Dec 2026 23:16:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796857739;
-	bh=FrE6glOyqFcDLGZmT4dDAGphyJhWRYayUYr48MLOb0s=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=kwy27ykLiV+IhWtr3l89kzLkCyaHICG1FcJgzXqo1RbEdnjyTwPb/W8/VWxOEfMD2
-	 km1B1NOFG65bVTrvmwhdEKy7LD16XhQ8wfkS+nVKfJ4BWzqzLtrvM6DsS6edv6sYaV
-	 OokWH45t7rVuogSV9WMqcG0roFd3LWSHRvZLwmlMB2yS9yEP+j22/QMSOmd/wBFboX
-	 h2WB9X36YWcPBUlcXWSkkKtj3aCdHD4MV0kmn9LhKX9rO/noPgaAE61AZI4IkwWspN
-	 vCNu3qwfrulr0Jz9ZeCmAgx9VKsODlIh603+jB3wCJsolMfZNUndhOTaV/wjZJYNdI
-	 JSrq8+H2CDzBg==
-Message-ID: <sashiko-outbox-259851@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] KEYS: Refuse two keyring cycles that are never
- freed
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <7ddda417-d788-418b-bdce-b36940c772c8@mid.andrii.net>
+	s=k20260515; t=1796858205;
+	bh=5+J3bXIMkztyi0fhvoxNhMT/5zcynNqm4MRTyKA65/g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PTcji2wJ1bTIPcWzgU4Qn2zuzZW8bSApvqRIflE8SjXpHYjFmoJJEG3CnS4T+IzIy
+	 /ehogHcjWmrBZUy6lf4a9dEBfZZ+XlU5qVoMbEoHoEuIaC7JCrfl6absg5CrshIIEb
+	 nwWk22aQ+UpODKvfK9jBZsY3zS5nUk3lHoewCF8xmbtIOz+DvVggDepi9tBk8sJSxN
+	 XiZ3CfO8vpTG0EcX+FPrgx5jaoVFNsle51KP3CtC7PPL+MKz/Pi/tg18c4kfVTccZA
+	 QmJ9aBYxYekNBkpSVQNAkiXQ1rOgkZ4O9CDgqDiR7AsCLcOdHT6qts118QZuNA9zXc
+	 Zmnf3MWVyOxDQ==
+Date: Thu, 10 Dec 2026 01:16:41 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Andrii Tereshchenko <opensource@andrii.net>
+Cc: David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Mat Martineau <martineau@kernel.org>, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] KEYS: Check for keyring cycles through restrictions
+Message-ID: <axnhWS8DcrWbsNqO@kernel.org>
 References: <7ddda417-d788-418b-bdce-b36940c772c8@mid.andrii.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <bb2b38c4-08a1-4d4c-b1d5-ae14127caf09@mid.andrii.net>
+ <axnd-7O8sPSLR3VG@kernel.org>
+ <axnejYEZ2ZMsvLvf@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,10 +62,54 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 23:08:59 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axnejYEZ2ZMsvLvf@kernel.org>
 
-Sashiko has reviewed this 2-patch series and found no issues.
+On Thu, Dec 10, 2026 at 01:04:48AM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 10, 2026 at 01:02:23AM +0200, Jarkko Sakkinen wrote:
+> > On Wed, Dec 09, 2026 at 02:46:53PM -0800, Andrii Tereshchenko wrote:
+> > > A restriction that names a keyring holds a reference on it, just as a
+> > > link does. keyring_detect_cycle() follows links only and
+> > > keyring_detect_restriction_cycle() follows restrictions only, so a
+> > > cycle made of one of each passes both: restrict keyring A by keyring B
+> > > and link A into B, in either order. Once nothing else refers to them, A
+> > > and B hold each other and are never freed, and their owner stays
+> > > charged for them.
+> > > 
+> > > Make the cycle detector walk the keyring that a restriction names as
+> > > one more child of the restricted keyring, within the same depth limit,
+> > > and use it for the restriction check too: a keyring must not be
+> > > reachable, through links or restrictions, from the keyring that its
+> > > restriction would hold. keyring_restrict() now takes
+> > > keyring_serialise_link_lock, so that a link and a restriction cannot
+> > > pass each other's check.
+> > > 
+> > > Restricting a keyring by one that already links it, such as the session
+> > > keyring it sits in, now fails with -EDEADLK, and a chain of links and
+> > > restrictions deeper than the search depth with -ELOOP.
+> > > 
+> > > Fixes: 6563c91fd645 ("KEYS: Add KEYCTL_RESTRICT_KEYRING")
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+> > 
+> > Please at least write your own commit messages.
+> > 
+> > Applies to all three patches that you sent. You make zero effort
+> > rationalizing your code changes, and this is a problem regardless
+> > there is a bug or not.
+> > 
+> > Br, Jarkko
+> 
+> Thus, NACK for all three. Please, address this properly and make
+> sure that YOU understand what you are submitting regardless
+> of whether or not are correct as code changes.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/7ddda417-d788-418b-=
-bdce-b36940c772c8@mid.andrii.net
+And remove reports of tools you used, including AI tools. That
+information has no value. Unchecked code, even in good faith, is
+malicious acting in my books.
+
+Instead of "BTW, I did not read the code" you should read the
+code until your explain the gist to a polar bear.
+
+Br, Jarkko
