@@ -1,86 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866319;
-	b=5RFvj+pehj1eqVqIUnFi+eCcRnAlN7QNKrW9OTtQyBF+jdI2uQFrwZRT1jvhSp+ONkLC
-	 gnsRYN5BwVRSUkH8t/APdPEJS2TA4y8K7W5NrIBjP+by1llp3D+Z4izF9+LnEIAm7OW91
-	 f8gJhG9+eCdxs/OYT8+CXFRjWRrMpo/31HpgZO4hnLli6nipdrK/a8Mhls26SLbW8J8y3
-	 TxfbqBWQXdPY1PukDOx9EYcJMT5HUNYTgynMynCcx/ihJ+Hn+nVmo0Mwj5aELwgx609TJ
-	 W2CaSXTbL2DI4v7Ltt/+ZFHfjMBg4nK9HKwUILh108I9wa3NqxaeaNo0nTOaKhs8Wog==
+	t=1796866493;
+	b=pSF/rWz3RxStG4PdSxpBNOoB3Xe4lwJRivKU5DH26xE4uI6l/pNxQIoWJAiqVHRCFCnu
+	 YjuCyQTOia/sVkM4aFTOHO3ZOt/zJCkJQEg9Bc450U72FsGspfl58vHZIZIAOvjMWlVa5
+	 7N1Sbl4hbCEmPOEjfo9FyRaS8hkUntcClf8j7s/1nR+4lvM7N4F/ji6zh12/qox7QcYCU
+	 wtUfShfu5nI7cpitF98owuNA3JHBzEp5F47r2u3yHXlygXJxOS9qMrr159ajJ4MTK1425
+	 2yNWy/Z3CSkkKWEEoNVilB6wRy6J4/0RDT7ngEywUEcpYuXE4QXzSNNJ3PT4Kfya/LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866319;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=Nb5P6mnFiSlOoXAgthtyAWfmnIbtG5ZRxMWcqQdV+24=;
-	b=aHW/rTxq9v7260eArD82BLKEnfcaVpmJF8iyNGyas39xMpR4empuY5yhxd4XHYs5AoiC
-	 2JEnBSbnZ3kBFzcgFQVJrU5Zu2MDqYt6CFW9VXGU8amnjBtJw2RTxKPLih72YRSWKyoOc
-	 zeTrXp+fpDsyoLqH8kWxkudjNG61GovkcrBbeOYFXyv+XFUEsJcpuS3wzgyLeUrtLWpvd
-	 uhE9jBZsq1ejrrfXQYVdWxpzozzkTjAMx1udjekzvZgHCcGMWCZu6qYDpI1iuHrEEnEyD
-	 4prX4Sxg26BOIbLrgtBUsSHxhCMvUijEz0H9nXMS7Ljse+whJ8xuIaVuqbJUj/Wqphw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866493;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=Q2dkwC2frVrn/vseJLgkdHb1vBGqMeUIaLfJ5IVhbdA=;
+	b=m5In7A2RVUNqnvZSToAn+W7St0tDMzuLvqK80vLvBaiZm9yqIzHdxWTL68Jj8yM6xAPY
+	 rsVHs9+1byGAe0m7TXxXIV6rX86Fp/fuDiRzg9yC2DkZYOyVL0dFHQW+e+nCEbBhx7qkz
+	 +Kawu5mOJjzwOPQ2AUHXK9B2IYVhQHyMKnuA+LhH56sdwIx5XsjhahAnf5ID2L4SDo7fX
+	 mNUbbygTF4W+ORSLmu00JcAcGgBDSXtRNk+FQJ4zwtLmMi88Bxas/BoghaudPmXREe5L3
+	 JBVz5XK0kh0JIa04taU3vfGrRlEzwlKP3gSWRM3OlQ506WodyjFHMQTH04R5kY14AKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Bgulh838;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0Lfz7YkT;
+	arc=none smtp.remote-ip=113.46.200.226
+Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15F9606A31D;
-	Thu, 10 Dec 2026 01:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E15F9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B203A606A31A;
+	Thu, 10 Dec 2026 01:34:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B203A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Bgulh838
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id EB634405E4;
-	Thu, 10 Dec 2026 01:31:56 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 81AB72000E;
-	Thu, 10 Dec 2026 01:31:35 +0000 (UTC)
-Date: Wed, 9 Dec 2026 20:31:33 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Chris Down <chris@chrisdown.name>, Andrew Morton
- <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>, David
- Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann
- Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
- <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
- <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin
- <avagin@gmail.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah
- Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu
- <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Jiri Olsa
- <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
- Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui
- <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
- <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
- <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
- <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian
- Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
- <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul
- Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
- <rdunlap@infradead.org>, linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
- Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261209203133.6942f991@robin>
-In-Reply-To: <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
-	<20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0Lfz7YkT
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=Q2dkwC2frVrn/vseJLgkdHb1vBGqMeUIaLfJ5IVhbdA=;
+	b=0Lfz7YkTCUjGDNfsxMCIvz9tOJPw4CPHLp2cZ0bHIru4ix0xHRfykFFiN89Dwu2EbBG5WVPkb
+	FTegUAsHFKCuETtYNzJvymc6aFtixcO7FmXEgpBWP6RHXO5Xn3/1c6jXec6bvNO7oK4zxofvRTt
+	Y+hSg8bzzfFMp1vLzJ8Iucc=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jlFZv42txzKm8p;
+	Thu, 10 Dec 2026 09:33:11 +0800 (CST)
+Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
+	by mail.maildlp.com (Postfix) with ESMTPS id 5DCF440563;
+	Thu, 10 Dec 2026 09:34:41 +0800 (CST)
+Received: from [10.67.110.140] (10.67.110.140) by
+ whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 10 Dec 2026 09:34:39 +0800
+Message-ID: <e00e996a-1372-44ec-849f-990f24a71727@huawei.com>
+Date: Thu, 10 Dec 2026 09:34:38 +0800
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -90,43 +62,45 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 5aipm8fuga4nxc6hdhfrxayddbmqye8c
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: 81AB72000E
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX184IY4GhLUSDPM5QHMm48l4OhiLZwQCN5I=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Nb5P6mnFiSlOoXAgthtyAWfmnIbtG5ZRxMWcqQdV+24=; b=Bgulh838hqou/DsUL5cl+j/cuYhTMvRSmD40Ncak+AxO6UmKPjTRfvberURUmbfuOAMYJw09lPyGBvVqC1kN3KNokh4w84l4mX6AEOVN9NwUDzYciThH6B5ieF5aS7HAHFXuIKhHiJmNBH/MHdmcJkC+pgWcpp+ScYzvPO3kbJk=
-X-HE-Tag: 1796866295-462864
-X-HE-Meta: U2FsdGVkX19Z9Hdot4MHCz+MYJc7Eq1WpN5zXuL5J4UyFxR8MDFnjw+JB+5Dgz6C9AlizPKQck1Z2B6o0zSZFExgLtz0pivS1KOhgbCMkFWEQE4XZexJGa28aPNBg/LTYkiYihOOi1p7z/H9T+JXJg5U++98zv4D+pSHGqL3IHLxscGWNRI9fchEehrgvXH+OsAl1FmvX2+oNIXq/Xm4g82uF9OhizaPqPc3uBY1TxA/VEqy+rfvcF1QuNdLpUuS8CEgwD6CQxPiuXGVMPzWIJDMuCbQxzNp5T2W7hmC1udrHvdXdjIw7nZiSdGSyYxA
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 4/8] lsm: remove unused lockdown audit data
+To: Paul Moore <paul@paul-moore.com>
+CC: <nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
+	<jmorris@namei.org>, <serge@hallyn.com>, <shuah@kernel.org>,
+	<kalevi@kolttonen.fi>, <maguicai@kylinos.cn>,
+	<linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
+	<lujialin4@huawei.com>
+References: <20261207114433.2340643-1-caixinchen1@huawei.com>
+ <20261207114433.2340643-5-caixinchen1@huawei.com>
+ <CAHC9VhQR3gkf5H7hc2uG+nGHCvJVoDg1vQyv6G2SDx1_usAVdg@mail.gmail.com>
+Content-Language: en-US
+From: Cai Xinchen <caixinchen1@huawei.com>
+In-Reply-To: <CAHC9VhQR3gkf5H7hc2uG+nGHCvJVoDg1vQyv6G2SDx1_usAVdg@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemk100010.china.huawei.com (7.152.184.41)
 
-On Wed, 9 Dec 2026 16:46:20 -0800
-Borislav Petkov <bp@alien8.de> wrote:
+Take this via the LSM tree, thanks you.
 
-> Once upon a time, patches used to disappear into the void without comment,
-> but the development process works more smoothly than that now.  You should
-> receive comments within a week or so; if that does not happen, make sure
-> that you have sent your patches to the right place.  Wait for a minimum of
-> 						     ^^^^^^^^^^^^^^^^^^^^^
-> 
-> one week before resubmitting or pinging reviewers - possibly longer during
-> ^^^^^^^^
-> 
-> busy times like merge windows.
-
-I swear with the age of AI and Sashiko reviews, the new policy is wait
-for a minimum of one hour before resubmitting. But there's no more
-"pinging reviewers" as you just need to wait a few minutes for the next
-Sashiko review! After it comes in, you just submit the next series to
-get the next update from Sashiko. :-p
-
-When I was training for nationals in karate competition for doing kata,
-my Sensei would make it a point to only correct 3 things in my
-performance. After I fixed them, he would give me another 3 things to
-fix. I feel like Sashiko is doing exactly that. It gives you 3 things
-to correct and after you fixed them, it will give you another 3 things
-to correct, even though they could have been corrected from the first
-version!
-
--- Steve
+On 12/10/2026 4:19 AM, Paul Moore wrote:
+> On Mon, Dec 7, 2026 at 6:13 AM Cai Xinchen <caixinchen1@huawei.com> wrote:
+>> Commit f5d0e5e9d72d ("selinux: remove the SELinux lockdown
+>> implementation") removed the only producer of LSM_AUDIT_DATA_LOCKDOWN.
+>> The type, the u.reason union member and the audit formatting case are now
+>> dead, so drop them.
+>>
+>> Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+>> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
+>> ---
+>>   include/linux/lsm_audit.h | 2 --
+>>   security/lsm_audit.c      | 4 ----
+>>   2 files changed, 6 deletions(-)
+> This looks fine to me, and we can probably merge this regardless of
+> the other patches in the patchset, would you like me to take this via
+> the LSM tree now, or would you prefer to take it via the Lockdown
+> tree?
+>
+> Acked-by: Paul Moore <paul@paul-moore.com>
+>
