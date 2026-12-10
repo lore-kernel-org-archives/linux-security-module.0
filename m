@@ -1,67 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912809;
-	b=ci6dkUipJvGb3YrGk6gqxHZbdtV1nRjxXCPBARd2PtEXXi0oAMwUBQ/l4QLMzpB9ugt6
-	 F3dMP9w375M+oNdXrznU09fsgHGREgoV8eI0PxCU9FEfIRbNgePA4CPj1MJkx2uRFY2Kb
-	 47xTE2toD8CdLIW7GQP9XQTCFb2NnceJaerGRr5oXfULTqQCJk9Cxc/+59Hr9YF4FwSSO
-	 K1BX7FuQjoSU6QGE9u9kNbDH99K/Y9oVssJZXue7qV7Q4+ZwI/p3kp9qlr87MyvMrO9a0
-	 SwFdOpvt+tvjny6eH5l3Q8C7Sml9vaukYVA+xN2mHKX+2lWkv9RvLvgmMWFVPC5p17g==
+	t=1796913942;
+	b=Z+2YSXhoJBObuTdFeKZ3Kkgu6qfW2emIfEsGpytbNcOwF0/jp087RhpzG8llkpIfXKMy
+	 8Iryg0vFAG4SHJVUIABcdt4qybDVeWzkO69P0L5Jf3g4M2rEbNvvUDFDZ+SzzNSxjXTA+
+	 YC/yDh9dv0XoKNItxBuO56nIByMnRj5wY/KV6dTWuSMzkxATESyEZMaKFB1UajVPAWHXB
+	 12/B0vdDGMfnVtGAJiYmLNR09csfCwvRq+sIgCSPd8KuH9eVjtMflHtHFfAOZeNHcQA7I
+	 0AYLL5JwEnzY6WfzLpkEHQ76/94ZgeKxp46N9/3odAwXtSDtTyeiDXGHegdJ+8bZkxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912809;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pdfLAVvUElXJBks5pHJYj7iBhHUT+OltpLjfnZvcrzw=;
-	b=edNJl0muDDF9C10yZoiIyLPLI89hyK2UtOEpzEzHN5cSp5SuIkZlLKaKyN9iSaqRGjC8
-	 leiHXT0BLv+TGCjrZlAlfKN0heb2LjC/Y+hVaGV2NONFrAlQhIOOqqHZ3cA7VeZCPMnsG
-	 dSLAGpN9bvjQIn+KhbpJD2RcQfQZeykon7liATqkrLOWLjQXZ+dhTA7HDxxTgBBFbbKVr
-	 GR1mO9mJ+v2Tir+qJ7zNsVsEYDFM5IU1wO4SNjIhQh84OSVZAegrmiMZutI1nSn2nmV3V
-	 14kANnar8dB7ZnP7MLM2/93fC5L+aKYAFhd6qBswR7xmPH0RP5TYEGsMWjMpx5zLjHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913942;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=WAmaXBYwk1dWD8VYxJnsTNPocb+9gSX7aEnBamzuti0=;
+	b=FqlF6yKAzXZLWXp+DTa3HtutaUS8LPm8WUzsErWPB5GIyHtrCKYZ0ab7r4DEkW3haliW
+	 DKhchFvDjEJykSPwLbf8RMhu9nJWdao2bFuVUd7DbwiO6I8tMXmCZ29slm7lsNqWXYmKz
+	 QGZ4uCb21RyoVK8rUD7w8JwZlnB0buGWXmMPmgxylcw8y5wq9jszz7941BdnuYyAlsrMP
+	 1hfPSpD6pMTdkgj5c9eseU8cuRmSLCpEd9oyL+HDoda3iCB6W3bkPloUqWNXbijLIwU6/
+	 Aqz+5L5wDpKVR5e7U0WCZgbOWauLnoQYuUTSHhb5GMciKR1geB5cg+mkwz9+YN+W3eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiQ2BERJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D9D606A31D;
-	Thu, 10 Dec 2026 14:26:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiQ2BERJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E4A1F00936;
-	Thu, 10 Dec 2026 14:26:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912809;
-	bh=pdfLAVvUElXJBks5pHJYj7iBhHUT+OltpLjfnZvcrzw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eiQ2BERJ8Xb+c4XKjTh7Mtfb8tdGts/EEFIDKANs9a2YWw9LAfI1Ufj68ORMjeda8
-	 RooYDRzltkccgz5GnQHxGTzpywp+Ek+lDTC3IGN2cyDE4t+2Tsim3yQcA3UrmKHt73
-	 v2SFrqIL/98qrYvaTnKP4r+rmZkFuOaN10Lx2r+wIbNdHObebjneBi2xuVJP9Vhk2/
-	 hKyakbbcb5E+knmf2SmbMR2UyCmVKBUplxoxyM0EiyP/fCXYXHW4/Q/x589Isqqisj
-	 JMVyBR4ykMbT4PAsVAM5yPYaJadRFA7gg+I24uvbnFAhZtA3x8LgPTUVQhVX//RltP
-	 XlnEgw6R3CvIQ==
-Date: Thu, 10 Dec 2026 15:26:41 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Andy Lutomirski <luto@kernel.org>
-Cc: selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
-	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Singh KP <kpsingh@kernel.org>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, Linux API <linux-api@vger.kernel.org>, 
-	containers@lists.linux.dev, keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
-References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
- <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner>
- <CALCETrUM=gdZBmVkx0T0Vf+hLmqkgPDbUTnLW17dEaiK5DhMdA@mail.gmail.com>
- <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79897606A31A;
+	Thu, 10 Dec 2026 14:45:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79897606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id AC8CA68D0D; Thu, 10 Dec 2026 15:45:35 +0100 (CET)
+Date: Thu, 10 Dec 2026 15:45:35 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: Eric Biggers <ebiggers@kernel.org>, corbet@lwn.net,
+	skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261210144535.GA6070@lst.de>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com> <20261209030904.GC2380@sol> <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -71,27 +65,18 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
+In-Reply-To: <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wrote:
-> I'm thinking that this isn't a problem (except with LSMs, and I have
-> that covered).  So I actually suggest relaxing the rule so that
-> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
-> allowed, mostly for consistency.  (I'm less comfortable with it
-> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
-> least the way I've structured it.)
-> 
-> What do you think?
+On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
+> It would have been great to build all the required parsers into the
+> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is 
+> why I left the rpm parser [2] out, and allowed it to be loaded from a 
+> separate kernel module, so that Linux distributions can keep their existing 
+> RPM headers.
 
-Yeah, that sounds totally fine. The caller owns the new user namespace.
-Which means they have CAP_KILL over everything. So they can already
-kill(2) whatever autokill would kill.
+Adding in-tree hooks for out of tree modules is an instant NAK.
+Don't do that.
 
-And the child can't circumvent this by exec'ing something setuid.
-bprm_fill_uid() ignores s*id bits when the file's owner isn't mapped and
-an unprivileged caller can't map host root. And fscaps only grant
-capabilities in the child's user namespace.
-
--- 
