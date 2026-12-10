@@ -1,94 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.185.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923903;
-	b=2xDvT4HElRsqjcgBAjVGzeeKhw1lxmFQ95IGi0jNwXTlethKDlU6/tX7cLFBuSJgN6q1
-	 KWb+EkR6LhUtHJe79sKFDPEKP6XK6T5mwWkw+S/ZB31Dj2y9jVrOyzthZHg/6zRakiE0Q
-	 XveTvGfDkFq6csVpUoWf8lAyHv8IUNFx5fHo5IZn3NlzRiKZI6UOOo2eo8BY/lswZhcn4
-	 f+0MSXAHFjaBJTGmeKtxh+4nIhXUyuu6FoyN70kDGtM5SER8L7kUO6PKDfDbhrQLCn+lV
-	 sy/qIQgqSwnJ5A5xpZT6hQ3skM/VwuS2E4Eq78gX5Bqg8EPCqFRN6pMmxFh/MbohYxw==
+	t=1796924165;
+	b=Hwe9v3BUMPTQKv1+a8FAm7wjsb/i49zB5fh2Zp+rojbhNcerCDCF1zjrbmfGzKxCCqK1
+	 uryHk4p91nxzIR6Fp7cHmOitL7tMmAfKsQXrG1KRLSBSpjlgpdNuEKR+urlSSbANJvu1c
+	 DwZZOJvwYp9CKDN9Yoz6SowCwtKhJ8p47HSKjIVOojMTlZuOEVmRlzTGm3GIVFJs1emTQ
+	 ihp4XVpXVMFluYx/y6XOQpvUnLAKLjoIQAbiad8it+jRxX5Cgxo+6Qwbqs36lfYqQ2vz/
+	 PEet0dppxN2XpVys41fcvni4LmaIcxVoJP9UCf2X3qGyf+DySp7ZLBqGl01oRqiMymw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923903;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=GCVD942uRifX66eE4y+U1jUthQ4mXIOT8n3kVknu/Uo=;
-	b=jL1pBrqQT8R5cI1zdSr5sOn8wUilKo7jSMonXMG5H3N8rypV+iDYQfjzgd9qNmiL60/x
-	 guwY+wQ3Pqj3fLknIy64D86zAmRMGCgos0KU9ew6mO+RYmRM7r3x3Jf1P2dnVC0e2GvDs
-	 lCpOmkqxfOgJcyKvgXcKu+UQpK5R1RiknFcpIHIgPcj9gYjXpeqFBgegDvFALVwh0+AGd
-	 KmmKXISEN+KnFEuh+SMhpFU3Ao3nt/OQAqwExV0VqlyJRtx9lELuk0dlCVDGsTsfHyihe
-	 IZjApr7SB2HsF2aoRNumwqrdLuMnNU0y21bRT+jChi9p7VCV2m7JpOlNygkeA2DbU2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924165;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=t+u2KE3AEnKcLCszGMFnXKhcaZdzcWZU8S/DT+uKd0A=;
+	b=m5wNNz96ev++JWp+8ClCRsMZJkmYhvSbFYGNwO+ZkMya3NRUH+Ur5lp+0qY8S/IoAc4f
+	 GrxjbkkjC7NcxkA6tV0YgSUbQyIj6TaT5gxne6JO+nHIk0N9hzbTlipp4iU95neqxAQO6
+	 4t1CzpC6O/V4r1kh8ofN44yu9A7D24WqbHg6xrStAlTDix+GpJr9/x1UERw1zy3BxYk4l
+	 ePDZOOoCg360crticqqEtaFnqDqLqVnlnwhpHzSXp4ga3RDt8J1Ez8HLkne1gQXtrA2h+
+	 1tQsxvZWU85p5R6LPb8v9BKOWWWbeDoX5KtzZHPJ1JLj2DfPfP+4FHLcQWLxcdUFKWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schaufler-ca.com;
-	spf=pass smtp.mailfrom=schaufler-ca.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="m/gZe1fy";
-	arc=none smtp.remote-ip=66.163.185.153
-Received: from sonic305-27.consmr.mail.ne1.yahoo.com (sonic305-27.consmr.mail.ne1.yahoo.com [66.163.185.153])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e96mk1pj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9081B606A31A
-	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 17:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9081B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A73606A31A;
+	Thu, 10 Dec 2026 17:36:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=m/gZe1fy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796923901; bh=GCVD942uRifX66eE4y+U1jUthQ4mXIOT8n3kVknu/Uo=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=m/gZe1fyurMlIX1GsQGd0iBr7404OjC16j0ujvnKaEOCIE/IhWzuQgrBhI+OIMRgqVF4Oimiv1U
- WUc3Cq++JBXEhrLja4z+e29dIEEz2yvoyVncDCohXc2hDJ9Mxjs2DJWXtkBGbphTu6AK8XuW0aBXe
- iqvlpNrBj1GvD+Fw9We9f4ULLOl+89atYTfylRFYyXjXTdf8dIVnOxv8ObK1UFmY9Iw62F+YyWNfu
- sjuUpCYZwOITRX10b70vL8Ryet08R35pQHT8lkVUvvtSmrkmzEHkWhOgrvt65pL4AqXKaayXXmxby
- he5e6MBD5Jn9c55YG9o41Q3Q2/wF2ndozvgw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1796923901; bh=BXMIp+ALeMzDIGfA4zLx83sQjfHcsuNt+O0z3nmxTlt=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=Njvg/8lF1UnRt+BkqwEcsJrgSow
- OJY50I5rmG/nnmUlemVd55jeZUo+/EBaTVS0b6UOC2WXW/sxoiSTq3w51yJJJ6XRGvyRctjvvJxDS
- v5EqtvwlqFJdMH/Y1wFMFDlhhy4WOZP9RWpqR03QdonXRmEibAwEzzrZNag+efjaGAPhM5FfFUqV+
- DzZNd3seOv9zMYfa6cd2URuL88gKBuLRBatncBGhVbifyDXGIJjbtrdvaUCbmKhF58FJZOlmxMqrZ
- 08coZxFyTa6RqxWpMjwhxTmvevZkdJJsEFtSjfFs6QMmqeP3ekYOxTMk91a1DnfR8DMczS5U7VyJ+
- yUXP7jg==
-X-YMail-OSG: rtIwB3MVM1ne2KT_3mB2LSGZIoLGVwnM7yWtI09kkgqti9H_lHUBRZ9YkEKa1WU
- 4kKFEH4yfnkzapBnvVESxFR9KAmxiGaIh2bfK6kB.8YHLyfH2ndnLowmnRpsYyqkMJULgBVjVkMf
- 2g71qiWHYcbv7M0k069xtgF2AtdIGD4oCn60QJo3B.U6iiYkWDBj7o2juW1qS5_H9V1LhdFLtuAC
- WV2pc7Q6dHJrN8w9.89Fzo6lXSIOyEq0s9Y9YjkqaIRnE0PDNAu_ij7KoeYPxdvlm52ZEB5wI1B1
- I7y84dknSN2ZN1oQErBnVq5KHuaNC7F38E_Kf6tqFNr6PFhk9LKmJdGbU_Pi44TJEktptaDIxReg
- WysRbdJanQCRd7DL.bfAF2R3UnCAcC_WpogtwXiZj6aVTNNpFm2xfIPi09QBJb_A4R49owHPowMK
- D5QL.BnxgztvxjwYT1cJNElOffbp_crqaAgQIg2rmfsCihYMxyIrp8xRFPTdvppUNUCmPIbqqQ.z
- PZBHj8kzGlDnQBb5hVDtE02J7pzGjtVGcbMYq3iZiMht7bh3nftpTLlt_mtBp5ZXLhnCVlAyFVsd
- KuEtSZgT9co8pfNGcBPv6wVbsDVZccal3xzc068lxdp2ZAW_OZz3lBqFJqT7mu0w8mRbnHFrPeRw
- hPnQEW2vfp0ZT6c7Np3b107wfrxV9dJ4JCfUxbscWdFeEM67HO7Epy6s1irbVdCIUTItOLXYwlLy
- ULPnZfockgs.HQGctJ.PUucuJR9SB_BUhlmFJOU8PNUY04r3gOjogWDw_1p7dVfTiq5hTao_aeDS
- ToJL_lAsEMcQ.f2i.6sC7pyhHJoG0gzcdMLvIY1lKwCg5KaUnot8CRylfjgItu6W0fyiK_c_dk8B
- UI_AimcUSfKhNyt.BTj11_1be54AS5oSdR7HRmrd7G20gbFeLRH0s1sZpn321PGE6l5mm_5dBZtD
- zXYXLdKOa.rvSU4joTq9zVhdpdhJy.u8aDLwxen8xxzRzo2dcg.Pn92GD7yEsiqqYUnx_YuEp_yK
- kXqf4YZwNyTdTDDXm.qFofpTUDBwkO8P4OPSfjSUWVU5SqACr8Vri9BAJ8PNwM_8naWq9oLfbQxh
- gNTG4SSZPHYOoD.gnr7gik.qI9KdMvYBLAWyPLFqvQIrGXpH7YIfbjmv46rgPqxaOhCTo85IfRn_
- 7caYxABWDRQnKLBC0BYqWd3yjRkRnZWT2IhE7NShKoMPKG.NBLKfB_vy9Dak4rrqYQr0pFIV5lzo
- zS_KHZUNcgiNEjONAdkIPbaCLu6SMjoGKkl5Ho6HJFsK2.vp1A.BoPwBS0dyLPSjfeqZ2hARNERS
- BI9E1T8CMQo6eMyKeFMGw4fu6WDBxgZDXnzqt_Bkuj0dvf6YD.cj7L7pmmEPbjNxmrmguwoJGrpZ
- 0Q1JlZuIe2yJrXycsUuVhDpTYnlvZtG38rn1tPpeoRfvHUfxdF1rnRbrWplHx4xsb9WmNJII7gNj
- azQMJwZLEZh6F9ZERvCTE9sDAIKWUU0vUzhvgZsGOnWgqRDjWyFfO9nt6ftoCxb4TKpPVDdOadFd
- J7y7pzP.exAans17cpkax_Jwr0bTB6Hv3XHhGh898LWbem_75Gk812vplztcaHJfcy0abDG1A0nY
- 5M.Y3Q6n_ob7We58PDkpFnozhc1j3RfPY4SG_ko4q8Nzm4P8W_HzRvRMb2JoKGxm22b3G9bUhvnO
- IfERyKdrQUIkXdMMUrYmcBQXQk2WL_hhjQY4OpyhylLSuZ0v2UvDlZ_edroCFnfoKAtoTHVd2407
- w_2BW.tFasZY6XCWL5UWGsqrMI5lIqGImz8nKO2uXMebF2Qap8ODz9IsAA.xvn4UZmHQIXnPPkak
- kOX75sr8Y4i2dXRuSy_YqGxq4WxHWU.1buAe3fGKUoPOUnU5RK76SHPqdO.dfya1FgfWgYFkjRrg
- dEBWA5q.UJWRhe5j_V8hDNP4g409RzY0uEpQr9dPz8dMi8KcNgKFsOtcIZNsfNw8PZQjQ88KNZEA
- fRMQgr2WppAFtiixDejzyINVTDrX9AGav5OCVFdairUadDIuy6jeEnxvs.8ou_zW3Msk8vAoGorT
- n_5FKFljl2vogQmT4GimuvvfRglw9nFF6TUMLJIlhCAK4y8VMHyE6ZS.u0MbnbONneyaYkt.H6HB
- JOkJXQ5wOBqMrRdlpaQ4ZBzaP.wzDGTmIfg2yZltft3TjrNTuSvmImbFXA0tr2Qc99zMVkdCkUfP
- QRmJJB2txh4GilbotO57nlKZUGLkxB.IctigmuWAlFUIliH0kSNWiDQ8ODt1UhqVLpoS0qJsrbR.
- bJ5cEf4DS_9oqHxckCXq6xT2AbL0B_Yo-
-X-Sonic-MF: <casey@schaufler-ca.com>
-X-Sonic-ID: 6d5687de-9c98-41de-bf20-7d6046405995
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.ne1.yahoo.com with HTTP; Thu, 10 Dec 2026 17:31:41 +0000
-Received: by hermes--production-gq1-7c58b65db6-2xwcn (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID b556c95cc3b57a2c549a5cd7257669f3;
-          Thu, 10 Dec 2026 17:31:38 +0000 (UTC)
-Message-ID: <61b9e614-fc9e-4c4a-bce8-257ce143d396@schaufler-ca.com>
-Date: Thu, 10 Dec 2026 09:31:36 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e96mk1pj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14A141F0092B;
+	Thu, 10 Dec 2026 17:35:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796924164;
+	bh=t+u2KE3AEnKcLCszGMFnXKhcaZdzcWZU8S/DT+uKd0A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e96mk1pj4zt5W8v18nY88jX6z5N3QcMhiPf5TF/GSTZQIUudnkcsCuieyXacuEXox
+	 LeQNdZ4bExJMM8xQMv80Z6OXSUBcSzB6CML5Z/ayI+eKWBdfNEYieQN8KRt5oY2wIV
+	 xJXtRzpGVJYixZB2j4Z4J611I4FVphm3ccjkDg93pXJEIohFAAWdZ6pl/A+D/ZVfqN
+	 g9FBKXTCtFsYQvmKo0HFRneyZUaDmrDfx4yPjKNktmglG78XFuKz8cPFt1XzYlktuU
+	 kY5U4LI8+8z51M/oWSpaH31f6g+/iZuwzm3REMFmlMJNCuZRdjI5HjR/y+vJ6jyAE3
+	 vSyWAQgsS0e9g==
+Date: Thu, 10 Dec 2026 17:35:43 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
+	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 2/4] mm/mseal: seal system mappings in
+ __install_special_mapping()
+Message-ID: <axrVWOMUjMfyyoLi@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <3bcd461cc1ad7cf882aa639e601fa1aae878b154.1796862702.git.chris@chrisdown.name>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -98,141 +82,192 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] lsm: Set PF_SUPERPRIV only when all mmap_addr hooks
- allow a mapping
-To: =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- Paul Moore <paul@paul-moore.com>
-Cc: Serge Hallyn <sergeh@kernel.org>, =?UTF-8?Q?G=C3=BCnther_Noack?=
- <gnoack@google.com>, John Johansen <john.johansen@canonical.com>,
- KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>,
- Stephen Smalley <stephen.smalley.work@gmail.com>,
- linux-security-module@vger.kernel.org, kernel-team@cloudflare.com,
- Serge Hallyn <serge@hallyn.com>, Casey Schaufler <casey@schaufler-ca.com>
-References: <20261118165603.2573289-1-mic@digikod.net>
- <af05da939ea7510bdce8f39a26f033dd@paul-moore.com>
- <20261210.BoPup5chee8r@digikod.net>
-Content-Language: en-US
-From: Casey Schaufler <casey@schaufler-ca.com>
-In-Reply-To: <20261210.BoPup5chee8r@digikod.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27199 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3bcd461cc1ad7cf882aa639e601fa1aae878b154.1796862702.git.chris@chrisdown.name>
 
-On 12/10/2026 7:16 AM, Mickaël Salaün wrote:
-> On Wed, Dec 09, 2026 at 09:27:27PM -0500, Paul Moore wrote:
->> On Nov 18, 2026 =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net> wrote:
->>> cap_mmap_addr() sets PF_SUPERPRIV when commoncap grants CAP_SYS_RAWIO
->>> for a mapping below vm.mmap_min_addr, before the other LSMs' mmap_addr
->>> hooks run.  If one of them then denies the mapping (e.g. SELinux's
->>> mmap_zero check), process accounting still reports a use of privileges.
->>>
->>> Set the flag in security_mmap_addr() once all hooks allowed the mapping,
->>> as ns_capable() does after security_capable().  commoncap runs first and
->> Minor correction, I believe you mean ns_capable_common() in the line
->> above.
->>
->>> denies such a mapping without CAP_SYS_RAWIO, so a successful hook chain
->>> means that the capability was used.
->>>
->>> Cc: Paul Moore <paul@paul-moore.com>
->>> Cc: Serge Hallyn <serge@hallyn.com>
->>> Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
->>> Reported-by: Günther Noack <gnoack@google.com>
->>> Closes: https://patch.msgid.link/avxjfHybQBcATFKV@google.com
->>> Fixes: 9c0d90103c7e ("Capabilities: move cap_file_mmap to commoncap.c")
->>> Signed-off-by: Mickaël Salaün <mic@digikod.net>
->>> Reviewed-by: Serge Hallyn <serge@hallyn.com>
->>> ---
->>>  include/linux/security.h | 6 +++++-
->>>  security/commoncap.c     | 6 +-----
->>>  security/security.c      | 7 ++++++-
->>>  3 files changed, 12 insertions(+), 7 deletions(-)
->>>
->>> diff --git a/include/linux/security.h b/include/linux/security.h
->>> index 1e89bc1fec17..faf118b58ade 100644
->>> --- a/include/linux/security.h
->>> +++ b/include/linux/security.h
->>> @@ -1209,7 +1209,11 @@ static inline int security_mmap_backing_file(struct vm_area_struct *vma,
->>>  
->>>  static inline int security_mmap_addr(unsigned long addr)
->>>  {
->>> -	return cap_mmap_addr(addr);
->>> +	int rc = cap_mmap_addr(addr);
->>> +
->>> +	if (!rc && addr < dac_mmap_min_addr)
->>> +		current->flags |= PF_SUPERPRIV;
->> Aside from the typo (?) in the description, I think this patch looks
->> fine, and it fixes a real bug.  Serge had mentioned preferring (rc == 0)
->> as opposed to (!rc), would you have a problem if I changed the
->> conditional to the following while merging (I tend to prefer the extra
->> parenthesis, even if they aren't strictly necessary)?
->>
->>   if ((rc == 0) && (addr < dac_mmap_min_addr))
->>
->> I'm personally less bothered about open coding the flag setting in the
->> two different security_mmap_addr() instances as they are the same
->> function, but I can understand Serge's concern.  In this case I think
->> creating a common helper is more code than it is worth.
->>
->>> +	return rc;
->>>  }
->>>  
->>>  static inline int security_file_mprotect(struct vm_area_struct *vma,
->>> diff --git a/security/commoncap.c b/security/commoncap.c
->>> index 9794a594bdd9..36c7b394867d 100644
->>> --- a/security/commoncap.c
->>> +++ b/security/commoncap.c
->>> @@ -1471,13 +1471,9 @@ int cap_mmap_addr(unsigned long addr)
->>>  {
->>>  	int ret = 0;
->>>  
->>> -	if (addr < dac_mmap_min_addr) {
->>> +	if (addr < dac_mmap_min_addr)
->>>  		ret = cap_capable(current_cred(), &init_user_ns, CAP_SYS_RAWIO,
->>>  				  CAP_OPT_NONE);
->>> -		/* set PF_SUPERPRIV if it turns out we allow the low mmap */
->>> -		if (ret == 0)
->>> -			current->flags |= PF_SUPERPRIV;
->>> -	}
->>>  	return ret;
->>>  }
->> I believe there is another issue we need to consider: Smack currently
->> defines its mmap_addr callback as cap_mmap_addr.  Granted, I suspect this
->> may be a holdover from the bad old days when capabilities had to be wired
->> up directly into each LSM, but we should check with Casey.  It also
->> shouldn't technically matter since the flag setting doesn't go away, it
->> just moves, but still, let's make sure Casey is aware and okay with this.
-> Casey, please take a look.
+On Wed, Dec 09, 2026 at 07:32:55PM -0500, Chris Down wrote:
+> VM_SEALED_SYSMAP isn't really a VMA flag, it's an alias for VM_SEALED or
+> VM_NONE depending on CONFIG_MSEAL_SYSTEM_MAPPINGS. Every caller of
+> _install_special_mapping() on an architecture which supports sealing
+> system mappings has to remember to pass it, and it keeps those callers
+> on the legacy vm_flags_t API.
 
-The Smack code dates from the initial stacking patches. There should be
-no problem with this change.
+Well, _install_special_mapping() always passes the vm_flags_t parameter,
+until I convert that this bit continues to be so.
+
+Maybe worth saying instead that VM_SEALED_SYSMAP uses the legacy flags API
+and this patch avoid sthat?
 
 >
->>> diff --git a/security/security.c b/security/security.c
->>> index 36365fac5801..fd6717de31ad 100644
->>> --- a/security/security.c
->>> +++ b/security/security.c
->>> @@ -2687,7 +2687,12 @@ EXPORT_SYMBOL_GPL(security_mmap_backing_file);
->>>   */
->>>  int security_mmap_addr(unsigned long addr)
->>>  {
->>> -	return call_int_hook(mmap_addr, addr);
->>> +	int rc = call_int_hook(mmap_addr, addr);
->>> +
->>> +	/* commoncap granted CAP_SYS_RAWIO and no LSM denied the mapping. */
->>> +	if (!rc && addr < dac_mmap_min_addr)
->>> +		current->flags |= PF_SUPERPRIV;
->> Same as above.
-> I'm fine with Serge's and your preferences.  Please take it with your
-> changes. Thanks.
+> Let's instead have __install_special_mapping() seal the mapping itself
+> when mseal_system_mappings() says so. The callers still pass
+> VM_SEALED_SYSMAP, which no longer changes anything, so the next patch
+> removes it.
 >
->>> +	return rc;
->>>  }
->>>  
->>>  /**
->>> -- 
->>> 2.56.0
->> --
->> paul-moore.com
->>
+> The only special mapping on these architectures which didn't already
+> pass VM_SEALED_SYSMAP is the x86 uprobe trampoline, which is now sealed
+> as well. The previous patch makes sure that's safe.
+>
+> Since this seals all special mappings, the architecture opt-in now
+> requires that none of them are moved or unmapped.
+>
+> Reviewed-by: Jeff Xu <jeffxu@google.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+
+Much cleaner in general, but there are some structural problems with this, see below
+
+> ---
+>  Documentation/userspace-api/mseal.rst | 3 ++-
+>  init/Kconfig                          | 5 ++---
+>  mm/vma.c                              | 2 ++
+>  mm/vma.h                              | 5 +++++
+>  security/Kconfig                      | 3 ++-
+
+As noted on the cover letter, let's please not keep this here.
+
+>  5 files changed, 13 insertions(+), 5 deletions(-)
+>
+> diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
+> index c039d782f9f5..060c9829306b 100644
+> --- a/Documentation/userspace-api/mseal.rst
+> +++ b/Documentation/userspace-api/mseal.rst
+> @@ -133,7 +133,8 @@ Use cases
+>
+>  - System mappings:
+>    The system mappings are created by the kernel and include vdso, vvar,
+> -  vvar_vclock, vectors (arm compat-mode), sigpage (arm compat-mode), uprobes.
+> +  vvar_vclock, vectors (arm compat-mode), sigpage (arm compat-mode), uprobes,
+> +  uprobe trampolines (x86).
+>
+>    Those system mappings are readonly only or execute only, memory sealing can
+>    protect them from ever changing to writable or unmapped/remapped as different
+> diff --git a/init/Kconfig b/init/Kconfig
+> index c8a7cfa60a6e..833b7f6c44ee 100644
+> --- a/init/Kconfig
+> +++ b/init/Kconfig
+> @@ -1956,9 +1956,8 @@ config ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
+>  	  A 64-bit kernel is required for the memory sealing feature.
+>  	  No specific hardware features from the CPU are needed.
+>
+> -	  To enable this feature, the architecture needs to update their
+> -	  special mappings calls to include the sealing flag and confirm
+> -	  that it doesn't unmap/remap system mappings during the life
+> +	  To enable this feature, the architecture needs to confirm that it
+> +	  doesn't unmap/remap any of its special mappings during the life
+
+ This isn't true for x86 or s390. And already wasn't:
+
+arch/x86/entry/vdso/vma.c:
+
+static int map_vdso(const struct vdso_image *image, unsigned long addr)
+{
+	...
+	vma = vdso_install_vvar_mapping(mm, addr);
+	if (IS_ERR(vma)) {
+		ret = PTR_ERR(vma);
+		do_munmap(mm, text_start, image->size, NULL);
+		goto up_fail;
+	}
+
+	vma = _install_special_mapping(mm,
+				       VDSO_VCLOCK_PAGES_START(addr),
+				       VDSO_NR_VCLOCK_PAGES * PAGE_SIZE,
+				       VM_READ|VM_MAYREAD|VM_IO|VM_DONTDUMP|
+				       VM_PFNMAP|VM_SEALED_SYSMAP,
+				       &vvar_vclock_mapping);
+
+	if (IS_ERR(vma)) {
+		ret = PTR_ERR(vma);
+		do_munmap(mm, text_start, image->size, NULL);
+		do_munmap(mm, addr, VDSO_NR_PAGES * PAGE_SIZE, NULL);
+		goto up_fail;
+	}
+	...
+}
+
+s390:
+
+static int map_vdso(unsigned long addr, unsigned long vdso_mapping_len)
+{
+	...
+	vma = _install_special_mapping(mm, vdso_text_start, vdso_text_len,
+				       VM_READ|VM_EXEC|VM_SEALED_SYSMAP|
+				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC,
+				       &vdso_mapping);
+	if (IS_ERR(vma)) {
+		do_munmap(mm, vvar_start, PAGE_SIZE, NULL);
+		rc = PTR_ERR(vma);
+	} ...
+	...
+}
+
+All the unmaps silently fail.
+
+HOWEVER in practice, the load_elf_binary() -> map_vdso() code path will
+SIGSEGV the process right after doing this.
+
+For x86 though,your series changes things, it removes the
+!CONFIG_CHECKPOINT_RESTORE conditional, which then makes this reachable
+dynamically via map_vdso_once(), and then you do have a problem.
+
+So you need to figure something out for this or reinstate the
+!CHECKPOINT_RESTORE requirement.
+
+
+>  	  time of the process. The existence of this flag for an architecture
+>  	  implies that it does not require the remapping of the system
+>  	  mappings during process lifetime, so sealing these mappings is safe
+> diff --git a/mm/vma.c b/mm/vma.c
+> index da7f3b077007..c72567c5d087 100644
+> --- a/mm/vma.c
+> +++ b/mm/vma.c
+> @@ -3718,6 +3718,8 @@ struct vm_area_struct *__install_special_mapping(
+>
+>  	vma_flags_set_mask(&vma_flags, mm->def_vma_flags);
+>  	vma_flags_set(&vma_flags, VMA_DONTEXPAND_BIT);
+> +	if (mseal_system_mappings())
+> +		vma_flags_set(&vma_flags, VMA_SEALED_BIT);
+>  	if (pgtable_supports_soft_dirty())
+>  		vma_flags_set(&vma_flags, VMA_SOFTDIRTY_BIT);
+>  	vma_flags_clear_mask(&vma_flags, VMA_LOCKED_MASK);
+> diff --git a/mm/vma.h b/mm/vma.h
+> index 0dacecb7ba27..5107c29e92e8 100644
+> --- a/mm/vma.h
+> +++ b/mm/vma.h
+> @@ -799,6 +799,11 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
+>  }
+>  #endif
+>
+> +static inline bool mseal_system_mappings(void)
+> +{
+> +	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
+> +}
+> +
+>  #if defined(CONFIG_STACK_GROWSUP)
+>  int expand_upwards(struct vm_area_struct *vma, unsigned long address);
+>  #endif
+> diff --git a/security/Kconfig b/security/Kconfig
+> index f7bf6cdc6229..a773985726a3 100644
+> --- a/security/Kconfig
+> +++ b/security/Kconfig
+> @@ -57,7 +57,8 @@ config MSEAL_SYSTEM_MAPPINGS
+>  	help
+>  	  Apply mseal on system mappings.
+>  	  The system mappings includes vdso, vvar, vvar_vclock,
+> -	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes.
+> +	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes,
+> +	  uprobe trampolines (x86).
+
+As per cover letter, can we just move this to mm/ as part of the series
+please?
+
+>
+>  	  A 64-bit kernel is required for the memory sealing feature.
+>  	  No specific hardware features from the CPU are needed.
+> --
+> 2.56.1
+>
+
+--
+Cheers, Lorenzo
