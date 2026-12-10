@@ -1,87 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869650;
-	b=w68p4nmJVvVyp5mDX24a62egXx9RiXPMYK4HRoHYWPVyMTtwLmm3e0hhn1SkDfQx0Ka5
-	 HWVWqdGzJKOhu1xjsTxtFsynSZlgIzKvT2K3H2hx4yEiGhF8Afek1KVpXp+IuWv+EGx6Y
-	 HwdDvYORMi2spOdEHMj1UIxIQPeciUOM+FmGnuiR81e4AS/LzQa6dw9szRtBjTTF8CfNS
-	 /MTSuA0QK+FqMF7shv3U3KoxWoweibRB4+eR0mKSjdpV8CkIZMyfW5DAltLj6B7WTyI0M
-	 a4zxS6p+tdDoEbfWLP3DwcCXUqDTc59ANUl2DZ9dKBUAPwLgBTDQO6yY7iWybAU1VUg==
+	t=1796871435;
+	b=DkfsnnmEuIkryMVK60l1TH3qIsuXFxa4XMhBBK8BvDMb+v8h1bCHBf5EiJ+FVyFLMfWZ
+	 8SeXUrao0i2bTZAmWFvMf7tBJU4Yfm5XhvLm0wXMXCjt8eZ75JvNkAV8mMRMz4QBvy23w
+	 HbZdZtL88KXHVyutD4zCce8kbA2a/8zIKPqtqI1UlcilTG8K6VZvbXXKg0uqZV7W2Eef2
+	 vseDHb8h8d+a7j49uhhwpKf9Hk0t3hknvjwiY1XckrsRXgwxWTvX4zCPjS3bMb+AfYcDz
+	 e4j2aLGwV1tJRoD1qZAu35EEUmMB7TmZipzoS6kWV0Klk5rPXC5IlxRieYrG34YCEHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871435;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:From:To:Cc:Subject:References:In-Reply-To;
-	bh=QeX10P8co8h4TGZ8qBB7qmWQmXwnPOINiffUZww5woM=;
-	b=cNast5dRw5hEZtKUlPQIKuNUYElYSEJUqikANVh6wws0p9KIoPOIex11OB79u9mOps/3
-	 ttTSjPzNIb/qVXqhTKJKWInh2TjyFPhyo4GbwDnNrTHw8c8Ke4XfSDonLaH1++YPJYO1w
-	 S7X1r9LIeLnXN2tsL2zNvi4BC2KS9Xf+uKb3dFPbQhKuzrXbYEzWqpbJWzdDe+EE5AB+p
-	 XSY3+1BKDdF42iO3q0jZtyLJbbzA2HXmoEJ7ukDsoeSp9ZnO5d9RTtmdp4Miur87bh2Be
-	 e6VAqZrbeqrkIcbFoqVrbdRqQRYc2Wg2kCNDOe+Pq5n8Vfj+KQq9gbX9LaTbpKYMuBQ==
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=+l4Z1a2nTKcXydRryj4ZAE45+jEK0v37YZN4LS1m8n0=;
+	b=1Igpg1ThjO8zNiFlwgpZsPhHDwBEDkWw7aFwJvxxxfjXOgLiLmsJi+i4NRdNnjRyjV93
+	 vJtxIrZY7R9sYuxH8XZC8qP2ElgKmNn63P2fQCBH4dwi0Wkq53QbkAjRzKgC+kn86BUUj
+	 qX08XgcJuw0ROWRbzh6R64dfLaP94qTBAk2HCDfEfre3SbVPN6MaMSTTbKv/auuSOAuxJ
+	 BPc5BZUTYrhm7SxmrTYtb/A+pYgqdIedEudg8p1MsFWNvL6aTZQftnxVhmE3oCN4s5Jeb
+	 RmKq0lUHemyd1oj1k36r0oosU0hPoxpk2+i+u2pwsubcXHhiQ8gIlZNqweb8m2hyuDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=dImm9+BJ;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=gGhz7cH7;
+	arc=none smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C6D606A31A
-	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 02:27:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C6D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C58E606A32D
+	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 02:57:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C58E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=dImm9+BJ
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-949680e6d82so137808185a.2
-        for <linux-security-module@vger.kernel.org>; Wed, 09 Dec 2026 18:27:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=gGhz7cH7
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b10d24345dso13753447b3.3
+        for <linux-security-module@vger.kernel.org>; Wed, 09 Dec 2026 18:57:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796869649; x=1797474449; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
-         :content-type:mime-version:message-id:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QeX10P8co8h4TGZ8qBB7qmWQmXwnPOINiffUZww5woM=;
-        b=dImm9+BJ3gf6a5FNqQ9EFEnKSr9M8vVETtTekNzHuBRb1bkCW/h5TuTr2JPOyueKcX
-         t7XaEvOE7uuM05oszl2VNFM93w4cAdnmIdipwQkwCYPDrCe9KqcsnE1R+eBMH1SZMniU
-         ZrXZfJA//h2uUvoaveEvgYcJay3YM2t1GeXvaL8n2TZy78pGvqH+3QCwUtCGj1QXaGou
-         qvZBqhyDzBS3u4jakbdD8V122LRu9BsqERIr97xXxbmuX4oaY2/Po+j23WXbK3DInaF0
-         4wSlE/Bp6aa/rgWpmcm62P8iVJFV8wPDEi0bcyYe8XhLtS2cSzWTs0P8WWMovGoHX8hA
-         7f2A==
+        d=chrisdown.name; s=google; t=1796871434; x=1797476234; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+l4Z1a2nTKcXydRryj4ZAE45+jEK0v37YZN4LS1m8n0=;
+        b=gGhz7cH74RGO9IIu9qT9DDLYInq1Lz9ISFkDhPHzz91YfPRISX4ctsThrv62lK5xvx
+         Itee9jgZuEYBaz6jtXVoPByo7AAq8hOdD/Kdp4ckZrwJhQ1wZ/kPII5ByoWmjgAkNgf9
+         EktEFe6bPji/S1dfScPF03VwW3AokACugLf/0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869649; x=1797474449;
-        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
-         :content-type:mime-version:message-id:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796871434; x=1797476234;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QeX10P8co8h4TGZ8qBB7qmWQmXwnPOINiffUZww5woM=;
-        b=t4vFywgEqY27PRvT4OQKNuGH2Te/kHwykfl5RBMs943MRsqhbzY2A4jfl2EYvu5Fre
-         EvuVIMOZU5TXmPR5fPzcQnAx71lTvkhqmANcIOeUUPYDPcWXgOh8ffQV89YUXHe4gPmn
-         HQO4YI/ElVSJNRrHaHqvab7LWBXOd4Xpp+asbUMsup1QTPzUDyDsHhxrfvP4O2R182DS
-         eZfDu6F9yYn/hphwG0n1pw1nrrU6Mj/m64KUz2qSpHh27zVBOvhpESZ7waSxhiY26KcW
-         t+5oII+OD6QWKNjCCSKrDU8321xqdMkz5lY2g2Sl6yIzdGiYHenqF1bpnLUv8r74glOZ
-         OgnA==
-X-Forwarded-Encrypted: i=1; AL+hErHiaonPPRGlu8hIMJlDZkLARhzjZyHswMbqpDOfHmsTOn5FLfzD3PHR6zWbJrAtU5gN6rN0W2hYQPKK+9V8aDVypGZjLko=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/WBQyXRClTc+ucM3dsn1fhmu25uBNfb38Dtt40y2agyk/7jhEG
-	501M+YdiKVeLfREl/0XC2gSlkQmMduPjXjueumiw/oQMt/OsDzweuKp6gN8g7Tej+w==
-X-Gm-Gg: AZFdTZeYqA7fboTnQEGvQk1UeM/aSnEkxe7K5DAesB4oXxG5Dc/dvnaJnLZbYAbIGLH
-	iOdO8wwX3r6NmHRenRNbO+pZ5x6VDWe9S4HPYgXT+KaHJayJQUq6U21T0wEz4J49N5xVLV0iLkC
-	Awq5xYLg/0nf1AnZ/ZG1c7TRE8LXA31RrzvBL1wYHWnvrL6YzoDy2SI+c5F7RqkVms/057mnV2O
-	iiQJqaN3CyviVbjV9gHVi5dLKflVopttMpQiKeiXsOj3QdXdz5kZTi+FBdZ3e0YdQLf+lr7G1IF
-	C1BlZzsgSzcxp0sTjdgFLykmdNwyJTt0fJ33oluLjgOzpbGwaUcKgrqGoC/xWOxy/OYN2pVm6gc
-	gXntwnlu++PM0A3UvVC3Ip8jjtZE6QyuOwiT2gibks1gzY0F4UGU3wHroV4XO27e0m+w3Q0EOB0
-	kYJMov58kmxlSdbZ4TSmhGMtAXZs+isoKheyvmZtnAD6eg2ZcAzpFVGK5Y8Txs0GePHgSJQBRC0
-	DwMT0/idRziws13aZ+Ypa7W3Wc2ezSkIXrymHkjjrphyUzC5SsDr2CvhmIVHvKYcX0wxKb7C5ag
-	+1FflEeX5pbefJjGrN1+oZmA4/mrJpAezbY36aLdvEa8TfPkLSQV0ta99lMy2udTtO6sxZ646Zj
-	VVVEWaNMPPiXOZBvlGW9qANEuF33IXA==
-X-Received: by 2002:a05:620a:1b87:b0:939:a199:45b4 with SMTP id af79cd13be357-94ac2e7183bmr820499385a.39.1796869648825;
-        Wed, 09 Dec 2026 18:27:28 -0800 (PST)
-Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43f0bb7sm324618785a.9.2026.12.09.18.27.27
+        bh=+l4Z1a2nTKcXydRryj4ZAE45+jEK0v37YZN4LS1m8n0=;
+        b=YQf5Z8USmFhF93uUA2zYparh4LI6JaciSDNMAA0L0v5PhI/UMnVJpyW8j47M3xFpUA
+         NucAHcgI80bVEDyaYQtUY0AdMeP0OBoX8NPW+0jr4ZsEBiNsqunS6nMYl2offGhGrygc
+         yg8dba+KRXLlK3kNgfB0FgU/wBVSk8l47/cP36hNWra/Nqbs6ot8UtU5x6+fOWz2+9A2
+         da6ykJlpwCfxh8RONYbdl7M1owCiRoQMarWAnHCi4NrVMZwLWHLPB3R+9zB2ettulFL6
+         VNyuugeDmHJJvnqep0Lf7DxeR1BZUF/6/kwsgRGixYe3Ltt2g0Glw5Rgpxf9Ove2Fyt2
+         8EZA==
+X-Forwarded-Encrypted: i=1; AL+hErHUNwY7WPk296iiZeteOQLNh8NKTHelDSdF8xlaE45AB67gQdCjTwnI9kCYm68u3T0wEQvmdqcidMw/67rGYBtxAUZBAgs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Y2X0KMmO1GCpRE7Xh08cs8FvGCbQmWtveeznneSI6NiypJkZJ
+	gnBYQwJDe0SXMJW9YaUC+OEtNAknIfRi4ZwNIzMpJ0gTaYbkWu83gzhfoJ4sfQoEyew=
+X-Gm-Gg: AZFdTZe6AiopYW8xc2QpG9DI/pCg3mvWHLLKc2ZgDbkCjzJDkBaGc3mu2LgT5cuTLSh
+	WGiYD3I+QVmGTCiTxaZ8TzcAvDYJHsfXm5SFN1V9Mmj12LLjTv3g3cBiD6BOxRR7bLspbo7dlC7
+	nu7QlozMuzJG9uieYAfA5JLnfH2WFeBp0rYZGrRWGU8vTM4pqRMAeVndKWDbNur0SkG/gIopQGA
+	qamlVLTbvmTIPSTrDxvkTTVTvEDGF9HbWJKJyRvaKzE2lax8CeNv9ekwKXxJh+6vjWsutjh6sXw
+	ezSqd/WL5PXCGs8gpknV/zNIM1Tqjeov+AzXf9KoMi0vgT8PRb1duCYM1n4gZYDfD2ova3nB8h6
+	vbK4ZqPt8REjvAENIRSYjpjsP0q4U1SvBn8GyAVIttghbc4c+USEp5L9CszYoo7KEQ5LPo0LTT7
+	uu3sW4LelYtiThrd1Y4dHt11uCXE3lXoBD64nZNspQftZM4ZW+TCzMbOuLmwq7NGm07wvLWQHSm
+	tVGjy0x2b6kdICW8aph/doWgwta12X5hG2ui2z5DFxxlRfzc6vtZCmBKI4zFg8ONnJ/nEWgSa9b
+	X71ZK+YHKU3kalZ3zjAjtg+MaPgY3KM/0kCaMYy9LzUx/Aho7jnJYKyg0Ol0ogkI/ERJfmai38f
+	Pcc4DeNXJWZPrpcbZPOyOrJJqhExUgvxC6eRymx7RQZ1dgegdwtqCl4y4be6KLg9wMi9spttyuN
+	LC4La0EtU8WzLiF/zsfBkM6Cd6JMXJeZsZF1I7HKZkLK/lljgBV2fzK55YHIZefJB6i3JoIJlXR
+	JHGnqntEnHW/Bv9mFDo
+X-Received: by 2002:a05:690c:ec7:b0:8b4:cc2c:9094 with SMTP id 00721157ae682-8b735a4623bmr27603167b3.19.1796871434104;
+        Wed, 09 Dec 2026 18:57:14 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73668b017sm18876757b3.21.2026.12.09.18.57.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:27:28 -0800 (PST)
-Date: Wed, 09 Dec 2026 21:27:27 -0500
-Message-ID: <af05da939ea7510bdce8f39a26f033dd@paul-moore.com>
+        Wed, 09 Dec 2026 18:57:12 -0800 (PST)
+Date: Wed, 09 Dec 2026 21:57:10 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Borislav Petkov <bp@alien8.de>, Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+ Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Vincenzo Frascino <vincenzo.frascino@arm.com>,
+ Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
+ Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+In-Reply-To: <20261209203133.6942f991@robin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+Message-ID: <axoVBuk0ugHqkcgv@chrisdown.name>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -90,127 +130,17 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 
-Content-Type: text/plain; charset=UTF-8 
-Content-Transfer-Encoding: 8bit 
-X-Mailer: pstg-pwork:20261209_2027/pstg-lib:20261209_1724/pstg-pwork:20261209_2027
-From: Paul Moore <paul@paul-moore.com>
-To: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>, Serge Hallyn <sergeh@kernel.org>
-Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>, =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>, John Johansen <john.johansen@canonical.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Stephen Smalley <stephen.smalley.work@gmail.com>, linux-security-module@vger.kernel.org, kernel-team@cloudflare.com, Serge Hallyn <serge@hallyn.com>
-Subject: Re: [PATCH v1] lsm: Set PF_SUPERPRIV only when all mmap_addr hooks  allow a mapping
-References: <20261118165603.2573289-1-mic@digikod.net>
-In-Reply-To: <20261118165603.2573289-1-mic@digikod.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Nov 18, 2026 =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net> wrote:
-> 
-> cap_mmap_addr() sets PF_SUPERPRIV when commoncap grants CAP_SYS_RAWIO
-> for a mapping below vm.mmap_min_addr, before the other LSMs' mmap_addr
-> hooks run.  If one of them then denies the mapping (e.g. SELinux's
-> mmap_zero check), process accounting still reports a use of privileges.
-> 
-> Set the flag in security_mmap_addr() once all hooks allowed the mapping,
-> as ns_capable() does after security_capable().  commoncap runs first and
+Steven Rostedt writes:
+>Sashiko review! After it comes in, you just submit the next series to
+>get the next update from Sashiko. :-p
 
-Minor correction, I believe you mean ns_capable_common() in the line
-above.
+Please don't give me ideas, I've only just promised Boris a week of good
+behaviour!
 
-> denies such a mapping without CAP_SYS_RAWIO, so a successful hook chain
-> means that the capability was used.
-> 
-> Cc: Paul Moore <paul@paul-moore.com>
-> Cc: Serge Hallyn <serge@hallyn.com>
-> Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> Reported-by: Günther Noack <gnoack@google.com>
-> Closes: https://patch.msgid.link/avxjfHybQBcATFKV@google.com
-> Fixes: 9c0d90103c7e ("Capabilities: move cap_file_mmap to commoncap.c")
-> Signed-off-by: Mickaël Salaün <mic@digikod.net>
-> Reviewed-by: Serge Hallyn <serge@hallyn.com>
-> ---
->  include/linux/security.h | 6 +++++-
->  security/commoncap.c     | 6 +-----
->  security/security.c      | 7 ++++++-
->  3 files changed, 12 insertions(+), 7 deletions(-)
-> 
-> diff --git a/include/linux/security.h b/include/linux/security.h
-> index 1e89bc1fec17..faf118b58ade 100644
-> --- a/include/linux/security.h
-> +++ b/include/linux/security.h
-> @@ -1209,7 +1209,11 @@ static inline int security_mmap_backing_file(struct vm_area_struct *vma,
->  
->  static inline int security_mmap_addr(unsigned long addr)
->  {
-> -	return cap_mmap_addr(addr);
-> +	int rc = cap_mmap_addr(addr);
-> +
-> +	if (!rc && addr < dac_mmap_min_addr)
-> +		current->flags |= PF_SUPERPRIV;
-
-Aside from the typo (?) in the description, I think this patch looks
-fine, and it fixes a real bug.  Serge had mentioned preferring (rc == 0)
-as opposed to (!rc), would you have a problem if I changed the
-conditional to the following while merging (I tend to prefer the extra
-parenthesis, even if they aren't strictly necessary)?
-
-  if ((rc == 0) && (addr < dac_mmap_min_addr))
-
-I'm personally less bothered about open coding the flag setting in the
-two different security_mmap_addr() instances as they are the same
-function, but I can understand Serge's concern.  In this case I think
-creating a common helper is more code than it is worth.
-
-> +	return rc;
->  }
->  
->  static inline int security_file_mprotect(struct vm_area_struct *vma,
-> diff --git a/security/commoncap.c b/security/commoncap.c
-> index 9794a594bdd9..36c7b394867d 100644
-> --- a/security/commoncap.c
-> +++ b/security/commoncap.c
-> @@ -1471,13 +1471,9 @@ int cap_mmap_addr(unsigned long addr)
->  {
->  	int ret = 0;
->  
-> -	if (addr < dac_mmap_min_addr) {
-> +	if (addr < dac_mmap_min_addr)
->  		ret = cap_capable(current_cred(), &init_user_ns, CAP_SYS_RAWIO,
->  				  CAP_OPT_NONE);
-> -		/* set PF_SUPERPRIV if it turns out we allow the low mmap */
-> -		if (ret == 0)
-> -			current->flags |= PF_SUPERPRIV;
-> -	}
->  	return ret;
->  }
-
-I believe there is another issue we need to consider: Smack currently
-defines its mmap_addr callback as cap_mmap_addr.  Granted, I suspect this
-may be a holdover from the bad old days when capabilities had to be wired
-up directly into each LSM, but we should check with Casey.  It also
-shouldn't technically matter since the flag setting doesn't go away, it
-just moves, but still, let's make sure Casey is aware and okay with this.
-
-> diff --git a/security/security.c b/security/security.c
-> index 36365fac5801..fd6717de31ad 100644
-> --- a/security/security.c
-> +++ b/security/security.c
-> @@ -2687,7 +2687,12 @@ EXPORT_SYMBOL_GPL(security_mmap_backing_file);
->   */
->  int security_mmap_addr(unsigned long addr)
->  {
-> -	return call_int_hook(mmap_addr, addr);
-> +	int rc = call_int_hook(mmap_addr, addr);
-> +
-> +	/* commoncap granted CAP_SYS_RAWIO and no LSM denied the mapping. */
-> +	if (!rc && addr < dac_mmap_min_addr)
-> +		current->flags |= PF_SUPERPRIV;
-
-Same as above.
-
-> +	return rc;
->  }
->  
->  /**
-> -- 
-> 2.56.0
-
---
-paul-moore.com
+Anyway I think I've found my first kata, and it mostly involves sitting on
+my hands for a week and staying away from the send button :-P
