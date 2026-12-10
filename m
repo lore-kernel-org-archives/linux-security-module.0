@@ -1,57 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919611;
-	b=T31W7dB7P+mtmnSpdl7bzqjU5f1V4JENBSGKjE0jeQMEmMERSo1CwYcNOIaSll+zUB43
-	 +BXR43gB44sBI7zHqgLi1GAUjL8/9wXR0ml56y9t6UC9C+TCYci+LxtJ1Jm/32aeZXwyd
-	 UTjuaVgtjpQES4IP+LbB/IhUu6ttyJF5jkM5KLbVSGZE+9JjNac+TRbQk4TOSze0MbKcv
-	 0zCAb0DRzZBZua39StrmD4PjH8TpnNhsvA0T6eT1oMDOh/QvQmCl97Mpyv2BkONNs/w03
-	 VGXWXzgXXsYzf+iGQSceeDOFQk8wbr8We+uWrjwXMUWxFDXdq6s83KSFRO8Jnf3mqww==
+	t=1796920361;
+	b=FZNbW8O7QyGg9mSXEIZ16/uVgymjN4M18Db4tEMqO9lGpdNgyDmhvCZp3b0+MGpnsZHf
+	 Hmdc+R8e2dJZQM160TofHCweh9TDplE4ErOhHVBFi/3tf1GSl4qzepEDHqJyjrCcu+RVl
+	 YRotYKjPZIJT3+D/XX3e6s6EMo4bCQe6vsazLZwFo9AJjSiYzeoTmjnewP4fLHD3lGd3L
+	 VPDjrmIvo6fJxQC9jpZNcvUS+OsM8m+9/yyY0B9DVcMKcVUitofKEIles14FZ3hNhPAXL
+	 M9fAU509htCVPQCU0Sg/CYaNZ7lFzAJ3YWUIDTJtsE1QzPdggO/TrX9Lrs/hkOAfW/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919611;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8LGmYSht/aPemRRYgvkSVznzkOY3qKnGXQpu7//k2tQ=;
-	b=b50os8zys+EZovluu5b7Q/vzO4XssxAzPGZYYwKUrHf3U+0auYCksEzIvyqlKgXmaWKR
-	 6qVifqnUCVBFL7eQh7cwmZnB8CElO/zbiYCqaJQ9j4LGx2sk5C06Iu4sSpUY7dvR6473R
-	 KtT7rUs1zy7YtYi+xRPFz811BvNHp+ijTvZ6tB8sctpZKbi71LTLhnlA0uqmUXJFczhg9
-	 B1UoODjHyPBPRTFzYoD9CC93ag5wCACJD5e06TO/kIdCdfzgEOF3w/6YqFiyTwV2cKpbD
-	 DgckCgz9fM+OL+BJbQ9nRIqwH1e8xxwgH1N4D4ZHWa4mxXSsVekZ8pdLC7ExBuY+dFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920361;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Disposition;
+	bh=SPtih1ujodEJBRFWdFtYleTnP0Uxf6AvsHcUReYsCag=;
+	b=ypK2cnVlJtRrCjU2JY8WkBOxUqrXpBtb6hwVK9gTrBuP+42PqdRY3OqRAAsTaw1KkWDs
+	 UlD3TcEoiCOrtW+mvdYdJA5R5kz81Q3rEPVBZJZp9ymiiBadZMEOmYizifBU+sD4sAjUF
+	 YMtOfIGltQ4c3kaYylU7XuHpkk31Lj7yp6SQgfOKl7cTsL6gnFadeIBKZY+z+GO2lEZNl
+	 upUeoBnpuiL2iy33dRfb0uYz+1zB0kvFJkxHwETspXIVSDtZPGuCNEKcg5XkkcLuYMDy0
+	 Cd3fSXz7E3XMK5TM3ISb1dlKW85zTFZigzc6yWRNLMB2gSWBMDmE7U/5k+5vuj5K+4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNemnY9m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YKLDSSsi;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3DFD606A685;
-	Thu, 10 Dec 2026 16:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2452606A32E
+	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 16:32:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2452606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNemnY9m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6561F0092B;
-	Thu, 10 Dec 2026 16:20:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796919611;
-	bh=8LGmYSht/aPemRRYgvkSVznzkOY3qKnGXQpu7//k2tQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hNemnY9mMiAgghd3fxCU4Eea4aGrzkzpMNCePzndzbpvxJNMhhtr51zxpvpMd9kGn
-	 dNTuzc3ufpgRxrUbEi8X/4MjDA+vlD8Gw+pJW7+iByEwGRU5i29+u2Gltx1q0aeMFT
-	 9ICaZk61z/oCa/Ol5Tbwk8R7QcQQK04w12jM2RMveIrkq21FVQClephpMeL+HzBN8E
-	 c/pTyVldkte24mV5g1wwr6Hw7H2LIQAWuMg0oxzfBs4jZjS6r8H/OPcAfyWgE20KLQ
-	 lmiQRplbVFIuVAQBfkrRZ5tjodBofq6v7i0vz3Wp83QdfziljmkMCqw2W5G5oPLtQL
-	 jQmF5depa8aUQ==
-Message-ID: <sashiko-outbox-261586@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] keys: Preserve active user key expiry across
- updates
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Burton" <jamesburton@meta.com>, dhowells@redhat.com, jarkko@kernel.org
-Cc: keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261210155852.2962043-3-jamesburton@meta.com>
-References: <20261210155852.2962043-1-jamesburton@meta.com>
- <20261210155852.2962043-3-jamesburton@meta.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YKLDSSsi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796920359;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SPtih1ujodEJBRFWdFtYleTnP0Uxf6AvsHcUReYsCag=;
+	b=YKLDSSsi1MqIbtqYlFU+g1Gdsg42AlhyyysGC6VI56dFlk8a1c3wwpe02FuGEqDVdA12Oy
+	NJv9khBCAy8QQEPjVY0GLIcTtXF4RNwkxiq6XWrMjG+Es7wz0R5bn8wlWop0TzvTQGoUVs
+	CFjkk1JOzlZfP9UQ+AAm2TYulqeq5UE=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-134-Vf29gK-POIKZuqm7IfuBBw-1; Thu,
+ 10 Dec 2026 16:32:35 +0000
+X-MC-Unique: Vf29gK-POIKZuqm7IfuBBw-1
+X-Mimecast-MFC-AGG-ID: Vf29gK-POIKZuqm7IfuBBw_1796920352
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id ED613193A0F1;
+	Thu, 10 Dec 2026 16:32:31 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 56AD3C07;
+	Thu, 10 Dec 2026 16:32:17 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Thu, 10 Dec 2026 17:32:31 +0100 (CET)
+Date: Thu, 10 Dec 2026 17:32:16 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
+ can't be unmapped
+Message-ID: <axrThqUilwoaKoJu@redhat.com>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -61,137 +120,25 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:20:10 +0000
+In-Reply-To: <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-MFC-PROC-ID: tXyPNLAOmL79nK2PLV7bFNhlYzWkgfbgeEg4tgZhyY4_1796920352
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] keys: KEYCTL_UPDATE TOCTOU across expiry clears finite expiry
-  in user_update()
-- [Medium] keys: user_update() clears expired key timeout without
-  KEY_NEED_SETATTR
-- [Low] keys: core.rst inaccurately states KEYCTL_UPDATE restores
-  expired keys
-- [Low] keys: core.rst inaccurately states KEYCTL_UPDATE updates expired
-  keys
---
+On 12/09, Chris Down wrote:
+>
+> --- a/arch/x86/kernel/uprobes.c
+> +++ b/arch/x86/kernel/uprobes.c
+> @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+>  		return PTR_ERR(tramp);
+>  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+>  	if (WARN_ON_ONCE(ret) && new_mapping)
+> -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+>  	return ret;
+>  }
 
-commit 10606be8aa0410918f5d3982b2f8bdcfa10aadc8
-Author: James Burton <jamesburton@meta.com>
+Acked-by: Oleg Nesterov <oleg@redhat.com>
 
-keys: Preserve active user key expiry across updates
-
-This commit updates user_update() to retain an unexpired finite expiry on
-positive user and logon keys when the preparsed expiry is TIME64_MAX, and
-documents the behavior in core.rst.
-
-> diff --git a/Documentation/security/keys/core.rst b/Documentation/securit=
-y/keys/core.rst
-> index a60b2f725a0b3..0d27830e81767 100644
-> --- a/Documentation/security/keys/core.rst
-> +++ b/Documentation/security/keys/core.rst
-> @@ -502,6 +502,10 @@ The keyctl syscall functions are:
->       The payload is of length plen, and may be absent or empty as for
->       add_key().
-> =20
-> +     Updating an unexpired user or logon key through this operation or
-> +     add_key() retains its finite expiry, while updating after expiry re=
-stores
-> +     the key without an expiry.
-> +
-> =20
->    *  Revoke a key::
-
-[Severity: Low]
-Does this paragraph inaccurately imply that KEYCTL_UPDATE can update an
-expired key and clear its expiry?
-
-keyctl_update_key() looks up the key via lookup_user_key(id, 0,
-KEY_NEED_WRITE), which calls wait_for_key_construction() -> key_validate()
-and returns -EKEYEXPIRED once the key has expired.  Only add_key() (via
-__key_create_or_update() -> find_key_to_update()) updates an already-expired
-key and restores it without an expiry.
-
-[Severity: Low]
-Can KEYCTL_UPDATE actually restore an already-expired key, as this note
-suggests?
-
-Because lookup_user_key() is called without KEY_LOOKUP_PARTIAL and with
-KEY_NEED_WRITE, key_validate() rejects expired keys with -EKEYEXPIRED before
-key_update() is reached.  Outside an expiry-boundary race, only add_key() c=
-an
-update an expired key during key_gc_delay, so the documentation should
-clarify that KEYCTL_UPDATE fails with EKEYEXPIRED after expiry.
-
-> diff --git a/security/keys/user_defined.c b/security/keys/user_defined.c
-> index 6f88b507f9279..5c26c49b29d36 100644
-> --- a/security/keys/user_defined.c
-> +++ b/security/keys/user_defined.c
-> @@ -109,7 +109,11 @@ int user_update(struct key *key, struct key_preparse=
-d_payload *prep)
->  		return ret;
-> =20
->  	/* attach the new data, displacing the old */
-> -	key->expiry =3D prep->expiry;
-> +	if (!key_is_positive(key) ||
-> +	    prep->expiry !=3D TIME64_MAX ||
-> +	    key->expiry =3D=3D TIME64_MAX ||
-> +	    key->expiry <=3D ktime_get_real_seconds())
-> +		key->expiry =3D prep->expiry;
->  	if (key_is_positive(key))
->  		zap =3D dereference_key_locked(key);
->  	rcu_assign_keypointer(key, prep->payload.data[0]);
-
-[Severity: Medium]
-Can a caller with only KEY_NEED_WRITE still clear a finite expiry via
-KEYCTL_UPDATE by racing across the expiry boundary?
-
-keyctl_update_key() validates expiry in lookup_user_key() ->
-wait_for_key_construction() -> key_validate() without holding key->sem.
-key_update() then takes down_write(&key->sem), sets prep.expiry to
-TIME64_MAX, and calls user_update() without re-checking expiry under
-key->sem:
-
-CPU0                                 CPU1
-keyctl_update_key()
-  lookup_user_key(..., KEY_NEED_WRITE)
-    key_validate()  /* unexpired */
-  key_update()
-    down_write(&key->sem)
-                                     keyctl_update_key()
-                                       lookup_user_key(...)  /* unexpired */
-                                       key_update()
-                                         down_write(&key->sem) /* waits */
-    ...
-    /* ktime_get_real_seconds() reaches key->expiry */
-    up_write(&key->sem)
-                                         prep.expiry =3D TIME64_MAX
-                                         user_update()
-                                           key->expiry =3D TIME64_MAX
-                                             <-- clears finite expiry
-
-If the clock reaches key->expiry between key_validate() and user_update(),
-key->expiry <=3D ktime_get_real_seconds() evaluates true and overwrites
-key->expiry with TIME64_MAX, making the key permanent instead of returning
--EKEYEXPIRED or keeping the deadline.  Re-checking expiry under key->sem in
-key_update() would close this window.
-
-[Severity: Medium]
-Does resetting key->expiry when key->expiry <=3D ktime_get_real_seconds()
-allow a Write-only holder to permanently resurrect an expired key without
-KEY_NEED_SETATTR?
-
-Neither key_type_user nor key_type_logon sets KEY_TYPE_INSTANT_REAP, so
-key_is_dead() leaves expired keys linked in keyrings for key_gc_delay (300
-seconds by default).  During that window, add_key() ->
-__key_create_or_update() -> find_key_to_update() still matches the expired
-key, and __key_update() checks only KEY_NEED_WRITE before calling
-user_update().
-
-A caller with KEY_NEED_WRITE (and write access to a keyring holding a link
-to the key) can wait until expiry and call add_key() to reset key->expiry to
-TIME64_MAX in place, resurrecting the same key across all keyrings without
-KEY_NEED_SETATTR and defeating the Write versus Setattr separation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210155852.2962=
-043-1-jamesburton@meta.com?part=3D2
