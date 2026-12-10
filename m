@@ -1,71 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918375;
-	b=W6IyWuq9DW/S3WmblJYD9Ri+tbrKTwY3OPqPaS4nLlxS3mK6FoZT/NSzESbxgZCU3Jzo
-	 I2GXuo+IZoz7/I7JF4jHHSYwtRTD5htFSFXG3ziw/KeSjVEeTvIsdsEdfg2ZGIkgfAR0c
-	 mfTlbO9IiZ320BSkss/BxAWOWwFxfbY0x5GNMaBAPZbUD1MH5LQWq7SSSmkoTCv3PX1p3
-	 HY+o4GhiJMbDPQEnl/GvbYJChHfjpQSzgygdlISXbrLHbr6MeqIbcQ1hIx3uWrZCvxuSE
-	 FITM+Lx+dC46VYv9iNfUBedbEnI+64jPj+l08O22gt8H3sQWh8KFHf0sxJKnmbLV/8Q==
+	t=1796918380;
+	b=dM9JES+R6JVlcT8/nxKcA9sUGg7I6aRgt+2g217RSVGIJbHmxUgAUx8ahiwaSLiUY0nx
+	 TMaWMcVQf+BbRzxZt8e6Nv54ghtg0jmSX5A10PCpDUUmlUnlTYBEaKONfEAVihaTwAY2c
+	 wdmaUQUQV580QP9ozsGL/jqK25Ds+yF/gR9oAbl1wpJRA6aSgmBsFUN8+i0LH6d51NS7c
+	 rsB7HG5xf+dGmdKOqYr5Nv0JamfBmzSAOa1bElcWhBabvU2GD/QOQEeVCeDjmDEAmWXcP
+	 CEh+s8/F7BxflWkAmUnvCdPlOuhNhDA4C4Lq6qpBBYQk6ydO+TT+uvAKo97CkY9fbsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918380;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
-	bh=7+9YGJCpEw6ioKLyTLgzNdWDk5CM9KqkviIEaU3PM9M=;
-	b=CkZ2I3zlMJvZIqGrvnWigXdzBjZo3OcpgXcMMtGbaDkbuvfHAg0G48wrhzdEgA2iYOeQ
-	 QqrE4TVipO7/rRhmJ2nDmYpseJ+yF680bOeTS5DLeDbXX3qTWRlalaYxksJdk+MatKBh3
-	 bchWM7KDI25S7u+iJPZ4fUlTuPNWEKRI1LwZmwGbtsA+uBF6RUiYg1MRUxDtGwJjaheaw
-	 26klWkmlFFADrFBw2fkYKX9SfUkuYbeFxKUsbASVG9hcvaPNKLeZs3CMNiacQfvLrS5gg
-	 1ttxMXWomsxknHzHpNZMI2/lsVTKSx2Em5gRr+3M9d4QN58cX5w7Oit3fC3Tq+bY+iw==
+	bh=HM4AQEKzH5K+8OKc65ykIo2aeNR0MLiL4aQNcnqZZv0=;
+	b=Z3fmXzYBqpUGLmjTeJDSSatKL/DG0dQjy5pJ0RT5VW7gchA9/ots9HWquLatWUKUO/d6
+	 +bLRpteFwjkbjF7Tvd/HtZJGTKUCLzzhEaFCBc7/Ba8THGBr0b+hHCOqxv5AWHJa5vWYb
+	 KCWYtGVJKk8IiOESjkKpl8NKyr/pFE7PAaWXR4yLH12cOmXXaWPvRPu+pZjSadwbXafcv
+	 9NPzkBTjdCOarHrrdbjCqoDbq3jhfHqpgc/j19w4pzuhYLJh6DnD1lKknlejCEPGwCBkU
+	 WL2HWWvW9GJ9SbiXNXPwBcHAoYwwjvyS9cCrw4QQ4yjvxXQsSxUGQhlgO4VtxNFl2eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Ak4nY22I;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=F4gyZq1h;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC688606A68F
-	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 15:59:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC688606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18246606A327
+	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 15:59:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18246606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Ak4nY22I
-Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA48JSn1025209
-	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 07:59:34 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=F4gyZq1h
+Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA9hvFt3484295
+	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 07:59:39 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=7+9YGJCpEw6ioKLyTLgzNdWDk5CM9KqkviIEa
-	U3PM9M=; b=Ak4nY22IVu6wFXdnXSXE91kOBZDG99ofB0gxqh5hXTvkADklgaL7q
-	UXPVsXKOQWjZ9p1A8I6zfeLL96uHQoTQCD8Z1ubQgF7hl13bZWo+V7pW9hefY/9Y
-	AHIc/eceZk0mO0I/Q3onN+JmllKlx1zKMRgcm7TYbmjbCN+jF+Rr2gdp7blUhEwM
-	bZ7oyMyF9aEse4YCly8WQXcTmk4rUT1N6N/PmLNHBFfj+4Sl+Ui+P7iJxrGuwLtV
-	8iP6xgc8xSzpEx2v3AuMCdzLwxOextcl897M6Ne8p9dwkdpqlsLsD4HfI+3P04k6
-	SxUsv57Le84GQkR9qP6h58P6/dUAt1+hg==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfmdskec4-3
+	pps82601-s2048-2026-q3; bh=HM4AQEKzH5K+8OKc65ykIo2aeNR0MLiL4aQNc
+	nqZZv0=; b=F4gyZq1hmJS2Xqzk/kubn+s4//qXLZBNWnZgo6fj9EKuiiRgRF/eY
+	6yJ4YbcKKMpdoDc4hRKR6isi92E9WmzFuNg3Ge+AgqRjJlqnRRwHtrxgd8H+wiOA
+	cIe3LWoCJl1NTT98rwE6g9V8rWH8rAjXC8/EltxH010N3WnOhldIgWXPb546CezJ
+	DUHirBYDw32jVRhP09MVoEWWiW835sTEU2GktuTq+yZGM1ZUah5bgj6ts7XBrjdM
+	ZjiLP1JR5GmXT5y35e+CCprIUZy13lpkK6hvvBtgiWx3Fq4A5Q89lGcH1kDj1V0P
+	7vgFK2mRnJhxPwQZfWmhMP2mGt+tngkMg==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfsq51yuh-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 07:59:33 -0800 (PST)
-Received: from twshared109544.02.prn6.facebook.com (2620:10d:c085:108::150d)
- by mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
+	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 07:59:38 -0800 (PST)
+Received: from twshared53479.51.prn1.facebook.com (2620:10d:c0a8:1b::30) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 15:59:33 +0000
+ 15.2.2562.57; Thu, 10 Dec 2026 15:59:38 +0000
 X-ThriftRelayHost: devvm45918.cco0.facebook.com
 Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
-	id DECA5314EE1B1; Thu, 10 Dec 2026 07:59:30 -0800 (PST)
+	id 13DAB314EE28E; Thu, 10 Dec 2026 07:59:36 -0800 (PST)
 From: James Burton <jamesburton@meta.com>
 To: <dhowells@redhat.com>, <jarkko@kernel.org>
 CC: <keyrings@vger.kernel.org>, <linux-security-module@vger.kernel.org>
-Subject: [PATCH v2 1/2] keys: Check keyring restrictions for request links
-Date: Thu, 10 Dec 2026 07:58:51 -0800
-Message-ID: <20261210155852.2962043-2-jamesburton@meta.com>
+Subject: [PATCH v2 2/2] keys: Preserve active user key expiry across updates
+Date: Thu, 10 Dec 2026 07:58:52 -0800
+Message-ID: <20261210155852.2962043-3-jamesburton@meta.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261210155852.2962043-1-jamesburton@meta.com>
 References: <20261210155852.2962043-1-jamesburton@meta.com>
@@ -80,153 +80,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfXyLP7XpGjvfAM
- QgkBW8G9lz4D6Vc86DKFpRCs98pTHdWqk76HyKe8+fe9XfJ2RLfrZXz6aFdJJgJHihjiO6nyauN
- SJvnmMCsFNrnPEfrCnrR0OlMc5F9Y88=
-X-Proofpoint-GUID: Mw-e37xSqjyRDcALoMOFlY2erwMU8E67
-X-Authority-Analysis: v=2.4 cv=RNkmjIi+ c=1 sm=1 tr=0 ts=6b1acc65 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfXwBcmhZRkfAd1
+ a7cgeT7vYCBoHeWNsHfvrnhfZUQWBleSS2g0thZWZp/iywV8iVSk30LbkpTzcLs4niZm8QxKe97
+ mSJhfgX4FXQAY5kZQNJ2I2cAMfjcMqw=
+X-Proofpoint-GUID: gCYU5zGWc0DfZ61bXJ6HwIbj3cOv1-ck
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfX52L7ecc1LlRL
+ 1vs0zJfj9M1epBU4eXtzgNNyXB763Dhh4s+UYBdMGCJgc4N654nebRRFf3KT+y3C3uasFcGBLEU
+ Dhl1vJN1yqHlzeg2r0W4sAVmYAFKFOWKKEfXTz4bbXa3hvAV9UauluSGoayP+C0pK0a6gv07nC/
+ fjg9JNiTCcwG40wvrwZJgSMLxHJy23RrjtmSM1hvOY+KivhprxtnCcz1VWa7QMohOmRn+mApbSa
+ LuQkVF3Z5snhidX1DaHG7CLc/56HHlSZfBcQFDqSPhLZs1h7DDOQJQAZJHUpl/OsTWVStdWVMPW
+ n7FEWCbFE6Q8I9vlFlu9cztDMnoo28iO4y+GNUQEAKl8wE8N/ANcZ8w/EHVdnY76UaSch/KMMM1
+ 8ARye3yQlt8cOuau+Ti8n7ghyKI3kmUl/fG3r1C+10VzayTSrdAZN7/Jb2XY8QWuD/YM8uqskF9
+ 1SP/PuwmVl2pANx7b9A==
+X-Authority-Analysis: v=2.4 cv=SZdi5fRu c=1 sm=1 tr=0 ts=6b1acc6b cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=crHB47gyY4rKiduisYu9:22 a=VabnemYjAAAA:8 a=-7d0ozPQIOLfakC5pWkA:9
+ a=kkcUborcUVj0H7zxAXTl:22 a=VabnemYjAAAA:8 a=XaFBwdKCzhbRjWYpU04A:9
  a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfXyjiJd5bJT72T
- slEi7ffFxp8qqVf+odV/gIGDsNtBvUv6tcY0LeLE4dpwQ3N2WxQ6j03R4dUL4cT3CXXEPoxkiUS
- LfPq1AHftnC2nxaKwrDJ+42wlKvAReVaRsqXmdJMh1FASnVSsRcAA8gc0klGRuUt2UaN1Qc2goD
- /VO+FPIAFBaVmdMLMNYbfA+ruIVmJnpNGvhpLSHvmA/Z484m9OT25eQUqTVQepdu70XlSY5X37p
- gdBPBx3dK2CGeero/dN1SiovkB+L2SGD/eYXmtUSOcCOW7mqXLhhHKWOsT/1fm/D3//z+8E13qZ
- hR7KFCaudUNhAurW8WZE4xBQbz6VrtEDNIZyTXrI7VIGwO5RYAzWAdNkBQ5OMagaYBhpbuV8Ure
- Bjv6tCVchry9dKQMOE1M/233p3CQI5+VCvE86gTGPk6rZKlDFOuUu717uj5siiC/PSrv0ugP0ui
- 5g+AGpb8PYVr6ddIVTg==
-X-Proofpoint-ORIG-GUID: Mw-e37xSqjyRDcALoMOFlY2erwMU8E67
+X-Proofpoint-ORIG-GUID: gCYU5zGWc0DfZ61bXJ6HwIbj3cOv1-ck
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-A request-key construction links its target into the destination keyring
-before the upcall runs. Unlike other link paths, construct_alloc_key() do=
-es
-not apply the destination restriction. A failed upcall can therefore
-replace matching protected content with a negative key in a restricted
-keyring.
+KEYCTL_UPDATE initializes a preparsed expiry to TIME64_MAX.
+user_update() applies it with the payload, so updating a finite user or
+logon key also makes it permanent. Content Write and Setattr are separate
+permissions. add_key() reaches the same update method when it finds a
+matching key in the destination.
 
-The construction link predates restricted keyrings. Commit 5ac7eace2d00
-("KEYS: Add a facility to restrict new links into a keyring") added check=
-s
-to the other link paths but did not cover this case.
+This changes behavior present since Linux 2.6.12 for live finite keys.
+Retain their deadline so a holder of Write permission cannot extend the
+lifetime chosen by a holder of Setattr permission.
 
-Do not pre-link a new construction target when the destination is
-restricted. The instantiation and rejection paths then check the real
-payload before linking. If another request already created the target,
-drop the construction locks and wait for it before calling key_link(),
-which checks the restriction under only the keyring semaphore. Apply the
-same ordering when the initial search finds a key still under constructio=
-n.
+Preserve only a positive finite expiry that is still in the future.
+Applying the normal preparsed no-expiry value to an expired or
+non-positive key keeps the documented behavior in which an expired or
+negative key can be updated back to a normal state.
 
-Fixes: 5ac7eace2d00 ("KEYS: Add a facility to restrict new links into a k=
-eyring")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: James Burton <jamesburton@meta.com>
 ---
 v2:
-- Defer restricted fresh links to instantiation, so restriction callbacks
-  receive a real payload and a failed upcall leaves no negative link.
-- Drop both construction locks, wait for an existing construction, and us=
+- Preserve only an unexpired finite expiry; let expired keys return to th=
 e
-  key_link(); apply that ordering to the initial in-progress search too.
-- Keep unrestricted pre-linking unchanged and drop the internal helper
-  export.
+  normal no-expiry state.
+- Disclose the add_key() path and long-standing behavior change, and docu=
+ment
+  the rule in core.rst.
 
- security/keys/request_key.c | 29 ++++++++++++++++++++++++++---
- 1 file changed, 26 insertions(+), 3 deletions(-)
+ Documentation/security/keys/core.rst | 4 ++++
+ security/keys/user_defined.c         | 6 +++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/security/keys/request_key.c b/security/keys/request_key.c
-index 22cd66a44da5..3e3c4e79ca1d 100644
---- a/security/keys/request_key.c
-+++ b/security/keys/request_key.c
-@@ -376,6 +376,7 @@ static int construct_alloc_key(struct keyring_search_=
-context *ctx,
- 	struct key *key;
- 	key_perm_t perm;
- 	key_ref_t key_ref;
-+	bool link_on_instantiation =3D false;
- 	int ret;
+diff --git a/Documentation/security/keys/core.rst b/Documentation/securit=
+y/keys/core.rst
+index a60b2f725a0b..0d27830e8176 100644
+--- a/Documentation/security/keys/core.rst
++++ b/Documentation/security/keys/core.rst
+@@ -502,6 +502,10 @@ The keyctl syscall functions are:
+      The payload is of length plen, and may be absent or empty as for
+      add_key().
 =20
- 	kenter("%s,%s,,,",
-@@ -404,6 +405,10 @@ static int construct_alloc_key(struct keyring_search=
-_context *ctx,
- 		ret =3D __key_link_lock(dest_keyring, &key->index_key);
- 		if (ret < 0)
- 			goto link_lock_failed;
-+		if (dest_keyring->restrict_link) {
-+			link_on_instantiation =3D true;
-+			__key_link_end(dest_keyring, &key->index_key, NULL);
-+		}
- 	}
++     Updating an unexpired user or logon key through this operation or
++     add_key() retains its finite expiry, while updating after expiry re=
+stores
++     the key without an expiry.
++
 =20
- 	/*
-@@ -424,7 +429,7 @@ static int construct_alloc_key(struct keyring_search_=
-context *ctx,
- 	if (!IS_ERR(key_ref))
- 		goto key_already_present;
+   *  Revoke a key::
 =20
--	if (dest_keyring) {
-+	if (dest_keyring && !link_on_instantiation) {
- 		ret =3D __key_link_begin(dest_keyring, &key->index_key, &edit);
- 		if (ret < 0)
- 			goto link_alloc_failed;
-@@ -432,7 +437,7 @@ static int construct_alloc_key(struct keyring_search_=
-context *ctx,
- 	}
+diff --git a/security/keys/user_defined.c b/security/keys/user_defined.c
+index 6f88b507f927..5c26c49b29d3 100644
+--- a/security/keys/user_defined.c
++++ b/security/keys/user_defined.c
+@@ -109,7 +109,11 @@ int user_update(struct key *key, struct key_preparse=
+d_payload *prep)
+ 		return ret;
 =20
- 	mutex_unlock(&key_construction_mutex);
--	if (dest_keyring)
-+	if (dest_keyring && !link_on_instantiation)
- 		__key_link_end(dest_keyring, &key->index_key, edit);
- 	mutex_unlock(&user->cons_lock);
- 	*_key =3D key;
-@@ -445,7 +450,7 @@ static int construct_alloc_key(struct keyring_search_=
-context *ctx,
- 	key_put(key);
- 	mutex_unlock(&key_construction_mutex);
- 	key =3D key_ref_to_ptr(key_ref);
--	if (dest_keyring) {
-+	if (dest_keyring && !link_on_instantiation) {
- 		ret =3D __key_link_begin(dest_keyring, &key->index_key, &edit);
- 		if (ret < 0)
- 			goto link_alloc_failed_unlocked;
-@@ -457,6 +462,16 @@ static int construct_alloc_key(struct keyring_search=
-_context *ctx,
- 			goto link_check_failed;
- 	}
- 	mutex_unlock(&user->cons_lock);
-+	if (link_on_instantiation) {
-+		ret =3D wait_for_key_construction(key, false);
-+		if (ret =3D=3D 0)
-+			ret =3D key_link(dest_keyring, key);
-+		if (ret < 0) {
-+			key_put(key);
-+			kleave(" =3D %d [linkcheck]", ret);
-+			return ret;
-+		}
-+	}
- 	*_key =3D key;
- 	kleave(" =3D -EINPROGRESS [%d]", key_serial(key));
- 	return -EINPROGRESS;
-@@ -636,6 +651,14 @@ struct key *request_key_and_link(struct key_type *ty=
-pe,
-=20
- 		key =3D key_ref_to_ptr(key_ref);
- 		if (dest_keyring) {
-+			if (READ_ONCE(dest_keyring->restrict_link)) {
-+				ret =3D wait_for_key_construction(key, false);
-+				if (ret < 0) {
-+					key_put(key);
-+					key =3D ERR_PTR(ret);
-+					goto error_free;
-+				}
-+			}
- 			ret =3D key_link(dest_keyring, key);
- 			if (ret < 0) {
- 				key_put(key);
+ 	/* attach the new data, displacing the old */
+-	key->expiry =3D prep->expiry;
++	if (!key_is_positive(key) ||
++	    prep->expiry !=3D TIME64_MAX ||
++	    key->expiry =3D=3D TIME64_MAX ||
++	    key->expiry <=3D ktime_get_real_seconds())
++		key->expiry =3D prep->expiry;
+ 	if (key_is_positive(key))
+ 		zap =3D dereference_key_locked(key);
+ 	rcu_assign_keypointer(key, prep->payload.data[0]);
 --=20
 2.53.1-Meta
 
