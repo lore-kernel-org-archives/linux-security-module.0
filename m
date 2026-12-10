@@ -1,56 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867433;
-	b=bOInNI4pybCsncLKVs3JatAvhMC/ENm4stwUtFNiPReJ7tPdQW+fIe4pio2Hs9szA6Hs
-	 g3q/6gZmSW1OxaqicbMIcP0/eEk/ED9qfUhD132ReSMA5htf4tyBYwbuYORHCYd1lieTF
-	 34eB/si1wb0WoNpUyGGchVCCicuQUadzmfAMxJBHf1qRNOFlmOY3MLA13VBjJkkbGZnkH
-	 Be1m4POx2VG1gQNmzObZzGBrGwSVmXKcbbi/NPGb0P+mZ4TJD8iP3bzaaeO91Z9GJ33bA
-	 l61huRiCkNxYnfuBFeeJS5w7eMAs0iBgqQQY42w/LKBtiuhTHJgYlKE893X/CWLbjcA==
+	t=1796868031;
+	b=BX/I84VdCv3p+2Xg4vMgOlQoew0RxMb7D8BLBOGTyuUHkQlMSZ5DngU8l6cXc6t/colg
+	 THWRkH49sWX940xofYwTZGmh9mvRm5PlojaCLBv9GQBVEoa4PbIWy0pXQyXV4i5aSe7RV
+	 c8UHhN5LyR7ZXUbtsQOp6flFIUoUqdJmnU04QL9jj8+6/+Ia990mfAOvhSXy3tzLgytSP
+	 lXxFYAHvwH8+6dxNYiJI/QUbGqCJWtj580GK6geRt1IfZk/Ld0MYYixNTTc/Kf59wCuV8
+	 g+BxDQglxocSSRLU7kDAY+1PZtqcB14MJEo7YOJGpPqH1bTMN9RsXqiDxyno9dA4rLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867433;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=t3oTJd+4uQWxWkeoZhJdMALnrC5ibV3ND0zvHnZfnQs=;
-	b=U6hkt/QYVNCPoL/EmH0+jnrX6di2vnfnaqoMpbY3lzOg9m7Uu59N8Ft8sMz06c1s9nnY
-	 NJfL4nVZ/N0YCRseobT5rihbBXlgZdghrsl6DOFadv1EIBQtwVuMy3z4ZToP7O1FVS6rl
-	 ioWBsKLWCQwmu+/acdrqKl4fErLGvJyO7SytszfD223WoMoYafkdkho4BQdQawjo+lwiV
-	 up6YN07YgSxWtGzW3O9Lzzu1XvB8tpXRVUpO1MVQLBtHzRN3B0e57CdzzA9U5FSQcChwg
-	 jfva9/57yZNx/CFsVOv7Nk0V7njsVvyTYTpD5BsRmJS5MPGJpBx4UtBRc6XlRFDevfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868031;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=fzvx4obztd4Mk+pHHLISwhuLNOZ4XxKZAbNWx4dJKA4=;
+	b=VoZjsDf7DHhfDvUyoXhjaSWTpEN3tCLd1x/iRE8XKc0fpZqt+6sZJZ6bi5+tFf/R1uqt
+	 7PJyj22gITP2csQi/QXHe7jevER60w83tSMgndv5nLtPlzj8MHvX6O4djYGDAWgQj8eoK
+	 iXO/4luoyxg520VRUtOVKT1UEPnVomMFqA1slHttFWMiO0jZwHhhkzA0oZgfuec46jBPO
+	 a9VBFWM9EyoA4QL8OJnxXyFQptEMW3xJFma6CE714meYwT0NDEZBBn8OhziGZWVMP+hCh
+	 iScVarM17q6Y3K9WiH8xbSQuMfVgC0zGuUoiYtwpe2ZihtolsL3NmN1kp8044PWt2tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBrF5PPq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="Omj/fguL";
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8695606A32D;
-	Thu, 10 Dec 2026 01:50:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D449606A31A;
+	Thu, 10 Dec 2026 02:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D449606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBrF5PPq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 340041F0092B;
-	Thu, 10 Dec 2026 01:50:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796867433;
-	bh=t3oTJd+4uQWxWkeoZhJdMALnrC5ibV3ND0zvHnZfnQs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oBrF5PPqLdr1NaVSgkCco8GQR1YOvlZ47kyQwhHPqjS3YLsfGLlUZLSjeGWn4qZfy
-	 ggsQzmVueNhUQyH2q6BQvYhMCP7iEoHg3BZvVo3iuHT0fK64088xnpIhWIQSR50psG
-	 1t5JwLDlwQbZuayBKb+ICKZiIxrC3sKngGXd0A9xKF4CrycRWHvMES2kmcgObHmOpE
-	 ZYUQu1gfAFsQPn2NGE0wlIDF0ieUfxmb3+v+2FK+PythKbJpW+NDWDtk2jp6qNzEsh
-	 OPQXGRhHesossJTv1Ptr3wCjh9fB0q3rdL6p7Ki0e9POJNUNq/IZ1L+L1R6V/bIfTM
-	 O24jwJzO4y5xg==
-Message-ID: <sashiko-outbox-259970@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] keys: Check keyring restrictions for request links
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Burton" <jamesburton@meta.com>, dhowells@redhat.com, jarkko@kernel.org
-Cc: keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261210013046.3454551-2-jamesburton@meta.com>
-References: <20261210013046.3454551-1-jamesburton@meta.com>
- <20261210013046.3454551-2-jamesburton@meta.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Omj/fguL
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 901AF40E0277;
+	Thu, 10 Dec 2026 02:00:28 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id 0juKjuGwRfWv; Thu, 10 Dec 2026 02:00:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796868025; bh=fzvx4obztd4Mk+pHHLISwhuLNOZ4XxKZAbNWx4dJKA4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Omj/fguL4g3HB7rfkEjLZ500yaH9oHhjMY7aEOinLdBFzxVa9wFYs5edWzztVZ37G
+	 75z2IbTLzCsw9jly2OZLAnLnah1P5lXGOnD4RnANrXI6Gz44dtRNSC7miijG/J8ZOz
+	 FAi4rUGmawIDK+J2SdjTKhAuTx1UKYZwQk7G+AFPKI9qMw/fKdzBw8Z1eLiQkrn/u5
+	 +15sH9CaMamP92Jl8AQG+WWJHErH1pSo8BlgzxQRIhkCzWDDSpmO0uyPxUrNBqwRtt
+	 r0mDIfi4OBwHxyc39xNWs+hcx9F6+pEyAONsyLggS+4uKUvh6DTwcIWt1UeZvdiicY
+	 TTIZWpUX2ANfp7PDtaghpRYEP+tSPGADZD0ifLMVeIJ3XXeL2BDPTIz0UhEF+wrM6a
+	 ANFf4chWGI6T4Yk2xD1dYhAe7qDPfjh+JZb+1vhPsIGGQUNwczUT1SBp0tTWmscf7h
+	 7TlYtPHy7uIAQiyVj+YEKfATuBUMqlU/O4VZyGN1+NYaksKx/XMHeGb3gS8xH+WF1Q
+	 4oGRR8Uvu9x5oQ/0VfPf1RPEGrouCV6iK2IqlAzN8F4i6UpJEiWUlySNSq4y6pwk1o
+	 ShzpsTzX66kshJqImIoTqhOowKGr4nwXuUJbXT+cesf4McjlRxS5k2aNnNCgeHtECr
+	 MzMRDA8x6OrRXdVqBZgcVlmI=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id AB51B40E026E;
+	Thu, 10 Dec 2026 01:59:23 +0000 (UTC)
+Date: Wed, 9 Dec 2026 17:59:21 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -60,140 +118,50 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 01:50:32 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261209203133.6942f991@robin>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] keys: construct_alloc_key() checks restriction on
-  uninstantiated key
-- [Medium] keys: construct_alloc_key() races with instantiation during
-  restriction check
-- [Medium] keys: possible deadlock checking keyring restriction under
-  user->cons_lock
---
+On Wed, Dec 09, 2026 at 08:31:33PM -0500, Steven Rostedt wrote:
+> I swear with the age of AI and Sashiko reviews, the new policy is wait
+> for a minimum of one hour before resubmitting. But there's no more
+> "pinging reviewers" as you just need to wait a few minutes for the next
+> Sashiko review! After it comes in, you just submit the next series to
+> get the next update from Sashiko. :-p
+> 
+> When I was training for nationals in karate competition for doing kata,
+> my Sensei would make it a point to only correct 3 things in my
+> performance. After I fixed them, he would give me another 3 things to
+> fix.
 
-commit f7595dc991c26ef583836beb321168eb83ca4adb
-Author: James Burton <jamesburton@meta.com>
+That's because he didn't want to discourage you too much for you to give up
+too quickly. Your Sensei sounds like a wise teacher who knows how to work
+people just the right amount... not that you would give up, the way I know
+you. :-P
 
-keys: Check keyring restrictions for request links
+> I feel like Sashiko is doing exactly that. It gives you 3 things
+> to correct and after you fixed them, it will give you another 3 things
+> to correct, even though they could have been corrected from the first
+> version!
 
-This commit exports __key_link_check_restriction() and calls it in
-construct_alloc_key() before linking either a newly allocated construction
-key or an existing key found during the construction lookup.
+People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
+yeah, it does find a lot of sh*t but sometimes it is just way off.
 
-> diff --git a/security/keys/request_key.c b/security/keys/request_key.c
-> index fa2bb9f2f5381..09c48aec57c14 100644
-> --- a/security/keys/request_key.c
-> +++ b/security/keys/request_key.c
-> @@ -428,7 +428,11 @@ static int construct_alloc_key(struct keyring_search=
-_context *ctx,
->  		ret =3D __key_link_begin(dest_keyring, &key->index_key, &edit);
->  		if (ret < 0)
->  			goto link_alloc_failed;
-> -		__key_link(dest_keyring, key, &edit);
-> +		ret =3D __key_link_check_restriction(dest_keyring, key);
-> +		if (ret =3D=3D 0)
-> +			__key_link(dest_keyring, key, &edit);
-> +		if (ret < 0)
-> +			goto link_alloc_failed;
->  	}
-> =20
->  	mutex_unlock(&key_construction_mutex);
+No matter what, the only thing that holds true is that a human needs to look
+over. So yeah, it sure does help with review but at the end, one needs to
+review the review. I am sorry but this is the experience I'm making in recent
+months.
 
-[Severity: High]
-Is it valid to call __key_link_check_restriction() on a freshly allocated
-key whose payload is still all zeroes?
+Because even if it says "all good", it still doesn't have the creative
+thinking to actually even question a patch and say: why are you even doing
+this?!? This is a totally stupid thing to do, you should do it this way
+instead, or, no, don't bother doing this at all, this is not going to happen.
 
-Restriction callbacks expect a preparsed or instantiated payload, and
-type-only callbacks like restrict_link_for_blacklist() return 0 without
-checking key state.  Under CONFIG_SYSTEM_BLACKLIST_AUTH_UPDATE, uid 0
-calling request_key() for an existing blacklist hash passes this check.
+Unless we decide to relinquish control and we all can go shopping and let AI
+do everything. I pity the humans who would do that...
 
-__key_link() then overwrites the KEY_FLAG_KEEP entry in .blacklist with the
-uninstantiated key.  When the upcall fails, key_negate_and_link() is called
-with a NULL keyring, bypassing key_reject_and_link()'s restrict_link check
-so a negative key remains and is_hash_blacklisted() stops rejecting it.
+-- 
+Regards/Gruss,
+    Boris.
 
-Payload-inspecting callbacks like restrict_link_by_signature() also see a
-NULL payload here and fail with -ENOPKG.  Consistent with
-key_reject_and_link(), pre-linking an uninstantiated key into a restricted
-keyring should return -EPERM or be deferred until key_instantiate_and_link(=
-).
-
-> @@ -449,7 +453,9 @@ static int construct_alloc_key(struct keyring_search_=
-context *ctx,
->  		ret =3D __key_link_begin(dest_keyring, &key->index_key, &edit);
->  		if (ret < 0)
->  			goto link_alloc_failed_unlocked;
-> -		ret =3D __key_link_check_live_key(dest_keyring, key);
-> +		ret =3D __key_link_check_restriction(dest_keyring, key);
-> +		if (ret =3D=3D 0)
-> +			ret =3D __key_link_check_live_key(dest_keyring, key);
->  		if (ret =3D=3D 0)
->  			__key_link(dest_keyring, key, &edit);
->  		__key_link_end(dest_keyring, &key->index_key, edit);
-
-[Severity: Medium]
-Can __key_link_check_restriction() race here with concurrent instantiation
-of the key returned by search_process_keyrings_rcu()?
-
-keyring_search_iterator() skips negative keys but still returns keys in
-KEY_IS_UNINSTANTIATED state.  After releasing key_construction_mutex,
-construct_alloc_key() checks the restriction without waiting for
-construction or reading key->state with acquire ordering:
-
-CPU0                                  CPU1
-construct_alloc_key()
-  search_process_keyrings_rcu()
-  mutex_unlock(&key_construction_mutex)
-                                      __key_instantiate_and_link()
-                                        mutex_lock(&key_construction_mutex)
-                                        generic_key_instantiate()
-                                          key->payload.data[3] =3D ...
-  __key_link_check_restriction()
-    restrict_link_by_signature()
-      sig =3D payload->data[asym_auth]  <-- data race / torn read
-                                        mark_key_instantiated()
-
-On weakly ordered architectures, reading payload->data[asym_auth] without
-pairing smp_load_acquire(&key->state) against mark_key_instantiated() can
-observe a non-NULL pointer before its fields are visible.  On all
-architectures, racing with instantiation can cause spurious -ENOPKG errors.
-
-Waiting for construction or checking key_read_state(key) before evaluating
-the restriction, as lookup_user_key() does for keyctl_keyring_link(), would
-avoid the race.
-
-[Severity: Medium]
-Could calling __key_link_check_restriction() while holding user->cons_lock
-deadlock when signature verification loads a crypto module?
-
-If a uid 0 request_key() call hits key_already_present with an instantiated
-non-self-signed asymmetric key, restrict_link_by_signature() can call
-request_module() via public_key_verify_signature() -> crypto_alloc_sig()
-while root_key_user.cons_lock is held:
-
-Task A (uid 0)                      modprobe (uid 0 usermodehelper)
-construct_alloc_key()
-  mutex_lock(&user->cons_lock)
-  __key_link_check_restriction()
-    public_key_verify_signature()
-      request_module()
-        (waits for modprobe)
-                                    nfs_idmap_request_key()
-                                      construct_alloc_key()
-                                        mutex_lock(&user->cons_lock)
-                                          <-- deadlock
-
-Any uid 0 request_key() construction triggered while running /sbin/modprobe
-or accessing /lib/modules (such as NFSv4 idmap on an NFSv4 root or module
-tree) blocks on root_key_user.cons_lock, stalling all uid 0 constructions
-until Task A is killed.
-
-Releasing dest_keyring->sem and user->cons_lock before linking via
-key_link(dest_keyring, key) would avoid holding user->cons_lock across the
-restriction check.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210013046.3454=
-551-1-jamesburton@meta.com?part=3D1
+https://people.kernel.org/tglx/notes-about-netiquette
