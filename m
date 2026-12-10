@@ -1,81 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916623;
-	b=KZbXMnMiez/dM440n2w43Tsj/jNH1Ta7H8y4VYunWr43Tzaxui/vCU+xeTyULUlakze0
-	 VYfwngjDoKwWhdtH53Bqp9g2iMpw39JqVVggLBmkOCn/s/uwGFPfUjmwjpwyQh2owpkTc
-	 mrhk5q+1sPu1CRc3B0qcOmpkVd05GHhhbik2Is6R/h9yVd9B7RfsD9ilhHtjO8gYV65tD
-	 3nNJK0cWEw/BMXILbc8u93X2d89hKlbbOE8IEJzOSYyFH+GK3Ee9sNB8wsUzdMKLX3v0T
-	 p3pE20HuXfcpcQObHCgk4QM7riZyTYxdecL3xCX9K5dxIRFS/erieYkl1zkeYQeZ1EA==
+	t=1796916744;
+	b=rBJCA9Fl+/SpxE2NENcdhaLmih2iu93gRYGE6+SoGpptr80ZGOjujE+DAWuJAVubhP3p
+	 bypyVn0cWgnASBwfImHlDo+avo/k5nMsWEszuaTb4AUZqKfO/5NvVLqv4JEC5LPn2h9kP
+	 ejRZJWW7JqiGgaKcAEEnPRfILtXTAfXtEDocB2TPUME1Uizn/OwWdHNN1AmjXsnj3oqSZ
+	 hgG/tTBI9fDX36OtXBLjjSU2ok0Dx1fI2SkVSnTIHzunig0AS7Bsf2HX6i8N1QuP/VaFx
+	 XtlU5Nbq6/40IR9dQA3fMsA5PS9i1cIM9GYQnQ17I23KiukROMeBZP8DZ1sJ6BbbbDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916623;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
-	b=dlN3N2bEAdD9sENo5yyYiWq8/97+8U5sUQ3h2sC0QBEEsYyvTCol0CDwy87BMMHIyL4s
-	 A0vaWJwoToNfMEqeSP0VzknJZPJTkO/HsnJBd0UC/VOoD6Wx0HNJyp8rN7BEAO8JbijG1
-	 pF62BXtrRcdz2sC9hcFLFRbI6y251R1kRazkPc1TIpp1wJ5qr7vsp4Jcv2eJnCfBf73Eq
-	 CfEURQfvVQQgyrtnGhbzunbNfFhIyxGVKQZSB8+BY6JadtZgq6ob+ryjjJmghdCFzukGZ
-	 QfyJJHBfJ2Bcr21Vpk0tV+BJJd5g2lle/824YH7oNdqQ2u/ahZ/lEdFEgDftlxyuXgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916744;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=45Wn9agWvb8YKHDmCDqUFlJLHSDYmIHwQvQb4YJu+ss=;
+	b=yagjqPrxjbVBotW4dZ1U9mNEoDD2LmFPm8u84rWJV4yxbkW3IEf+ISbrYVpGgyh9Oz+e
+	 JDsEEi0GFd/DK8biDnAWockZcfqF0LvtVwIZqchGoVCPyTwf7rhfj4StaRaLSI3k7wrVY
+	 QrFFV8GSZNxuzNWBA4IjgbaPGclykXhMAeWLJDkfRl9shiBNaPfSJh3ALVRS3v9iNp7MP
+	 KRI2PjwbeUv516fVWpXW57gT2hsgag0S4YOZnChafADGiItkYL7I41SKADjuFCa2aebij
+	 smESrqI84QzWKCYhPPzl3enMKvupvhb1O2+nfxbLtDib/V5qkpHleESm7K+wZpceYrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9aTlfYI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F183606A32F;
-	Thu, 10 Dec 2026 15:30:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C60606A31D;
+	Thu, 10 Dec 2026 15:32:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9381F0092B;
-	Thu, 10 Dec 2026 15:30:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9aTlfYI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D29A1F00936;
+	Thu, 10 Dec 2026 15:32:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916623;
-	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jC7ckYc0+7qm5TqtnDP72V+S+V6J7r1cHLELziKXSTFKT6/Afj3MgbeKq2ncH2bwq
-	 4wiG1JFrj+bDxjE1NIfl3WAwZYBv94xd/4atmcpo5Ene+FIzMfI1XDeEvN6rYXVgV8
-	 zU8Lm6fh/Pj/9Vdovlgd7qw53yVdNyyff5Hn/JnDgibxpnCrBPQzb3SWbkFCQuX+ZG
-	 pJwsoa1Ymahpf4zePQnuJL+O+5sZJ3UzfRZZcQ2iwArNaKdEmCyE00nBBaPCQn5521
-	 7n4iZ2KZ+EfdT4xPy0jPB15I6fxnShgHOhPwDQZAJRczQQLEET8CGNwSJSD/co1lOI
-	 iW0MK8YJpvIhA==
-Date: Thu, 10 Dec 2026 15:30:00 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axq_lF4hftlq50IK@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
+	s=k20260515; t=1796916743;
+	bh=45Wn9agWvb8YKHDmCDqUFlJLHSDYmIHwQvQb4YJu+ss=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=D9aTlfYI8zYuxc2m/czH4kLvyp/L0p1u9I1L8gEaYZmTqn5aqH+kkr5iWAeLKUxxa
+	 +eIYv+AuFa5Ph2ImsS1oF6Jxjm66SSw+RHwSE5KlRIHG2f+L6apOUIry7504YXB879
+	 gVT0G3ZAHnaXwhJ1HMwjHrX/Xb68eumok6zij8Vs9fBjhYzE1eSC5UD0PV7BPDc2re
+	 4ZFPUsb8FN8yXWa3QH1bH5KCJ/LD1g/+yIe5CF+5fKBMdMbT8l2NkQE9/kpHLxNdU5
+	 i6j5NtxJAZNzi3lgDFO5jYC4ZyNihDHzP0dW+ASDE8YXagBue+M//1vybrY1UdTZe7
+	 2GkyA/SDyCVnw==
+Message-ID: <sashiko-outbox-261463@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v23 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Miguel
+ Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
+ Lossin" <lossin@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
+ Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
+ Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Lyude Paul" <lyude@redhat.com>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Christian Brauner" <brauner@kernel.org>, "Rafael
+ J. Wysocki" <rafael@kernel.org>, "Dave Ertman" <david.m.ertman@intel.com>, "Leon
+ Romanovsky" <leon@kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Serge
+ Hallyn" <sergeh@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
+ Kara" <jack@suse.cz>, "Igor Korotin" <igor.korotin@linux.dev>, "Viresh
+ Kumar" <vireshk@kernel.org>, "Nishanth Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Pavel
+ Tikhomirov" <ptikhomirov@virtuozzo.com>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Ira
+ Weiny" <iweiny@kernel.org>, "Matthew Brost" <matthew.brost@intel.com>,
+ =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>, "Johan
+ Hovold" <johan@kernel.org>, "Sumit Semwal" <sumit.semwal@linaro.org>,
+ =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Dave
+ Jiang" <dave.jiang@intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Saeed
+ Mahameed" <saeedm@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Jonathan
+ Cameron" <jic23@kernel.org>, "Markus Probst" <markus.probst@posteo.de>
+Cc: "Philipp Stanner" <phasta@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, linux-serial@vger.kernel.org, "Oliver
+ Mangold" <oliver.mangold@pm.me>, "Viresh Kumar" <viresh.kumar@linaro.org>,
+ =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <ukleinek@kernel.org>, media-ci@linuxtv.org
+In-Reply-To: <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
+References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
+ <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -85,139 +86,149 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
+Date: Thu, 10 Dec 2026 15:32:19 +0000
 
-TL;DR - (IMO...) Boris is right. Steven is confused.
-
-On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> On Wed, 9 Dec 2026 17:59:21 -0800
-> Borislav Petkov <bp@alien8.de> wrote:
->
-> > People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
-> > yeah, it does find a lot of sh*t but sometimes it is just way off.
->
-> Yep. But it does help in the review workload for me. When I see sashiko
-> responses to new patches, I'll read them before reading the patch to make
-> sure that sashiko's reviews are not bogus, and let the author know if they
-> are. But if sashiko's reviews are fine, I just wait for another version
-> before even looking at the patches. I'll read the change log to see if the
-> work is useful or not, so the author doesn't do too much work fixing
-> sashiko issues when I'll nak it anyway ;-)
-
-Since we're chatting on a series I'm maintainer for, let me be clear - no
-to this concept :)
-
-Based on my experience (and I'm getting exasperated trying to talk on AI threads
-based on actual experience to what feels like a brick wall) this isn't the case.
-
-People send total crap we don't want. They get a sashiko report. They respin
-it. They respin it again. Sashiko gets stuff wrong. They respin it wrong. It
-gets stuff right, they respin it using a crap solution.
-
-And that can go on FOREVER by the way. And don't get me started on the 'not this
-patch but' stuff.
-
-Now you have 10x the amount of mail to get through/mark read/figure out,
-the code has expanded significantly and the whole thing is total nonsense
-anyway.
-
-Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
-
->
-> >
-> > No matter what, the only thing that holds true is that a human needs to look
-> > over. So yeah, it sure does help with review but at the end, one needs to
-> > review the review. I am sorry but this is the experience I'm making in recent
-> > months.
->
-> Agreed, but I've been of the mind set that the human looks at the code
-> *after* AI has finished the review. A human should look at the AI comments
-> to make sure they are not bogus, but when the AI has comments, that patch
-> falls to the bottom of my priority list until those comments are addressed.
-
-I mean I'm glad that works for you, as above absolutely the complete opposite in
-my experience.
-
-You end up with MORE to review, MORE volume, and I find the people are more
-difficult to deal with because they just respan 7 times (or more likely
-their LLM did) for sashiko.
-
-My inbox is already a disaster and I dropped all my reviewerships over this
-AI flood (I simply don't have the bandwidth or sanity for that), and yet
-there is more and more.
-
->
-> >
-> > Because even if it says "all good", it still doesn't have the creative
-> > thinking to actually even question a patch and say: why are you even doing
-> > this?!? This is a totally stupid thing to do, you should do it this way
-> > instead, or, no, don't bother doing this at all, this is not going to happen.
->
-> Agreed. But I have stopped having to tell people to fix the stupid things,
-> which AI has been good at telling them about. But at the end, it is a human
-> that makes the final decision.
-
-Honestly, your recent posts sound like you just woke up yesterday and
-noticed the AI slop problem.
-
-I would suggest listening to those of us who've been dealing with this for
-months and months and are somewhat at the end of our tether with it.
-
-And again, I'm glad that somehow works for you, but all my experience of
-this is the complete, diametric opposite.
-
-Sashiko is good at finding the bugs people don't notice. It serves a
-purpose. But that comes AFTER we decide whether or not we want the thing.
-
-We explicitly have an embargo in mm because of this.
-
->
-> >
-> > Unless we decide to relinquish control and we all can go shopping and let AI
-> > do everything. I pity the humans who would do that...
->
-> One thing I've started noticing is the AI code tends to be harder to
-> maintain. One specific thing it loves to do is to duplicate code all over
-> the place. I guess it could be taught not to do that, but for AI, duplicate
-> code is not an issue. But for us humans, if we make a change, we need to
-> know where those duplicates are. Having helper functions is much better.
-
-It's so much more than it is duplicative, in general it _can't write kernel
-code to save its life_.
-
-Not unless it's _entirely_ mechanical.
-
-BTW I don't know why you write this in a tone like you're trying to save
-the LLM's feelings though? 'But for us humans'? What?
-
-Either kernel code is upstreamable or it's not, end of discussion.
-
->
-> That is just one example. I'm sure there's more where AI's code generation
-> is great for the current environment, but it may not be best for adapting
-> for later changes (unless a human tells it to).
-
-Absolutely ludicrous. Whose feelings are you trying to save here Steven,
-it's an algorithm??
-
-'It may not be best for adapting for later changes' IT ISN'T
-UPSTREAMABLE. It's crap.
-
-The human pass is critical, a human brain is critical.
-
-	AI + SKEPTICAL expert = force multiplier.
-	AI + anything else = complete f-ing disaster.
-
-I deal day-to-day with this crap, banging my head against the wall
-wondering why I'm having to put up with it.
-
-Then I try to give input to AI threads where I have to SHOUT to even be
-heard while people pontificate about AI this and AI that.
-
-And then I come to a thread on something I maintain here
-and... yeah. Really looking forward to some time off quite honestly.
-
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] rust: aref: safe RefCounted::inc_ref() breaks
+  Ownable/RefCounted soundness
+- [Low] rust: types: undisclosed AlwaysRefCounted and RefCounted
+  re-export
+- [Low] rust: docs: outdated AlwaysRefCounted references after
+  RefCounted split
 --
-Cheers, Lorenzo
+
+commit c1eb026fc5ea84565b165392c0d23813a058c56b
+Author: Oliver Mangold <oliver.mangold@pm.me>
+
+rust: rename `AlwaysRefCounted` to `RefCounted`
+
+This commit splits AlwaysRefCounted into RefCounted (required by ARef<T>)
+and a new AlwaysRefCounted: RefCounted marker trait (required by
+From<&T> for ARef<T>), and updates existing implementers across the kernel
+crate to implement both traits.
+
+[ ... ]
+
+> diff --git a/rust/kernel/sync/aref.rs b/rust/kernel/sync/aref.rs
+> index 1876e40c76df4..6bc58aae38ed9 100644
+> --- a/rust/kernel/sync/aref.rs
+> +++ b/rust/kernel/sync/aref.rs
+
+[ ... ]
+
+> @@ -50,9 +48,8 @@
+>  /// at least until matching decrements are performed.
+>  ///
+>  /// Implementers must also ensure that all instances are reference-count=
+ed. (Otherwise they
+> -/// won't be able to honour the requirement that [`AlwaysRefCounted::inc=
+_ref`] keep the object
+> -/// alive.)
+> -pub unsafe trait AlwaysRefCounted {
+> +/// won't be able to honour the requirement that [`RefCounted::inc_ref`]=
+ keep the object alive.)
+> +pub unsafe trait RefCounted {
+>      /// Increments the reference count on the object.
+>      fn inc_ref(&self);
+
+[ ... ]
+
+> +pub unsafe trait AlwaysRefCounted: RefCounted {}
+
+[Severity: Medium]
+Can safe code bypass AlwaysRefCounted by calling RefCounted::inc_ref() on a
+&T dereferenced from Owned<T>?
+
+Owned<T> implements Deref<Target =3D T>, so safe code can call
+RefCounted::inc_ref(&*owned) even when T omits AlwaysRefCounted.  That can
+trigger refcount_inc() on zero if owned instances are not refcounted, or
+bump a refcount of 1 behind Owned<T>'s back, breaking uniqueness and leakin=
+g.
+
+RefCounted's safety comment also still requires all instances to be
+reference-counted, preventing conditionally refcounted types from soundly
+implementing it.  In addition, ARef::from_raw() is broadened to T: RefCount=
+ed
+without requiring that an ARef<T> may coexist with a live Owned<T>.
+
+Generic code over T: RefCounted can therefore call b.inc_ref() and
+ARef::from_raw(NonNull::from(b)) on &*owned while meeting every documented
+precondition, creating an ARef<T> alongside an exclusive Owned<T> and
+causing aliasing undefined behavior or a use-after-free.
+
+Should RefCounted::inc_ref() be made unsafe (or gated on AlwaysRefCounted),
+and should ARef::from_raw() document the Owned<T> coexistence precondition?
+
+>  /// An owned reference to an always-reference-counted object.
+>  ///
+>  /// The object's reference count is automatically decremented when an in=
+stance of [`ARef`] is
+> @@ -80,7 +95,7 @@ pub unsafe trait AlwaysRefCounted {
+>  ///
+>  /// The pointer stored in `ptr` is non-null and valid for the lifetime o=
+f the [`ARef`] instance. In
+>  /// particular, the [`ARef`] instance owns an increment on the underlyin=
+g object's reference count.
+> -pub struct ARef<T: AlwaysRefCounted> {
+> +pub struct ARef<T: RefCounted> {
+
+[Severity: Low]
+Should this doc comment and other stale AlwaysRefCounted references be
+updated to match the new RefCounted bound?
+
+ARef<T> now only requires T: RefCounted, not AlwaysRefCounted.  A few other
+comments have the same mismatch:
+
+- rust/kernel/device.rs (Device and Normal docs) and rust/kernel/drm/device=
+.rs
+  (Normal docs) still restrict only AlwaysRefCounted to Normal, whereas
+  implementing RefCounted alone for a scoped DeviceContext would now allow
+  an ARef<Device<Ctx>> to escape its scope.
+- rust/kernel/drm/gem/mod.rs documents impl_aref_for_gem_obj! as implementi=
+ng
+  only RefCounted, omitting that it also implements AlwaysRefCounted.
+- rust/kernel/pwm.rs (Chip::new()) still says ARef::from_raw() manages the
+  pointer via AlwaysRefCounted.
+
+[ ... ]
+
+> diff --git a/rust/kernel/types.rs b/rust/kernel/types.rs
+> index b23e1d60cdd65..f97b8ab6dad55 100644
+> --- a/rust/kernel/types.rs
+> +++ b/rust/kernel/types.rs
+> @@ -18,9 +18,15 @@
+>      ForLt, //
+>  };
+> =20
+> -pub use crate::owned::{
+> -    Ownable,
+> -    Owned, //
+> +pub use crate::{
+> +    owned::{
+> +        Ownable,
+> +        Owned, //
+> +    },
+> +    sync::aref::{
+> +        AlwaysRefCounted,
+> +        RefCounted, //
+> +    }, //
+>  };
+
+[Severity: Low]
+Is this re-export of AlwaysRefCounted and RefCounted in kernel::types
+intentional, or a leftover from a rebase?
+
+Commit 79e25710e722 ("rust: types: remove temporary re-exports of ARef and
+AlwaysRefCounted") removed these re-exports once in-tree users moved to
+crate::sync::aref, and the commit message does not mention re-adding them
+(nor is ARef re-exported).
+
+Because of this re-export, eight modified files (including
+rust/kernel/device.rs and rust/kernel/fs/file.rs) split their imports across
+crate::sync::aref and crate::types, and rust/kernel/owned.rs links to
+crate::types::RefCounted, while the remaining files use crate::sync::aref.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-unique-ref=
+-v23-0-e0aaf7edc1b5@kernel.org?part=3D4
