@@ -1,72 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921061;
-	b=JgAkc3CP06ZdA0R8+nTlbWWLnVVFShkoU2V33lX/ewvFZZp1qb/6ai+aIPXNSSK/BJvJ
-	 o5Bv/tn2wCBOiEpkuhieXP344pIfHjfe/4AQ83tuNV7oPVsOZHCY2gMTLw7x50V0idrW3
-	 MwhNJ/wMs1zDBUNtsPuWc8uBWyyLylT7+sLBKt6RZrBtWzqHIFIcj0iEVj0g3GwtE/yFP
-	 3IiKwKw//XbXvsu7+HUoAdvKeNO+TFk6YuMJEss5nlu6etFmjyPVnXx/JxJjnrWtQ/4xd
-	 pGDkFOAfzNdfyBCogdzQDsZAwka9uiCUd04T7nMj0PmYKOr5VHBqHeI8JL7g9SHEZ1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921061;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Message-ID:Date:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version;
-	bh=q+LscFwYsPeuoFUNeUnu4WmYpTYLK2oCTde7sUWqr5w=;
-	b=a1cz17R0bfzx5NM0wXnvyX5NuLe4BJwdDpltN0Hi4Nka7Oieg8ftEDtd3Z3rwvHwfu3f
-	 mFZATtgfZDvwlmC4hqN8zyDI8mpUHr03hVs9JrXxDFvMXx16Mr9twZ6Rf0U/jQj779Ln8
-	 N7VJMHOUD8sxxHV5DDw8+tYtS+V0GA9DKwKjNJXiuvKlH/bkFSR+TSeOF9xYy8vKTQdUK
-	 RkK3k3waw4cvppaGLGjA+NntOhJxzJULHuQlACQyAlnlg7kVkXlAGvShFpHg4OJ0+URqo
-	 l0L60O3vH5CmNhW9EfHl2Pumz0Vxw720NjCUBMT6CtqLsQ3nLWFIwexXdFov6cVRVgQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=mRdBA6PS;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796921676;
+	b=0m0QGTQvG7eVwkyfRX21c/1VgGOM8SAgHHFom0J6tigyDwD6jAxFOiYMwnAWX5Qy20W4
+	 nmZNUxFVipAGjyoC44LJE6dRQrIHvpr/dzv18KzUfJW/8IIL0OjfDyFRYXnx4w2zL61nU
+	 wlTt3PWKbBpy5N1FqPeC75bzsf+1Soa4hKTLZU/oq7jFGMcPNs6KLqW8JJ6vS1xQoeHTo
+	 gxgbpke9h5UiyIwakMTDoVKCweRhgz77E7xoRGwn3vfupPsYZV53fu1LyAnkHTqBqBWVk
+	 0dzLB2CRPmeV548jkhx4pOpcK4nTLJVxioNay85b4IWglp52WqKjsB55XmiIwzRINBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921676;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
+	b=zdre9woEXmvPsrzXUQxcFafLQtX/L2yD5fj1Sc2PzsIQHPXPzssQRzdL7NeQpfkVkY4a
+	 dekR5ndZyiCt/5QbVD44NSFK539pJON/aqkt3lkKqaMiH7IbOit8Iim5LgQkt1BcbjdEm
+	 qA40Hg7pmgpgUxPUNww5mA5NwwAhYlRDuDcXTvG7cOHsNhku/bL8oae0l5O/r7DxdWDrv
+	 VRmGTtQTb/8PzwNXbdFDlQZUrwUAb/Sl67ES3UF0zJ0QsJkm2opOQSL5OeEAPhLmyZ8Ih
+	 KhIGEResWOCVL9P3bwMWvHGWYt6zNZme6s3ZZP135rGm8HEmrJ0UGTN/b4SrFukwm4A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FmFRJt3s;
+	arc=fail smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B70D1606A329
-	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 16:44:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B70D1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2350A606A31D
+	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 16:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2350A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=mRdBA6PS
-Received: from pps.filterd (m0528007.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA474Z42736859
-	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 08:44:20 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=q+LscFwYsPeuoFUNeUnu4WmYpTYLK2oCTde7s
-	UWqr5w=; b=mRdBA6PSSTkTZ6g3+YyhnawkMoAdOyu9ECL+InejuQxk8sA8wCwqa
-	qJELk9g7p4di2669J7gK5daQwn7c2vSn1GYA8+IhX75AFD9wl8g9PtRpr+nz7eZF
-	dCIMKzfpfv7VFwDEaXKVUAKB7AKfaSeVAueuxMcegKgJRTzp5mGjHcLeuGtDFrwu
-	96QZVcnLjaAdadRNkhY6zXVekiYicaNQDOC/VmbCHq/OyDN0fH+/YFDXv7+LsW7U
-	VfJI4Q7RFflfbGyTw4XOd8m50IRxK7KoTe1WRvCy3qeRFoPv6rpurxykQxfJWZlM
-	DUrSwUKgRMbblMpAxj2QyfUKD/wm6JWdQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jffvswebt-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 08:44:19 -0800 (PST)
-Received: from twshared43513.53.prn1.facebook.com (2620:10d:c085:108::150d) by
- mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 10 Dec 2026 16:44:19 +0000
-X-ThriftRelayHost: devvm45918.cco0.facebook.com
-Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
-	id E187B31511575; Thu, 10 Dec 2026 08:44:18 -0800 (PST)
-From: James Burton <jamesburton@meta.com>
-To: <dhowells@redhat.com>, <jarkko@kernel.org>
-CC: <keyrings@vger.kernel.org>, <linux-security-module@vger.kernel.org>,
-        <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v2 2/2] keys: Preserve active user key expiry across updates
-In-Reply-To: <sashiko-outbox-261586@kernel.org>
-References: <20261210155852.2962043-1-jamesburton@meta.com> <20261210155852.2962043-3-jamesburton@meta.com> <sashiko-outbox-261586@kernel.org>
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FmFRJt3s
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b035644debso64551fa.3
+        for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 08:54:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796921674; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fR/TDamwFWnyLFp2lVbu3WT2QBXMU4ukh4/A64eeBINfznReV+DGnhPhIiKUDr/Alk
+         OEJH5pE8jOb2Hgf3/EkOVrOxeeu+S0YQn5FI+0JOfWpa5Ml+xNshYVzGAfkctXko6t0Y
+         lUb4w7TbDs5AMcOQrRlP98BDFPpejU1b7UzJ3+dS+If2ShbvCN0vl7vn3+cn+aRqEyzJ
+         N/j6RlM1YTARLihUD/xyYbkyxck8T129V3Sk1+FgzYw7wZboVWf8SceYqMyahOr/NBsj
+         4cN2LrHLPIm0terOwhTMrq67GVR8+sZuKxpnpdAegM7WuSRmUXmTEukmaGVp5hHBUAjP
+         kaHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
+        fh=fxnwOMeDbsSiOTDJ8Zs2PBm1F4rUo3bmTRRCqDNv6IY=;
+        b=oRPX1R8I9Yrw+6pYlK3i6CdHuZM2NTdkA4mOcEvSoFKi6p5E6Lh7Wmjth4BoqS/eUK
+         T49mGr4G3KdAwXOhh8fVAGf6blHuIxydnh/ZQ5k/oe7uGji5II9SfMYMgkcCSfu8Dvwr
+         NDSMwzNPkwPBGmNSq5Ds+reZQukp8vLCFQr6JvjrcqJZw19guYk7uNiuBt96q2CsURNX
+         H2Phd2ll7NSeoKTg9xa6s9RUdIvSwWJ4U6LWG0O10DNnVDm1x9a1LDoHUChmnLzVKAxW
+         QV8crUx17AVs1z1LQEVIGg/WMD06Addlpf/iobH0mH5+cul8NXvOpnS/k5tmt5PzrMc9
+         YmuQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796921674; x=1797526474; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
+        b=FmFRJt3sySgtozFs0Xke2BDo9f4VXv8R6B+eAbvbCqazxkX3h8Ss9rVntYizB3J0zt
+         AF7iHzeQwegvMgv3juCDTxL/uzyyn2WybwigDzk8BojgfAwIsqPPuetA1INioE0xuILZ
+         sieYojQ970QuMZd0kgvl7N8lVI2PErUbCLZBZQ3Wu1P3b3wzK7d48oTlAdmPE9noJyL7
+         eWa1ldXvZp4GwkdtO7Jp61O33bM+BI7pvVIn1X/uC8f59WMCaab1im/nPIHhDRzxo6P9
+         6qr3nQJOgwtMtq5MSi/eDoRZx9A5dCCvGMcolcW9rY1nicigTUj82A1Zpa5wLropCO0f
+         5Oyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921674; x=1797526474;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
+        b=a0lihSNNQoGFot122HuEczyl6wmu0gjCZtSfsje4po35QqsQcAJ52JZ7Y+2BM125AB
+         yw45csY+JE2BpK5kzdjzMktQo/atXdPqRcuaGqSvysRXN0XEUB5oU0TRHuboHxDP5nHu
+         fHhxJoxpGO2a6oAIBuW88aK4J/q1V8++vMO0ZmFokpTTNYxUxQLT+Jp+qi7gu0lrFRDo
+         REYtpf9RxtfbHPqptGtIvjgb/kWM/mKzQV1sxqSdM0lYKhJZnSVl9gz+HCM1zRGN24X9
+         lUkWHhtaYPxVehUBGsY6XywNzJ7kdTpVW/HmY1LrVbb0TYxU1xTjjaBueULm6v7wUKzs
+         4HQA==
+X-Forwarded-Encrypted: i=1; AL+hErEkMDomW22EfJriEy1wW4CJV7T/yJofKqaxkqlHBmJ9zWr3xeeXwJaJw8fOQJvPwikqEB16/Rh1V1Az20Z1LHDZoY6CoLg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGUbkkNmKpZgMQHbeurTf+s9jEPWSTrhOQnfhWB1VtacKLea9O
+	h1lOX+NOsRc8WZQN9dpeMiWRl4m1H8ptq/wV667/z7Zlnn85jRQfNVk4AxaJ3XKzv9DxQZ3ybQC
+	8ckUpZ/HsUBlNV9IHZ+EFas22rK1hJwV0rmpYW7PE
+X-Gm-Gg: AZFdTZdQWWiKKv55oGNDff/vrMYzStajuO5OIqFlZR/Tj9Ra4MKgvV7z+rSdWzlLunW
+	hOUfjgOVeBXWsgQXnUJPCP1IcHo//az5CubTGYrBGesbFzILcWmhaNX0wKIAxhwMy/pNZWOH/j+
+	0rdnvvXbgs6mdGwoIUPTEzw3rjIkLmsrjYSgBS+gA8siNmFfiFBAhtuz+gsHDQFs6iYK4SrO5zZ
+	B+RlxpRV0CaBO9l93hw/77IpZo8xhQ1mWdrwd1C0ilQqLrzPZCcJuOpWStfzawqFu7iJUMWfae1
+	QyP7rHLIzIOeOYrquT701OY0zl9l8+K2UAIbWAIst+pWgpcQgInabSxXJN6pOarOeEWCUgzdApK
+	57tlIwWhvDKvRRqJSlxHg2DKkNaj2EWB4CGeEhrAMmwBEqQ5r2LApwTA=
+X-Received: by 2002:a05:6512:39c1:b0:5c3:5382:e57d with SMTP id
+ 2adb3069b0e04-5c3b4baba56mr1861780e87.60.1796921674191; Thu, 10 Dec 2026
+ 08:54:34 -0800 (PST)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -76,61 +104,103 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <CALCETrV=zSxb6sgA08DLiK2bQovdMEj9ycG=Cc71mLn2C5Pgeg@mail.gmail.com>
+ <20261130-panisch-betreffen-gehasst-54fc826abec6@brauner> <CALCETrVWx-AmSSSqe8CBRHKaRXYSyiquboRgP_d+7KwNcNFRAA@mail.gmail.com>
+ <20261210-badezimmer-wegbleiben-skaten-999eab1fea1c@brauner>
+In-Reply-To: <20261210-badezimmer-wegbleiben-skaten-999eab1fea1c@brauner>
+From: Andy Lutomirski <luto@amacapital.net>
+Date: Thu, 10 Dec 2026 08:54:22 -0800
+X-Gm-Features: Aa3M54qtDjlj5hSih-09BfoYjzGEPlAsx74bAoIYhEFO6y9h8U-5arXBrcNEZUQ
+Message-ID: <CALCETrV1q7_3cWhjcCVxXQYYn72NPytHrkxeL9-AnB92Ap=ayA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces
+To: Christian Brauner <brauner@kernel.org>
+Cc: Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
+	LSM List <linux-security-module@vger.kernel.org>, 
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
+	keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
+	LKML <linux-kernel@vger.kernel.org>
 Content-Type: text/plain; charset="UTF-8"
-Message-ID: <20261210164418.E187B31511575@devvm45918.cco0.facebook.com>
-Date: Thu, 10 Dec 2026 08:44:18 -0800
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NiBTYWx0ZWRfX1TZVnkjwtMcx
- YmONVd2Wj67bmGFyqBxCLfCiaSB55QzPDlu57ZDoTZ+2Aw3A4TroX1qIr5IMsCrO+JDLicCJr71
- hL6R3pSuZKfEJmZpbobXcPUVm+IDPWFBNiwmGL1sTV57nmFVroi3sa9RXdBw97vE+E/RKxqE/ur
- Mp3xqYR+TbNuDrYwokGpqrt1w5F0RrrG+HYenKuaVEMlZleagRNdNQwDhacOov3kSuy4nXUmfK7
- XbC/UppKX/1rPH0DxOfcM8ZsPGnd+oH7ZfuLfrTvA6hqynx2nWTFnW21zTayobTUqiqHYPtkp85
- jzjfFW4RjT3H+lFYUGDaXV/NP+fsCbSoKEo+pmUaSFN9khy40zkGGetcqPOZlzxD87LmvFXMxZD
- ordbYO5sJGCs+ZNeT+zGCggIOdyW/7r9GzzynmdPM9JvGkvyxdClcmdNXWuy85wgIQWPopaQZbl
- X8slSS62odDmmB9yv/Q==
-X-Authority-Analysis: v=2.4 cv=eZao7LEH c=1 sm=1 tr=0 ts=6b1ad6e3 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=4h92JMTCafKA-fb_NiOh:22 a=T5_ncJVshO4VkMJkCeIA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: wAejuDk96-dtmUoPk9wsZAnIBYJ2KHDT
-X-Proofpoint-GUID: wAejuDk96-dtmUoPk9wsZAnIBYJ2KHDT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NiBTYWx0ZWRfXw7p7WCyrkxgP
- peplGEbnqTo7GECuhoIIRV4mB3RUXAaIt8GDrSNv4exNjOuBxfbEFbjOC8qOMVvk/gKn67ieN6J
- iY8JE05Ly0vrFnyksCxcI5AKPQNWXxE=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-The two documentation points are right. keyctl_update_key() looks the
-key up with KEY_NEED_WRITE and no KEY_LOOKUP_PARTIAL, so it fails with
-EKEYEXPIRED after expiry; only add_key() reaches an expired key during
-key_gc_delay. My guest run showed exactly that, and the core.rst
-sentence should have said so.
+> On Dec 10, 2026, at 6:19=E2=80=AFAM, Christian Brauner <brauner@kernel.or=
+g> wrote:
+>
+> =EF=BB=BFOn Mon, Nov 30, 2026 at 10:59:47AM -0800, Andy Lutomirski wrote:
+>> I don't think that, say, splitting CAP_MOUNT_PROC_NOTPIDONLY into a
+>> new bit using the existing capability system is straightforward.  I
+>> suppose we could say that CAP_SYS_ADMIN also grants it, but then we
+>> have sort of the same issue as with NNP: there is lots of existing
+>> code, including things that will live in containers, that wants
+>> CAP_SYS_ADMIN and won't know how to handle having only a subset of
+>> that subset does not involve having the literal CAP_SYS_ADMIN bit set.
+>
+> Hm, it is what we did for CAP_BPF, CAP_PERFMON and CAP_CHECKPOINT_RESTORE
+> though. CAP_SYS_ADMIN keeps granting everything it grants today and the n=
+ew
+> capability grants only the subset.
+>
+> This means nothing that runs with CAP_SYS_ADMIN now changes. And code tha=
+t
+> insists the CAP_SYS_ADMIN bit only breaks if someone hands it the new
+> capability instead of CAP_SYS_ADMIN. That's an opt-in by whoever sets up =
+the
+> container and it's on them to make sure their workload copes?
 
-The two medium points matter more: together they show v2 serving two
-contracts at once. The documented contract is that an expired key can
-be updated back to a normal state. The one I meant to enforce is that
-Write changes the payload and Setattr changes the lifetime. v2
-preserved a live key's expiry but kept the documented revival, so a
-Write-only holder can wait for expiry and resurrect the key
-permanently through add_key(), and the boundary race does the same
-through KEYCTL_UPDATE. Both defeat the separation the patch claims.
+One issue is that some items in the list are things that currently
+work without capabilities.  Very notably on my list is unshare itself.
+But also ptrace and maybe clone_tree some day.  There is a whole lot
+of software that assumes that all capabilities cleared is an
+appropriate state for unprivileged software that should nonetheless be
+able to access most of the subset of hopefully-harmless things that
+Linux can do.
 
-Two ways to make it coherent; I would like your view before a v3:
+>
+> And don't eprivs have the same problem, just worse? With eprivs a task
+> has CAP_SYS_ADMIN and the operation still fails because some EPRIV_* bit
+> is off. And since nothing looks at the capability sets yet can tell why.
+> So with a split capability the task at least sees that it doesn't have
+> CAP_SYS_ADMIN.
+>
+>> (Even people's fingers typing --cap-add=3DCAP_SYS_ADMIN will get
+>> confused.  I even have a script that does that for reasons that I
+>> consider to be utterly ludicrous.)
+>
+> --cap-add=3DCAP_SYS_ADMIN keeps doing exactly what it does today though?
 
-(a) Treat revival as a lifetime change: in key_update() and
-    __key_update(), under key->sem, an expired key is updated back to a
-    normal state only when the caller also holds Setattr; otherwise
-    -EKEYEXPIRED. The same check under the semaphore closes the
-    boundary race. A live finite key keeps its expiry across updates,
-    as in v2. core.rst gains the Setattr condition in place of the
-    sentence the review flagged.
+I see it as a recursion issue. Today, I can do --cap-add=3DCAP_SYS_ADMIN
+to do my one absurd Dockerfile line that needs it for nonsense
+reasons.  But if the caller is running in a container whose host has
+given it the split-off capabilities instead of full
+--cap-add=3DCAP_SYS_ADMIN in whatever new bounding set we add, then the
+code in that container can't use --cap-add=3DCAP_SYS_ADMIN, even if what
+it's trying to do with it is something that would be allowed.
 
-(b) Keep today's behaviour as the contract: an update by a Write
-    holder resets the expiry, as it has since 2.6.12. The finding is
-    then a documentation matter, I drop the patch, and the reproducer
-    records the behaviour rather than a bug.
+This is a little bit analogous to no_new_privs.  Right now a host can
+run itself with no_new_privs if all its software knows how to work
+correctly in that environment, but then no_new_privs leaks into all
+containers, which is a problem and is what my other patchset is trying
+to solve.  If we split CAP_SYS_ADMIN and fully disallow CAP_SYS_ADMIN
+itself in containers, then those containers are forcibly operated in
+an environment without the it they're familiar with set.
 
-James Burton
+This isn't a fully fair analogy -- the host isn't trying to constrain
+the container by using no_new_privs on itself, whereas the host really
+is trying to constrain the container by removing, say, permission to
+mount proc non-pidonly.  But with eprov the restriction only affects
+container code that actually tries to do a non-pidonly mount but with
+a capability split the restriction also affects container code that
+uses pidonly but is unaware of the capability split.
 
+--Andy
+
+>
+> --
