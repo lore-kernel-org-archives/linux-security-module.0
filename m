@@ -1,87 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862777;
-	b=hbnzeyHbSfy5CtLaNIk/TnnutZAD6B6rprtkhv0+g/r/df5BBYfywls+m+9GRYaw01vg
-	 vrNWMmJcF+0k/qwP1UNWj4tFJ9F8O+tJxgt/rIugDtnMGqPmAZu4LCvTNp2IG8vNz5nGl
-	 VaOc6V3eVH7WEEcoJZMOWKp/XOsOe9DOTD9JHd0Z/z4AK6KMveoK2tmIh1zA24TrBD9wU
-	 eTA63AHHyvPmvAGCImbGD/XCcWyQQYB8dnmr32d00k5VRNY4O4t2UvNRkIGNtbw17a8Md
-	 ZPFvrGy0z6Jsj4UjWSC4/Iq/7NTMXCCg0f17VrWjycHGPsNkrS1k+yCtK9DDazbKnhA==
+	t=1796862778;
+	b=UOCVTKHA576mffZxhpnbfaQyMYECE1n49uM3cdHIoxjiX2IrdkATu346nuFUX6V4iVYY
+	 045RIbu6oHzDavXZI8c/QyE851FajWVMl/pFMCZwb7exS66v59VbeQlK4XLl0/7kY8gYn
+	 WJ+1gUs2vh0fAlrHZ1TaaxGC6BQ3HDKFoP/wAk8FIet9fDa1fjMz6ZVY4G/1b00dNDEDq
+	 kpKvp9o8OOzn7ohKVzD6BBesj2eO+Ueq9dJkQyHSUvIxdsN1N2+uBpXn7raZVrnohjS4e
+	 UFNIOV3pPvGJAawq/P5Js3557vF7X606wetxbQrMtQrzOdV0A8UOQxrmMH17nyxawNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862778;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=ZDQdt/19bZUSFszwfgW4HNINUJumP1Qauoc+qZHKtcc=;
-	b=utvcN6cMaI0W2Is1bgybGGy1QDUnPjUSdAo4tqH2JVuCcXXJztm8WQjgAdpMF+Nt723G
-	 rFyb56/q8W16RPY+SvNERokEETUtsdWNsVqPiBPxqP8h5iCnLi4AUlXttwDRgl3KWlIs1
-	 2bKPgMGw3CVAuOrv42TqVrRxPWdsX1Tq1eaW5xzgtzior3aS5rhpnuFcCNTr0rT7Bqst6
-	 S7lKtmDqYd+iu6MATb1nydGS0b4LnU/Wu00ktpytN1dKIXzBMtSXpzL8f8an3yUKtFE0Y
-	 HxvwO6m43Tiq4esaXBZC/hRvSoa7P2cxWemWwMPmUD0RcuV7t+qDAFK3lvbv5BP44Eg==
+	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=ao+stzRqGpyzhzWbC27xJ3ajxZqrCdAtDLmxwrP+U4E=;
+	b=AhyHVsfralUkIrobRz6Q+/Pwtp2kHVspnTvX1lSKVJIRmw9R2DHC69HG63jhsWvAW+Vm
+	 dX+ikW8oCcjO0K3WJsu3y30J0azDYDyevmhddP0ZeZGptv4o35ebzCkMTABJPqLpJ7IrO
+	 NOWS+dXIaxvplOwGwGt2nOt0Up2Na+KywjAapN4RsUkxjC+qLEIRA/p2xrC1JL98+UGrn
+	 nlZkRqYGJLWvRN/KIIKFcwjTsX5cuDhKs+h9dU1PWKcfoV4OyxnJjURh3IMxhFuAkPsLp
+	 ATrsz48YSNoLg2N7sngik1CbC5HX5kyv1xYLFxvJNl14bPghoQcHiXkDhGPNHqtX1fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=e2702bIN;
-	arc=none smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sBZTaW51;
+	arc=none smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BA9606A31D
-	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 00:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53BA9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85B0606A684
+	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 00:32:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C85B0606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=e2702bIN
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67da69e7c31so1819746d50.3
-        for <linux-security-module@vger.kernel.org>; Wed, 09 Dec 2026 16:32:56 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sBZTaW51
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b32daac9d7so4131667b3.0
+        for <linux-security-module@vger.kernel.org>; Wed, 09 Dec 2026 16:32:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796862775; x=1797467575; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796862777; x=1797467577; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZDQdt/19bZUSFszwfgW4HNINUJumP1Qauoc+qZHKtcc=;
-        b=e2702bIN+UH7ybQjwOf1BiXMbjNzNZSQ9l6IJjceV0CKfAx4Uvz0hbQL/Xje3Jr97d
-         GZ5ggu4ra4lfSw3kepQW33kF4/y7P200+1hZQJ94Ih87U5tjX77MsfZEXPS+6MZWFfts
-         dghDVbx24pw1qhcf1wObm7Hxz7au5NSQwIxE4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862775; x=1797467575;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=ZDQdt/19bZUSFszwfgW4HNINUJumP1Qauoc+qZHKtcc=;
-        b=HPtKJsSeXVoHMpK+xFhlyanGWLDDLaEq8nh5HUEhEqrxafMG/aP4eFhVUl7N1Q1Wkx
-         Lb1zn3h7B75eqza0O/1hraTS4ZoDP72NbtJkBl9SaoLnRA1j8M3dYhYV50mr0t8nk0YB
-         /h5CAUENNyzeOkD2HWF5SJr0zYHxDcPdgjqKZAZm3321SHIQyTkLy7zlph5FFGiYCdLs
-         zAl7wDjIZq9tfpG3S3421QN6rkmNK0jzM37fa359v/Bw1VFKSGguHTsyM0W0MWI34Axy
-         5EWE+67BwnYXKfBFsC6SXbzriPVCJHJKj0dyfsbsI8QPvR+UjbxpRgZUOXRBLsi3MGx6
-         J8/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFdnA662VhhGQOG8RwUaN1O5AF4QV6wBZVn4XTWR8PXWU8WeMx4juxs9Yql+BrEwQ1E9BLgsun+46GyFquYRYwFozVqwSM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+cKK6OQKmIHIGDCDoDXkuiPHNa3IlB7dKu06lTlxMlbCNuRH1R
-	dejdHcobZdcg7dF58JAaMH9l/b1FnpL8x2+fMRmVlCBtREcxl8CdvvCQSdWd785DW4Q=
-X-Gm-Gg: AZFdTZfmm475Gkj2iTJqDsIdq+BEdRUXrmTkfYUooe1TWs3XUEw0hA9rAVKhj/p6W2w
-	0GHJENmr+rBVpj3pSJ+yC/nkAx8HeAFW/iXb4m4NHaJ2gSUw+UhefZxgjbdXNEHKB5+oc9RM/qO
-	qtzO9V9tcKogt3ypv8wibw5mmkpnqTe+Upu039TqvVFFoxbJWbMKW10GB5g6H8ZZ9ahkHaltaZC
-	uWtBI4N3K9lSw/j8jpf6ApA4M8wOC5PTaSkP4xt8T5pVWXErzKKVahGRzLImnIPwRb+XPwS6g4m
-	+F+WBTq5UH1tAaBsNRKrA/rLuPQfjp41ThOaylROYxKv1tyjgIB55USYKe6LfRrz2ZOz8wifypQ
-	HDId69aPtwlSw89cv+K8BEe44Gl2IbH2D/pK6cm91sPnV4xkdxVQB8vX9H7nGrAy3YljZyA2WSl
-	ngn67BdeL9kNyu0zSdMOt4GKAVeNibLpflZ703reQUvazObq9u1pKOf5DEOv/OVhLX5NZ1b0oye
-	8W5wtrBW0svu3pZ5t6m0nvY0LOTlBqGBXb3dFxFXcBJjQ164vtvzLHbuzDu8oqHCEhiB6SdEd1L
-	rWX0KfHwpfxubrC4HBAhkTgORpWpEj78KjHViMVhsVa9NgxwsW10DeX47pYRkK7HR5onYGDsFf9
-	V/i9gh+3n0kcJtTCGWJUI7tOk/GKRT2ISVRBRMG34ZJwGz5+YzTpElCtZwKuEXDVd27MiZ8n7gA
-	2Hwd2cGOPPOKe/xMdsWHnGS2fuFHItqBy4D+Uzb0xXhQWG2EuTBQNVQaVBGk8Ex2Wdsjtj4axQN
-	2GpcEgYukzqDsK7rfS6
-X-Received: by 2002:a53:ac99:0:b0:67d:be3c:9582 with SMTP id 956f58d0204a3-6802db043f1mr1819086d50.74.1796862775179;
-        Wed, 09 Dec 2026 16:32:55 -0800 (PST)
+        bh=ao+stzRqGpyzhzWbC27xJ3ajxZqrCdAtDLmxwrP+U4E=;
+        b=sBZTaW51C/Fc2Qj2Er36jpHaYdS68epAN2XPvcp5eu9YR0oBreA5iaYMYedvnEZgUS
+         Bt/m/j/+Mz/nfcSTJoSEbJr4xF7K/NYBb0Ru87JwITm4GiRz9A/4lDAmpVIlSXYuBCja
+         YqRa1+cgeHeD0KXzRmf4Rju7Egtzc4HIP3MxQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796862777; x=1797467577;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ao+stzRqGpyzhzWbC27xJ3ajxZqrCdAtDLmxwrP+U4E=;
+        b=oDDdGMHuaYcTS0iHYiA5M2bjc36F+INYoqjMx6WvD1sm6KvrGOlXxTReNya/fRVMU3
+         QWvJpa6jLi42BirDVEYG8HQes67aNWayqk2sEf7WJZCe98s/18ciLxvqX15/z9SHo9xk
+         W8D3qO8wkN/B3OUOtb0xpjCzukOfuqI68IOtQhQ1JmKKV5gL5fKZieBg1UCsYdEFfXYp
+         TFy26c01IxI5/U9qnx7Ondz49AK6pZHB1dkUkX9sYJsT/HKcfNKnBKKp1G4tkhDf7Dj0
+         zZ2EM+iiI5jm5gez1Zk9xEG7FJCSu7l/fIlO6FGsz12CN/g0g9m9MELiYd4QgPOPY42f
+         KTYQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9F3Ur5ywGWHNdkvdgxeSa+RvR5Tn4D9miRKToB90Te1ImOq79sadYyARdLD1R3xOejSAQHWQ3ND3onkC2aRJg5amNNes=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9h9D8Umg8alW6dB1QePcZWYuFjcqMcgtyWxHq82a/0FVJnQ/UB
+	5KCJfIbX8cwbm0HaD/Siicl2fxeGWzOwg/NTHrw/i9NGXxt3YYfLGtUwM62NBTSDLZk=
+X-Gm-Gg: AZFdTZfCv34ybgTVgRo+RjBELekDy+xg3NG2RQgfwt7wt2ZFppGY0kjMxndWBXMXTIl
+	JHidWHTl9+vNL8Aafb9UOPKiROZJLTKQG83NC0YfGXeBMFzm6m7d2xssRB1yemvYy18AQQXxWd0
+	b5CQVLLB/sFfAPxcW964LlhnHmG6rcsMUOGGade4tXZjUBYaa0gVRKu/pEFtOFwJY7KaEbv5vXW
+	r/xGSNDnj8OFD05Fzctnn/I1nwPT8IQymbW1if034p22PWzH52uuFHjNHHQGLirjddxtpRA26eC
+	f8ljNdmKh5ooFzJD9P2EuhXClJIZ7+jl+CwHbBrNnxQFBGvF7VqHyR9lVwUBPX9F1graBoIhgV2
+	drt8fyZBsLGNmnvy4+SYdBnUqgMTa1KJ5+MCbkrX1TyK8sSv7uT81H2jffFabLd+xPXaOiKej0r
+	yzhqssbqc+dttgIMHTcNV6CT8HOVdIt/jOswqQ9cPiDU0dGGz+fuMgmrlSYTgQX0X1IBQlX52g9
+	NRegMhSaGiv7/urtur9oYMf4xgRifpQ6kfRKbfunt8IHX7CWqBAivpS/qQCoOjzVsf+K6gfDNed
+	9Kj7/oGK3gqmL9P6nxKWf+/Ql9uCBUrvsbjlJlxC0mu5NICow3kT4KLx9dx0mPjWnKs5T2K+b97
+	duhHmM6UKfZvoci/Hs/5BRQhNAt5jSvl1BMpnRv8letfT+HnZFXuVnQeCTJJ4BF8LmPSza7LmKD
+	k5bpZtT1Be1cpSX4vKRBA7x7r6pB26WbGJaCse8Tiv9IgN83vcy5NsHVBVJ1+YaEpoHNdyn63K6
+	1uJ3JxFaSA9xuDPYC0=
+X-Received: by 2002:a05:690c:689:b0:8b5:9d75:1856 with SMTP id 00721157ae682-8b74866f24bmr6112767b3.11.1796862776725;
+        Wed, 09 Dec 2026 16:32:56 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cadb6b9sm2143769d50.12.2026.12.09.16.32.54
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b736676f86sm17652797b3.19.2026.12.09.16.32.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:32:54 -0800 (PST)
-Date: Wed, 09 Dec 2026 19:32:52 -0500
-Message-ID: <cover.1796862702.git.chris@chrisdown.name>
+        Wed, 09 Dec 2026 16:32:56 -0800 (PST)
+Date: Wed, 09 Dec 2026 19:32:54 -0500
+Message-ID: <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+In-Reply-To: <cover.1796862702.git.chris@chrisdown.name>
+References: <cover.1796862702.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at boot
+Subject: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline can't be
+ unmapped
 To: Andrew Morton <akpm@linux-foundation.org>,
     "Liam R. Howlett" <liam@infradead.org>,
     Lorenzo Stoakes <ljs@kernel.org>
@@ -155,81 +159,36 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-System mapping sealing is currently a build time choice. Hosts which
-want it and hosts which need to move or unmap these mappings therefore
-need separate kernels, which is not ideal. Let's allow the administrator
-to choose at boot time.
+If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
+trampoline it has just created. The next patch seals all special
+mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
+uprobe trampolines, and then this do_munmap() would fail with -EPERM
+and warn a second time.
 
-v4:
+Nothing is really leaked if the trampoline stays mapped, since
+get_uprobe_trampoline() reuses any existing trampoline which is in
+reach of the probe. The failed optimisation has already warned as
+well, so let's just drop the warning on do_munmap().
 
-- Drop the warning on unmapping the uprobe trampoline instead of checking
-  whether it's sealed (Oleg, Jiri)
+Reviewed-by: Jeff Xu <jeffxu@google.com>
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ arch/x86/kernel/uprobes.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-v3:
-
-- Trim the series to the boot parameter (and mandatory infrastructure for
-  that), with the move of MSEAL_SYSTEM_MAPPINGS to mm/Kconfig and the
-  selftest changes to follow separately in order to make it easier to
-  review (Andrew)
-- Split the removal of VM_SEALED_SYSMAP into its own patch
-
-v2:
-
-- Skip destructive vDSO tests on unsealed 32-bit x86 mappings
-- Move the sysmap tests into selftests/mm (Lorenzo)
-- Use shared vm_util helpers in the sysmap tests (Lorenzo)
-- Use PROCMAP_QUERY for the vDSO lookup (Lorenzo)
-- Keep test changes in separate patches (Lorenzo)
-- Put the enforcement tests before the kernel changes (Lorenzo)
-- Move MSEAL_SYSTEM_MAPPINGS to mm/Kconfig (Lorenzo)
-- Remove VM_SEALED_SYSMAP (Lorenzo)
-- Seal mappings in __install_special_mapping() (Lorenzo)
-- Leave a sealed uprobe trampoline mapped if optimisation fails
-- Replace the boolean parameter with no_mseal_sys_mappings (Lorenzo)
-- Drop MSEAL_SYSTEM_MAPPINGS_DEFAULT_ON (Lorenzo)
-- Drop the CHECKPOINT_RESTORE dependency (Lorenzo)
-- Document the software which sealing breaks (Lorenzo)
-- Keep Kconfig default-n regardless of CHECKPOINT_RESTORE (Andrei)
-- Retain sealing by default when built in, with no_mseal_sys_mappings as
-  the boot-time opt-out (Lorenzo)
-- Explain the security rationale (Lorenzo)
-- Describe the Meta/Reverie use case (Lorenzo)
-- Skip general checks on unsealed kernels (Lorenzo)
-- Add expect_sealed for strict CI checks (Jeff)
-- Use the existing -T filter to exclude strict checks when needed (Jeff)
-- Test that no_mseal_sys_mappings leaves mappings unsealed (Jeff)
-- Add the vDSO mprotect() enforcement test (Jeff)
-
-v3: https://lore.kernel.org/r/cover.1796692823.git.chris@chrisdown.name
-v2: https://lore.kernel.org/r/cover.1793718940.git.chris@chrisdown.name
-v1: https://lore.kernel.org/r/cover.1793094611.git.chris@chrisdown.name
-
-Chris Down (4):
-  uprobes/x86: Don't warn if the new trampoline can't be unmapped
-  mm/mseal: seal system mappings in __install_special_mapping()
-  mm/mseal: remove VM_SEALED_SYSMAP
-  mm/mseal: add no_mseal_sys_mappings boot parameter
-
- Documentation/admin-guide/kernel-parameters.txt |  7 +++++++
- Documentation/userspace-api/mseal.rst           | 12 +++++++-----
- arch/arm64/kernel/vdso.c                        |  9 +++------
- arch/loongarch/kernel/vdso.c                    |  3 +--
- arch/riscv/kernel/vdso.c                        |  2 +-
- arch/s390/kernel/vdso.c                         |  2 +-
- arch/x86/entry/vdso/vma.c                       |  5 ++---
- arch/x86/kernel/uprobes.c                       |  2 +-
- include/linux/mm.h                              |  6 ------
- init/Kconfig                                    |  5 ++---
- kernel/events/uprobes.c                         |  2 +-
- lib/vdso/datastore.c                            |  2 +-
- mm/mseal.c                                      | 12 ++++++++++++
- mm/vma.c                                        |  2 ++
- mm/vma.h                                        |  8 ++++++++
- security/Kconfig                                | 15 ++++++++++-----
- 16 files changed, 59 insertions(+), 35 deletions(-)
-
-
-base-commit: 5de611897f30f5c33d3bc62b67a5c51c225917b4
+diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+index fc07bcd0f462..f3e99ec2c635 100644
+--- a/arch/x86/kernel/uprobes.c
++++ b/arch/x86/kernel/uprobes.c
+@@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+ 		return PTR_ERR(tramp);
+ 	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+ 	if (WARN_ON_ONCE(ret) && new_mapping)
+-		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
++		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+ 	return ret;
+ }
+ 
 -- 
 2.56.1
 
