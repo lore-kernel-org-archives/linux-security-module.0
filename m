@@ -1,77 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920569;
-	b=5FHgLWNhlocPomTlD+iSfZNPZaCkKn97VkzXD875rdin+ZzD4GydncEq9mWPgY4aHj3u
-	 lkVCEHIGN4UbVlvqooQYVx1BjM9l2Pmjj9oaX0sGUrOLHlwScqlyPB9vy3sVWGPxeRrVJ
-	 hU3Wg2f2CF7U88YijxodgikKeU0oELvZlPe3gStTbyoR+bzF1FMUhbKk/KXDUm2Af2xNU
-	 l4m+XZf9+EbEAMPJrnT2fWCI3lcFbZNVKT73SxVRHUT9sP45TdMab3HlV77bxgfmKRYDE
-	 b5FoJk9orv4VTfghNx2pbZcYdprpka2G+Hv0fa+1Y38ejYGveK7/fDIRLwTalUMGF/Q==
+	t=1796921043;
+	b=aitfIH9TyiTx3zNRNpv0m4vzzYbG4vjypxm6FJUxOn6p9GhxUBH8bjUQTFBeqAIcReuu
+	 ySWWxzLBMQMLEPmTvGRWbgAmkNFYIAFUz4dLciI7y/T1pu6J91piXM7O50NzMW/QpQwT9
+	 7afGhWlL9Qku9oSJAxyYouU+KZ3pmLcYgU6MhzGBngF+eI1W9Axtu+RiERXrYMgoYfe7W
+	 Nljx6e4Wi5iXxt8pvqmbTJr3ZWmQygxXcjkWCBD89umWsp5OU8cx/i/FUArXoyoczsmtC
+	 0qB4X+rQjhko7Sh4fkYIHuWSfUMOlRQr5Kund5WRwlKO1JzobMsXZBee6JwyLwSgV8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920569;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/t0qciwSngl4QXCrgoXcwxCrWfMTyoBlVwP6YWs83fU=;
-	b=zgGD1XSMdsPtCvWL+1c+a1l3oD3B1WZQ9SOqvhhEVgKjFBqsRVVMjl+n7TvZB8U/ftVw
-	 F0cuDVipJb7WYjPgh7qQw8TEXnvPsFSSjLrT1EjJvHWJ00CeINXB1cLxP3utgDV0ytrqA
-	 JVlL+O8bNNBFZ9vNO3AMnNnNpqACBZmNjXA8u7EOw3gxE1kl5Y+0sPZxHyAH2uqAu9mNo
-	 sBlrw2FT2UO2j2pL2hhw1vLhZMnVDhFXIbIBe6nVnEIg2HpktTBQsMNmj7VAD8t9ndNlf
-	 XDlpEOCPBo502YkIaPmKqqVjwUhT40SKPKfBKQlSwcCwdiMBan6YQeBsEMJb/5eaDxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921043;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Message-ID:Date:Content-Transfer-Encoding:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=kVn8t4HP2C/Z4/LMAXdXh0h926APw0xnfGAmtcqSX2g=;
+	b=W/M9XB+mnlZVttlVqWpBFMSAnbU797aS8vlN/QXqLYg2N/an3jrf+xf2m3C7/ENUcAjM
+	 KweBDSronrSPH6fG/nX0o+gWJtoiWMrHCRPXf9zcguVTB35A8DvS2I0Clc8Q2m1gEXnGR
+	 TyB+lU5D51LP8NsbuYcwLXk6SEsDJSFCtKhehkUxoIvNxJuu86GNuaQ91OEAe7VfCyTSa
+	 lihfu4NavIaFHbtoKNc6So+1QmmfcQU6tUkKYc2V29mmAtEG4VPwSuv4AEpaPvvNPh4wN
+	 G0vxDmI8DGaWv9eI3opx9ibcpOkksSDKIUGDY8XnDvZCilLJzSmFCl3MMmccSgyy1Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JEIc/oyf";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=AbwoMahi;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E735F606A31A;
-	Thu, 10 Dec 2026 16:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D42F606A31A
+	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 16:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D42F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEIc/oyf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD911F00936;
-	Thu, 10 Dec 2026 16:35:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920568;
-	bh=/t0qciwSngl4QXCrgoXcwxCrWfMTyoBlVwP6YWs83fU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JEIc/oyfNjn0/FIglwEYmRY1Ew0d03OlHjVGFg95/zqZk7t+cvYK5NvKXmzxF0T39
-	 WotQg1VPonFvHBBc9wAvW8y9Y+iDJnEFTq4bvtxN55wuUXhgUc15oADGBAqn3M/rKU
-	 gIQMkK6O6LcsBGbc8ZV+mdwUPwGGox/IZM6bI5oKzlwdLVzoBCXI7FQBsmuiJq+PE1
-	 4PoW6UgrsxJYAAu1hLQDqDkwuR8LOC3/cKl5PMRH5BQoZALGZVOl5J4kstapOnJZGc
-	 JL5aqjPgxy9gVyMwx/ah8hH2h6clsPtfkDgUNV244dj4bhTNN7FTCNHMPNHcCeNyWC
-	 +LchsNituGprA==
-Date: Thu, 10 Dec 2026 16:35:46 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
-	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axrTVeU4vOf4hM33@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=AbwoMahi
+Received: from pps.filterd (m0528009.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAkDe0008413
+	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 08:44:02 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=kVn8t4HP2C/Z4/LMAXdXh0h926APw0xnfGAmt
+	cqSX2g=; b=AbwoMahizM8pYkS1B3LzGIwa6tNCZri0dGazR6F7I7AnTbtk+Y+OF
+	F+THCsYBXlKAgMaGx2TLhClq76u1KssQOcv4XxyoOxiJxeCZwIzfkgQDWkmgQrpK
+	8hWevkQpM7T/NOEy+YefXPoCIYTC6owGzogopBxUtZrZXHhtyS1Dn5exLGd8IjDp
+	L9YR0bEqn6xUSDjXqXbmdS28dPXM8X387RwkQLpTu9A/x45gLsWth3FeHHyesbxC
+	r7P+D8eRLNumcozqLXqa14r+VgYI/kDjdjj/ghEEUSi8D05HX5Q2FnjlEqNtif2G
+	c01nBbXNczTKuPw+BnjseCmGVSLl0i3mg==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jftm6j61n-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 08:44:02 -0800 (PST)
+Received: from twshared3824.54.prn1.facebook.com (2620:10d:c085:208::f) by
+ mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 10 Dec 2026 16:44:01 +0000
+X-ThriftRelayHost: devvm45918.cco0.facebook.com
+Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
+	id F3C8E31511105; Thu, 10 Dec 2026 08:44:00 -0800 (PST)
+From: James Burton <jamesburton@meta.com>
+To: <dhowells@redhat.com>, <jarkko@kernel.org>
+CC: <keyrings@vger.kernel.org>, <linux-security-module@vger.kernel.org>,
+        <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v2 1/2] keys: Check keyring restrictions for request links
+In-Reply-To: <sashiko-outbox-261571@kernel.org>
+References: <20261210155852.2962043-1-jamesburton@meta.com> <20261210155852.2962043-2-jamesburton@meta.com> <sashiko-outbox-261571@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -81,38 +76,70 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796862702.git.chris@chrisdown.name>
+Content-Type: text/plain; charset="UTF-8"
+Message-ID: <20261210164400.F3C8E31511105@devvm45918.cco0.facebook.com>
+Date: Thu, 10 Dec 2026 08:44:00 -0800
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: fjeneDIVE4F6ni-QUQCTBlrI-jnv3KZi
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NiBTYWx0ZWRfX5cVWk6uRYix+
+ xP6GZcVNm5Ia1nbiCIJtai6gnsUFO1C6Pr2guLvzag+01Y7YRLCS2a15fg4yFbtNyZQX/r9Sh7o
+ cnXU5qgAQniBu3YiTWUG4hTXxTCmFZY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NiBTYWx0ZWRfX9Iev9GbEtgr6
+ qLfzoIxXBk81FecXZVVG99zQVgcS4ZX+3MouEfF0cjCi2vnwVPJ7s1+DIwlzAAQsFi8u43PXPDH
+ IesdP1JYjdeplFuJgSBuJJwWR8jstcqyY8mcEFdfLpFImb51NRrEY5loWuTrao7EBRYom2KNQXp
+ dt1Rjy3N2aOyb5ft4OiBLlIHXNSVDQDjHDyb0GAo/TOaTUQxVKHI2c50GG8LfLYYao21Ogy5iF5
+ bHHHKOwRRvmeK/QqN+GS4vIIfSQJ/5c7XuV1RBF1nzBoj7Au58eCxhrhjuXWoJg/VkFMpr2rML8
+ eCus0gtzxrxPRxeEOMRSKdrbtq0iOCOXBO8Twh5/T6UpbR7gpOqBcnxe/yGIIB/09Og0YP81h2r
+ Le6oHuhXhHG7eaJC5PmWEDaZMcU27SxjPdiXlOjq7ElOxAz2ARaFdVqcHOcpYjwto7NJMhWoqTR
+ S7t7qBTI01zLij7GClA==
+X-Authority-Analysis: v=2.4 cv=KbpHIgYD c=1 sm=1 tr=0 ts=6b1ad6d2 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=U_y8lYiYyhHBU5rMqhb2:22 a=b-_4pLrCKdM1zEIlSvYA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: fjeneDIVE4F6ni-QUQCTBlrI-jnv3KZi
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-On Wed, Dec 09, 2026 at 07:32:52PM -0500, Chris Down wrote:
-> System mapping sealing is currently a build time choice. Hosts which
-> want it and hosts which need to move or unmap these mappings therefore
-> need separate kernels, which is not ideal. Let's allow the administrator
-> to choose at boot time.
->
-> v4:
->
-> - Drop the warning on unmapping the uprobe trampoline instead of checking
->   whether it's sealed (Oleg, Jiri)
->
-> v3:
->
-> - Trim the series to the boot parameter (and mandatory infrastructure for
->   that), with the move of MSEAL_SYSTEM_MAPPINGS to mm/Kconfig and the
->   selftest changes to follow separately in order to make it easier to
->   review (Andrew)
+All five points stand; I withdraw v2.
 
-Andrew? :) I don't see anything on-list about this, so presumably an off-list
-request.
+The first is decisive: an upcall that instantiates with ringid 0 relies
+on the construction pre-link, which v2 removed for restricted
+destinations. My guest handler instantiated with
+KEY_SPEC_REQUESTOR_KEYRING and never hit that case. The
+uninterruptible wait is wrong on a syscall path and the helper deadlock
+follows; the -EINPROGRESS sentinel collides through
+keyctl_reject_key(); the unlocked restrict_link read races
+keyring_restrict(); and skipping the pre-link costs request coalescing
+for restricted rings.
 
-This to me is a key part of the change. This is an mm feature and belongs
-to mm, I'd not like to see e.g. this made default-enabled or having the
-warning stripped away without mm being aware.
+The finding stands: a requester with Write on a deny-all restricted
+keyring and on the protected key's serial can, through a failed upcall,
+replace the protected link with a negative key, because
+construct_alloc_key() publishes the construction target without
+applying the ring's restriction. The reproducer went with v1 and v2.
 
-Can we not just have that change be part of this series?
+Which shape do you want in v3?
 
-Likely we're not looking to take this until next cycle anyway.
+(a) Refuse construction into a restricted destination:
+    construct_alloc_key() returns -EPERM when
+    dest_keyring->restrict_link is set and the key must be built.
+    Callers wanting it in a restricted ring request it with no
+    destination and link it afterwards with key_link(), which checks
+    the instantiated payload. Smallest change; unrestricted rings keep
+    the pre-link and coalescing.
 
---
-Cheers, Lorenzo
+(b) Keep the pre-link and make construction honour the restriction:
+    record the restricted destination in the authorisation record so
+    instantiation, including with ringid 0, applies the restriction
+    before the key becomes positive, and have failed-upcall negation
+    unlink the target from a restricted destination. Keeps requester
+    semantics; more code.
+
+I lean to (a): a restriction callback needs a payload and a
+construction target has none yet. I will implement your choice, with
+the reproducer as regression test.
+
+James Burton
+
