@@ -1,64 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012957;
-	b=hcpu7F/Ca85r+xQzytSxOcQxq2WcAfpmunizEScF6W/auIM3auWkQA/qkh7TlttZb/x0
-	 kHz5i29UAyPGfIYF4ZgkwPqXhgDYphxq5wL7d7Y2pIEkhWatWrnSg5MGSQDCLguQbofRl
-	 tPuceOW5iXaW96dnXIIvnp7VlMNMquOmqEfpGUjtzq+cbPrt/tSXM7WLzyWHP5FC806sQ
-	 xMYk/yrjnz2Kopi5GkvLLyTJlXnUkraNjA9ysc8NG55OsTxQrRGCe1GS96e1wZ/BZfMRW
-	 Jc9FWrS647tOmoPe9tSHODsVVVZYetPs34WK8A9qYDSItybOPMGKRShGjstXdLWjxBg==
+	t=1797013184;
+	b=xQNq6iapWD+Mob2INwoFAAulRnhK/wfXG6dCLN9FIXuZh6LFM1OmkaF6q8LVxuhL3ldd
+	 sZ6DJcolzORuYZGyjiEV6S6mQ5rbThJUMeynSo69xP0oKLDiyDZygqat6hyRmz3wCQ5LB
+	 wczLzDqXsYRAwrr3fZ24mp8W6txHJMI220oNx/zrhhZngsWwxuHdjSoetOjaB03NGjtNd
+	 HZGvROyaxA1ih4WbsEJSqHVh5LIIzH0vZenpVvShJRfw3M/5vg7f0fl9PFj7wNJ78bf1n
+	 xTpRqkK/vK8xudxD0LIIVmFt9JsOuWeXPkL4hbcoMn1NuJWE+40yLaSt7HjjYNnyNXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012957;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uFp9+KjlyBZvZ+E4s5fvMt4SlgnDPgsDc2LvRwsCUDE=;
-	b=ap8XmHLXj22wJPJU97nHHf1aWrwdjZjiQvRZIgxnVlPEFhdjvXM975ol+27opV/j4wLy
-	 cFKqoZXOAAXJqWYEkeZcbbnOBYLTqoJEtzAh9WLes335X8hEAg/EJhv8STmbGaZsoGnVV
-	 UTyayKpB9YHJB7JxC9OhG9WP3auFpdJSzxyeB+M89Iw4LVZR2rKPAE0p/w9R7TW2n2izq
-	 ja4EGBq2R7oi4iLy5BNjY91ZgEt7uXQkdNNtOuuK+P+76sVFGEWLnU8RPSag3cypfkPzW
-	 HviQ73A+1QKbzdGDGd9EIdGOARYhwKJQiPXODJCjcIm+3qcQ3iQ49V3U2LRGuqz5j8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013184;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZeChLwZKmx0SjFlN0DekJSIC7aYMkyCBHDwRu82Vb40=;
+	b=oP7HWhyEdgxbwnZnoK/UYoOlLdLWq6Vw/O+pBVF1zkMQ8ijETZUkXDTilnkNpF6DyGS/
+	 5g5wpeYpT1GtFu9ddqKJ4WxnvzheAdNaPTAQ7233rFtto7WRI4uN+BCTV4ojcdgCW5A/x
+	 9OC5GDT7Uqs/0SX5GeVzUlOHpTEd7Tnij5KoTKrtf9iK9xHRZeoqKqnCbdcae8cq/Y+D0
+	 FTjx6RAmhVkcNFhtYZ7PlWywOnebjCbw1avPSasG4gNfxIAfw4t97gbBFAc9ltyyLKv4w
+	 hydLOzNdBF9tKzpG8JQaIQzIoeMG2xeT+onQvyincABJf739i89YALru3HGs4cXAP+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsZgYdKl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1WKKwYZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 49F25606A31A;
-	Fri, 11 Dec 2026 18:15:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85034606A31A;
+	Fri, 11 Dec 2026 18:19:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsZgYdKl
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5D6431F01563;
-	Fri, 11 Dec 2026 18:15:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1WKKwYZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5C391F01562;
+	Fri, 11 Dec 2026 18:19:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797012956;
-	bh=uFp9+KjlyBZvZ+E4s5fvMt4SlgnDPgsDc2LvRwsCUDE=;
-	h=From:To:Cc:Subject:Date;
-	b=jsZgYdKlAQL4AgoRmDKfSKR/ZAFuAkkXyQtkWKEM4EK8ULacA/P2TbBz16qqmAmdq
-	 tV4zqkvIIx2WZtSRQ73qYt3Qr51u0vAToMnKfWmwNT2SXfYU4y9ZtDDJegMz5jcLG7
-	 6SUFWs/pGPLrbGv8njCT+X8Q3xuTqKkJlB2VpvZlDU6UYT8ycFIXk+aEhm8NNRgd4V
-	 oTKeDdv2GQdt13e8ioh0meExOU/1I7gjq5n/zKtCwvQpqhR66cU7jd05Rxrm7OtIoI
-	 CO1DkCiKXxhnWbQlTlXrSymt6XF8j2zdM+vSR6iFe27vXdNyQsUpYrNi51Tz4ocNZr
-	 bAL2bN+X35UeQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Morris <jmorris@namei.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH] KEYS: keyctl: Decouple public key operations
-Date: Fri, 11 Dec 2026 20:12:16 +0200
-Message-ID: <20261211181216.963169-1-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	s=k20260515; t=1797013184;
+	bh=ZeChLwZKmx0SjFlN0DekJSIC7aYMkyCBHDwRu82Vb40=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=b1WKKwYZsbKBFLXuA2Oz8cADI5etH/eDiBmSggt+RJksKLlYPwJcPcsZcX5JTU+kw
+	 sBnpyWdDrfkozj071CTMGLrHltuQcGTR6eW53kfNxMMSLBNoYUmPIwLmLJQN9Tn+9+
+	 15WkyAgzQzEz+ozBVg7EBs/+SImZbqVyx91kF5oyWk4fFlkpKfJlXu42aXD51GmjwD
+	 foX5dtWO1SuKvyIS+YGdHUd8t4joEONZB/gOapPL2ohVyUUI4nV3frJA/0bp8hc9RF
+	 FExnSXRSR4cNf5ocqCocu+8UdOCUpJG62whi4xhzkvkUX+2G6ySlHscwy+QAO+u+uB
+	 +nKm7jAJOkaiw==
+Date: Fri, 11 Dec 2026 18:19:26 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <axw2Y8yWLYpODdz-@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
+ <axq_lF4hftlq50IK@gremlin>
+ <20261211114524.5ce24fe2@gandalf.local.home>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -68,247 +87,277 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211114524.5ce24fe2@gandalf.local.home>
 
-Turris Omnia routers can have an ECDSA-P256 key burned into MCU's flash.
-The private key has been by the physical construction made  unreadable by
-the CPU. The board provides operations for signing and public key retrieval
-through I2C bus, which are in turn enabled by Turris Omnia MCU driver to be
-keyctl accessible.
+On Fri, Dec 11, 2026 at 11:45:24AM -0500, Steven Rostedt wrote:
+> On Thu, 10 Dec 2026 15:30:00 +0000
+> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+>
+> > TL;DR - (IMO...) Boris is right. Steven is confused.
+>
+> Funny, because I thought Boris and I are in agreement ;-)
 
-Asymmetric keys and Turris Omnia MCU driver have kconfig-tie only for the
-sake of providing keyctl pkey operations but have otherwise very little to
-do with each other. Therefore, it makes sense cut this tie with a kconfig
-flag, to which both subsystems can then depend on.
+Well that's good then :). Sorry for being a bit... exasperated here.
 
-Introduce a hidden kconfig flag CONFIG_KEYCTL_PKEY controlling the
-inclusion of public key operations:
+It's really aimed at the AI slop rather than you... :)
 
-	-obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
-	+obj-$(CONFIG_KEYCTL_PKEY) += keyctl_pkey.o
+Also needing a holiday ;) clearly...
 
-Introduce also a kconfig flag CONFIG_ASYMMETRIC_KEY_PKEY, which gates
-keyctl pkey operations from asymmetric keys, and is off-by-default.
+> > On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
+> > Since we're chatting on a series I'm maintainer for, let me be clear - no
+> > to this concept :)
+> >
+> > Based on my experience (and I'm getting exasperated trying to talk on AI threads
+> > based on actual experience to what feels like a brick wall) this isn't the case.
+>
+> I'm sure you and I probably have different experiences here. The above is
+> *my* workflow. I wasn't telling others what to do.
 
-On the other side, CONFIG_TURRIS_SIGNING_KEY selects CONFIG_KEYCTL_KEY
-i.e., it'll be on-by-default.
+Right, sure. And I'm not saying I have it somehow objectively right or
+something.
 
-Cc: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-security-module@vger.kernel.org
-Cc: David Howells <dhowells@redhat.com>
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>
-Cc: Ignat Korchagin <ignat@linux.win>
-Cc: James Morris <jmorris@namei.org>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Lukas Wunner <lukas@wunner.de>
-Cc: "Marek Behún" <kabel@kernel.org>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>
-Suggested-by: Eric Biggers <ebiggers@kernel.org>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
-I reset acks and nacks for the sake of factchecking what I wrote
-about Turris Omnia routers.
- crypto/asymmetric_keys/Kconfig           | 11 +++++++++++
- crypto/asymmetric_keys/asymmetric_keys.h |  2 ++
- crypto/asymmetric_keys/asymmetric_type.c |  4 ++++
- drivers/firmware/Kconfig                 |  1 -
- drivers/platform/cznic/Kconfig           |  3 +--
- security/keys/Kconfig                    |  3 +++
- security/keys/Makefile                   |  2 +-
- security/keys/internal.h                 |  2 +-
- security/keys/keyctl.c                   |  2 +-
- 9 files changed, 24 insertions(+), 6 deletions(-)
+> > Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
+>
+> Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
+> been a very good reviewer on those. Because what happens is that the bug
+> fix being sent to me can cause another bug, and Sashiko usually catches
+> that.
 
-diff --git a/crypto/asymmetric_keys/Kconfig b/crypto/asymmetric_keys/Kconfig
-index ca2c11f82e32..0afb5e01390a 100644
---- a/crypto/asymmetric_keys/Kconfig
-+++ b/crypto/asymmetric_keys/Kconfig
-@@ -10,6 +10,17 @@ menuconfig ASYMMETRIC_KEY_TYPE
+Yeah that might explain some of the difference in experience
+here. Obviously get plenty of those too in mm, but also feature series as
+well.
 
- if ASYMMETRIC_KEY_TYPE
+>
+> I haven't received many (any?) patches for new features. Where I can see
+> this being a completely different story. If you are receiving AI patches
 
-+config ASYMMETRIC_KEY_PKEY
-+	bool "Asymmetric key keyctl public-key operations"
-+	select KEYCTL_PKEY
-+	help
-+	  This option exposes keyctl public-key operations (query, encrypt,
-+	  decrypt, sign, and verify) on asymmetric keys to userspace.
-+	  In-kernel signature verification (such as module and kexec
-+	  verification) does not require this option.
-+
-+	  If you are unsure as to whether this is required, answer N.
-+
- config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
- 	tristate "Asymmetric public-key crypto algorithm subtype"
- 	select MPILIB
-diff --git a/crypto/asymmetric_keys/asymmetric_keys.h b/crypto/asymmetric_keys/asymmetric_keys.h
-index dc854cb737fb..7b669f41f297 100644
---- a/crypto/asymmetric_keys/asymmetric_keys.h
-+++ b/crypto/asymmetric_keys/asymmetric_keys.h
-@@ -13,5 +13,7 @@ extern int __asymmetric_key_hex_to_key_id(const char *id,
- 					  struct asymmetric_key_id *match_id,
- 					  size_t hexlen);
+Yeah they're... quite something :)
 
-+#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
- extern int asymmetric_key_eds_op(struct kernel_pkey_params *params,
- 				 const void *in, void *out);
-+#endif
-diff --git a/crypto/asymmetric_keys/asymmetric_type.c b/crypto/asymmetric_keys/asymmetric_type.c
-index 16a7ae16593c..8b8a75b70527 100644
---- a/crypto/asymmetric_keys/asymmetric_type.c
-+++ b/crypto/asymmetric_keys/asymmetric_type.c
-@@ -565,6 +565,7 @@ static struct key_restriction *asymmetric_lookup_restriction(
- 	return ret;
- }
+> for new features, I'm sure you are getting crap you don't want. It's likely
+> a "this feature handles my specific situation" where a real change would be
+> something that should be much more broad. But people using AI likely don't
+> know to do that.
+>
+> Thus, for the onslaught of AI patches I'm getting, I like the full AI
+> review as I've had many more real bugs reported than "no that's not really
+> a bug".
 
-+#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
- int asymmetric_key_eds_op(struct kernel_pkey_params *params,
- 			  const void *in, void *out)
- {
-@@ -603,6 +604,7 @@ static int asymmetric_key_verify_signature(struct kernel_pkey_params *params,
+Well, the bug fixes have tended to be of very poor quality and thus increase
+workload by needing to be taken over + reworked.
 
- 	return verify_signature(params->key, &sig);
- }
-+#endif
+Have done several of those, some of which became unwanted rabbit holes :))
 
- struct key_type key_type_asymmetric = {
- 	.name			= "asymmetric",
-@@ -614,9 +616,11 @@ struct key_type key_type_asymmetric = {
- 	.destroy		= asymmetric_key_destroy,
- 	.describe		= asymmetric_key_describe,
- 	.lookup_restriction	= asymmetric_lookup_restriction,
-+#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
- 	.asym_query		= query_asymmetric_key,
- 	.asym_eds_op		= asymmetric_key_eds_op,
- 	.asym_verify_signature	= asymmetric_key_verify_signature,
-+#endif
- };
- EXPORT_SYMBOL_GPL(key_type_asymmetric);
+I think those can best be dealt with by being triaged and deferred to a
+TODO queue.
 
-diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
-index a3399b6c5b37..290e9c7df5c9 100644
---- a/drivers/firmware/Kconfig
-+++ b/drivers/firmware/Kconfig
-@@ -225,7 +225,6 @@ config TURRIS_MOX_RWTM_KEYCTL
- 	bool "Turris Mox rWTM ECDSA message signing"
- 	default y
- 	depends on KEYS
--	depends on ASYMMETRIC_KEY_TYPE
- 	select CZNIC_PLATFORMS
- 	select TURRIS_SIGNING_KEY
- 	help
-diff --git a/drivers/platform/cznic/Kconfig b/drivers/platform/cznic/Kconfig
-index 61cff5f7e02e..850319fb8c67 100644
---- a/drivers/platform/cznic/Kconfig
-+++ b/drivers/platform/cznic/Kconfig
-@@ -80,7 +80,6 @@ config TURRIS_OMNIA_MCU_KEYCTL
- 	bool "Turris Omnia MCU ECDSA message signing"
- 	default y
- 	depends on KEYS
--	depends on ASYMMETRIC_KEY_TYPE
- 	depends on TURRIS_OMNIA_MCU_GPIO
- 	select TURRIS_SIGNING_KEY
- 	help
-@@ -93,6 +92,6 @@ endif # TURRIS_OMNIA_MCU
- config TURRIS_SIGNING_KEY
- 	tristate
- 	depends on KEYS
--	depends on ASYMMETRIC_KEY_TYPE
-+	select KEYCTL_PKEY
+> I also use patchwork, and only look at patches that are in patchwork. I
+> ignore most the stuff in my INBOX. This makes it really nice for those that
+> send you 10 different versions in one day, because patchwork only shows you
+> the last version. All the other ones are marked "Superseded". You can look
+> at them if you want, but by default, they are hidden.
 
- endif # CZNIC_PLATFORMS
-diff --git a/security/keys/Kconfig b/security/keys/Kconfig
-index 3f64d60d0f8a..c0cd894d306c 100644
---- a/security/keys/Kconfig
-+++ b/security/keys/Kconfig
-@@ -22,6 +22,9 @@ menuconfig KEYS
+Right, yeah. From next cycle VMA gets its own tree so myself + my
+co-maintainers can figure something out to help there :)
 
- if KEYS
+>
+> >
+> > My inbox is already a disaster and I dropped all my reviewerships over this
+> > AI flood (I simply don't have the bandwidth or sanity for that), and yet
+> > there is more and more.
+>
+> Hence why I use patchwork. I tell people, if they don't Cc'
+> linux-trace-kernel, it doesn't exist for me. Now for the patches that don't
+> go there, I still have my internal patchwork that reads my INBOX and it too
+> only shows me the last version.
 
-+config KEYCTL_PKEY
-+	bool
-+
- config KEYS_REQUEST_CACHE
- 	bool "Enable temporary caching of the last request_key() result"
- 	help
-diff --git a/security/keys/Makefile b/security/keys/Makefile
-index 5f40807f05b3..aafd28f7ee2f 100644
---- a/security/keys/Makefile
-+++ b/security/keys/Makefile
-@@ -22,7 +22,7 @@ obj-$(CONFIG_PROC_FS) += proc.o
- obj-$(CONFIG_SYSCTL) += sysctl.o
- obj-$(CONFIG_PERSISTENT_KEYRINGS) += persistent.o
- obj-$(CONFIG_KEY_DH_OPERATIONS) += dh.o
--obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
-+obj-$(CONFIG_KEYCTL_PKEY) += keyctl_pkey.o
+One can also (ironically) schloppen scripts for finding missed stuff via
+lei :)
 
- #
- # Key types
-diff --git a/security/keys/internal.h b/security/keys/internal.h
-index 4cf6b8070227..1821ba1165c1 100644
---- a/security/keys/internal.h
-+++ b/security/keys/internal.h
-@@ -316,7 +316,7 @@ static inline long compat_keyctl_dh_compute(
- #endif
- #endif
+>
+> >
+> > >
+> > > >
+> > > > Because even if it says "all good", it still doesn't have the creative
+> > > > thinking to actually even question a patch and say: why are you even doing
+> > > > this?!? This is a totally stupid thing to do, you should do it this way
+> > > > instead, or, no, don't bother doing this at all, this is not going to happen.
+> > >
+> > > Agreed. But I have stopped having to tell people to fix the stupid things,
+> > > which AI has been good at telling them about. But at the end, it is a human
+> > > that makes the final decision.
+> >
+> > Honestly, your recent posts sound like you just woke up yesterday and
+> > noticed the AI slop problem.
+>
+> No, I've been talking about this all year too. I'm the one that first
+> brought up that we need a tag to notify maintainers that a submission was
+> created by AI. My recent post was about me for the first time using AI for
+> a patch and realizing that it really did all the work. It had nothing about
+> being on the receiving end but everything to do with being on the sending
+> end.
 
--#ifdef CONFIG_ASYMMETRIC_KEY_TYPE
-+#ifdef CONFIG_KEYCTL_PKEY
- extern long keyctl_pkey_query(key_serial_t,
- 			      const char __user *,
- 			      struct keyctl_pkey_query __user *);
-diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
-index 22cdec278768..8a905e6d54a7 100644
---- a/security/keys/keyctl.c
-+++ b/security/keys/keyctl.c
-@@ -28,7 +28,7 @@ static const unsigned char keyrings_capabilities[2] = {
- 	[0] = (KEYCTL_CAPS0_CAPABILITIES |
- 	       (IS_ENABLED(CONFIG_PERSISTENT_KEYRINGS)	? KEYCTL_CAPS0_PERSISTENT_KEYRINGS : 0) |
- 	       (IS_ENABLED(CONFIG_KEY_DH_OPERATIONS)	? KEYCTL_CAPS0_DIFFIE_HELLMAN : 0) |
--	       (IS_ENABLED(CONFIG_ASYMMETRIC_KEY_TYPE)	? KEYCTL_CAPS0_PUBLIC_KEY : 0) |
-+	       (IS_ENABLED(CONFIG_KEYCTL_PKEY)		? KEYCTL_CAPS0_PUBLIC_KEY : 0) |
- 	       (IS_ENABLED(CONFIG_BIG_KEYS)		? KEYCTL_CAPS0_BIG_KEY : 0) |
- 	       KEYCTL_CAPS0_INVALIDATE |
- 	       KEYCTL_CAPS0_RESTRICT_KEYRING |
+Sorry for putting it so bluntly, but it sounded like you had almost only
+just encountered this stuff. Perhaps I'm just jealous of somebody in that
+position :)
 
-base-commit: 0caf783ff13f7742f816097f9beab830026a5983
-prerequisite-patch-id: 214edeb98b3d5beffec5ac0686cd2de282fcc0df
-prerequisite-patch-id: 267b58316a3a3d09f6913ad1f6b566f8172cb37a
-prerequisite-patch-id: 97debb4d4edfa31f461c4be499d1804e69539eb3
-prerequisite-patch-id: 40f9157f8c0d47ba04af4691f854e049937e40f7
-prerequisite-patch-id: 558af91eec8647402599ecb8ab8b360f1a6e1bad
-prerequisite-patch-id: e157c0984701564ff303023ff90a876ae70cd531
-prerequisite-patch-id: e2a4be5d4a75b4d6ce197a311770429b733e6cd0
-prerequisite-patch-id: bf0804e7867d18b9f711daa0818232e83e59f16a
-prerequisite-patch-id: b53414dbebc8c5abfbd02b4f14024474d2fe0e1c
-prerequisite-patch-id: 15b1bb8191e4798e459293fb6856f3b8ec739948
-prerequisite-patch-id: f657d50fac346253572fcd19cdf1bb787cb32198
-prerequisite-patch-id: d73af3e4137c06091f28c3066d150f0680668d83
-prerequisite-patch-id: 1aad87676c139f4dc4714658586f489bed731b82
-prerequisite-patch-id: f2f8639954fc900f818f479b7329bc733a952e07
-prerequisite-patch-id: e85b71d968559d55ae1070f745262e8c8bfe0e38
-prerequisite-patch-id: 87d163d817f4099587dd4303ea25c126b4361446
-prerequisite-patch-id: 8dbc6e5ba255ced99f9510767380ee9085a48e7c
-prerequisite-patch-id: b1bdc9f15313791b77a3aaf58488ef43a54fad66
-prerequisite-patch-id: e9605dfd0f649e4b7449450a5704b30367827efe
-prerequisite-patch-id: 1ff109e3d16acea787e1edd81265544de25e466a
-prerequisite-patch-id: 13257289266d34e7c1ea6b71b29284169a0ca7d9
-prerequisite-patch-id: 79016fbcce74bf703db5ce78ac7c257deeb481d2
-prerequisite-patch-id: f1dd3eb1b7017721f5af06f8be5c65a52ec0e8a8
-prerequisite-patch-id: 78e1da9ef17aedac90d59fba21f0c73cdfe4e6fc
-prerequisite-patch-id: 0fecaa43a41881e50bb925f3aa8a9be9c1fe3872
-prerequisite-patch-id: ebacaba266dc2da3e20aa7aa0a6a3e2b155bbadb
-prerequisite-patch-id: e1a42f95882600cd080d609396d398056c85006b
-prerequisite-patch-id: 6c4ed3b94dccd253f54ff89bde890043d8834604
-prerequisite-patch-id: 5e5e506d17bb6447e83fcc2e50f279de7fe6e799
-prerequisite-patch-id: 9f3b0e18dec3cac99a4f9a376e2c3eee997a725f
-prerequisite-patch-id: f5bf47180149dd0fa328e1fc3f03a6c59fd64b3a
-prerequisite-patch-id: 94b802cf37e96ac1cdb8464346b99532218e75d4
+Maybe you not having used them on the other side + having fewer or no
+non-fix series (though the fix series are also pretty much hideous, sadly).
+
+
+>
+> >
+> > I would suggest listening to those of us who've been dealing with this for
+> > months and months and are somewhat at the end of our tether with it.
+> >
+> > And again, I'm glad that somehow works for you, but all my experience of
+> > this is the complete, diametric opposite.
+>
+> Perhaps its the tooling you are using. I've given up using my INBOX as a
+> patch receiver long ago. I'll still go through it and reply, but I skip a
+> lot unless I know the person sending the email. Which is why it hasn't
+> bothered me. Yeah, it's annoying going away from your desk and coming back
+> with over a 100 email patches. But I use claws-mail which has a quick
+> keyboard shortcut to select a thread as "read" and I move on. I'm told mutt
+> has similar features.
+>
+> Masami used AI to create his own custom email client that does all sorts of
+> shortcuts. I need to get that from him.
+
+I've done a lot of this, and it doesn't change the volume problem.
+
+We're changing how we work in mm that'll make ignoring easier, at least.
+
+> Probably because mm gets many more patches that add enhancements than just
+> bug fixes. The tracing subsystem gets mostly bug fixes. I probably can
+> thank eBPF  for that, as when people want custom tracing, they most likely
+> just create a eBPF program to do it for them and they don't need to modify
+> the tracing subsystem.
+
+I mean, the fix patches I see are still usually appalling, unless entirely
+mechanical, really.
+
+So really all the same stuff applies there, and also they tend to be more
+duplicative, and you also get 'fixes' which are not fixes at all.
+
+In a way I find they're worse, because you don't want to ignore actual bug
+reports...
+
+
+>
+> >
+> > >
+> > > >
+> > > > Unless we decide to relinquish control and we all can go shopping and let AI
+> > > > do everything. I pity the humans who would do that...
+> > >
+> > > One thing I've started noticing is the AI code tends to be harder to
+> > > maintain. One specific thing it loves to do is to duplicate code all over
+> > > the place. I guess it could be taught not to do that, but for AI, duplicate
+> > > code is not an issue. But for us humans, if we make a change, we need to
+> > > know where those duplicates are. Having helper functions is much better.
+> >
+> > It's so much more than it is duplicative, in general it _can't write kernel
+> > code to save its life_.
+> >
+> > Not unless it's _entirely_ mechanical.
+> >
+> > BTW I don't know why you write this in a tone like you're trying to save
+> > the LLM's feelings though? 'But for us humans'? What?
+>
+> Heh, interesting take on my "tone". I have no care for an LLM's "feelings".
+> The point of the above is that AI can likely handle crappy design better
+> than humans can. But that's not an excuse to allow there to be crappy
+> design.
+
+Yeah sorry probably put it too bluntly, I mean to say 'for us humans' to me
+seems to be almost sympathetic, as if we should tolerate the LLM generating
+terrible code.
+
+>
+> >
+> > Either kernel code is upstreamable or it's not, end of discussion.
+>
+> My comment above did not in any way, shape, or form, disagree with the above
+> statement. So there's no discussion to be had. :-/
+>
+> My discussion was pointing out what AI can handle and what humans can. It
+> was not saying that the Linux kernel should allow this shit because AI can
+> handle it. Because what's in the kernel should most definitely be something
+> a human can read.
+
+Right OK, then agreed.
+
+>
+> >
+> > >
+> > > That is just one example. I'm sure there's more where AI's code generation
+> > > is great for the current environment, but it may not be best for adapting
+> > > for later changes (unless a human tells it to).
+> >
+> > Absolutely ludicrous. Whose feelings are you trying to save here Steven,
+> > it's an algorithm??
+>
+> It's absolutely ludicrous that you think I'm talking about feelings! The
+> above is stating that AI can only learn when a *human* teaches it. I'm
+> using "human" to point out where humans are needed. It has nothing to do
+> with being *nice* to a bot. :-p
+
+:)) I mean I guess what I was saying was...
+
+>
+> >
+> > 'It may not be best for adapting for later changes' IT ISN'T
+> > UPSTREAMABLE. It's crap.
+>
+> Boy, you really are misreading what I'm talking about.
+
+... let's be blunt about the situation.
+
+The more constructive way to put it perhaps (sorry) is that this feels a
+little couched, letting this stuff off too lightly.
+
+So rather than saying 'well AI tends to do X, Y + Z' I rather we say 'it
+generates terrible code'. Of course, your experience might vary, but this
+is what I've found.
+
+I fear that being unclear risks kernel AI policy being itself unclear.
+
+>
+> >
+> > The human pass is critical, a human brain is critical.
+> >
+> > 	AI + SKEPTICAL expert = force multiplier.
+> > 	AI + anything else = complete f-ing disaster.
+> >
+> > I deal day-to-day with this crap, banging my head against the wall
+> > wondering why I'm having to put up with it.
+>
+> Unfortunately because it's here to stay. We need to come up with ways to
+> handle it. Banning it will only postpone the inevitable.
+
+I wasn't suggesting banning it :) I mean here I say AI + _skeptical_ expert
+= force multiplier.
+
+And yes I agree we have to deal with it, I've spent quite a bit of time
+engaging in AI threads with concrete proposals. I also (not sure if I said
+here but to repeat if I did) think we'll find our way through it, but it's
+going to be messy.
+
+>
+> >
+> > Then I try to give input to AI threads where I have to SHOUT to even be
+> > heard while people pontificate about AI this and AI that.
+> >
+> > And then I come to a thread on something I maintain here
+> > and... yeah. Really looking forward to some time off quite honestly.
+>
+> Please take some time off and relax. You deserve it. It really sounds like
+> this is taking a toll on you and I do care about how *you* feel.
+
+Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
+irate, but at the schloppers more than anything/anybody else...
+
 --
-2.47.3
-
+Cheers, Lorenzo
