@@ -1,58 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796949203;
-	b=QrZ4WQED0SOLFVnaXE+7Dh8Dj4+vDtrmfqU9LemvHVegE8Zob57P/z+ik7j5cHZK2ee/
-	 9IyubgyVDN8z/4QeMP7y2uoy4n6/lPxayErihkx5Rsi41rtpko0db/xWodkb7mI8eZnsH
-	 0fBUJ6rwXtSeJYbefqx4piL257rZdAkcoJiystFuDMhsyhimPei3jWMJGFFkSFEe9uBI7
-	 FPayBNTmy5d+4jegblqrMC82Yty54dL7lkHSpWVPvBKSBLtdnTl8b19dtTafax9HlqIdY
-	 5DxWbr4X+6WPVH3EuI2aBQdFJXGiJmLxy55279u6VzFBIYqRE5t4yc6T4eca9yB6pWQ==
+	t=1796956755;
+	b=jJrVya4pRSuNPZVU8dgzoYXPXGI83VDyGmG2qlzuIgPVRxD9yO5GjaYLSEYVQCDH7xdO
+	 OzPtcC3LAYB+6PuVtJQAiCMf4ZgItVENLzDgD1toYyJzmUzGthlFpqDQIX6SR2MNiwR+f
+	 rDxtL9ENwcnn0X1BEYQaSMgPH2+A9dFLYEGb5QLatGYiko3X8ewdlRTqZTfk6+sm/82kP
+	 HcWNteJ0vdTr8MlFSyO8v/gjJtIUwlxfZ4u01Zl1SYTV5sw5iqUu2jw9GD3+xhKFlZwqq
+	 MIyf4Z5ehVzKY4lH0muZhvqfJZASjdpgn4G6tgSUh1/+NuGiqDHpeDt0h96fHhUXKXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796949203;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uGVUzq7Tr1o5E9AkQ13iNCJs+fqx8MAakfgTrhXJ6ZI=;
-	b=5qCmFEkdF6Xt3dVnV7+y+8SvRCjZVWU47zyWYVDGQGaBmnXbYL4mzF0FjRFdrXPHTrYO
-	 mV8d2OdqKHB2UlQT0y7H2wt6eJo468wIiocTFzEosWINZXi7zCGNaBX6DkxeSUWOEXbyY
-	 ywD267rQtE4Da60oxvG1DelUfHSK0mzajmfUH/l3HjdPhxXbPj0F/wp4nWNeSUcogWXh7
-	 opzk4oaL1XW249MFW6RtmxyUhEuhEGz2UyXJ3PqIkdFAYe850slXoSD0JMyMbPCHavttQ
-	 DQIopuSD4/LoTTCL9gKX3NUr4Q6ZFf7mEQ/vQMhMVMkZQThHpIzmeKJPIJSanIihd8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956755;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3HSPYoTYUIVRxUWocyJivkGz3hJAKki2nq9aB8tGJe8=;
+	b=sUEQCPviaZAh51TF0qXS4xfOHxlrkmploFJNVRlcKO5w4y6eM8H5PIYlov8uWciNiHDn
+	 UfK/qnKOBVSCx9k1Pf86/aabqf1JJpK+UNCgh9BnZV+XcQKL+p52koUxi2GCtgyvd0UZd
+	 /AWhSsPGEvSR0/CMDOc5pEtr/W98ZjZGYLH9Twnq/ssrDkxYVh3Titc15Q2tqrrwYjvCz
+	 Iv8E4Q33mFy7/zGFYq4gBWq+Yjt4XRQCdRvg6uMqJWPbVtWbJphXtu8925Rx++hBNatNh
+	 oEcCyXQdxlCLFUkJgijp0kzaz87WtDxpUvkKlj3sjjKJrpnLnjp+t1yOFuAjzJw/TgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwZiQfun;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PG6EfSyP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F18606A31A;
-	Fri, 11 Dec 2026 00:33:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF02606A31A;
+	Fri, 11 Dec 2026 02:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwZiQfun
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335EB1F0093B;
-	Fri, 11 Dec 2026 00:33:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PG6EfSyP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37401F0092B;
+	Fri, 11 Dec 2026 02:39:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796949203;
-	bh=uGVUzq7Tr1o5E9AkQ13iNCJs+fqx8MAakfgTrhXJ6ZI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FwZiQfunD47DqH0B22mWUJlQAabe9vzWJOFsR1KQm7V1yHt7G4s0qqTiF023zDcBP
-	 j7c0TqysxEy0PO0LO5fkKsg/2IEL3OuSok0hP+NDeqcv7HCAVT9yxCDlN3MrTsrfj6
-	 JZ7Py7MhqPW3G3zV3MOa+aQ6aZlZaUiFYpNiztvKIsDHvajtN69fOP411XRjcUc/rz
-	 Rr0dot7kQCgQN7oEB25XxaQ+jn4yZ60ssnssWBjyR9qGuPkz/E9BNlzDRC2G2KeiQk
-	 fT61nO+qOCV7gbrbWLDtEv13R9S6wkF8bj4FClau4J4v98C57lmHy5ebylH0PSt/sl
-	 yGMyCwGLxlGSw==
-Message-ID: <sashiko-outbox-262255@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Down" <chris@chrisdown.name>
-Cc: linux-security-module@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <cover.1796862702.git.chris@chrisdown.name>
-References: <cover.1796862702.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796956755;
+	bh=3HSPYoTYUIVRxUWocyJivkGz3hJAKki2nq9aB8tGJe8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PG6EfSyPCxXrzsnRgRy2X7ghHAAHp52n9oGUBzal+2AsvLxq1OZ3h+EFQ0SVqTnm4
+	 vtA3y6+NDtJtJX2gBdgKPGRkKHfPk/A/zZqOlJqLZREtvYLW/mSFYsLASEqH7SB6IJ
+	 MudOxhVDEhhD+niQhbKpqtArtAtyscGNBKUBBm4ne13Q5XsK1JGczAoyt+GzwgJD8H
+	 I2KWwNK/K2Xdm2N/O99JuzTWdc7Jzjv7CcAayrglNWkNxd2xTG7jWK0hp5rEL94BY/
+	 5pR/ar11OBdKo1+jvtHuXMm8zPzBu+2jd3e0fkdBgRJ7z5yE5+tIYcFXGOzsulAV5B
+	 u5QdcaXNQAXYQ==
+Date: Fri, 11 Dec 2026 02:39:12 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v5 00/17] KEYS: trusted: asymmetric keys
+Message-ID: <20261211023912.GB2514083@google.com>
+References: <20261127055602.2357884-1-jarkko@kernel.org>
+ <axs6QXVIPI0ufxoC@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -62,18 +85,16 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 00:33:22 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axs6QXVIPI0ufxoC@kernel.org>
 
-Sashiko has finished reviewing this 4-patch series:
+On Fri, Dec 11, 2026 at 01:48:17AM +0200, Jarkko Sakkinen wrote:
+> Eric, I can send the PKEY patch separately, if you want.
 
-- Patches 1 and 3: no issues found.
-- Patch 2 ("mm/mseal: seal system mappings in __install_special_..."): 1
-  potential issue (1 Low)
-- Patch 4 ("mm/mseal: add no_mseal_sys_mappings boot parameter"): 1
-  potential issue (1 Low)
+Yes, please do.  Enabling features like kernel module signing should not
+bring in the unrelated KEYCTL_PKEY* UAPIs by default.
 
-Detailed reviews have been sent as separate replies to patches 2 and 4.
+Thanks,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796862702.gi=
-t.chris@chrisdown.name
+- Eric
