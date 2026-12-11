@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000515;
-	b=H93F47xjyyf5KJIhYLjTzMUGdImLO7osYxdElkL/1adXry2j6i1HaTXHV2u0WhsPcAhK
-	 SOGs49/U4IHj1stj5eviTmJsT86QAeGpKmFMctOC9wQPZvYd6z2z5/BZ6vxLNMIgTtTgd
-	 I03vqNohQmwk87VkuEOUJhsMsm0sSauAUOiUay++piR7h2Y6AC2CGikrvhHjTIIX96ube
-	 dj+HOi0tetdpIAFhuwo4SohaaKiuxPEG39StS4/LYishcUlIGmsPr5Ub/AIvX7+iGlb6l
-	 RjmxcVfF7SCV4ecAbGksLsbOdmCra1Rsk/rJfXgK+n8Q2ifrX1BGKyNbZu00t7xp4OQ==
+	t=1797000523;
+	b=4f3ZB65c+X3dQYEWZN9R41fvLfVoVhAzfgpBFDToUAgTm3ln1RVHuvYlrnznaaQjgIGW
+	 5PfNL/cVmfUl5iaaQ3lWUk8QX5I+UPvGmoe6w26pbJgPxmSAleaaUvDF9Qnwbgeg/V8+R
+	 n55lSc2Zzu8hA3CN9k3CP0dp2hoyJIMu9DugMjLQAwI/lgyNKWd2QBz72wug11vVn7acd
+	 GA5M91YGa29XYKYwzhNqjTEeRzgQwRiym1p4rhfQ+VfSQOCRUVnyckldnjhofzXf+TG8b
+	 OPAOUEH1nHyAd9gnZoarLuwwcUe6QuGRQz03rUaxjldmAtOGK/z741dIuxhUsRCz8jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000523;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LLvrRzJ2GmbqBvAJV4NEzGGcKCstO8g8eeglH3XxmGo=;
-	b=FNTxi0EqIL7ZVXzDmNLdVXIsr7hl7uMsB91WC3VBMjG4JENx94KYvCHsglpoJ9DvttGO
-	 Tu+ofXlt8GMWy7rpWFo1avqFUqYOZMiN/U0/VY8pAgnY0hiIil2Cj1lgnwEucTCyVlzJZ
-	 GgDA1heb8DtdnJfI5wlRXpdPXgdnBN2Von4ueEGdtiVJKhTl8RHQtd4d1VmnpUrfDObVS
-	 uTLafBO2RoOdRj5c45LRryA8qSX3sbHgJpkSL9/kczPwAmN2GeFndIqpni4bI1vBcTlaR
-	 J0IzXAEYhoQ+ynBpL8QRicVbk5ts7KKh7VhW2ylcY0cUAMp+02sN5CRI0Luqpu2heew==
+	bh=qHZwaI6CZGKrp+mQYhp8ZC3zfv5hcwHB8ttZPz8y7ok=;
+	b=yrxNgmCW2Dtl0923tgy0FuaJNLeLgsNgbe5py3DM1GbLtzvedClE/mHbMGMp4Rg7Vc+0
+	 fXLxHsgMwUeqmdxBzRrVZ6bZOpdegY2zNjucDXlr19QJvFCQgxAP2MGPSoXfXbyN0bib8
+	 3RNIfLwUJIOnAp9cIlGAfa+dz/8sCCaZcw/Un0SzP05mkkCXFuS0yH4H5UuUUV/hxwlN4
+	 YYNRDEK/yQ7T2ctL3zHGQ8FZf4PPM+Rm6zmFDERa3YG1FlZcGROxbXiaN0ifdAZBtTiOk
+	 u/WOIinU1aEOwlIczfDX00IfwurSZjc02gGDjapEm3dzs4sEw68dFTNN9Y3JHKD92sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILNwHJhx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FapjlmfC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E669606A680;
-	Fri, 11 Dec 2026 14:48:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1D3606A31A;
+	Fri, 11 Dec 2026 14:48:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILNwHJhx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594821F01563;
-	Fri, 11 Dec 2026 14:48:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FapjlmfC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B2121F01801;
+	Fri, 11 Dec 2026 14:48:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797000514;
-	bh=LLvrRzJ2GmbqBvAJV4NEzGGcKCstO8g8eeglH3XxmGo=;
+	s=k20260515; t=1797000522;
+	bh=qHZwaI6CZGKrp+mQYhp8ZC3zfv5hcwHB8ttZPz8y7ok=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ILNwHJhxggXg9t3wJBHeFksU6JkUxCj+rGISPZ/r7A3XZXBDZMmNs1amGr6KOn9mD
-	 tM2afu6muF+nfFbvXA1+uz/AzllGgraHJO/IYjK2PGxsWdbqlqMLA5AorMpopunUkA
-	 wN6uknMvMlC119hx3Th9b1wLVh3bGoJlnPRSd8nVFP38/j8/SHv/4WIQoneN8h0TbO
-	 zXMeSCTCv3fmKlGLLV2KDQvSmPnsNBswAkzN65ThNf/7MYjMieAoNW+fM/MoQpuU85
-	 sWNeveAUqH9FqRCJfuY/n3I26LEgnV5GlaH5fthUPC1bAunsswPJZ7FdKVn4r4AMwh
-	 0RcgMTH90HhaA==
+	b=FapjlmfCCKPUHfvRh77Iev0fOP9kaockgymZ1qaBB+UOj/pPj2tUA7OMdD2URAH3X
+	 yU9uJB1XC7eBq7r3tVUy0aMlUW19CX9e6awvbkf1/6rfULKoSf8Nvcx4dOOPnnt+oV
+	 HiMePIxn08l+9ONYZ8yHJK4HFJvWTdkgAiWkhkmdWCW12ci8qKJkiKNGFS4wzDa5nf
+	 eo853OHZ75T8uf+akfn84w8vcjjQJ83Mz2WO7aluPtqhJkrtnJGzVr6cYWTZ796JrO
+	 MFdxmVILHBZsG2iy3wzB290WZ35W+587gqSpiy417yU2YVQowM12BPmt1ii74n0Zb/
+	 8ztbbyN8Qf7Aw==
 From: Chuck Lever <cel@kernel.org>
-Date: Fri, 11 Dec 2026 09:48:08 -0500
-Subject: [PATCH net-next v4 07/10] handshake: Advertise the session-tag cap
- to user space
+Date: Fri, 11 Dec 2026 09:48:11 -0500
+Subject: [PATCH net-next v4 10/10] NFSD: Add allow_tags to the netlink
+ export interface
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-tls-session-tags-v4-7-849356f6c73c@kernel.org>
+Message-Id: <20261211-tls-session-tags-v4-10-849356f6c73c@kernel.org>
 References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
 In-Reply-To: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
 To: Donald Hunter <donald.hunter@gmail.com>, 
@@ -73,118 +73,290 @@ Cc: kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
  linux-nvme@lists.infradead.org, linux-nfs@vger.kernel.org, 
  linux-security-module@vger.kernel.org, Paul Moore <paul@paul-moore.com>
 X-Mailer: b4 0.17-dev-9c833
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3887; i=cel@kernel.org;
- h=from:subject:message-id; bh=n37NlXpiZwsNjug5PrZIxFuTtdOZCEkB9eySBQGX1zw=;
- b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0r9TciAsv8HbPd9x7nrX8IpS9vGOyIhiHQg
- zMPBoB6pz6JAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNKwAKCRAzarMzb2Z/
- l2oyEACnWIjiLlGkl9CwP8tF/rG4tpo6DQzwFh/VHbFpBGmZ/35zR4yZBqRfWKBClTb4gDbpXWH
- SdnWwWU581dwo/8M3siKbcslnn8ceHb1VtDAbfGSMtnoadhEy9q6DRvLNoIY2fdI4GXB8Oko6oO
- VvGbalOBdguvDxJGm7zEI68dw16DFJ1H5EsrW+vNYd+hq+DOHwOgIluRdMa4CaK/ibguRKb2bJW
- yCdaEO0fEsX1Z8Qw7KV3BLh57bQZZ2x5e9UnuVOgp9go3ICQmV4upJVetCIFZX6eBZZduw8ZGd4
- 1T/8vAz6bHH2b1PlR3m5ohTjr36Vgv8y2cP5FcD7yGtNlg63LY225s8Ju6zZk09UnCMa58cDeJJ
- 0zAeN8VnHQvmBfV8VpyjyibYsM+bJ2IHm4W8PqaxSmHMDEJlRGLOI1Y3wNcqwznZECqb+dF4DvL
- 0j0DP0AjGkKjCJvI1oS9S5OtC6vjF+lcYtWtcL4RVhIsAKk7yJWEeGQGf9tcg17DdpsCqmqBmmU
- NpyzDSAj882U1pJ+Po1fG6kB18rPPxtrxlC29hdsAEPdXom7wb6z8lwlPQ/O2uDwRkWbXQitj0M
- CAL0CNK7EjmoxTTaveDdWzKNWGzs8zAlm+3My8guAPZQ/8tanB2XbywTM3Zb4P5h6WitGBNGFPU
- kJ/obs7RH4c8prg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10334; i=cel@kernel.org;
+ h=from:subject:message-id; bh=smyYb1ZaRIWwnVY9J2Zl3IEoS873+OC/mae7am2HTbI=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0rzfH2Fu9SBXaVeyZTvnJlLW6ZmpJPHuR5w
+ aEGUqbg2GuJAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNKwAKCRAzarMzb2Z/
+ lzOiD/wJMwMby0wxUuLNcOnwlPwckGk6SNJGxU20UwJTmm3GMTeYFpzhBr1/xoLiNkkg//Vj6ci
+ 39cUuivgJgCacYQfFbezuMZqr/MKpipm50dsch9okSEOBgQB3A73sXceJAbufdWJ3d4YAReLKxQ
+ RHLIAWWusZ+JvpX0Ty5vBUUnuUZyZH2/uoYWtBdE08IcIjDqpUhZwCRsmgRvKSBxWwrpVw2fqio
+ KdCERY9eHPSVC76NZAlHZBKPso8hVJookZFsR0LjJgNQyDcbK53hA4nFgr2Fm8Zg1sHH4LNboNG
+ i+pkipAQRbRoCENE6hcFJEJAs+rgj2fC17M7OoMH9NgEdblq/jtGLtKdLtzVKJwy1el286L4BCY
+ EAwhDhuSNfU3CqaPI89m8bb2qH3G1ghkLxsgnqpEWNn0F7/N2qbMsz0/fUTn8+84/7p2I7C/djp
+ GaFiD+4pb2OCYzoP1BkzpPAc/TnbbPwtCPnIhOIF+UoBoqDt2lfx2BVEbFlQbIKMT0hopFBE1XH
+ QNgTUEL1D9Ozb9j1xciVku2u1JAV/vuM7DUAc3igMUHTcAYk9/bn2rQh1ZWKCHB9DyNxslM7oN3
+ qVg/Lwv9NgQLEKVIcJajoqXJdWPEZ3izmPCdb19pT0vxHPCkOlZFKMzp+OPzHWLo3VHs2RwMtE9
+ JphQWt3eWGu5txw==
 X-Developer-Key: i=cel@kernel.org; a=openpgp;
  fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
-The kernel caps the number of session tags it accepts in a DONE
-downcall at HANDSHAKE_MAX_SESSIONTAGS. tlshd has no way to learn
-this cap. The value lives in include/net/handshake.h, not in the
-UAPI header, so a daemon cannot size its tag list to it. An
-over-cap list is truncated with one pr_warn_once per boot, which is
-recoverable but easy to miss.
+The legacy exportfs cache path accepts an allow_tags clause that
+restricts an export to mTLS sessions carrying at least one matching
+session tag. The netlink-based svc_export interface had no such
+attribute, so administrators configuring exports via netlink could
+not request tag enforcement. nfsd_nl_parse_one_export() left
+ex_allow_tags empty, and check_xprtsec_policy() then granted access
+to any authenticated peer.
 
-Carry the cap on every ACCEPT reply as
-HANDSHAKE_A_ACCEPT_MAX_SESSION_TAGS, a uint attribute populated by
-the kernel. User space reads the value at ACCEPT time and can gate
-its DONE-side tag list against it. A list longer than the cap then
-becomes a user-space policy choice instead of a kernel-side
-truncation.
+Extend the svc-export attribute set with allow-tags and parse it in
+nfsd_nl_parse_one_export(). Apply the same xprtsec=mtls consistency
+check as svc_export_parse() so the netlink path rejects a
+contradictory security policy with an explicit error at
+configuration time rather than caching an export that can never
+grant access.
 
-An attribute lets the kernel raise the cap in a later release
-without a new UAPI constant.
+A bare -EINVAL does not tell an administrator which tag in a
+request was malformed, or that the export's xprtsec setting
+conflicts with allow-tags. Pass the request's extended ACK into
+nfsd_nl_parse_one_export(). The parser reports a malformed tag as the
+bad attribute, and too many tags or an xprtsec setting other than mtls
+alone as an error message.
 
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- Documentation/netlink/specs/handshake.yaml | 8 ++++++++
- Documentation/networking/tls-handshake.rst | 8 ++++++++
- include/uapi/linux/handshake.h             | 1 +
- net/handshake/tlshd.c                      | 5 +++++
- 4 files changed, 22 insertions(+)
+ Documentation/netlink/specs/nfsd.yaml | 10 +++++
+ fs/nfsd/export.c                      | 80 +++++++++++++++++++++++++++++++++--
+ fs/nfsd/netlink.c                     |  4 +-
+ fs/nfsd/netlink.h                     |  3 +-
+ include/uapi/linux/nfsd_netlink.h     |  1 +
+ tools/net/ynl/Makefile.deps           |  3 +-
+ 6 files changed, 94 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/netlink/specs/handshake.yaml b/Documentation/netlink/specs/handshake.yaml
-index 17521b159e89..70d19780f626 100644
---- a/Documentation/netlink/specs/handshake.yaml
-+++ b/Documentation/netlink/specs/handshake.yaml
-@@ -85,6 +85,13 @@ attribute-sets:
+diff --git a/Documentation/netlink/specs/nfsd.yaml b/Documentation/netlink/specs/nfsd.yaml
+index 9ae37bf3ea71..e58856b34b02 100644
+--- a/Documentation/netlink/specs/nfsd.yaml
++++ b/Documentation/netlink/specs/nfsd.yaml
+@@ -7,6 +7,10 @@ uapi-header: linux/nfsd_netlink.h
+ doc: NFSD configuration over generic netlink.
+ 
+ definitions:
++  -
++    name: handshake-session-tag-max-len
++    type: const
++    header: linux/handshake.h
+   -
+     type: flags
+     name: cache-type
+@@ -297,6 +301,12 @@ attribute-sets:
        -
-         name: keyring
+         name: fsid
          type: s32
 +      -
-+        name: max-session-tags
-+        type: uint
-+        doc: >-
-+          The maximum number of distinct tags the kernel accepts in
-+          the DONE request that completes this handshake. The kernel
-+          drops tags past this cap.
++        name: allow-tags
++        type: string
++        checks:
++          max-len: handshake-session-tag-max-len
++        multi-attr: true
    -
-     name: done
+     name: svc-export-reqs
      attributes:
-@@ -136,6 +143,7 @@ operations:
-             - certificate
-             - peername
-             - keyring
-+            - max-session-tags
-     -
-       name: done
-       doc: Handler reports handshake completion
-diff --git a/Documentation/networking/tls-handshake.rst b/Documentation/networking/tls-handshake.rst
-index 10b99316b686..a540b61a13e6 100644
---- a/Documentation/networking/tls-handshake.rst
-+++ b/Documentation/networking/tls-handshake.rst
-@@ -272,3 +272,11 @@ If the handshake failed or no tags were assigned, the stringset is
- empty. The handshake layer always delivers a finalized stringset to
- the callback, so consumers may call stringset_is_member() and
- stringset_intersects() unconditionally without a separate guard.
+diff --git a/fs/nfsd/export.c b/fs/nfsd/export.c
+index a11207d25305..eac4cc49d327 100644
+--- a/fs/nfsd/export.c
++++ b/fs/nfsd/export.c
+@@ -832,11 +832,66 @@ static struct svc_export *svc_export_update(struct svc_export *new,
+ static struct svc_export *svc_export_lookup(struct svc_export *);
+ static int check_export(const struct path *path, int *flags,
+ 			unsigned char *uuid);
++static int check_allow_tags(const struct svc_export *exp);
 +
-+The stringset delivered to the consumer may contain fewer tags than
-+the handshake agent assigned. The kernel caps the per-DONE tag
-+count at HANDSHAKE_MAX_SESSIONTAGS. Under memory pressure the kernel
-+can drop individual tags or the whole set, and the DONE downcall
-+still succeeds. The kernel reports the cap in every ACCEPT reply as
-+HANDSHAKE_A_ACCEPT_MAX_SESSION_TAGS, so the agent can size its
-+DONE-side tag list to it.
-diff --git a/include/uapi/linux/handshake.h b/include/uapi/linux/handshake.h
-index bbb9ea2fa4fb..a22393527342 100644
---- a/include/uapi/linux/handshake.h
-+++ b/include/uapi/linux/handshake.h
-@@ -52,6 +52,7 @@ enum {
- 	HANDSHAKE_A_ACCEPT_CERTIFICATE,
- 	HANDSHAKE_A_ACCEPT_PEERNAME,
- 	HANDSHAKE_A_ACCEPT_KEYRING,
-+	HANDSHAKE_A_ACCEPT_MAX_SESSION_TAGS,
++/**
++ * nfsd_nl_parse_allow_tags - parse allow-tags from netlink
++ * @exp: svc_export to fill in
++ * @attr: nested svc-export attribute holding the allow-tags entries
++ * @extack: extended ACK that reports the rejected attribute, or NULL
++ *
++ * On success @exp->ex_allow_tags is populated and finalized; on
++ * failure it can hold a partial set. The caller releases it with
++ * stringset_destroy() either way.
++ *
++ * Return: 0 on success or a negative errno.
++ */
++static int nfsd_nl_parse_allow_tags(struct svc_export *exp,
++				    struct nlattr *attr,
++				    struct netlink_ext_ack *extack)
++{
++	struct nlattr *tag_attr;
++	unsigned int count = 0;
++	int rem;
++
++	nla_for_each_nested_type(tag_attr, NFSD_A_SVC_EXPORT_ALLOW_TAGS,
++				 attr, rem) {
++		if (handshake_session_tag_len(nla_data(tag_attr),
++					      nla_len(tag_attr)) < 0) {
++			NL_SET_BAD_ATTR(extack, tag_attr);
++			return -EINVAL;
++		}
++		count++;
++	}
++	if (count > NFSD_MAX_ALLOW_TAGS) {
++		NL_SET_ERR_MSG(extack, "too many allow-tags");
++		return -EINVAL;
++	}
++	if (!stringset_alloc(&exp->ex_allow_tags, count, GFP_KERNEL))
++		return -ENOMEM;
++
++	nla_for_each_nested_type(tag_attr, NFSD_A_SVC_EXPORT_ALLOW_TAGS,
++				 attr, rem) {
++		char *tag;
++
++		tag = nla_strdup(tag_attr, GFP_KERNEL);
++		if (!tag)
++			return -ENOMEM;
++		if (!stringset_add(&exp->ex_allow_tags, tag)) {
++			kfree(tag);
++			return -ENOMEM;
++		}
++	}
++	stringset_finalize(&exp->ex_allow_tags);
++
++	return 0;
++}
  
- 	__HANDSHAKE_A_ACCEPT_MAX,
- 	HANDSHAKE_A_ACCEPT_MAX = (__HANDSHAKE_A_ACCEPT_MAX - 1)
-diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
-index a9c5e5bedced..36dd5959cef4 100644
---- a/net/handshake/tlshd.c
-+++ b/net/handshake/tlshd.c
-@@ -238,6 +238,11 @@ static int tls_handshake_accept(struct handshake_req *req,
- 			goto out_cancel;
+ /**
+  * nfsd_nl_parse_one_export - parse one svc_export entry from a netlink message
+  * @cd: cache_detail for the svc_export cache
+  * @attr: nested attribute containing svc-export fields
++ * @extack: extended ACK for error reporting, or NULL
+  *
+  * Parses one svc-export entry from a netlink message and updates the
+  * cache. Mirrors the logic in svc_export_parse().
+@@ -844,16 +899,17 @@ static int check_export(const struct path *path, int *flags,
+  * Returns 0 on success or a negative errno.
+  */
+ static int nfsd_nl_parse_one_export(struct cache_detail *cd,
+-				    struct nlattr *attr)
++				    struct nlattr *attr,
++				    struct netlink_ext_ack *extack)
+ {
+-	struct nlattr *tb[NFSD_A_SVC_EXPORT_FSID + 1];
++	struct nlattr *tb[NFSD_A_SVC_EXPORT_ALLOW_TAGS + 1];
+ 	struct auth_domain *dom = NULL;
+ 	struct svc_export exp = {}, *expp;
+ 	struct nlattr *secinfo_attr;
+ 	struct timespec64 boot;
+ 	int err, rem;
+ 
+-	err = nla_parse_nested(tb, NFSD_A_SVC_EXPORT_FSID, attr,
++	err = nla_parse_nested(tb, NFSD_A_SVC_EXPORT_ALLOW_TAGS, attr,
+ 			       nfsd_svc_export_nl_policy, NULL);
+ 	if (err)
+ 		return err;
+@@ -994,6 +1050,20 @@ static int nfsd_nl_parse_one_export(struct cache_detail *cd,
+ 			}
+ 		}
+ 
++		/* allow-tags (multi-attr string) */
++		if (tb[NFSD_A_SVC_EXPORT_ALLOW_TAGS]) {
++			err = nfsd_nl_parse_allow_tags(&exp, attr, extack);
++			if (err)
++				goto out_uuid;
++		}
++
++		err = check_allow_tags(&exp);
++		if (err) {
++			NL_SET_ERR_MSG(extack,
++				       "allow-tags needs xprtsec=mtls only");
++			goto out_uuid;
++		}
++
+ 		err = check_export(&exp.ex_path, &exp.ex_flags,
+ 				   exp.ex_uuid);
+ 		if (err)
+@@ -1028,6 +1098,7 @@ static int nfsd_nl_parse_one_export(struct cache_detail *cd,
  	}
  
-+	ret = nla_put_uint(msg, HANDSHAKE_A_ACCEPT_MAX_SESSION_TAGS,
-+			   HANDSHAKE_MAX_SESSIONTAGS);
-+	if (ret < 0)
-+		goto out_cancel;
-+
- 	ret = nla_put_u32(msg, HANDSHAKE_A_ACCEPT_AUTH_MODE,
- 			  treq->th_auth_mode);
- 	if (ret < 0)
+ out_uuid:
++	stringset_destroy(&exp.ex_allow_tags);
+ 	kfree(exp.ex_uuid);
+ out_fslocs:
+ 	nfsd4_fslocs_free(&exp.ex_fslocs);
+@@ -1068,7 +1139,8 @@ int nfsd_nl_svc_export_set_reqs_doit(struct sk_buff *skb,
+ 
+ 	nlmsg_for_each_attr_type(attr, NFSD_A_SVC_EXPORT_REQS_REQUESTS,
+ 				 info->nlhdr, GENL_HDRLEN, rem) {
+-		ret = nfsd_nl_parse_one_export(cd, (struct nlattr *)attr);
++		ret = nfsd_nl_parse_one_export(cd, (struct nlattr *)attr,
++					       info->extack);
+ 		if (ret)
+ 			break;
+ 	}
+diff --git a/fs/nfsd/netlink.c b/fs/nfsd/netlink.c
+index 88a4a4ffcb7f..146c65575741 100644
+--- a/fs/nfsd/netlink.c
++++ b/fs/nfsd/netlink.c
+@@ -10,6 +10,7 @@
+ #include "netlink.h"
+ 
+ #include <uapi/linux/nfsd_netlink.h>
++#include <linux/handshake.h>
+ 
+ /* Common nested types */
+ const struct nla_policy nfsd_auth_flavor_nl_policy[NFSD_A_AUTH_FLAVOR_FLAGS + 1] = {
+@@ -41,7 +42,7 @@ const struct nla_policy nfsd_sock_nl_policy[NFSD_A_SOCK_TRANSPORT_NAME + 1] = {
+ 	[NFSD_A_SOCK_TRANSPORT_NAME] = { .type = NLA_NUL_STRING, },
+ };
+ 
+-const struct nla_policy nfsd_svc_export_nl_policy[NFSD_A_SVC_EXPORT_FSID + 1] = {
++const struct nla_policy nfsd_svc_export_nl_policy[NFSD_A_SVC_EXPORT_ALLOW_TAGS + 1] = {
+ 	[NFSD_A_SVC_EXPORT_SEQNO] = { .type = NLA_U64, },
+ 	[NFSD_A_SVC_EXPORT_CLIENT] = { .type = NLA_NUL_STRING, },
+ 	[NFSD_A_SVC_EXPORT_PATH] = { .type = NLA_NUL_STRING, },
+@@ -55,6 +56,7 @@ const struct nla_policy nfsd_svc_export_nl_policy[NFSD_A_SVC_EXPORT_FSID + 1] =
+ 	[NFSD_A_SVC_EXPORT_XPRTSEC] = NLA_POLICY_MASK(NLA_U32, 0x7),
+ 	[NFSD_A_SVC_EXPORT_FLAGS] = NLA_POLICY_MASK(NLA_U32, 0x3ffff),
+ 	[NFSD_A_SVC_EXPORT_FSID] = { .type = NLA_S32, },
++	[NFSD_A_SVC_EXPORT_ALLOW_TAGS] = { .type = NLA_STRING, .len = HANDSHAKE_SESSION_TAG_MAX_LEN, },
+ };
+ 
+ const struct nla_policy nfsd_version_nl_policy[NFSD_A_VERSION_ENABLED + 1] = {
+diff --git a/fs/nfsd/netlink.h b/fs/nfsd/netlink.h
+index 027e2953db26..098514e7d1bf 100644
+--- a/fs/nfsd/netlink.h
++++ b/fs/nfsd/netlink.h
+@@ -11,6 +11,7 @@
+ #include <net/genetlink.h>
+ 
+ #include <uapi/linux/nfsd_netlink.h>
++#include <linux/handshake.h>
+ 
+ /* Common nested types */
+ extern const struct nla_policy nfsd_auth_flavor_nl_policy[NFSD_A_AUTH_FLAVOR_FLAGS + 1];
+@@ -18,7 +19,7 @@ extern const struct nla_policy nfsd_expkey_nl_policy[NFSD_A_EXPKEY_PATH + 1];
+ extern const struct nla_policy nfsd_fslocation_nl_policy[NFSD_A_FSLOCATION_PATH + 1];
+ extern const struct nla_policy nfsd_fslocations_nl_policy[NFSD_A_FSLOCATIONS_LOCATION + 1];
+ extern const struct nla_policy nfsd_sock_nl_policy[NFSD_A_SOCK_TRANSPORT_NAME + 1];
+-extern const struct nla_policy nfsd_svc_export_nl_policy[NFSD_A_SVC_EXPORT_FSID + 1];
++extern const struct nla_policy nfsd_svc_export_nl_policy[NFSD_A_SVC_EXPORT_ALLOW_TAGS + 1];
+ extern const struct nla_policy nfsd_version_nl_policy[NFSD_A_VERSION_ENABLED + 1];
+ 
+ int nfsd_nl_rpc_status_get_dumpit(struct sk_buff *skb,
+diff --git a/include/uapi/linux/nfsd_netlink.h b/include/uapi/linux/nfsd_netlink.h
+index c125af0cc6a5..e4bd1fe69fff 100644
+--- a/include/uapi/linux/nfsd_netlink.h
++++ b/include/uapi/linux/nfsd_netlink.h
+@@ -185,6 +185,7 @@ enum {
+ 	NFSD_A_SVC_EXPORT_XPRTSEC,
+ 	NFSD_A_SVC_EXPORT_FLAGS,
+ 	NFSD_A_SVC_EXPORT_FSID,
++	NFSD_A_SVC_EXPORT_ALLOW_TAGS,
+ 
+ 	__NFSD_A_SVC_EXPORT_MAX,
+ 	NFSD_A_SVC_EXPORT_MAX = (__NFSD_A_SVC_EXPORT_MAX - 1)
+diff --git a/tools/net/ynl/Makefile.deps b/tools/net/ynl/Makefile.deps
+index f8850444d240..3a3fc10a77d6 100644
+--- a/tools/net/ynl/Makefile.deps
++++ b/tools/net/ynl/Makefile.deps
+@@ -33,7 +33,8 @@ CFLAGS_netdev:=$(call get_hdr_inc,_LINUX_NETDEV_H,netdev.h)
+ CFLAGS_nl80211:=$(call get_hdr_inc,__LINUX_NL802121_H,nl80211.h)
+ CFLAGS_nlctrl:=$(call get_hdr_inc,__LINUX_GENERIC_NETLINK_H,genetlink.h) \
+ 	$(call get_hdr_inc,__LINUX_NETLINK_H,netlink.h)
+-CFLAGS_nfsd:=$(call get_hdr_inc,_LINUX_NFSD_NETLINK_H,nfsd_netlink.h)
++CFLAGS_nfsd:=$(call get_hdr_inc,_LINUX_NFSD_NETLINK_H,nfsd_netlink.h) \
++	$(call get_hdr_inc,_LINUX_HANDSHAKE_H,handshake.h)
+ CFLAGS_ovpn:=$(call get_hdr_inc,_LINUX_OVPN_H,ovpn.h)
+ CFLAGS_ovs_datapath:=$(call get_hdr_inc,__LINUX_OPENVSWITCH_H,openvswitch.h)
+ CFLAGS_ovs_flow:=$(call get_hdr_inc,__LINUX_OPENVSWITCH_H,openvswitch.h)
 
 -- 
 2.56.0
