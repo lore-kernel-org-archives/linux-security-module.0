@@ -1,97 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998346;
-	b=U0YW7P4WlxRt/99dPHrm5PKZGXPD9t/NyR2k4hKTfc68bJ0HjFP+Dbzs4kQx0zUpmvB5
-	 LZOi39i+1aQuiOyAVVfE6GqWKjK+n2mnVB8eJsmp6T7fmZDQEiFbBIGw96I86iqVfaTB4
-	 7tub7T+pWFAeuo1+2MkpHJqlAfRPuQ1Ze1w8+NkjcfKI9qYWpdRW45vjL9lcUZwe5SPKD
-	 HvW2pL0DZqN1HJ/LZDXfPibNc+bucWn4ZLLd9Ib8K7zrPG5Q5/P3hXs3oCeEHa/Nn1I3V
-	 uOHwmsC5VYsOI6mgyJSain3nFZQTViTXid1HAuLOL5chRtbt2dpj9Ky9Dr6Gx8edWJQ==
+	t=1797000498;
+	b=3EKriYQbNtHCMgn8A06Qr/6xBFAPQBo+9qATeq84rULQZ0+IRuNvQxZ91DLxONoxcjiW
+	 zEJZ5KEUsg1n2ALPWMQGZBBDC3AMZ94DSzypJ4VNxnNajPK0qEBpLDkrILZ/8kBAUkgu0
+	 8q1xah+X+aBN/8xiHaPSfSJQjgzJ4LVMcx7ETdDVa9zPle9ge92SzMtih9o+fQPFR0AXD
+	 GDpz2lSTXOxw+eSRcwk2bcRiSxXMVMpDzpJxIJSd1UjwGUteubSZ6Un2cHM/OSeDUR2jn
+	 KBe+F/Z006/spVAWolY8jvLQQcWb1KncTKz4Mr7vhNCN7uoyu+MsiQSIRny8Xxnkr1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998346;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
-	b=L09i8l4VGAwvyTxlqx1B701XrBXb82cfAYGLi3G6GmzsZCN1Va7tYWMl/9fjDGO0Y7tn
-	 OykxJECh7NbGAE0e9sSctf1muc+RVK5PpQF9w8B2aur0NLM+3ufi/shO9JixsfdqKnpTa
-	 mTA2uFW4ex5p4jU1nq1riS3M/KQgj0ipefs7rTI+KMjD8ykSpCeLlvjYV9AIYpwqDdby+
-	 Ajj6tqarDKepKNpYpuc26/qL+/yxGlwi7v3iJU9fuCyqA24IbMBDYDcD4d52dn1f5dgL4
-	 EjkbGWHXw66x/8aPEEUbbzDt4qnT+LMt7h6VhTSbTdwW8FLSNyx7dmHsLhdJRQFgGYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000498;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=E0V3AyyWL6QZG90aiy2jEMAHEMmYHsBas5AW52wql4A=;
+	b=r1pMCqqS/66r1HC5q7I7wJy+uhlVKUe5YoANXmsyt5FwhFsmMFGAfTVD1hEdvbL/KM0J
+	 f2+4QkHwzc3x4axVyGLZs0Tfc2MzyJpSU9e1b+Or/+mAVnWKkUvpvtLsSMza42fCrC87+
+	 lNgP42VZMKJXvnGmySfr4eWiGfoX2Ig1Uxjys1xcM6O5Kude2bZpVIlNmiWU4AnZezrSH
+	 woGgcYod+3MurENFBP59AJcRCHPL10jkKbCWsqxxPn1vf+PkgmtMoxPEOaHGEET7wIUgO
+	 ePEOsmHpaRNv3C5OIWOIPJ1BtQAT5PR1vLitIfYxme9aJVwX6fYuUszscVRwNk3eV1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oeiclO6Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IGCK/XQq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1FA9606A31A;
-	Fri, 11 Dec 2026 14:12:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960AA606A327;
+	Fri, 11 Dec 2026 14:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oeiclO6Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711A11F0092B;
-	Fri, 11 Dec 2026 14:12:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGCK/XQq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C6DC1F01562;
+	Fri, 11 Dec 2026 14:48:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998346;
-	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oeiclO6QtwZ2SGH1jR0wtrST36RF2iqZ8xBal4y2P7bYD3AzdqHu6O47/umZAFRO/
-	 2T5+xIHpQ0l6GjzpzM/HQuN01LwW2XGaVzoLSimpYp51G76ZDbIX45It7is2hU4vpt
-	 oLGfTG0iwB3aKwzcButflZV+mtAJUq6lLnp9rrE3sobgTURN0luS66KIoWZ6ccHH05
-	 OEjiv5nxgyD2TEAyL0v+Uifd1MSXGvFzJPuLaXY+PKeSxZqSN4wiYUPEzlQO0Bud/F
-	 pAJ4VEyfdR+ankpi8DHBz+OuCyys31VHpukF/7Ce/gHkmEM+vJHQWek60Iz/zYRhB7
-	 LwCtQoc4fDIjQ==
-Date: Fri, 11 Dec 2026 14:12:12 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <64fb6b77-54c3-4b2e-a662-8aae28996e31@sirena.org.uk>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
- <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
+	s=k20260515; t=1797000498;
+	bh=E0V3AyyWL6QZG90aiy2jEMAHEMmYHsBas5AW52wql4A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=IGCK/XQqbhftYjRZNNkwfJ2pR5QOpDhXNK1pg9VsPB6A6Lf/HX8y+BOVkPbN1/pCf
+	 kNsUR43yI5zE2zDACQTUQ3JXPyp7T3qXE78aIXzi7/6PCYZDeClu+Sr7KMIZTQg1IQ
+	 Kr4boYn8ATfb7/7JNuxyX1VlaoIEJ5U0l9PWwYqJrtuP3fzPGI7NFGC7y2WXT+8FTh
+	 Z0aHSnmf+yhVaoolpjG+mKMg6OorWpVRCTYxmFEPF2JLgMLX/PopeDIcqrdRGpwQr8
+	 zXcX36Y3w1bIWBhsCuRXF43uAwtgmCNvUMmh/5cyNEweTx79gv+6Z0whNRMSAwYP4y
+	 VX6qWz0psPtNw==
+From: Chuck Lever <cel@kernel.org>
+Date: Fri, 11 Dec 2026 09:48:02 -0500
+Subject: [PATCH net-next v4 01/10] handshake: Add tags to "done" downcall
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -101,51 +52,156 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4qABrX7afTOc4xD7"
-Content-Disposition: inline
-In-Reply-To: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
-X-Cookie: Never trust an operating system.
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-tls-session-tags-v4-1-849356f6c73c@kernel.org>
+References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
+In-Reply-To: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
+To: Donald Hunter <donald.hunter@gmail.com>, 
+ Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Sabrina Dubroca <sd@queasysnail.net>, Keith Busch <kbusch@kernel.org>, 
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, 
+ Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
+ Eric Dumazet <edumazet@kernel.org>
+Cc: kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-nvme@lists.infradead.org, linux-nfs@vger.kernel.org, 
+ linux-security-module@vger.kernel.org, Paul Moore <paul@paul-moore.com>, 
+ Hannes Reinecke <hare@kernel.org>
+X-Mailer: b4 0.17-dev-9c833
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4028; i=cel@kernel.org;
+ h=from:subject:message-id; bh=rMFD/1BNRQW7ATk8syeRlVpVXC9iYUiuLZkECUvx0bk=;
+ b=owEBbQKS/ZANAwAKATNqszNvZn+XAcsmYgBrHA0raB4ivScfGAOviP357Rp0Dc0EJGB2Vk17/
+ ybFm9la4V2JAjMEAAEKAB0WIQQosuWwEobfJDzyPv4zarMzb2Z/lwUCaxwNKwAKCRAzarMzb2Z/
+ l/4mD/9YoA90z5anWcPchBd5qVh3x8JDpb2bN7MVn0YdwAdA3W2iUPebrI+P+nf6NyUQzV/o6Pd
+ PYe4eW/gjUu/wtAO9PPTSZwLYq0dJlJUktIa0oIcM9XgOgQ+Lffd8gR4zL+BN4pK0UnCF12U9X0
+ qYpZkryzOWhMf0+3xaPNg8lUFsu5Tf/NxyhJZqNSROc5HBL2sD7oSWUeH5weJZgVx0Cb8+ex35F
+ 4fc9xFWdK2fCYUK6iwv9oyXZNWhAskNq65hCGoD1Cpjra+vjwLTUMkouUSKHdcBPMeODPEtfYsp
+ AbTMGs5eL0dKH0S3cvgp+oJBO/Qzi9j0apzNdYWjMmSImD+pWAURlVOjSbIcExBhDLI+9f1Gix2
+ Pkc/x7oMDXPs1LtZBlfLtd0yTT1v2dPATvuyXWspNAZ8hhi26yuGTZEANyPP6fYnkRLmCMqZRrS
+ RCH3UAkpY7J17/RQ4kxngU2W7ki8rJSU8djJ3GDr+gW8Thsqhcx48zgTaEQyoPr0cn8YIl3VC+m
+ 7heOIdFCHpXAOnCvcO9R9RqHemWugVpjN42VLE9Qxtidi2UzRyw8VwcUGVbKO5PZOtApDExzOjs
+ pTG/Lo9IpMa9wU+PIMJogNolWragEG85f3WzUE58clnBM/UdwsIhpwK+t1eljkV9bKysBxdRniw
+ Wr4P6tgQWkQaY9Q==
+X-Developer-Key: i=cel@kernel.org; a=openpgp;
+ fpr=28B2E5B01286DF243CF23EFE336AB3336F667F97
 
+tlshd has no way to report certificate characteristics to the
+kernel. An Upper Layer Protocol (such as NFS) therefore cannot
+authorize access based on what a client's certificate contains.
 
---4qABrX7afTOc4xD7
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+For example, an export might be restricted to clients that present
+certificates whose issuer DN contains "O=Oracle". tlshd can parse
+incoming certificates, and add an "oraclegroup" tag to handshakes
+where a client presents a certificate with "O=Oracle" somewhere in
+its Issuer field. NFSD can then be configured to look for that tag
+and permit access only when it is present. NFSD needs no knowledge
+of x.509 certificates.
 
-On Thu, Dec 10, 2026 at 08:16:59PM -0800, Borislav Petkov wrote:
+Plumb in the netlink protocol elements for tlshd to return a list
+of tags to the kernel when a handshake succeeds. Subsequent patches
+add tag extraction and storage in the handshake layer.
 
-> We have an internal Sashiko instance which lets people talk to it and do
-> a back'n'forth with it until the patches are ready for human review. I'd =
-like
-> to have that for LKML too so that we don't need to pay attention to early
-> submissions, where the silly stuff still needs cleaning up.
+Signed-off-by: Chuck Lever <cel@kernel.org>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+---
+ Documentation/netlink/specs/handshake.yaml | 15 +++++++++++++++
+ include/uapi/linux/handshake.h             |  3 +++
+ net/handshake/genl.c                       |  5 +++--
+ 3 files changed, 21 insertions(+), 2 deletions(-)
 
-This probably varies with the typical contributor profile for each
-subsystem but I do find we often need a design gate early on in the
-process.  You see submitters wasting huge amounts of time polishing
-something that's going in completely the wrong direction which is
-frustrating for all concerned once there is actually human review. =20
+diff --git a/Documentation/netlink/specs/handshake.yaml b/Documentation/netlink/specs/handshake.yaml
+index 0498ada2dd97..17521b159e89 100644
+--- a/Documentation/netlink/specs/handshake.yaml
++++ b/Documentation/netlink/specs/handshake.yaml
+@@ -18,6 +18,10 @@ definitions:
+     value: 4095
+     header: linux/err.h
+     scope: kernel
++  -
++    name: session-tag-max-len
++    type: const
++    value: 255
+   -
+     type: enum
+     name: handler-class
+@@ -96,6 +100,16 @@ attribute-sets:
+         name: remote-auth
+         type: s32
+         multi-attr: true
++      -
++        name: tag
++        type: string
++        doc: >-
++          A tag the handshake agent assigns to this handshake. The
++          payload may omit the trailing NUL. An embedded NUL is
++          rejected.
++        checks:
++          max-len: session-tag-max-len
++        multi-attr: true
+ 
+ operations:
+   list:
+@@ -133,6 +147,7 @@ operations:
+             - status
+             - sockfd
+             - remote-auth
++            - tag
+ 
+ mcast-groups:
+   list:
+diff --git a/include/uapi/linux/handshake.h b/include/uapi/linux/handshake.h
+index f907aa082520..bbb9ea2fa4fb 100644
+--- a/include/uapi/linux/handshake.h
++++ b/include/uapi/linux/handshake.h
+@@ -10,6 +10,8 @@
+ #define HANDSHAKE_FAMILY_NAME		"handshake"
+ #define HANDSHAKE_FAMILY_VERSION	1
+ 
++#define HANDSHAKE_SESSION_TAG_MAX_LEN	255
++
+ enum handshake_handler_class {
+ 	HANDSHAKE_HANDLER_CLASS_NONE,
+ 	HANDSHAKE_HANDLER_CLASS_TLSHD,
+@@ -59,6 +61,7 @@ enum {
+ 	HANDSHAKE_A_DONE_STATUS = 1,
+ 	HANDSHAKE_A_DONE_SOCKFD,
+ 	HANDSHAKE_A_DONE_REMOTE_AUTH,
++	HANDSHAKE_A_DONE_TAG,
+ 
+ 	__HANDSHAKE_A_DONE_MAX,
+ 	HANDSHAKE_A_DONE_MAX = (__HANDSHAKE_A_DONE_MAX - 1)
+diff --git a/net/handshake/genl.c b/net/handshake/genl.c
+index 26e3efec64ca..7150b32a54c4 100644
+--- a/net/handshake/genl.c
++++ b/net/handshake/genl.c
+@@ -18,10 +18,11 @@ static const struct nla_policy handshake_accept_nl_policy[HANDSHAKE_A_ACCEPT_HAN
+ };
+ 
+ /* HANDSHAKE_CMD_DONE - do */
+-static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE_REMOTE_AUTH + 1] = {
++static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE_TAG + 1] = {
+ 	[HANDSHAKE_A_DONE_STATUS] = NLA_POLICY_MAX(NLA_U32, MAX_ERRNO),
+ 	[HANDSHAKE_A_DONE_SOCKFD] = { .type = NLA_S32, },
+ 	[HANDSHAKE_A_DONE_REMOTE_AUTH] = { .type = NLA_S32, },
++	[HANDSHAKE_A_DONE_TAG] = { .type = NLA_STRING, .len = HANDSHAKE_SESSION_TAG_MAX_LEN, },
+ };
+ 
+ /* Ops table for handshake */
+@@ -37,7 +38,7 @@ static const struct genl_split_ops handshake_nl_ops[] = {
+ 		.cmd		= HANDSHAKE_CMD_DONE,
+ 		.doit		= handshake_nl_done_doit,
+ 		.policy		= handshake_done_nl_policy,
+-		.maxattr	= HANDSHAKE_A_DONE_REMOTE_AUTH,
++		.maxattr	= HANDSHAKE_A_DONE_TAG,
+ 		.flags		= GENL_ADMIN_PERM | GENL_CMD_CAP_DO,
+ 	},
+ };
 
-I do also see issues with people spending time addressing bogus Sashiko
-stuff, usually understandably so due to lack of familiarity with the
-area in one way or another.  Sometimes it's issues in the "valid but
-nobody cares" bucket (one case was polishing the UI on a debug tool like
-it was and end user tool) and people get reasosnably frustrated.
+-- 
+2.56.0
 
---4qABrX7afTOc4xD7
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscBLwACgkQJNaLcl1U
-h9Bvmgf/dkfls9tthBHs1br4a6ElRo8mlI3F5X1lmycOgVTm0A+7wnhpLzMhdru3
-c6sl9m+bU6cyRizxQOsExiJhqZun+vQos4vDkz6Orm+inBYJmPOsQt3RnxFV0P3W
-sxLQ9a17NwFkdrQ67E5ZNx0cs91A03mXuRnEgeK5i2FaTt5C1/UhrcIJQr7EPcry
-oUPoHf37H+UMOWCFBg+TLPcqWh+sL2VSwkM1sjfAWzakQl45IBgEUhg8P3nLQITn
-2dFVof5Jss4CrjOVy9NCvn6YGwrtggvbrWN+fYTUJqTSEq9PaZ7S+wdKFPXgwnWG
-1/pDHvR8MtjQLOGsBzEv0QVj4K3p2w==
-=FMFO
------END PGP SIGNATURE-----
-
---4qABrX7afTOc4xD7--
