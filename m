@@ -1,80 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946501;
-	b=FGDTY1x5r4lVGw8ejOhFllR2Viysl/5gvdm+gI7D7kp6cfHE0k/XcTjjW+RJpel73vRL
-	 Z5QctQ6FYduA7dQHk1nnQ4XAAW9jI7Kz8XTcewGhSUX1EkmTZ6v2/ODRzqU6AH8qfCgv0
-	 CLYJy8HnVbXhna/egsoJwgZbN6YwjiEwSZ5kA2NtcvqTLlL5s8JjASamHVd9S/9DF2h4a
-	 nmTjk/aSyot8zrxTCxPB22Cnc+naeAz9sTiggAsx28MRIp00AP2bnvrNCf0+7e8d1t0q2
-	 MRc1rdYUK4vPi92rjr3Qmw9OyJXSWd1P7hnLKxCGPUGw0ud2C4U3bdOA0IBbiROLfdw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946501;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6L/+DBAa/13L5qnfPZmec6ku/xcrW3yTQYdZ3+quVTI=;
-	b=Koy0dGvsda6eWkPEocYHEdsBaVdgkx76fOZbM5R7zdcsyyz9PQtEtYFHyDuiJiJgzL3i
-	 8f4Q6dDibOEZZRxofhXl7zpm1r9O0reJwhcg0RF5uBkVXR4+gjBMzAX7iXnmtFEix7r2I
-	 pYmcfEpr6XoMsSd05NnU3DDDQTzc/QJCgov2jq9EOT1IIYviiHPsmHnI3Crz6DjexBmfg
-	 Ui9ED5wTVPCrkB3Ju19so7gtEbwveMt+SaofYHvZ868alXezvOxAewHNv2VdV1WwULpl/
-	 um6KIM/dcluQOiJCnLrQSUq/lWi1/ZeB1M6o27QgZxrRPimks/hHhmw0lSuhaPyUtrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l72D+Twt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796948282;
+	b=miDuLbNeJtSJXkNkeira2lxdBraAea+hDCBKe3EXDSfNS7z/wets1jf4ZS7K4er0sqDv
+	 5fczIKJ3kDAO0iCqPzxtkfgysC/8gupuLyQtBF3oEqWquwEnVM4KT+AoQSDHCFxWcS+SR
+	 s6Zer/QiJ3+qeYLtZr462XAZYqd365FrLcjpKticp+kWbky4W6h1IlSDKMRKu5l28jTyc
+	 HayGPl4ZuXj8LiftTZY63hCk/nB60iq8x46i1LbpLV0Lo5TuexPZwepUJ0Nidlf4ycd/L
+	 77LFp/PPWKfg0xG2Ebvp0fT/kYXVdyKbxvfHDC26wzwQwz72u1fvJ6uuzw+z3xFzz1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796948282;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=hxDyeoEFXuwqMls9I3qpMchFsZstXTGay8GHefVATY0=;
+	b=kANkNcSY9kt5o/0ZSo/TCExxTSjo8gY5CxUrwj6D/hMikcsWxeF9iUsrL0BxR1ll9uGc
+	 Ylbbv+aEWQz12ksFe89GrJQAMTqGFU76E7I1YXIUX4bCJARoAOVPJBtxa540yLDg/KEpr
+	 NnFc8qFeUhYVx+E7ztC5b+XZEn8FzPTK8PWFoQXx7MR1HxdYFav7H76qmDrhHD8AWZie4
+	 aCPsGOYFQM+Swyj5hDXVi8saWi/9iNt6Jp28QKBM5UGnykqCRI9oValFDrqrzGJHb+y0p
+	 1Dmpq7w8mN9mJ7n5pvYkMVWiWIYy7Wxrxz8LEfEJWgkv0QuKKiU24Nd1ICbB+UhRgdQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QrO+UjLK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02822606A325;
-	Thu, 10 Dec 2026 23:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC31B606A31D
+	for <linux-security-module@vger.kernel.org>; Fri, 11 Dec 2026 00:18:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC31B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l72D+Twt
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0970A1F00936;
-	Thu, 10 Dec 2026 23:48:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796946500;
-	bh=6L/+DBAa/13L5qnfPZmec6ku/xcrW3yTQYdZ3+quVTI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l72D+TwtPcBKlWU4kpQy6OnMJzKjFvMBCL7x4X/sNUUZZdtwftHKr5LR+ullyYIIh
-	 iL/YLBCuq2pqaGRecFcCYGk6qqsK0yquMcmpuJZR8NkAk33QW5yV/r7zqFUxqP55LU
-	 ELV8thK6i0V9eyt+d6mgnDTZDEiGHZhCfJB+JD1BiYT4SqgnXkh5hNnQEjsWSoDaD7
-	 kRzL8G7sgACge8Y35DEvRANNkdltEQl/XLZum6WGESENLBb4/1sv0MfRZVwjj4OZJO
-	 XDleJfK4tYpr2ijrxcanztcQa0fRiQDnqADUewMV/tMGf7EuqO8KaMTkHadte31uqN
-	 N7VnnNlOz8Q6w==
-Date: Fri, 11 Dec 2026 01:48:17 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/17] KEYS: trusted: asymmetric keys
-Message-ID: <axs6QXVIPI0ufxoC@kernel.org>
-References: <20261127055602.2357884-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QrO+UjLK
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f47b6d9f93so2078845ad.1
+        for <linux-security-module@vger.kernel.org>; Thu, 10 Dec 2026 16:18:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796948281; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BOamSd34L3lyjVHKGpDPYSivFuEQuvp8uq5cSf0J8Hr5zx+HaxupEHUx1r9jRKH9de
+         cdzzhu94jEkyY6lWLA2muRbiHowygr4K7mdgfKTFPcTRSB1I4VnJ+5yq/8vvNd1AEs7h
+         WRy1ccLfK3BIHEQ46n7zEMT+cJhPILix91bGfVEUU4E0+JoTyakZAwOO+CFxbrmsr4ji
+         KtT2PDAgf91taD7Potws0pie8h39k8G6P4l3+pJf40oDFy7WEv9v1c1uAkid2Gwbux2+
+         xd68UIydcuEsfDpdA78kjalwKvjGyplc9Asda7rZkuiFgAxH/ILlnC3NtI7/Q6HTuRVx
+         CYDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hxDyeoEFXuwqMls9I3qpMchFsZstXTGay8GHefVATY0=;
+        fh=JaM1ARw0iLWVK19yJQ4qMNSHh6qvg2K/ljlw7SxSefM=;
+        b=n8TBuyjdmUMDOjABkxcJNilQhvFYQ57aZFGOxYlR/UQEtFo7Jlvgd9g6RKYigr+QVH
+         /jVhSwZGcCQ6c7a6LFI6dWVjgazD49mmmnwz/ul7I7dHJ9zoTn/Ftz3dyTHDfz7Slo6B
+         YQ2EKoOBbFX0nwXMFG598cPFzDPTsZ18JEwAqJONNtXYR1I3qDbkscqmeYdbVt8JJjW5
+         gtSn3JYwolJUBdrOvY6YInDXt0CwBpxHnbz/Zx0DVcvR9FRpJN8Dn9+qGfsb7nTrb5iS
+         +qVO9hEP+SwxlB3L7JGhq/+fG3shtSSppTJ927H9wzngAI0Lt8ag1Ew7hwyareFj29it
+         NzLw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796948281; x=1797553081; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hxDyeoEFXuwqMls9I3qpMchFsZstXTGay8GHefVATY0=;
+        b=QrO+UjLKlAnU8GsdwcRRF/wAqezC5qxK/DHuCUHcZbupl8YkNNltIb7KmQhrjkSK8/
+         8+cNJUq1K7ACmIjo6ICz85B0nX3PqyWU21TL/JCaoyQFsDxKQk6hsWD4Jcrfi/IWt22U
+         P3BLm6d6LTN2Mlet+7svg9nKkntvcu0zVf1Y0n6cDmUslTtpPJahEG7TYA0jCp82/uwy
+         3qh9acSRc1ObYWAUliaXukQwfrov2V4uPoh9W5P1k8Lv4KtibuDzoJK8mwHUlNja58mv
+         ZeL+34xp8DhR7rKOtQIQdzGHyYzYvhgiUzXRG4vm3ffuSV5wb9EpRgEIrkHf1m0LyMy0
+         QBow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796948281; x=1797553081;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hxDyeoEFXuwqMls9I3qpMchFsZstXTGay8GHefVATY0=;
+        b=T74FExU+LdQZaH/M5I8FKpHaLsYHhZ0Od3eLNNhGMXJ5CCd7wyVi+7XDn9hw/qFx0f
+         w/BYxVTiqEfDu7np1cFRmnBmammiza0jjFRoQokrjHt4KDh+uZBgRZmU4J4G0EeoKjDv
+         BEjDkrKlDO4rVxHdwQh92sq3RnV2aobogje9Dv3HLPkBbf6wKGlA21ruefM5An0W7GI+
+         WoSOQpKXZghhCo+IIplL4CN9jESS6397w6dJU1f+0gJTro/MPzH4+abMvBXd3NWC0BwB
+         B6fcAtAYiTxjKVYP7ztj3Gwk5y7KkNlDXH3SgfnsK9i95XisgPgZBaCFWAPVw/glHUQu
+         vFvA==
+X-Gm-Message-State: AB4q+uEvS46DrwOOza2p36AjWtfRFF/vXyYRh+Yc/M1FQQrgIwJg0Mi2
+	yhLZNxXyG2aBOMT8y/iOEsQnxndbx74bfXEi3bQDk+mMiMepC/rQv8QdXGIWrZBl2Af9vaqu2d0
+	lou2d7lOnWaPqjr9PTw/E2zocIGfS75VX6NIZsdHu
+X-Gm-Gg: AZFdTZcFwzbqby4HxI1iDV16v5zyPy8f5MENtERGhWmSynESsFM6feLu7a/oje5ab1/
+	KHi9Wrh/XvHnGyoFGmyFci2+QN4BdWBQkm50GeMty2Fi+TyPag38e52gbaF+fxkcCGmt+GvWOuR
+	KJbmEe02sm3qOTZKHhmATGiHJ2F0imYTMkfrj4axluoujh9+AvzyPPOpPr37avkbF+wRkQ+NGbj
+	/gicHvRNQ1JaUhDAz7+lHZOxM35iOwIKjKi8nYDaEIHYFMWLWwZsaz7pin4DJ0MBsSyjTWzkSTl
+	czKRJNQXtdhwb/Md3Jw/PspFTIAg5cria2JemnfxbNhDlog/wnjw/5l7IRvMfajzRslq+6g5N6r
+	DQJ86N94Ob0wsHPy9rosKm/v7MuQSEQf/d/72Sen7TtgHNbPUQTnlHWGBujL+Jcd2YBx9
+X-Received: by 2002:a17:90b:1c02:b0:3b1:bdc8:c32b with SMTP id
+ 98e67ed59e1d1-3b8ba8089eemr650923a91.53.1796948280711; Thu, 10 Dec 2026
+ 16:18:00 -0800 (PST)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -84,67 +103,361 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127055602.2357884-1-jarkko@kernel.org>
+References: <20260902220150.18586-1-casey@schaufler-ca.com>
+ <2cbf5103ef61858be287b4320a02dd15@paul-moore.com> <72852dad-f35c-4fb3-9205-040c0560a723@schaufler-ca.com>
+In-Reply-To: <72852dad-f35c-4fb3-9205-040c0560a723@schaufler-ca.com>
+From: Paul Moore <paul@paul-moore.com>
+Date: Thu, 10 Dec 2026 19:17:48 -0500
+X-Gm-Features: Aa3M54oc4LQYRByjOVtwxlRTfR9PAyhx61p_7_O-m5PJI6wbMofi1GBji5ImLx4
+Message-ID: <CAHC9VhRrdGecz68ehS2Cv8XA08YTPEaU0NDevA9q1-hWoUuZHQ@mail.gmail.com>
+Subject: Re: [PATCH v2 0/7] Change skb secmarks to x-array indexes
+To: Casey Schaufler <casey@schaufler-ca.com>
+Cc: linux-security-module@vger.kernel.org, pablo@netfilter.org, fw@strlen.de, 
+	phil@nwl.cc, linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, jmorris@namei.org, serge@hallyn.com, 
+	keescook@chromium.org, john.johansen@canonical.com, 
+	penguin-kernel@i-love.sakura.ne.jp, stephen.smalley.work@gmail.com, 
+	selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 07:55:45AM +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> ========
-> 
-> Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> (OID_TPMLoadableKey, 2.23.133.10.1.3) and expose keyctl pkey-operations
-> directly on key_type_trusted. In addition there are some TPMKey
-> interoperability fixes.
-> 
-> I.e. this my old series with a twist: instead of introducing a separate
-> subtype for asymmetric keys, factor out pkey-operations into a separate
-> CONFIG_KEYCTL_PKEY-feature, and wire asymmetric operations to
-> key_type_trusted.
-> 
-> This work was originally derived from [3], is direct offspring of [2],
-> and folds in the prerequisite tpm2-sessions and tpm-buf cleanups from
-> [4].
-> 
-> [1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
-> [2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
-> [3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
-> [4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
+On Wed, Dec 9, 2026 at 10:00=E2=80=AFPM Casey Schaufler <casey@schaufler-ca=
+.com> wrote:
+> On 12/9/2026 5:27 PM, Paul Moore wrote:
+> > On Sep  2, 2026 Casey Schaufler <casey@schaufler-ca.com> wrote:
+> >> When security secmarks were added to the Linux network stack there was
+> >> only one Linux Security Module (LSM), SELinux.  SELinux already used t=
+he
+> >> concept of a security ID (secid) as the representation of the security
+> >> information about a system subject (active entity) or object (passive
+> >> entity). Adding a container for a secid, the secmark, to the sk_buff
+> >> structure allowed for efficient transmission of the SELinux secid for
+> >> socket based access controls.
+> >>
+> >> Subsequent LSMs have chosen to represent security information more
+> >> directly. Smack and AppArmor use pointers to structures containing
+> >> relevant information. Alas, these pointers do not fit in the u32 secma=
+rk
+> >> on most modern architectures. These LSMs are required to provide a sec=
+id
+> >> mapping to use secmarks.
+> >>
+> >> Even with all LSMs that use secmarks having a secid to reference the
+> >> security information the mechanism is imperfect. A system that wants
+> >> to use multiple LSMs that use secmarks is constrained by the size
+> >> of the secmark. There is no rational way to fit multiple secids in a
+> >> secmark. While it would be possible to allow one LSM to use the secmar=
+k
+> >> and any others to be told it is unavailable, this has been deemed an
+> >> unacceptable limitation.
+> >>
+> >> There is a lsm_prop structure available that contains security informa=
+tion
+> >> for any LSM that maintains it. The secmark cannot, unfortunately,
+> >> contain one. Instead, an x-array of lsm_prop structures is maintained,
+> >> and the index (secxa) is used in the secmark instead of the single LSM
+> >> restricted secid.
+> >>
+> >> Uses of security_secctx_to_secid() have been changed to
+> >> security_secctx_to_lsmprop() in the netfilter and iptables code.
+> >> The security_secmark_relabel_packet() function has been updated to acc=
+ept
+> >> an lsm_prop pointer rather than a secid.
+> >> To support multiple LSMs using a secmark it is necessary to re-evaluat=
+e
+> >> which lsm_prop structure represents the current security information
+> >> at each step where the secmark can be set. Smack sets the secmark for
+> >> every packet.  Netfilter, used by SELinux, Smack and AppArmor, will se=
+t
+> >> the secmark on selected packets at a later time. If Smack and AppArmor
+> >> are active on a system Smack will set the secmark initially, and AppAr=
+mor
+> >> may reset it by netfilter rule.
+> >>
+> >> v2: Address issues raised by Sashiko
+> >>  - Configuration option insufficiencies
+> >>  - Locking issues
+> >>
+> >> https://github.com/cschaufler/lsm-stacking#secmark-xa-7.2-rc7-v2
+> >>
+> >> Casey Schaufler (7):
+> >>   net, smack: Create a function to set secmarks
+> >>   LSM: Implement x array functions for secmarks
+> >>   LSM: Two hooks for manipulating struct lsm_prop
+> >>   SELinux: hooks for secctx_to_lsmprop and update_lsmprop
+> >>   Smack: hooks for secctx_to_lsmprop and update_lsmprop
+> >>   Apparmor: hooks for secctx_to_lsmprop and update_lsmprop
+> >>   net, lsm: Change skb secmarks to x-array indexes
+> >>
+> >>  include/linux/lsm_hook_defs.h     |   6 +-
+> >>  include/linux/lsm_secxa.h         |  33 ++++++++
+> >>  include/linux/security.h          |  20 ++++-
+> >>  net/netfilter/nfnetlink_queue.c   |  12 ++-
+> >>  net/netfilter/nft_meta.c          |  20 +++--
+> >>  net/netfilter/xt_CONNSECMARK.c    |   3 +-
+> >>  net/netfilter/xt_SECMARK.c        |  19 +++--
+> >>  security/Makefile                 |   1 +
+> >>  security/apparmor/include/secid.h |   4 +
+> >>  security/apparmor/lsm.c           |   2 +
+> >>  security/apparmor/net.c           |   8 +-
+> >>  security/apparmor/secid.c         |  21 +++++
+> >>  security/lsm_secxa.c              | 127 +++++++++++++++++++++++++++++=
++
+> >>  security/security.c               |  38 ++++++++-
+> >>  security/selinux/hooks.c          |  87 +++++++++++++++++---
+> >>  security/smack/smack_lsm.c        |  43 +++++++++-
+> >>  security/smack/smack_netfilter.c  |  11 ++-
+> >>  17 files changed, 417 insertions(+), 38 deletions(-)
+> >>  create mode 100644 include/linux/lsm_secxa.h
+> >>  create mode 100644 security/lsm_secxa.c
+> >>
+> >> --
+> >> 2.54.0
+> > I probably did a poor job explaining myself when we've talked about thi=
+s
+> > in the past, but I've always envisioned this as a more generic mechanis=
+m
+> > rather than something dedicated to just secmarks.
+>
+> The secxa mechanisms I've presented will work for UDS and other secid
+> constrained mechanisms as well. OK, netlabel will continue to haunt us
+> because of the CIPSO/CALIPSO packet labeling requirements, but otherwise
+> secxa should extend just fine.
 
-This is on halt for the time being, unless there is rationale to pivot
-it somewhere because:
+Unless I missed something, the secxa mechanism as proposed in this
+patchset uses the xarray mechanism to hold a lsm_prop struct, I
+believe we want it to hold a generic security blob just like the 'void
+*security' fields in many kernel data structures.  While the lsm_prop
+struct does support LSM properties, e.g. secid vs secctx vs something
+else, for multiple LSMs, it doesn't really have provisions for
+additional state, labels, etc.  As an example, compare Smack's
+lsm_prop_smack struct vs Smack's inode_smack struct; you can something
+similar with SELinux and the lsm_prop_selinux and
+inode_security_struct structs.
 
-1. I agree with Eric that there is not enough evidence of momentum.
-   E.g., iwd alone is a bit too limited scope evidence.
-2. It is more fruitful to refine TPMKey policies as it extends
-   coverage of an already existing features, and there's a
-   patch set exploring this area available.
-3. James' spec will benefit the most from anchoring any possible
-   disperancies, and resolving policies has the biggest impact
-   on that.
-4. TPM2 asymmetric operations are slow and thus it makes sense
-   to limit their use only to the critical use case. I.e, to
-   the use cases where we are enforced to the use them, given
-   the conditions.
-5. Also, trusted keys should have very selective scope in use cases,
-   which are platform anchoring, block device encryption. In these use
-   cases, symmetric keys are across the board better, and are
-   not as quantum-exposed. And through policies they can be
-   also platform-unlocked. Optimizing this area progressively
-   further is to add more to their momentum.
+The goal should be to have a mechanism that would allow us to have a
+security blob attached to a sk_buff, just as we have a security blob
+attached to an inode.
 
-Just wanted to write these down so that I remember them after the
-holidays.
+> > As we all know, the
+> > netdev folks are very strongly against adding a security blob pointer t=
+o
+> > the sk_buff struct, which bring a number of challenges not only for LSM
+> > stacking, but even traditional single-LSM use cases that rely heavily o=
+n
+> > explicit packet labeling.  My thinking was that we could allocate and
+> > manage a security blob for packets, just as we do for other kernel
+> > entities, but instead of linking it directly to the sk_buff via a void
+> > pointer, we would like to the sk_buff via an xarray index that we would
+> > store in the existing secmark field.
+>
+> This is what secxa does. Alas, the lifecycle of a secmark resembles the
+> lifecycle of a secid more than that of an ip packet. There is no way to
+> determine in the LSM infrastructure when the secmark is no longer used.
+> There is no security_release_secmark(), nor, as you've pointed out, likel=
+y
+> to ever be one.
 
-The code is still re-usable, and well tested, at least these are
-worthwhile mentions:
+If we go down the xarray route, this is more than just secmarks (see
+above).  While a secmark would be something that would need to be
+located in the LSM's sk_buff state, there is the potential for much
+more than just a secmark; at the absolute least SELinux would want to
+store both a secmark and a network peer label in it's per-skb LSM
+state.
 
-1. ECDSA related boilerplate.
-2. The whole shebang of signers for the RSA and ECDSA range of keys.
+> > but I'm somewhat hopeful we could follow
+> > in the skb_ext footsteps as I believe both behave similarly.  In fact,
+> > it may be worth checking to see if netdev is now open to the idea of
+> > using a skb_ext entry as a security blob; they haven't been willing to
+> > do that in the past, but it has been a few years, maybe things are
+> > different now?  We may be able to sweeten the deal by offering to hand
+> > the secmark's 32-bits back over to them in trade (assuming we are able
+> > to make secmarks work inside the new skb_ext security blob idea).
+>
+> I have very little interest in spending another painfully long review cyc=
+le
+> on the unrealistic possibility that netdev might have changed their attit=
+ude
+> just because time has passed, and they may have forgotten why they reject=
+ed
+> the option back then.
 
-I think this was good round for asymmetric keys because it pivoted
-trusted keys, and maybe even the spec, to a better direction.
+For those who might not remember, the skb extension rejection wasn't
+based on anything tangible, it was more of a "we may need all of the
+skb_ext slots for some unknown thing in the future" type of rejection.
 
-Eric, I can send the PKEY patch separately, if you want.
+However, if you don't want to spend time on that discussion, I get it
+(I was the one who did it in the first place), feel free to go ahead
+with an xarray based approach.  However, please understand I'm not
+really interested in the xarray storing a lsm_prop struct until you
+convince me that it is *impossible* to have the xarray store a general
+security blob.
 
-Br, Jarkko
+> > I don't think the LSM framework code would be too awful.  I imagine one
+> > would need a security/lsm_skb.c file implementing these four basic
+> > functions (and probably some additional fluff):
+>
+> These functions assume that netdev has suddenly decided that LSM hooks in
+> the network stack are acceptable.
+
+Previous discussions with netdev has indicated that LSM hooks in the
+network stack are acceptable, the issue has primarily been around
+space in the sk_buff struct.  Now, I don't think they are going to
+wants hooks scattered carelessly in the stack, but I believe if we
+explain what we are trying to accomplish (store an xarray index in
+sk_buff->secmark which we can use to reference a security blob) I
+think we can find a way to get the minimum necessary hooks in the key
+places in the sk_buff's lifecycle.
+
+> They also do not address the case where
+> Smack assigns a secmark and SELinux adds its information in netfilter.
+> That's the tricky bit.
+
+I think you are misunderstanding how the SELinux packet level access
+controls work.
+
+SELinux assigns secmarks to packets using the normal network stack
+netfiler/nft mechanisms, just as Smack does.  Where SELinux differs is
+that it doesn't intermingle secmarks with other labeling mechanisms,
+e.g. CIPSO.  In the case of SELinux, network peer labels are not
+stored in a skb (there is no place to put them currently), instead
+they are generated as needed using the packet's own information, e.g.
+CIPSO/CALIPSO/IPsec.
+
+> > /**
+> >  * security_skb_alloc_blob - allocate a packet's security blob
+> >  * @skb: the packet
+> >  * @gfp: allocation flags
+> >  *
+> >  * Ensure that @skb has a security blob allocated and assigned to it,
+> >  * if a blob has already been assigned to the packet it will remain
+> >  * unchanged.
+> >  *
+> >  * Return: Returns 0 if successful or a blob was already assigned,
+> >  *         otherwise a negative error code is returned.
+> >  */
+> > int security_skb_alloc_blob(struct sk_buff *skb, gfp_t gfp);
+> >
+> > /**
+> >  * security_skb_free_blob - free a packet's security blob
+> >  * @skb: the packet
+> >  *
+> >  * Free a packet's security blob and release any associated LSM state.
+> >  */
+> > void security_skb_free_blob(struct sk_buff *skb)
+> >
+> > /**
+> >  * security_skb_clone_blob - clone a packet's security blob
+> >  * @dst: destination packet
+> >  * @src: source packet
+> >  * @gfp: allocation flags
+> >  *
+> >  * Clone the security blob in @src to @dst.
+> >  *
+> >  * Return: Returns 0 if successful, otherwise a negative error code is
+> >  *         returned.
+> >  */
+> > int security_skb_clone_blob(struct sk_buff *dst, struct sk_buff *src,
+> >                             gfp_t gfp);
+> >
+> > /**
+> >  * security_skb_get_blob - get a LSM's share of a packet's security blo=
+b
+> >  * @skb: the packet
+> >  * @lsm_id: the LSM
+> >  *
+> >  * Looks up the security blob associated with @skb and return a pointer
+> >  * to the start of the buffer assigned to the LSM specified by @lsm_id.
+> >  *
+> >  * Return: Pointer to the security blob buffer assigned to @lsm_id, NUL=
+L
+> >  *         on error.
+> >  */
+> > void *security_skb_get_blob(struct sk_buff *skb, int lsm_id);
+> >
+> > ... beyond that, I would expect that individual LSMs would interoperate
+> > with the new skb security blobs similar to how they interoperate with
+> > other security blobs today.  The only significant difference is that
+> > instead of fetching the blob via adding an offset to a void security
+> > pointer, they would fetch the blob via a call to security_skb_get_blob(=
+).
+>
+> That's a complete re-architecture of how LSMs deal with networking.
+
+I disagree.  The concepts remain the same, it's only where the data is
+stored that changes, and even that is minor.  As an example, we move
+from:
+
+  struct smack_known *smack_from_skb(struct sk_buff *skb)
+  {
+    if (skb =3D=3D NULL || skb->secmark =3D=3D 0)
+      return NULL;
+
+    return smack_from_secid(skb->secmark);
+  }
+
+... to:
+
+  struct smack_known *smack_from_skb(struct sk_buff *skb)
+  {
+    struct skbuff_smack *skbs;
+
+    if (skb =3D=3D NULL)
+      return NULL;
+
+    skbs =3D security_skb_get_blob(skb, LSM_ID_SMACK);
+    if (skbs =3D=3D NULL || skbs->secmark =3D=3D 0)
+      return NULL;
+
+    return smack_from_secid(skbs->secmark);
+  }
+
+While a LSM could of course leverage the sk_buff security blob for
+other things, there is not requirement to do so, the only requirement
+is that the LSMs which currently leverage secmarks change their code
+similarly to what has been done above.
+
+> I have been working hard to create solutions that are viable in the exist=
+ing
+> reality.
+
+Last I checked we all have.
+
+> I have been listening really, really hard to the constraints and
+> suggestions you've been making. I believe that what I've presented here i=
+s
+> *exactly* what you suggested the last time around, and it has not been ea=
+sy.
+>
+> I have created code that (seems to) work. I had hoped for a review of tha=
+t code,
+> and instead gotten a suggested set of pseudo code that we all know won't =
+fly.
+> Can I at least get a serious review of what I submitted? I understand tha=
+t it
+> doesn't look like what you might have expected, but there are reasons for=
+ how
+> it was done, that I've tried to explain in the commit message.
+
+Perhaps I didn't explain myself well, perhaps you didn't understand,
+or perhaps you heard what you wanted to hear; I don't know.  What I do
+know is that a limited lsm_prop based approach is neither interesting
+or what I've been suggesting.  However, a general security blob is
+very interesting as it would let us treat a sk_buff like many other
+kernel objects, it would let us treat packets as if we had
+"skb->security".
+
+> Or, if it comes down to that you just don't want a general stacking solut=
+ion maybe
+> you should say that, out loud, in public.
+
+Just stop Casey, that's not the case and you know it.  If anything,
+the security blob approach I've been advocating for is far more
+general than what you've proposed.
+
+> DISCLAIMER: Beckerovka assisted in this response.
+
+Next time leave the drinking until after you've written your responses.
+
+--=20
+paul-moore.com
