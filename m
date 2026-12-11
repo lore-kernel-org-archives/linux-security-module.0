@@ -1,128 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021034;
-	b=CDhknsZr7oBmEIst+ZSURbPgyfBRRQ8XCmWYW6xfUQGS18vQKK64UJMdrTyromoSZ89F
-	 kqXQrpXEtFU4YZiKKSlzM7BYfX4rD1ufxCVtMKmiCMMkibKyPzI0clOqrep8D/N5TbMn4
-	 yLt8gCX3WXDvxRq/XpwfeYT6FzLPLuISiNCYjiPQ5UXcYGMm+v0RukIWN3l3n9yPurQsc
-	 T2Odu2d5E2pCd/j7fVg2VUhV0XC6A6S3RbIOKKpWwuufhgiYer1kpo19uGdYLZyXJOVHF
-	 vclWpyTHyztsB6LstZ7G55btLChIF0FFKyIj2q4VzJ1lFJlyDKCq+aPiitIoCvUccXw==
+	t=1797021095;
+	b=wAO53rsiMiWYuwpjRbW6Yul1LUEpJtm07cujm3UDQXPaCbxihGCGE/j+UxpK3v6q5ZGv
+	 PyUxr0F7g2cQTgKzgmxyoeyAXTvhmORELSbjxvUYLrHA8/QpOBAqJ90eM1nFxNGwxfW3o
+	 6CywavoeKFdOcxCvAsYOEt7wlMsjUcfFvYarWGWo3NdCiKYd5E+J+B0GlkZfOLS/bmxt6
+	 5wds/f6mdnQIrFmdVvpz296vbH01gbPEQ6AkMnvQ7AUIqPAasfZIv9G6BvfKyEsWI6XaE
+	 EodTbilpDFnTLe3PKcSS/wu3zA3wi8Yjv8IPtNmn2+VZJc/KlpnypxLJquVFS9FoscA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021095;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=R1rlzwVH9upI1ef5TfvF2dGzITthRHNFHD8EXWclg1E=;
-	b=Gs8mULxX2AiZTYv6Xg7p/5nIubSYR7AMq58jdVYEPUCCWF0BvojqCH31ms8N6Iv/L44o
-	 Y0acoYgpMCMh3tWb2eHN1ydwhA2oTWPJExAqhQYKmO811fAc2/ZjIfRatUBRaD0gZO85b
-	 8xRCEwZQz8pWB3l2I9dI5tzxrLrIfRjOd9zFimOyohAWlF2p7zo2OSaypzIJ7d/drWlPj
-	 LN62oa3aK7sNIWgTUzEcsq9/E0LZ9kDAzgxOvmCjnSCP10Wn++uOim3O6N8qyMEfJ2z8V
-	 ftGmzDL4Jb4kLsU5dac1CpCTdxq4nXqew+7A+u7dT5i4D2v+4kq9COgAoCBC3fJzx0Q==
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=GTeKghQYcYhITCj+QF5fS/kEl3r39Ox6cRSPyICzOZ8=;
+	b=1zBqUKuCBWBtfOVGsKCDbzPp7mFEeFg8nWXOKJ7teeNRmhr5FvOjyHAcPpcIxnW9au0A
+	 OzHHUCpEEqP45/nEsUd00zWZ2fvFeMk7VFlL29LpJ6bcgzB9INysksyy6QVo1MvrdnwO7
+	 pcshVBgy9mhbxACoZ+gwQk/VS9SZgT4YyLHxwrU+JMegsuAY0KH1lfLRSrGV/BhUv0ekD
+	 +J+UJ9b1BuFbpB+ZaI22dY9+13HcxW2bg9gcIuxymm6NXzI0sllID1T63RC7miB5ZAENJ
+	 6LUIMt7Aa1fJxqBZeJ+v1SoZKgMQwni0BjttDAy2yRkKQHr80OXG7K5Ei22u6a1hZ3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ziepe.ca;
 	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=elmk0JKJ;
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=kClYP18U;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4CB606A330
-	for <linux-security-module@vger.kernel.org>; Fri, 11 Dec 2026 20:30:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA4CB606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E48A606A68C
+	for <linux-security-module@vger.kernel.org>; Fri, 11 Dec 2026 20:31:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E48A606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=elmk0JKJ
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-537548b811aso9200831cf.3
-        for <linux-security-module@vger.kernel.org>; Fri, 11 Dec 2026 12:30:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=kClYP18U
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-93f2049ea7aso103848885a.2
+        for <linux-security-module@vger.kernel.org>; Fri, 11 Dec 2026 12:31:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797021033; x=1797625833; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=R1rlzwVH9upI1ef5TfvF2dGzITthRHNFHD8EXWclg1E=;
-        b=elmk0JKJgi5+UvgDnTrrNtc9BfQUq+aFkRgO157rE09wHA5hc1T2ECj/xQWlqePn2w
-         SmyZ2HUDcG3yAC4eLageuAAEU3PEv6gwY2tYuVX0zX9st+qZMpPIzjmMyBQgMTPolswQ
-         /E3KpMV7MTyd+zZjhVpmGkacHruoTK3qVBRY4WOT+a/HEeNi4jGiQss2Hizh9kP3F4mj
-         hKWqi5h0iQXl1OBUNOQ4QW7it249VWO0SSo87/wDJ0+0Mugz0FqPVpsfTc91noCYWQef
-         C6xVelzYpm6I7XIfOneBV7WzB5TyQEKJlWNrzsStPnxCG93zhbWWoN7/nLXBdXqYBefJ
-         USxg==
+        d=ziepe.ca; s=google; t=1797021094; x=1797625894; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GTeKghQYcYhITCj+QF5fS/kEl3r39Ox6cRSPyICzOZ8=;
+        b=kClYP18Ug2GY437Aqdior7AhxlWV8qtr22fVGc+3gWBQVjFmKa1aW/O4VZL3w8bMrK
+         9J5/pZ6zUzqa8oz6Sdvq1q8H+Wf460uWaMnHt/geD2+uXulnHAA+wTcxjFKJ+xtzAl58
+         3Zx+rFofbuizp0wEZahOO0UNpaOxNvVQl1rF5dX5EcSxEyU65L2Se8xU0k84L9ATaD+O
+         QEph1YFm6kBYe4xwW1tpOJW1PGOxd+IkHzVlIcmEPqo71WP9jDTELTDBBOAGzSsh2qjf
+         0FrWBX5Tzy/U4PSKtuNi0hnPfv+ERx41Mep3Oz5ER7Q7Bx7DhxphaH6R3Dc1xunFu5iS
+         LG+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797021033; x=1797625833;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R1rlzwVH9upI1ef5TfvF2dGzITthRHNFHD8EXWclg1E=;
-        b=1BECckQe6ds9SYr5N2AZYdFXXgL3i5w+nz1lw0rIqVbqSIovxleAL6udYFA+9zDNRJ
-         XQbF6bUqIu/MliNsNDqLZErzdA403jp6L6PW5KD9UFYt8DynfOVtYckBchLyRXOSJDAM
-         vAC2uagKVTRzRao3ElmX17cuYMJbN5sHQL1lafIPBrNbYzn1k6QChBO2NRPyX8WLwBPk
-         Gdm2UkaqRhmioRAqZJc2YpS9SAc3YGSmpHAEsY07chfFq+ddYWRzG9EbF+BPvUzFucbM
-         SR1AOeHcblOo0ATpmMyxjBmNIz4Fb4VV/sAiuFfLgkfZb5JcO849wjWpPgcNrso0ipyB
-         v8Vg==
-X-Forwarded-Encrypted: i=1; AL+hErEtXHVaY3ox1RsaOFZa1jsqWJvrvGYnqq5WSG94uM1kMIhFW+k7WxFnykGdeTPsii+nloP6iu1NqAUyjNIfOQVfMQZFZak=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/qmOpqaCwSbMB0Y1djyL/nldkv/LJC+zmbgvMRhQT1wdow4gk/
-	0BdEHvw9Mevu9xrM/a2aLzWdDbk1KF1rvUzSyNAreugFKT33bBzYCebIW6A0D3mfsOk=
-X-Gm-Gg: AZFdTZekRc824EfH1j1hdQke4aQRAGBKMyAp4hY7Ego89x56gME2nD0bE9tnpXP6hQ8
-	I31w6CMkIIFYwCsoonDlXblxb22IuKHGJW/glw4/xaM1s0mbl3u4i6+dnkcWrv5K0iDMMtcTkBQ
-	iiNbP1LNVtxA9DBxyLDSBoSsRzq1Zc4j4Z0svZaA8rSD7Wt/lbL2rJ7UNnAXrJ3xmB9pU2Y1tYG
-	1WrKbH87YWriIgXp/72D8GwPruU2qRcu5GtXhsvYW2gEuH7nb86kY3JRblDjoHiLNj+C7SqcFV8
-	Z9FNleXJTzfPe5Of8EQe9AkhHvxZ2vGiWHhGWTKBA7Xm//sjrHZcsrapDuRiJsdCkf3+JYGDqmG
-	4AEy1K6skeJYqbTHdYAKUGma9rnxKz2cscm4K8U6zyJU648RdTHNg73QnWYAkyNxGpmFzJ6LqPI
-	nVrIaqKAmPa65lr+BeiNNQERnNeNuNNXcasUagyBgMrbN/r0G0C4d2bELuaUeT0GBcHFwMRy9BH
-	IEriBG1slei5lRfQCGuGNqJtxj5+oGl0pMjlCU8dp4TmAaUOw7SBqKon5Ou2ubj+Uv+5NXgW7f7
-	D/ACpyE5XWJziMKdQF1Pjv7TU2CFqCNsCXn/2ssks5N5Y0uImb/fdZURTbkwD89u0xtn9mrMCXz
-	LljYyfP3joipf4Cb3oYO1ASXMSNWsT4E=
-X-Received: by 2002:ac8:5d01:0:b0:536:71ce:5d53 with SMTP id d75a77b69052e-55e990b415amr68258491cf.15.1797021032490;
-        Fri, 11 Dec 2026 12:30:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797021094; x=1797625894;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GTeKghQYcYhITCj+QF5fS/kEl3r39Ox6cRSPyICzOZ8=;
+        b=l3ojH2yEcPK2FtGHo0X8maH41xLFnP1keysyEnDlrSEVyeQHZ3dqfB1/YXePRbd0FN
+         KN90t+DQ9MM5ByweySg571y272/hae6FVOiIHqY/cdp7qq7n+iebf0E7nYdwVPFKbHSW
+         k6U4OiaIVEHr8g4l7zo0fo4WuxjTeHWMkNKHwVDxGSBoaIwJl5yXHF22XsCwYxVD2Mrb
+         aJ/PiU5uVDAuo551lOcSLuwzthNOz3Dnk9hXgK9wIBECAVxbfde6HbKpiIzGUxaTqLwI
+         SbhlbIXVUQ7xBp+5sE/uC1IFx5l9FJjurpS05lRKzcthFmzCP/HbBWxw956lMO/4/KYg
+         aDDw==
+X-Forwarded-Encrypted: i=1; AL+hErHDfMSV+XfGltA+iWJAoUO6FT2SUOkvVFCt+870LbL2kgUFe8oE4SkEF2sFakxN4m1J+lfWgpQCaj/rBVVb5k/IVBX24/0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ISO7mQE8SU9YwOQNmydrdSmceDHqeWgkoW3QjpkkzbXsMIHiR
+	uEBmCbR33+xqr3MqS1sWgU5MSshFkzCPpjrfAa9M23QrMVHgcmcgi0R/F+ZuNyMCQ8U=
+X-Gm-Gg: AZFdTZdcrWJAIkg5dq22hO7ICrWui6mlV0lRX2fT+kw+dAhN1HY+SGsf24coC2XSf23
+	lEkYExUFgS7zIySWSu7R7QYXiL2doxJf3A4DdxIRx8bI8Y9+CRCA8ZP7DOuUN9/t5m6o5+FdYGU
+	eDmJpw0+vpusRmSJS2/rPvf7yBbYvpulNXrDCHKZc5DpuflvL3EvCLVRSgjLfvFcc9iTX+Lh9Fc
+	pdv4MMeCnIxuDZfCMsvptxMbaR/NT/p6Fn7IMiPAvssi2dr6YMG4RxP/7wrWhILo4ocV6RroV9L
+	y321LEkugOntrJgI0N7bOmgar0daHe9YDHdGFQmv+iJPP23eDBtb8Ye8dUtu+bnhGcU/+MWonds
+	YHlX5jXubVSgjA2thQ/0lbXOQ+v0/J+DgLXaDsMtcnpxU3K8zZFW3jIPv6YJvD2OJ45HxdI3gkU
+	7lreXCa/gi00RUIH2E0rpv9y6Jhe2wqRY7ed8Ud5YeZsY6gis+qzwNOiWAfYrZ8rZmssyDhb8Cr
+	e3lN92nrBzeaSGDlBQRH4vhc1evXLW79L1izdbcIoNcy52IrPZI235ZFml4vSluhNHrUpSuF8Lf
+	gVyY3n2+Uh63NLSgAfUk8exaIkT0og3kIR7VxITHwtj6dEyTI8DpWy6dA0APE+YrmpVADInxt2u
+	6uBtH3rejXokNXkFrp2wWCE90emBBp6E=
+X-Received: by 2002:a05:620a:28d3:b0:946:f22d:1efc with SMTP id af79cd13be357-94ae6e3d083mr615022085a.67.1797021094069;
+        Fri, 11 Dec 2026 12:31:34 -0800 (PST)
 Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1819dsm29376256d6.42.2026.12.11.12.30.31
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c01c65sm316156085a.24.2026.12.11.12.31.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 12:30:31 -0800 (PST)
+        Fri, 11 Dec 2026 12:31:33 -0800 (PST)
 Received: from jgg by wakko with local (Exim 4.97)
 	(envelope-from <jgg@ziepe.ca>)
-	id 1xc7GB-0000000DbLX-1ZNw;
-	Fri, 11 Dec 2026 16:30:31 -0400
-Date: Fri, 11 Dec 2026 16:30:31 -0400
+	id 1xc7HA-0000000DbOh-1nG0;
+	Fri, 11 Dec 2026 16:31:32 -0400
+Date: Fri, 11 Dec 2026 16:31:32 -0400
 From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Lukas Wunner <lukas@wunner.de>, Jiri Pirko <jiri@resnulli.us>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	"Steven Rostedt (VMware)" <rostedt@goodmis.org>,
-	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
-	Vincent Donnefort <vdonnefort@google.com>,
+To: James Bottomley <James.Bottomley@hansenpartnership.com>
+Cc: Eric Biggers <ebiggers@kernel.org>, Jarkko Sakkinen <jarkko@kernel.org>,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	Alec Brown <alec.r.brown@oracle.com>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Benno Lossin <lossin@kernel.org>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
+	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
+	Miguel Ojeda <ojeda@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
 	Randy Dunlap <rdunlap@infradead.org>,
-	"Tycho Andersen (AMD)" <tycho@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Michael Roth <michael.roth@amd.com>,
-	Liam Merwick <liam.merwick@oracle.com>,
-	Pavan Kumar Paluri <papaluri@amd.com>,
-	Joerg Roedel <jroedel@suse.de>,
-	"Pratik R. Sampat" <prsampat@amd.com>, linux-coco@lists.linux.dev,
-	Santosh Shukla <santosh.shukla@amd.com>,
-	Scott Soule Cheloha <scott.cheloha@amd.com>,
-	Ackerley Tng <ackerleytng@google.com>,
-	Fuad Tabba <tabba@google.com>, Xu Yilun <yilun.xu@linux.intel.com>,
-	aik@ozlabs.ru
-Subject: Re: [PATCH kernel 4/4] crypto/ccp/tio: Move the SEV-TIO host TSM to
- drivers/attestation/amd/host as a module
-Message-ID: <20261211203031.GJ2497031@ziepe.ca>
-References: <20261211103813.3880585-1-aik@amd.com>
- <20261211103813.3880585-5-aik@amd.com>
+	Ross Philipson <ross.philipson@gmail.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>
+Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <20261211203132.GK2497031@ziepe.ca>
+References: <20261207163555.1045690-1-jarkko@kernel.org>
+ <15917eba5c145f581c671aab9b553c862110f205.camel@HansenPartnership.com>
+ <20261209055715.GG2380@sol>
+ <5d171ebce4e7ea33ec0d4a2719d7b6c3f16232be.camel@HansenPartnership.com>
+ <405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com>
+ <20261211192856.GG2497031@ziepe.ca>
+ <29512c95d383d2faba71aad42010f703bcc17478.camel@HansenPartnership.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -132,33 +132,47 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211103813.3880585-5-aik@amd.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <29512c95d383d2faba71aad42010f703bcc17478.camel@HansenPartnership.com>
 
-On Fri, Dec 11, 2026 at 09:38:13PM +1100, Alexey Kardashevskiy wrote:
-> Move the SEV-TIO host TSM sources (sev-dev-tio.c, sev-dev-tsm.c and their
-> headers) out of crypto/ccp to drivers/attestation/amd/host/ and build them
-> as a separate module, sev-tio-host, instead of linking the objects into
-> ccp. ccp does not know about the TSM anymore.
+On Fri, Dec 11, 2026 at 02:32:39PM -0500, James Bottomley wrote:
+> On Fri, 2026-12-11 at 15:28 -0400, Jason Gunthorpe wrote:
+> > On Fri, Dec 11, 2026 at 02:17:37PM -0500, James Bottomley wrote:
+> > > On Wed, 2026-12-09 at 10:55 -0500, James Bottomley wrote:
+> > > > On Tue, 2026-12-08 at 21:57 -0800, Eric Biggers wrote:
+> > > [...]
+> > > > > Note also that all the HMAC values are computed over short
+> > > > > messages. Re-expressing those as one-shot operations rather
+> > > > > than incremental ones would make that a bit easier and slightly
+> > > > > more efficient as well.
+> > > > 
+> > > > So basically allocate a fixed message buffer of max size and copy
+> > > > into it before doing a one shot HMAC over it and freeing?  Yes,
+> > > > we can do that because our longest HMAC sequence is roughly 4x
+> > > > the hash size (so a 256 byte buffer for sha512).
+> > > 
+> > > There turned out to be no efficiency gain with this, and we compute
+> > > hashes over the entire command body anyway, so it's easier to
+> > > verify as a drop in replacement if the current form is kept without
+> > > allocating and cleaning up a consolidated buffer.  The way it works
+> > > is that a new tpm_hash.h is doing the switches and with a constant
+> > > hash and code unit proximity, the compiler seems to do a good
+> > > optimization job at reducing unnecessary conditional branching. 
+> > > This could all be moved into lib, but keeping it in tpm allows us
+> > > to use the TPM algorithm number as the switch rather than having to
+> > > flip back and forward between crypto and TPM algorithm numbers.
+> > 
+> > There a couple places coming that need to use the TCG defined hash
+> > numbers for hashing, it would be nice if there was some way to not
+> > have it tied to tpm2??
 > 
-> The module calls what ccp exports: sev_do_cmd(), snp_alloc_firmware_page(),
-> snp_free_firmware_page() and sev_get_device() which is exported now.
-> SEV-TIO commands start with the length of the command buffer, ccp uses it
-> so it does not have to know the structure of every command.
-> 
-> sev_tio_host_init() and sev_tio_host_uninit() are exported by the module,
-> KVM calls them as before. The module also tries to create the TSM device
-> when it is loaded, and destroys it when it is unloaded. The state of the
-> host TSM is the driver data of the TSM device, the module finds it there,
-> it does not keep it in a global.
+> Well the TCG defined hash numbers are the ones the TPM2 uses ... or did
+> you just want a more generic function prefix?  I mean it's doable, but
+> the algorithms all have a TPM2_ prefix as well ...
 
-The module init/exit functions seem really weird, can this exist
-independently of KVM or not? If we have to wait for kvm then kvm
-should be the only one to init. If we don't then kvm shouldn't be
-involved..
-
-I think this series is a decent step forward toward establishing some
-modularity here.
+I'm less fussed about the name, it would be nice if it wasn't in
+tpm.ko..
 
 Jason
