@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025582;
-	b=GzoZQ36yEsNOPKdR8eGU5BgyHFm4XvuKwQRqy2Dt5wGDmv003o9G5ELpbKSv6uHjVbrM
-	 cGROuJKPM7zXv3Wp9S+tulsNynUSKt7IMDnHg3wictVdBEK/KtOFJ2+TRcMxSjrrpLb6j
-	 +oow/rCPjRyf7DUiFrF8rNEdh3Hc0Ug2pDWK3DeNNAJIgxouzwutNBfuS6BzW7VMuB9+S
-	 6dKWkCdqn6dlcYiCJ0NKw7lkk45lHvRow1CVAkw1OHCC3fdBTtC8YAMEs8uYDTrPxUCMS
-	 +d7O7LiTjJ8WPVyZ6CjQoG3OpY+AdZ6XLQnHvq0ClTIdnrIcHejMMCn6k1TEpIxB1bA==
+	t=1797027923;
+	b=BZoaxmmGNDeCUGnD0YZGX+xNqYDhWSPdxihjl90BjzkZ6AVmEipjaLAY+6L4/7UgOD41
+	 Gf+7ZfeI46EVWhMy8SYPjGL4SgN6YH8h673HgS8VtopoVSvCxGFwM+lUYIWMqI7nepgTS
+	 I38WkycOtTcrSR50AvTtVjjJrov5+IUyZWEpqeoNAHQ1/yaMZxc3bSQDaQ95yoNtWozJN
+	 xpfFSoYrrBdqThMVhUKMCyWquQgxDnBlTNmB/qzLIxBxxdCD+d4L4QM9SvunlXjlIF7E5
+	 y0dVN8sqzXmwmg+dkXEioiSJTeL+9dnwCwXqvtDTJquEHVwsdA3rk75Mu8UEPjZ0k+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025582;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=RK0LHtEJ5wOnZ1IfB8C3IqXuV9B5qpxCeQvfcOLcLNQ=;
-	b=kumPVIToqUvq02oZLUS96Ul/IcFl8XHwys1HHLZAFAZzGCnmcR3Himh/ZqZa2UtwXZv6
-	 YEwRHTEAU1abvsJvlkQw8/MhTtEJkfYUV0gZjgfznbQj4l4EGuHY50JOcLdgRV8MQ2MoD
-	 xQJ/4j5tFFD5YS6lybTVCcNGo6YNb5ZFfms2GcETN5iBSrIZPn8p9dgjwoS4hOGpERVUv
-	 0fYqIEv6FsLeCFf1qtGJ3QRWpCTsnU0D1Toz6ZK4csfGDl/cd37Ntdkk/EBjSAMbFu6ne
-	 auYfeEJA2MAQIFVnibJqDx2LanmprdCTc5c38NW5WVwr6kFLryhsdP1AnbjTKWdKERg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject;
+	bh=WMQUEAccLVRcy90qG4IZOl+qxFWq/n4bjNEWWNAW08s=;
+	b=XKNW+0dqYf1s+ysJE+aBQSF5nAsNNRtFSlZHiG6+R4ziANW1PAhQmOK/1OmXfEhEO3B+
+	 f6TaHi89Yapyvtwa5kMLoU+3DHIWdzAgDPjML/hjA5Wo52Ugij8IJb69qYmYbHlBEMP4x
+	 6PS7vJhp/JHNdBzf2I8debtblfQm/Cyah7WSUggbQbc7JmOYLNcesaHuf0IlWVk91S/EE
+	 D6w7Si2IhYcgroK3VeVfev5lZvcHA7/cBWbIEy7+R56ZnUwL6AAP9P/wzn2HoDFUEsBjE
+	 qvfmJtogwKp+vAI0zxrxTU3XXXDRyQJGtBz3gfMVDa6ptrMDPCQcj4ZGUNxaUaKGBgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fs/i+qUx";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=O+PdvdFm;
+	arc=none smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02A46606A31A;
-	Fri, 11 Dec 2026 21:46:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E420C606A31D
+	for <linux-security-module@vger.kernel.org>; Fri, 11 Dec 2026 22:25:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E420C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fs/i+qUx
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4528E1F01563;
-	Fri, 11 Dec 2026 21:46:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797025581;
-	bh=RK0LHtEJ5wOnZ1IfB8C3IqXuV9B5qpxCeQvfcOLcLNQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fs/i+qUxqDNfp4gfbVdul2ScYWgGXSgPzAOtDhMUGZWxL7vcuc66H5olxBpFunaQ4
-	 ACQyr1oH9D8xAJltv+ho38icEOU2SrmT+3rdGpTHCCuuIr/SzQu/alPKHPjwUIVXJb
-	 0oh9LE0j4CEXhoFiNIbNcyeJH2i/OLxuZz2QNiowMCFqVTgAL3wz3EOp7CiiJdAa5u
-	 nwJ1t6boDOcdLhoCe/T6v0YYP+J8ndWndo40dTji0ISSmsc7njbzdfQP69CrY5qLrn
-	 jHbiOJikUTej/XNb41qUNY1w3IeDNcG9cEzW82v8uexbM8bbE8zpJULVrEX9dZJRfX
-	 6B0AiOcUgC6Ew==
-Date: Fri, 11 Dec 2026 23:42:52 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: James Bottomley <James.Bottomley@hansenpartnership.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Eric Biggers <ebiggers@kernel.org>,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Howells <dhowells@redhat.com>, Gary Guo <gary@garyguo.net>,
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
-	Miguel Ojeda <ojeda@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>
-Subject: Re: [PATCH 00/14] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <axxuXNwx3hGX8I5k@kernel.org>
-References: <20261209055715.GG2380@sol>
- <5d171ebce4e7ea33ec0d4a2719d7b6c3f16232be.camel@HansenPartnership.com>
- <405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com>
- <20261211192856.GG2497031@ziepe.ca>
- <29512c95d383d2faba71aad42010f703bcc17478.camel@HansenPartnership.com>
- <20261211203132.GK2497031@ziepe.ca>
- <f961f1e016d066b89279f8d736cd34c949f1e617.camel@HansenPartnership.com>
- <20261211203945.GL2497031@ziepe.ca>
- <axxgSiUbsQjiZsg5@kernel.org>
- <ae4d313f0c820ab0d283aa909a28f66285cdc7d9.camel@HansenPartnership.com>
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=O+PdvdFm
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-91f0274f88cso17179496d6.0
+        for <linux-security-module@vger.kernel.org>; Fri, 11 Dec 2026 14:25:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1797027921; x=1797632721; darn=vger.kernel.org;
+        h=subject:cc:to:from:message-id:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WMQUEAccLVRcy90qG4IZOl+qxFWq/n4bjNEWWNAW08s=;
+        b=O+PdvdFmCZ5kBqSXgvCzXJ05gcZmaBVhJuhnhBKWcPPH2PC5SDy5OeRVfSu5wCwyKU
+         UeQyyiyY9BkywYSoy5M1LMyqv7yrTo/eL4Ob4ZfuPIZVT1GVNNlvc1FF+vuzC5LSrNpZ
+         wFyxYU7YE3a04lImMD/O7AjHQ53zidayqYG6+n2onM2qi630P3g5hhrqTM4MSqFa8ozx
+         XH2JQOVbszbkZmdBtHDnWWRkfQUdFm3E9/NcLwMwvSTx7Y32G7bR7oAWvIkRU/q2ojr3
+         PRhbGUA8duGPocU3ERPCH5kn84R7PxvDxLcH2dFmFC+xFmkSfe8oienM0Br/dwvDCnXo
+         iTqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797027921; x=1797632721;
+        h=subject:cc:to:from:message-id:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WMQUEAccLVRcy90qG4IZOl+qxFWq/n4bjNEWWNAW08s=;
+        b=2b6hYLg03JWgjRAUJNVUluHB+y162t0tAVyCCTHIE1s1YezsqOw5cRg2gs6cqNM2Rc
+         hm+OtTYdO/pAzZD7A+58FDAY440WKES9ixCuwQrh0Zp/rKnH32CFzlsrEZlJ0ZDRL97M
+         jCAthnmJygWMYDbjV+/AOcD6zRkdFnyhrt/H8mLMEZIZAlbhFh1r7HOceehANnzXw3GC
+         u2fpDEURRCzsgc2Ng2EhjtJCHwHb/t1nAe0U86+xDVr69sNuSAW7v7pkDWXa+fPj1kYG
+         LqcEF6vWugZkHh2d6gnR9jIdcS6VGxhbVLwAwUptdVYlo9TQTDJu5zyz4YqMRRSaLC9d
+         3R3g==
+X-Gm-Message-State: APuU4Z+byYzO5pMs+YwnNfc5au4cgJ5csl8K1vIguoHKCnouTDI1pwwE
+	4Q65bjWycyPtuX67AN3mLH9wYZ5MErPcvOxbY60gdUkUQ13gIdD7bwj2XnQxY2o9vQ==
+X-Gm-Gg: AZFdTZeqaCHYTVZ+Uh5k0TiMSnhLVtdUnNRJDtyDt1hXpP9WZuwomZ+jfwd0eDKgG3l
+	GV1ae2P9ziSvKdgK2oJnmQpcnsVzNXwU9aaoEK4wDSDFOFfVKzGeMzU1Gccw9bbsswkwVcdWJZx
+	JCXKHvZy2FRQm6VAsd3aaeJ+bEOzZbPnxHII8gD9YOkOuQgUgN26bJnumEr8UZbAFwvPgE4T01c
+	R3HPlhirfHWW8VMATWm7uDfdJxuYx0YMoAgnu6uEcbAOrD8+KtGiO032+Z0vxpR6BgQI8RZBQEe
+	zunTRWOxHAOT39RbuA0beTEOaZWUjTPqnqn5gPAw2EEQXVrBwUUZCPdOrypSIJrEEKxS+boq2vp
+	f2nfusH71coIIXpp21cFPzFrKn+V1sfTN6Mqi1CLCdt9IBd+LBkbjrYCswQBDIxVR4E/HETpWbc
+	9TYxmD3nJbR8E3KSyfxnM/ulsJCxOP1xlbvgfsSXb74rXBi27UDcKnPZeZjErNAp97mHHtVcd1v
+	XAIVZ+r46kvbyFk/lGl35qqLl2zt9hlUsaDPE2cMwfyM44632quMtplJ+2msYO0r64INW+MtM6W
+	YvV/dePucfHMNJwiNOKIR8rinzI3URGNMGHe+rUNs0q2IemftlDMCr60Ftd1TZaRE4GjxCsdsIU
+	4HsJtzNis7f8gZbskqOscHmz00TV8BHiGB0kdC4a5a4thtqJkaJw=
+X-Received: by 2002:a05:620a:29cf:b0:93f:3bb5:5452 with SMTP id af79cd13be357-94ae6df5df0mr667151885a.15.1797027920852;
+        Fri, 11 Dec 2026 14:25:20 -0800 (PST)
+Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4a4b293sm328866185a.4.2026.12.11.14.25.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 14:25:19 -0800 (PST)
+Date: Fri, 11 Dec 2026 17:25:18 -0500
+Message-ID: <cfd39d6fc7f9c03e7972a42af67256b4@paul-moore.com>
+From: Paul Moore <paul@paul-moore.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] lsm/lsm-pr-20261211
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -89,67 +89,59 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ae4d313f0c820ab0d283aa909a28f66285cdc7d9.camel@HansenPartnership.com>
 
-On Fri, Dec 11, 2026 at 04:16:51PM -0500, James Bottomley wrote:
-> On Fri, 2026-12-11 at 22:42 +0200, Jarkko Sakkinen wrote:
-> > On Fri, Dec 11, 2026 at 04:39:45PM -0400, Jason Gunthorpe wrote:
-> > > On Fri, Dec 11, 2026 at 03:37:25PM -0500, James Bottomley wrote:
-> > > 
-> > > > > > > There a couple places coming that need to use the TCG
-> > > > > > > defined hash numbers for hashing, it would be nice if there
-> > > > > > > was some way to not have it tied to tpm2??
-> > > > > > 
-> > > > > > Well the TCG defined hash numbers are the ones the TPM2 uses
-> > > > > > ... or did you just want a more generic function prefix?  I
-> > > > > > mean it's doable, but the algorithms all have a TPM2_ prefix
-> > > > > > as well ...
-> > > > > 
-> > > > > I'm less fussed about the name, it would be nice if it wasn't
-> > > > > in tpm.ko..
-> > > > 
-> > > > It's not, if you look.  The actual hashes are entirely static
-> > > > inlines in the header file tpm_hash.h because it's used by both
-> > > > the tpm code and the trusted keys code.
-> > > 
-> > > Oh, okay, that works for me. Maybe call it tcg hashes since they
-> > > define the number space this is using and we can just ignore the
-> > > poor name of the enum for now?
-> > 
-> > Just throw a proposal for the new enum name, and header that you
-> > think it ought to be located.
-> 
-> Part of the problem is the TCG is schizophrenic over this as well.
-> Their algorithm registry:
-> 
-> https://www.trustedcomputinggroup.org/resources/documents/tcg-algorithm-registry
-> 
-> does indeed have the values with a TCG_ instead of TPM_ prefix. 
-> However, their TPM library definitions
-> 
-> https://www.trustedcomputinggroup.org/resources/documents/tpm-library-specification
-> 
-> In Part 2 Tables 8 and 9 has a subset of the values with a TPM_ prefix
-> 
-> My general though is that because we implement the library spec for the
-> TPM, we should use the library style (TPM_ prefix) and for all things
-> that have a TPM_ prefix we should handle them with tpm2_ prefixed
-> functions.  We currently have no TCG_ prefixed defines in the kernel at
-> all, but if we actually picked any up we could revisit this at that
-> point.
+Linus,
 
-Do we have *as of now* in the mainline anything using TCG algorithm
-constants that isn't TPM?
+Two LSM related patches for Linux v7.4-rcX:
 
-I mean in principle s/TPM2/TCG/ is out of scope. I'm not against
-that rename but if there is urge to do that, such change would
-best to be as part of attestation driver patch set, and debated
-there.
+- Fix SafeSetID to check the GID when requested
 
-TPMKey policy won't set any roadblocks on doing that later on.
+Unfortunately, when a GID check was requested in SafeSetID it would
+mistakenly perform a UID check and not the requested GID check.
 
-Br, Jarkko
+I'm carrying this patch in the LSM tree as Micah, the SafeSetID
+maintainer, hasn't had to send a pull request in some time and felt this
+was the better/quicker option.
+
+- Avoid a potental problem when auditing paths after task exit
+
+The common LSM audit code potentially has problems when logging
+pathnames after the task has run exit_fs() and current->fs is NULL.
+This patch avoids printing the pathname in this case, instead opting
+for inode/dev information when the inode is available.  As a side effect,
+the fix also consolidates the inode/dev logging pattern into a helper
+function which cleans up the code nicely.
+
+Paul
+
+--
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm.git
+    tags/lsm-pr-20261211
+
+for you to fetch changes up to 6fcbf4d870209160f85553f3c8dacef771cec0c0:
+
+  safesetid: use real GID for GID policy lookup
+    (2026-12-09 20:38:22 -0500)
+
+----------------------------------------------------------------
+lsm/stable-7.4 PR 20261211
+----------------------------------------------------------------
+
+Drif Abdelmalek Mohamed Said (1):
+      lsm: don't call d_path() when current->fs is NULL
+
+Sung Byeongchan (1):
+      safesetid: use real GID for GID policy lookup
+
+ security/lsm_audit.c     |   70 +++++++++++++++++----------------------
+ security/safesetid/lsm.c |    8 ++--
+ 2 files changed, 36 insertions(+), 42 deletions(-)
+
+--
+paul-moore.com
