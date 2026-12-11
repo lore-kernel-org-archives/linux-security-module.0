@@ -1,88 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027928;
-	b=II0E8RGjdCnO6OdaQPOp/oE6rT2HtNbiO5sWRHBuPVRF5K04Q2pKhGaTzqoSzGiPZU1o
-	 cMSFzY+urdjDREdWTnUn/kMN4J4GSs+MNGwwiTQUJzO2HuqbI7z6NKGSebRYNWi++QosM
-	 5rb1xau8Ddm2lK3rCZ8iYMQmdEVJ4rQLDDgt1YQsN6+rX+EereOhKNl4BcF5vb8IiXJ44
-	 ao8tBm+Kx5a9UEmkAiVP5Uiwm/mfRUDoGERHnFMIwrT0YiYTA+zQvq0dXX1GIw25flLrh
-	 1Wvzy+uFCbrYqkynAw4WVYVo2+9ALyBDXa4DHR1I496+RDUGK6cxZEUwupMDPCXQL4w==
+	t=1797029383;
+	b=nG66hLY7GGldBxt+PeJwW3RLCydID0pulRS4uQ3leljNdtJ4FyLQSqo5BTZcEIciod63
+	 5OvDKi3LMHQlz519lqeKvTtW7Y+StddxISfzllzMwtey4hmonXEGY6fwFLacV89ZEdqoK
+	 ibQN3PjsQXrR/Qu51SC01z2biAxjDsh+jZxVwtHqzjztHfc1Z5tHsgUMxyXJcWkkSHS5B
+	 g1yDkp4CpO8YNB6faMrxwQ+wvgkj8WxsK7rbCWG29uhyLS0St72Is/v/FjuHYFPqYscz4
+	 qqKO0EWlbf7K1WG9Pe4oNTentjTL4gQd8dxW+bbGbwV3QKw/SXdeNTX7hclXEAMD60Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027928;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject;
-	bh=GWcBCgFP6Z+R6tjpqHrwWqG30SP0GwOJKZP8svAKZkE=;
-	b=WHehfrxs43Uj+TITb5HEvk3n+aAYLGPMjPaz7aWQQi9fmUp1mWaL7NVien48s70/KlKm
-	 PkA0lt6LhFZG4yp+QIycehkJTnVUjApTp6mtymgtHP9GQCJkkFCgtYRpmm/juJvMY1Efx
-	 SMbyzy06IcY1gTePEJwMmNjvzrVFlGsBTVDepzOHSJdie72cfFWE+6jcH2QjwoQW7amjn
-	 vt6C6rCLoCQscpAAbrBDQhMN6kWPnS1M+fI+iYGFtst7zYvRRvcxOesEymaK8EPC0Vy6Y
-	 ZcW/O5BGQw+uF1wQdwfi8gglaoK7pSGBZTZ3J4hA8OUklzAyInFuueXwVtcX1ryU9JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029383;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=833i7kQ7517uTZ7AzXSvsXDBnH7OMbCf8+x73crfElg=;
+	b=c9BTisc51ANDz+MkrzrYLhHfyiK0+3R5HNaXX6sY0a956rSff+Bb3rdW7zwAWRO60V7W
+	 ocuE0E9KEJ1p5p7+XkiHDVQpKNqmeprZO4XOpxGDgm4RFqGZ9m9E7hn+U2e1yOU0C7vx6
+	 F+SyQUEtWob1x2e/P06gIyZ1E4zstFrP/C/BzcgK3X67JRXNpIAY0v1mlZSYmUc9D7JiN
+	 0zQZd7dTlnUvDpKJZrSwJKV1/fFfT5Wvy++553CZ0wugnsonREpZskndjwewhS+5eaaCL
+	 rJZajEhVX2eliT0bY2O1nHZK4LpRNmPYFffJmrcmpsCYZr8qAmdG63TBydWr72JePVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=bdk9Ffqq;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLlqhto8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDD2606A325
-	for <linux-security-module@vger.kernel.org>; Fri, 11 Dec 2026 22:25:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEDD2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1EC5606A31A;
+	Fri, 11 Dec 2026 22:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=bdk9Ffqq
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55c38cdd5b7so16796961cf.2
-        for <linux-security-module@vger.kernel.org>; Fri, 11 Dec 2026 14:25:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1797027927; x=1797632727; darn=vger.kernel.org;
-        h=subject:cc:to:from:message-id:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GWcBCgFP6Z+R6tjpqHrwWqG30SP0GwOJKZP8svAKZkE=;
-        b=bdk9FfqqZnBtj65FO2BLx9Roe1NICMIwxGcdkmn3sNls2cwOikMv0XvICmy8yYv63e
-         XTt3K6tgXc50RWclI57k61bWsFSmrKhycdn2Ziwue7SBtuneG3Fjbd2gYkgSYHQWyyqC
-         rt2gQGlQu9LofpWRLYDKBSyCvB+4FmBrr2OWvuu+eyiuJZ/lXdu4ogNo7+19XyvdCXAz
-         75qEBRhd2Iy+OxU63ikJc0PSCq+T64JnFDEUBovOM18ZHmDZRw2mAxCeD7UKWA9reN7O
-         lV1MQ0xFUFrlZkqxonDsnxeE4uYEJnGbXE1+t8y81QIQuGNhgvGSovlVBTIPne77X/A6
-         fIjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797027927; x=1797632727;
-        h=subject:cc:to:from:message-id:date:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GWcBCgFP6Z+R6tjpqHrwWqG30SP0GwOJKZP8svAKZkE=;
-        b=lAngA/YsipYNuEK+2rtGRTplZ+svmnXONhl6o6A1hrUUrjeNI3+rJnrcx+djr+imIO
-         8ZGJIlG4kYn/IDU88dsXfaDsLtRZG+V0Mb+oGM+uYP0bixjQ6081/1swynzs8WLosHEe
-         AnpzJplcstcAiolR+7sgE705Ob3P8Dl8R+LydwNtDFAT/5ZxWdmWxALybfqVPp+hIpvh
-         oD0cQJhT6f1mO8bvp6haqr2DJBBqGPsFeh3UuhNx7iLAYmqjRLqtzHJVLJAZEkt1woNK
-         oJCvYmkBBu84WMgJOB2rWQUomH5jBlU4Gx2//1RpmnV3O/Slsr7ngQREU3igWVPUsVMd
-         bYwg==
-X-Forwarded-Encrypted: i=1; AL+hErEawjJ1HM5h9msdTKU4C8lQOlpD8vC+cVFnNfdBMN9gpWm55cnr0nlViQaNOqESA3UQVa+m8FdJPK2PzEJO+ojnUDY3gtQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+KqGU47WxE5k4L4LzFdyKJSNfsCzeF/pMeSZFnEi9XCNWGG5O8
-	jHhvdevf3BnX/jThrIdybZsSt8EWsReUqqgwqq8YsJMygWHYaPOyNrmk3RyQFCb3UtcM36vEDO4
-	vgiFp7Q==
-X-Gm-Gg: AZFdTZcA3glgXBfGtDOtj9n5b5c/Mn7b72/kOjY6HdRce86Nkft6lbshhSlztG5jx+u
-	2RtCUoELn2h8IPFaj/aqKRRTwX4LyQMi4ajFpcmX4qCI5lgKvHWA2LvB71sQ0SZpKQWikNv1gop
-	5iUCTwqqGlq8FppDVBN6YW23a6iPZAxKfOUZCiwz8t07Nda6LxSXT+d6aolZMVp9xRRqWvSJ+AP
-	qsO8LKbRIjHB9SSJiLlKoKyN36KbA89UFLuRWra4raMhKCT1eF/TFmzcFxZbsx56yiX2EwN3Rdg
-	923/9RjrAkiN9iCIFGSBX8kwIsZavINqNmQzKxoOcd74O/ozgKKTuFqljh1angwR6mY0iyy98Sm
-	jrTbXyopiHFW1ahHWS1CyEPVaL4T/Dj68sdhBLGjqInNEzoP7oUzwcQvxgZUFa1I9LvE+uxFXdA
-	sfkJQmPWwlCZZF3CBy2xuSJBUorl8Z4Usk7jRVS49aUaZDJjE8ma86N4oOeUBCAfbZ+kV/orXrc
-	zC16PwA+Jptdl9kWV2VZ7VydZoHOPkBHfUXuPGgtwenBaIXPUHgXeL/Pii2oET/RC1hqJ8uUKV9
-	2sPVUjpHs38x2j4lMcbq5bv04xtQdvPYcIsL0hluj6FJdwNePgVJcyA5YBPC0ofVX4aRG+iuP/V
-	lNlU5lUOLcUeintWBY3azR1ai8ujPsA==
-X-Received: by 2002:ac8:5e0c:0:b0:55e:e89:9d79 with SMTP id d75a77b69052e-55e9912ebfdmr77296101cf.52.1797027926461;
-        Fri, 11 Dec 2026 14:25:26 -0800 (PST)
-Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a5636c9sm25922261cf.8.2026.12.11.14.25.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 14:25:25 -0800 (PST)
-Date: Fri, 11 Dec 2026 17:25:24 -0500
-Message-ID: <dbbda2dc395444b9d61ce9743eac7dc4@paul-moore.com>
-From: Paul Moore <paul@paul-moore.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: selinux@vger.kernel.org, linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] selinux/selinux-pr-20261211
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLlqhto8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635791F01562;
+	Fri, 11 Dec 2026 22:49:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797029383;
+	bh=833i7kQ7517uTZ7AzXSvsXDBnH7OMbCf8+x73crfElg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SLlqhto8cbOyJl7GeNbHxVRWwVViqfDbWfMc/GO7+6h5eLOMH/YWnev5KkqfmErsJ
+	 Ys8uEc7aUhOZ3Z5vZZ5H/mmvdaaPseN9jWTscSOUnLg3Pgj3edrs8iGctNZ2AOjGIp
+	 ubt/j7DaZVEziUpnkrVS39c/cMm9T5yeBKomJeROT+oW/jtMsAQVsIEtn3ZstzUiRL
+	 R1GpmGcUSwMoMq84OzxzzdlpNxnBeJ3WTEXqGqBnhWOiYIlx97oncFrDeepmypmSVy
+	 gHHZMuDEviWT4g2/nKfDWLP33wk3h98z+vqAAniBDcElHP4/WXJXh7FrKuJf75hdpP
+	 MZOvYBqe8S/SA==
+Date: Fri, 11 Dec 2026 22:49:28 +0000
+From: Will Deacon <will@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 3/4] mm/mseal: remove VM_SEALED_SYSMAP
+Message-ID: <axx9-G3OGqIwTPWk@willie-the-truck>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <a3b06d7b21b13b61fad5d3e36079f4871842e8ed.1796862702.git.chris@chrisdown.name>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -91,128 +94,68 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a3b06d7b21b13b61fad5d3e36079f4871842e8ed.1796862702.git.chris@chrisdown.name>
 
-Linus,
+On Wed, Dec 09, 2026 at 07:32:57PM -0500, Chris Down wrote:
+> __install_special_mapping() now seals system mappings itself, so
+> passing VM_SEALED_SYSMAP to _install_special_mapping() no longer does
+> anything. Let's remove it from the callers, and remove its definition.
+> 
+> No functional change.
+> 
+> Reviewed-by: Jeff Xu <jeffxu@google.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  arch/arm64/kernel/vdso.c     | 9 +++------
+>  arch/loongarch/kernel/vdso.c | 3 +--
+>  arch/riscv/kernel/vdso.c     | 2 +-
+>  arch/s390/kernel/vdso.c      | 2 +-
+>  arch/x86/entry/vdso/vma.c    | 5 ++---
+>  include/linux/mm.h           | 6 ------
+>  kernel/events/uprobes.c      | 2 +-
+>  lib/vdso/datastore.c         | 2 +-
+>  8 files changed, 10 insertions(+), 21 deletions(-)
+> 
+> diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
+> index 50596dab23f9..542adc47cd02 100644
+> --- a/arch/arm64/kernel/vdso.c
+> +++ b/arch/arm64/kernel/vdso.c
+> @@ -127,8 +127,7 @@ static int __setup_additional_pages(enum vdso_abi abi,
+>  	mm->context.vdso = (void *)vdso_base;
+>  	ret = _install_special_mapping(mm, vdso_base, vdso_text_len,
+>  				       VM_READ|VM_EXEC|gp_flags|
+> -				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC|
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC,
+>  				       vdso_info[abi].cm);
+>  	if (IS_ERR(ret))
+>  		goto up_fail;
+> @@ -254,8 +253,7 @@ static int aarch32_kuser_helpers_setup(struct mm_struct *mm)
+>  	 */
+>  	ret = _install_special_mapping(mm, AARCH32_VECTORS_BASE, PAGE_SIZE,
+>  				       VM_READ | VM_EXEC |
+> -				       VM_MAYREAD | VM_MAYEXEC |
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYREAD | VM_MAYEXEC,
+>  				       &aarch32_vdso_maps[AA32_MAP_VECTORS]);
+>  
+>  	return PTR_ERR_OR_ZERO(ret);
+> @@ -278,8 +276,7 @@ static int aarch32_sigreturn_setup(struct mm_struct *mm)
+>  	 */
+>  	ret = _install_special_mapping(mm, addr, PAGE_SIZE,
+>  				       VM_READ | VM_EXEC | VM_MAYREAD |
+> -				       VM_MAYWRITE | VM_MAYEXEC |
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYWRITE | VM_MAYEXEC,
+>  				       &aarch32_vdso_maps[AA32_MAP_SIGPAGE]);
+>  	if (IS_ERR(ret))
+>  		goto out;
 
-Ten SELinux fixes for Linux v7.4-rcX:
+arm64 part is fine, thanks:
 
-- Fix potential concurrency problems with inode labels
+Acked-by: Will Deacon <will@kernel.org> # arm64
 
-KCSAN flagged a data race due to multiple inode label reads during a
-single access control check.  Fix this by reading the label once and
-passing the read value throughout the access control check while also
-making use of READ_ONCE() and WRITE_ONCE().
-
-- Fix overlayfs/backing-file issues with remap_file_pages()
-
-We've recently been fixing a number of issues related to backing files
-and memory mappings, this pull request adds the remap_file_pages()
-syscall to the list of fixes.  We missed remap_file_pages() during
-the signficant mmap()/mprotect() rework for overlayfs/backing-files
-and this pull request includes two patches that apply the same basic
-approach we used previously to the SELinux remap_file_pages() code path.
-
-- Ensure AVC grants are correct across enforcing changes
-
-It was possible for an Access Vector Cache (AVC) update to race with
-a change to enforcing mode causing a bogus value to remain in the
-cache after the mode change.  This fix ensures this doesn't happen
-by checking the enforcing state when synchronization with a mode change
-is assured.
-
-- Ensure stale AVC updates are not cached
-
-A change to the SELinux policy flushes the Access Vector Cache (AVC),
-but in some cases it was possible for an in-flight AVC addition from
-the old policy to be added to the new policy's AVC.  This pull request
-includes a patch which fixes this race and ensures that all pending AVC
-additions take place before the AVC is flushed for the new policy.
-
-- Validate sockaddr lengths on connect operations
-
-Prior to this pull request we were only verifying the sockaddr length
-for TCP and SCTP operations, notably leaving UDP and RAW sockaddrs
-unchecked.  We now check the sockaddr length for all socket types.
-
-- Skip checking the creator label when comparing superblocks
-
-The creator label check was added as part of the BPF token support,
-but it proves to both be unnecessary and problematic for cases where
-the same superblock is mounted under different security domains, as
-can happen with NFS submounts.  The fix is to simply remove the
-creator label check when comparing superblocks to avoid a "mismatch"
-verdict.
-
-- Don't lose boolean changes across policy loads
-
-Due to the two step nature of changing SELinux policy booleans under
-/sys/fs/selinux/booleans, it was possible that a policy load could upset
-a boolean change and restore the previous value.  This pull request
-ensures that pending boolean changes are preserved across policy loads.
-
-- Fix interrupted string to sid label conversions during policy loads
-
-A policy reload can interrupt converting a SELinux string label to an
-internal integer/sid representation; while the code has provisions for
-handling this, the code ends up mangling the string label during the
-retry attempt, effectively invalidating the label.  Fix this by
-restoring the string label to its original value before attempting to
-retry the conversion.
-
-- Zero initialize permission names in the dumped access vector list
-
-Ensures that the reported access vector list properly displays undefined
-slots.
-
-Paul
-
---
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
-
-  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/selinux.git
-    tags/selinux-pr-20261211
-
-for you to fetch changes up to 8dfe78633ca298f3917c927019fbdd0d6381d431:
-
-  selinux: read the inode SID once in selinux_inode_permission()
-    (2026-12-08 20:12:01 -0500)
-
-----------------------------------------------------------------
-selinux/stable-7.4 PR 20261211
-----------------------------------------------------------------
-
-Christian Göttsche (5):
-      selinux: zero-initialize permission name array in masked av dump
-      selinux: restore the context string on -ESTALE retry
-      selinux: prevent stale AVC insertions after policy changes
-      selinux: keep pending boolean values across policy loads
-      selinux: do not cache permissive grants after enabling enforcing
-         mode
-
-Jiayi Zhang (1):
-      selinux: read the inode SID once in selinux_inode_permission()
-
-Petr Vaganov (1):
-      selinux: fix uninit-value in selinux_socket_connect_helper()
-
-Stephen Smalley (2):
-      selinux: check FILE__MAP when rechecking remapped backing files
-      selinux: do not include the creator sid as part of the superblock
-         context comparison
-
-Ziyang Guo (1):
-      selinux: recheck backing files on remap_file_pages()
-
- security/selinux/avc.c                 |   20 ++
- security/selinux/hooks.c               |  167 +++++++++++++++++--------
- security/selinux/include/conditional.h |    2 
- security/selinux/selinuxfs.c           |   23 +++
- security/selinux/ss/services.c         |   29 +++-
- 5 files changed, 186 insertions(+), 55 deletions(-)
-
---
-paul-moore.com
+Will
