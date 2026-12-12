@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797086940;
-	b=pHLulIFrODtg1OIPYuLkKxm72saaf9ZRwgzWlUgy4mFXnS71JbBtzJccRcEQD5wt8cD5
-	 zlF0olBo0jYRp2pVfHk0Mbjh19TQ15mTwWS6Lo4EIg6DDQ4uJWm9+LXTBDVzq9pGwZNr0
-	 lUynZzaJ0kJ+xobTajdC30j6JC7llZwtbsSYESZg/EqiXxZyrDiICXsbBPgtdTYHJM6WP
-	 lKIcKLGjsU1CveCaIp9+se2q+S7g4p4DkzpdDQ/52knW8s6u035gxGNnvmcUCnue3SFi4
-	 6OBI34R1WWhcU1f1UOORt9uD6yOjnTDLPmLnkLZDhM70nIrhx9csqrr1zl1+1JCStUg==
+	b=g8Ip8nomUhOzldcPuk5oWkSHVhVpUfQZC/tuwh6NMyBc6FEr9hUCd8MsXoMOUEV1We17
+	 Z0po74VzYS+dTxdgH9nFPUazqZvC4C2OxPeD/YoxYRrneLm0R74466gaXXhhUUxTM6cms
+	 aRPfOa53ihHB+hYExEqMwZCT1fWWcrVz6KfPKaI8dCdD6aWUrvzsu9/JAA2ocP3jTIL+e
+	 m6RTSuxquRJ3vtWdHVFXY+TTgTBQKyBIb5zBXIzeCmQf1BW4s9ZscleBrYCzBBNMh/riH
+	 yIc88hfbHfvGVfvD597YbZlCO5xDbuwnkW80YtLxR3VhP0BwHxovWcs2Ufkty9LzJfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797086940;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lajIEoE4dzJDiG8NuaXMscMWQDoLJb1T0njNkrJrJF8=;
-	b=VOSYdzv/KJRTB+AmLM/dnj9t+5ppGIFa2B2bdHPidRCeEuaqivJjAMPv5/3uTgMKB6GA
-	 dck1CtbxZDrYtpjvXY3Dydq3E6pQjldJ+g6iN5wdpdTGYGxfKw375cQe0oMZdv/l2Cvpf
-	 CNaxnRTSpyWp/kQ2GjvF6SyvndtaqD8HtKQj78/gKlvL/x+fPvM9ZnWnBAqDsPCH8yfFD
-	 2EN3PqmyiCpHZiVr0+RHSo2IBL9Cax5rFaPceXesxMJC1mKsfWb2APvsovZf/DCzm7koI
-	 G7/3qioqrOiH+W2Tu0BHBJ5lgvJCA5YNg7ipOb96HrHj4rwU9Dixkn/4zUQ6DWprOQA==
+	bh=w4N2ByfDUJL7WaNPPyK4RkCBjihX45rG/E1nNP1MoYc=;
+	b=Ge5/u1TIhn1CKzcyQDlw5z6QvEmo4dW3hxtkPNdFy9DcFvpf7oreKnERjobSs3pgzOiN
+	 bb7KSREnWmjb3kIiOugKbU+XtOSIksMekeYQ5fUKIwTMjmUdV/gIrVmbNZDPWtc0eaA5v
+	 1c5N1tbsbJ8sgtajIeeALAVOg96n7YxpMiFzbo9K0OZ9IJqbI/dfP1xQINJTWfGmdrCnv
+	 2nfqKN6PSBnFkuCEwVN3+48mV8T7evL8h0Ai9+QfaJeTG4UzvB2vcFxnxwDmdQngF9Ur6
+	 Ehp4YC+0hIGlP1/6VEAqw//ija8FQLpu169wteHlSKZKo1lhplFL5FfwPlFBH26zXyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky6h+cJk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNgMggij;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569DA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C12606A32C
 	for <linux-security-module@vger.kernel.org>; Sat, 12 Dec 2026 14:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky6h+cJk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB4EF1F01562;
-	Sat, 12 Dec 2026 14:48:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNgMggij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 700671F01564;
+	Sat, 12 Dec 2026 14:49:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797086940;
-	bh=lajIEoE4dzJDiG8NuaXMscMWQDoLJb1T0njNkrJrJF8=;
+	bh=w4N2ByfDUJL7WaNPPyK4RkCBjihX45rG/E1nNP1MoYc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ky6h+cJk/QqPOvQhxDiubLyU3x2LJ8pKMI0qfEdJE99f5FaJO6hFVK4Z41+9T0hJz
-	 Y54UZzIV6eHbIbCU39LGsQYM0mEtgFiDYdDe3E6K5w81JRags37ldMJT99e5cY4tE8
-	 fQwyEnWr+lztnePjRLTzsgyPAT7x84KZLXGEJ1r6oMOdHuxnUlqXbklCNZYp3msqOk
-	 osR0SIVpX2KCk4XZd/Z31kJXH1w3HXZ99gu7HajiW/Cua/YNM81/E7aUjq6isDxt99
-	 hf+FfPsa04Wsa5PCUrvRn3M6Z4iX4l39LEhZDB/zOprpNqUFyk4/PLRD8Ro1EnQNuP
-	 J5zlOTV3g7A1Q==
-Message-ID: <sashiko-outbox-265660@kernel.org>
+	b=SNgMggijVW/pylNtXPTQWxZMrBUPxajRfO6Jtj20b8X5lyR3CGag6JnYKdk+FCJra
+	 LKWD8+n4yuS7jXrPVVf0aLfUXGGA8meBokshsCyfsjHdmwQaTF2Yea8TOjz7YWK7Vz
+	 un8ezcYbbMQObNslBRZrvpqGlIdqgjWpHaimXI4b0SdFAGD5BFPxbuDvKcVU7Jb1sE
+	 +Li5tjQIVJC0xAqfMLpDvvyM3eXsit/XRE8uffs/2HYrS/W4ZqKo3dH8ULXNel1/i1
+	 MsQdLLdJV2yEImsoH+HbRWxXMsAr4M7681AB2JBXdVHbyxhAMxXkqRg96jb77ZW2mp
+	 DRLKB92eD3QTw==
+Message-ID: <sashiko-outbox-265662@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v4 01/10] handshake: Add tags to "done"
- downcall
+Subject: Re: [PATCH net-next v4 03/10] lib: Add KUnit tests for the
+ stringset data structure
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chuck Lever" <cel@kernel.org>
 Cc: linux-nvme@lists.infradead.org, linux-security-module@vger.kernel.org, "Jeff
  Layton" <jlayton@kernel.org>, "Anna Schumaker" <anna@kernel.org>
-In-Reply-To: <20261211-tls-session-tags-v4-1-849356f6c73c@kernel.org>
+In-Reply-To: <20261211-tls-session-tags-v4-3-849356f6c73c@kernel.org>
 References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
- <20261211-tls-session-tags-v4-1-849356f6c73c@kernel.org>
+ <20261211-tls-session-tags-v4-3-849356f6c73c@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -62,104 +62,38 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:48:59 +0000
+Date: Sat, 12 Dec 2026 14:49:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] handshake: HANDSHAKE_A_DONE_TAG uses NLA_STRING instead of
-  NLA_NUL_STRING
-- [Low] handshake: NLA_STRING in genl.c mismatches handshake.yaml YNL
-  codegen
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] lib: commit message inaccurately claims KUnit lacks warning
+  suppression
 --
 
-commit 0cffbc5d23a43ee8b8da27508527270aab75aba6
+commit 35e0a1a9d1453f11d6cc0d8a154c00c0ce488d3f
 Author: Chuck Lever <cel@kernel.org>
 
-handshake: Add tags to "done" downcall
+lib: Add KUnit tests for the stringset data structure
 
-This commit adds the HANDSHAKE_A_DONE_TAG attribute and
-HANDSHAKE_SESSION_TAG_MAX_LEN constant to the handshake Generic Netlink
-specification, uAPI header, and done command policy.
+This commit adds a KUnit test suite for the stringset data structure,
+covering allocation, capacity limits, sorting, deduplication, membership
+queries, intersection, iteration, and deep copying.
 
-> diff --git a/Documentation/netlink/specs/handshake.yaml b/Documentation/n=
-etlink/specs/handshake.yaml
-> index 0498ada2dd97a..17521b159e893 100644
-> --- a/Documentation/netlink/specs/handshake.yaml
-> +++ b/Documentation/netlink/specs/handshake.yaml
-
-[ ... ]
-
-> @@ -96,6 +100,16 @@ attribute-sets:
->          name: remote-auth
->          type: s32
->          multi-attr: true
-> +      -
-> +        name: tag
-> +        type: string
-> +        doc: >-
-> +          A tag the handshake agent assigns to this handshake. The
-> +          payload may omit the trailing NUL. An embedded NUL is
-> +          rejected.
-> +        checks:
-> +          max-len: session-tag-max-len
-> +        multi-attr: true
-
-[Severity: Medium]
-Should the tag attribute require NUL-terminated strings instead of allowing
-unterminated payloads?
-
-handshake.yaml uses protocol: genetlink, where type: string attributes must
-be NUL-terminated and Documentation/netlink/genetlink.yaml forbids
-unterminated-ok under checks.
-
-tools/net/ynl/ynl-regen.sh emits NLA_STRING here only because TypeMultiAttr
-in tools/net/ynl/pyynl/ynl_gen_c.py overrides _attr_policy() without
-overriding attr_policy().
-
-Once that is fixed, regenerating net/handshake/genl.c will silently switch
-HANDSHAKE_A_DONE_TAG to NLA_NUL_STRING, causing validate_nla() to reject
-unterminated payloads with -EINVAL and break userspace agents that follow
-this documentation.
-
-Fixing TypeMultiAttr.attr_policy() first, regenerating net/handshake/genl.c
-with NLA_NUL_STRING, and requiring NUL-terminated tags here would avoid
-locking in that uAPI conflict.
-
-[ ... ]
-
-> diff --git a/net/handshake/genl.c b/net/handshake/genl.c
-> index 26e3efec64ca7..7150b32a54c45 100644
-> --- a/net/handshake/genl.c
-> +++ b/net/handshake/genl.c
-> @@ -18,10 +18,11 @@ static const struct nla_policy handshake_accept_nl_po=
-licy[HANDSHAKE_A_ACCEPT_HAN
->  };
-> =20
->  /* HANDSHAKE_CMD_DONE - do */
-> -static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE=
-_REMOTE_AUTH + 1] =3D {
-> +static const struct nla_policy handshake_done_nl_policy[HANDSHAKE_A_DONE=
-_TAG + 1] =3D {
->  	[HANDSHAKE_A_DONE_STATUS] =3D NLA_POLICY_MAX(NLA_U32, MAX_ERRNO),
->  	[HANDSHAKE_A_DONE_SOCKFD] =3D { .type =3D NLA_S32, },
->  	[HANDSHAKE_A_DONE_REMOTE_AUTH] =3D { .type =3D NLA_S32, },
-> +	[HANDSHAKE_A_DONE_TAG] =3D { .type =3D NLA_STRING, .len =3D HANDSHAKE_S=
-ESSION_TAG_MAX_LEN, },
->  };
+> The misuse paths guarded by WARN_ON_ONCE() are intentionally left
+> out: tripping them taints the kernel, and KUnit has no facility to
+> mark a warning as expected.
 
 [Severity: Low]
-Does setting HANDSHAKE_A_DONE_TAG to NLA_STRING here diverge from
-handshake.yaml's string policy?
+Is this accurate?  include/kunit/test.h provides kunit_warning_suppress()
+and KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT() for testing expected warnings.
 
-net/handshake/genl.c is auto-generated from handshake.yaml, and
-TypeString.attr_policy() selects NLA_NUL_STRING unless unterminated-ok is
-set.  Using NLA_STRING conflicts with that policy and the convention that
-modern genetlink strings are NUL-terminated.
+Both lib/bug.c:__report_bug() and kernel/panic.c:warn_slowpath_fmt() check
+kunit_is_suppressed_warning() and return before __warn() and add_taint(),
+so suppressed WARN_ON_ONCE() calls do not taint the kernel.
 
-Using NLA_NUL_STRING here instead avoids a policy mismatch with
-handshake.yaml and prevents a future regeneration from changing kernel
-validation for userspace agents.
+Either the commit message could be corrected, or the WARN_ON_ONCE()-guarded
+misuse paths can be covered using kunit_warning_suppress().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-tls-sessio=
-n-tags-v4-0-849356f6c73c@kernel.org?part=3D1
+n-tags-v4-0-849356f6c73c@kernel.org?part=3D3
