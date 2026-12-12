@@ -1,64 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797031843;
-	b=oJMk+yqS74UC7LWTYFRoUTDKwPnR5XpfgevoKB6ecqTpC88DEEXwwPEfhipWrJ2cXNEh
-	 DeoVc0XtSKEjcONbkpVM4l9QjVGUXx2F3nRAF9hcWJSxdl1jhg5W8yLLNnpsyBP7Jz33U
-	 dJKl42OctUoisGN6CT4i8hWz9bvom6Q14PCVXIc4xcYwaJJ72jMd3ijtBqR7Wdv5yhTEP
-	 9L5llNH44mk5ILCG5r6dBqpoB2FocPpdDQI5r6iEt+yv1imizZ7sEZAqY8DrRjyVy9DAM
-	 7mNrPY8/lvJIYxRpIhlcV74QL4UIu8u9uTgNoo33Zp6r4wTNzrG8AGxZfyJZGhSHxJw==
+	t=1797037416;
+	b=QHDzFcjLqSK1JREJdth9qJmPCTFFWpXf50HrXOxrQI8MIas1MQMnCsR/ve34ftsZWMNR
+	 EM/cLpHCYUaWUnyOwO0vD971i/ypRh69IwqgEu5gSbEIIY9SkBGvAzbXXoYVIpT7UzI6O
+	 j8q+VBn3Rmlyj6A5zSHZzSS79EPAACHARiLxCZYH9bjSpMr31gx6DxFdz86ZfB/y+IlIR
+	 Y831FXhizlScMXvWe/cAyLdwoHtEHRIHlXr59LKEj/B0/awfhC9J75xQNT990pNS9HpVm
+	 0nrDZHX+mlgY9DgKjlwIYbk5/CMzYUnOK5PCh6N9EaxvIfAi8IKJD1Pl9lUnCVsO/Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797031843;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=qBnHCQ4XbWgYGBLWgImYQdG6fs2Sd07jXH8lh3+/4oQ=;
-	b=Pf7snA/1EYtsRDb94O2oNSwbe7FL2rXSLU5e0SL+EullWe7WnzdcIT6IBbVVb+7CxS5M
-	 Z0NCnURa9NgbV5lI7/PJG7Jn79vHH/Y7f39F+sLpZmr704EZJkE8UEdVohnC7DBsnhB0V
-	 hCrjLx6qOt9AsS6kwdEAmxw6OGWTRoFN/NO3oVQdDZChuJhoLZYp+/puEubDDMuPH22T3
-	 9dkiluhY2CPvmCNOg4d95iNf2xDUbPn44WzwfsKSZ6F3Lm5UMx2tKkpM9NWsdZWjXWXv3
-	 x17JGMdxxRp2wh1T0mfN+TTq/ckQ27aIL0Z13TaaT9UEK7LivwrjgMKCSoSbXuOWcPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037416;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=7pLHUO/mw+4rP8wjHEyqG4NuYKdGXVTWd1Ti3LjRMd4=;
+	b=Hioaio6gt0R5x6Rxkkk2o+Iin7JY23CskREjZKTuIx1k/tSbd0NAum8TaezQoqxliW1L
+	 EZYLdvrjh++CGSq5HoZTSdXyti76oP7HjIe1YmNwiUxDeYMuPa3cbx48vZ3Au+4Wtd5hK
+	 ZXWFEzxKUw9oHEfYeQruMTon8X8ALN1YA0/OHNyBfMIcng4ZrQHfZhbTOAxxeueQWnEMx
+	 tqMh+rzjz08X5XBQVM+MAJAWfp2GeTcU6WXteLl0fQU6S3/yV60SC2Icdh50XJ9HZOZkC
+	 GXqhqMl8xpdrDFCI9DNsU2VSUWhUvwpxFMpd3P3a8/odoxi7phD430dp/MLvjY2WIgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfkSpk8y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="GeWpyV/j";
+	arc=none smtp.remote-ip=52.42.203.116
+Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC15F606A31A;
-	Fri, 11 Dec 2026 23:30:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7CA606A31D;
+	Sat, 12 Dec 2026 01:03:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7CA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfkSpk8y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65A9F1F01562;
-	Fri, 11 Dec 2026 23:30:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797031843;
-	bh=qBnHCQ4XbWgYGBLWgImYQdG6fs2Sd07jXH8lh3+/4oQ=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=LfkSpk8yBuY7nAXbtUFIXH6zgxAsBMBLSnKfVv2iVvdQlXDy0SL7f1lGWQhMukZMK
-	 qXHmMQce+ZRzE868AVPeO89rIg0k2TxBvXaRPVzWzMgd174zaWBf99PHieQTRCEvZ9
-	 Psv7BEyYYvBziN61dsT3mC5QahzO7G6uh90V85+HK7G2veVFPd/Q00b/75QUnN51kB
-	 zKKi9T1xiDsaksc1/WMeCPEANJZmtvwsIMErSYotHUjBIOLIDwMrVZyYhwIrXXoXVJ
-	 wr1TIXffAyDPpAUVp7I693HcWiCHb2Fsf0HXTRuILotUCBRGyF/erKtzHEbFkvdhul
-	 HJRgb6sP9pR8A==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59FCC3808236;
-	Fri, 11 Dec 2026 23:30:43 +0000 (UTC)
-Subject: Re: [GIT PULL] lsm/lsm-pr-20261211
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <cfd39d6fc7f9c03e7972a42af67256b4@paul-moore.com>
-References: <cfd39d6fc7f9c03e7972a42af67256b4@paul-moore.com>
-X-PR-Tracked-List-Id: <linux-security-module.vger.kernel.org>
-X-PR-Tracked-Message-Id: <cfd39d6fc7f9c03e7972a42af67256b4@paul-moore.com>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm.git tags/lsm-pr-20261211
-X-PR-Tracked-Commit-Id: 6fcbf4d870209160f85553f3c8dacef771cec0c0
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 69bfa591a65b318bab6efa81ddbe1551daa7c1e1
-Message-Id: <179703184190.1012652.10761912519491913455.pr-tracker-bot@kernel.org>
-Date: Fri, 11 Dec 2026 23:30:41 +0000
-To: Paul Moore <paul@paul-moore.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=GeWpyV/j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797037416; x=1828573416;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=7pLHUO/mw+4rP8wjHEyqG4NuYKdGXVTWd1Ti3LjRMd4=;
+  b=GeWpyV/jiy/EGisNUEFxepPZwazjfYAspoHiS2tQ35957xdGPwNwAlJp
+   hy6soFfSLQRl0uYQlh9HArDPM8cOSqIPySW5bxRytE+VBslbgzEZ73Z41
+   CuvpnRz2MP9nA8rgLHLp38y8DSglJewIvs0QyvvJoOTu0C2beHEVCErH0
+   eD0vplK1O9qhysum83d8PFjj8BpWMXiZ4wxpyM81b/59OUaw5UURcvu0d
+   /ljVjUirOZbNLFBDTtSwgRfKc/6rWD5R9qaGZUZHaSiomm3kp6R0tM2y1
+   nBzJ3p0QqWMWslg57mHUCPsFcSi+HM6v5pyzadZ6sH2VS8vEJ/Fi+pZw3
+   A==;
+X-CSE-ConnectionGUID: 4dfzFaX4RS+bmKUampxe3Q==
+X-CSE-MsgGUID: CHcKEVRgRhy/gywyCvbT/g==
+X-IronPort-AV: E=Sophos;i="6.29,95,1794873600"; 
+   d="scan'208";a="36749262"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 01:03:35 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:13234]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
+ id cbfe1ae0-92a6-4dee-8aeb-5620a35e3649; Sat, 12 Dec 2026 01:03:35 +0000 (UTC)
+X-Farcaster-Flow-ID: cbfe1ae0-92a6-4dee-8aeb-5620a35e3649
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 01:03:35 +0000
+Received: from 6c7e67c92ceb.amazon.com (10.187.170.24) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 01:03:34 +0000
+From: Nathan Gao <zcgao@amazon.com>
+To: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
+CC: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge
+ E . Hallyn" <serge@hallyn.com>, Shuah Khan <shuah@kernel.org>,
+	<linux-security-module@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+	Nathan Gao <zcgao@amazon.com>
+Subject: [PATCH 0/2] landlock: Fix reparenting checks ignoring rules on the root directory
+Date: Fri, 11 Dec 2026 17:02:36 -0800
+Message-ID: <20261212010238.1210-1-zcgao@amazon.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -67,16 +84,50 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-The pull request you sent on Fri, 11 Dec 2026 17:25:18 -0500:
+Hi,
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/lsm.git tags/lsm-pr-20261211
+When a file is linked or renamed to another directory within a mount
+point other than the root one, Landlock ignores the rules tied to the
+real root directory when it checks that the file would not gain access
+rights.  Such an action can then be wrongly denied with EXDEV, although
+the file would keep the same access rights.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/69bfa591a65b318bab6efa81ddbe1551daa7c1e1
+This only denies actions that should be allowed: it cannot be used to
+gain access rights.  The issue was introduced by
+commit b91c3e4ea756 ("landlock: Add support for file reparenting with
+LANDLOCK_ACCESS_FS_REFER").
 
-Thank you!
+Patch 1 fixes the path walk and patch 2 adds two tests.
 
+I found this issue with a CBMC model of the Landlock reparenting checks,
+and confirmed it with a reproducer on a running kernel.  I used an AI
+coding assistant (Kiro) to help analyze the issue and to write parts of
+the tests and changelogs.  I reviewed and tested the code.
+
+Tested on x86_64: refer_with_rule_on_root fails with EXDEV without
+patch 1 and passes with it, refer_without_rule_on_root passes in both
+cases.  Running the Landlock selftests and KUnit tests with both patches
+applied found no regression.
+
+Regards,
+ Nathan
+
+Nathan Gao (2):
+  landlock: Fix reparenting checks ignoring rules on the root directory
+  selftests/landlock: Test reparenting with a rule on the root directory
+
+ security/landlock/fs.c                     | 37 ++++++----
+ tools/testing/selftests/landlock/fs_test.c | 81 ++++++++++++++++++++++
+ 2 files changed, 103 insertions(+), 15 deletions(-)
+
+
+base-commit: 9a4cba6130875374ce702a6f14f8e1c59a54df8e
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.55.0
+
