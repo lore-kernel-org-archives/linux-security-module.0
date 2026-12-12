@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797086943;
-	b=xPqzQh5MrL9RQ9JJug8vIT5znlpPfgP0JTksRk1tG7SvbYICHaK13lLvgqruVOA77NRB
-	 /PaOLsR+BF75IKq6WMT8HyORymd/g7mSpH6h5uHaIxfMXQyD7D1wE9z4+auIXvPzXR+0H
-	 4mjyPlTwjMWou+88J6PDcUTnOZOnQocvUiJ30RQQRd8bIgtdIfPR0c16xs1/t3n/DQD9S
-	 uOm9U39qTMMqkBFSes9LXZfSpqnHpGSKIyQ8rOCZHRcw/tjrFGEjvywQwUrVdpT98xndp
-	 sZveayBbxeL9Ym5745Kpn7+2RhvMEwH+PGT3uRR7anumychyDghe1QKPPj7eU/3wXrQ==
+	b=voEhnrej9oxbGZ3W7FmEdJ0y5cdPBSNQSmJ1G/CHnPOj79J5TGD9aLOZfxuWFvd6Z8Ri
+	 q9F+lxxfSlowXQgBxmZ4yqrqJp78Ojvwwcix+4nHxVi2r+XQhMdhgwaP8Uo9rnjo7sGY2
+	 GRVwzUI7Q6TzKnN3EzHeY8t5/Bcn3DeelGOVErwMUVpqLyeoiqykZ74GzIWtJnrkjUJfu
+	 yLYA7aZnmDVszVt/fzQsSXZHkcDvLLlZonb7UJHe+SVGs200GGn5M+6CLb+PH7DMvE7Lr
+	 gCMuH1KxFtr090+Bac+eLMYORyztftGcHKF/1dLMQ8lxovdUO3DiPxODrTM+KQ/P7Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797086943;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zxDmdv7WSZWY2z6R+kcInVwwnseRmQUQemhFh8Og/kM=;
-	b=HkFnO9VMBwo0xLFdAH1mzJSH7VH5Nwq/iu19O/Wu4hss3sZwo1OHLip90wv1BgHBf5IU
-	 ApYIl5z+h+gkMc+Y+nIhrE3EhZRRgL/UQuF7/EzmmNCy1jP+btxJ0zgPBBke3lmyjX3RU
-	 aS+TJmP6SOD92gW1JmwOrrueu22rBkO2r9g94JCp1n5TOysKdUTMosRiluWEVRXfNQ2ke
-	 QbR6yscg1LMWkisCt9Di0rZ2HyE3J4SReB0ayoQAajk89Dpm5hs2V3DY7XBcuhtayUzXz
-	 +aaqmDVcJ9c5oeYDqtXOIMLLUJG2CXXi+BL/meNmOz5QOFmyETyzEc09X+1RTwiw5yA==
+	bh=odAPlYKNqPd/T0XKFrr5+w7KbyH0ik4CQjR8xHbUw1w=;
+	b=RRWb0MzNqjbtwzbejSQiVGPEJ3D+ZjzNoquQERrkG3DwbeRwmpr/M8wbfKLWYJ4gQ9Nz
+	 MCfO33DYeyiTHUoQ3TMMhZIgHc5Forl1DCeIC6shKSn6RQOhOqnSd0wLCyUzOvQOl49Da
+	 H/SHdst5aiQCdiQ/xCBFYmZr/l/ItGuYniw0f5fciuB0pVUU07A1Jza4NzxVXs8Q6xC88
+	 YbPabLWSEnSuDSVve21NtCAjHhJrhO5eXkpwdYQ+VUFXHMGX4Rc/2EWF7+MsynDWijJQw
+	 cBKG7YVomH/SkxZixblOabCo5UBNQgUgpy0AgOQmMbu2PrqenoYBS49FyXgI7WYhlpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCVHwG+k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ee53ZYTI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBF7606A335
-	for <linux-security-module@vger.kernel.org>; Sat, 12 Dec 2026 14:49:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD54606A31D
+	for <linux-security-module@vger.kernel.org>; Sat, 12 Dec 2026 14:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mCVHwG+k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935531F00936;
-	Sat, 12 Dec 2026 14:49:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ee53ZYTI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499F31F00936;
+	Sat, 12 Dec 2026 14:49:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797086942;
-	bh=zxDmdv7WSZWY2z6R+kcInVwwnseRmQUQemhFh8Og/kM=;
+	s=k20260515; t=1797086943;
+	bh=odAPlYKNqPd/T0XKFrr5+w7KbyH0ik4CQjR8xHbUw1w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mCVHwG+kfK6/4msLRnjplDbFiJw8RQs/kT50uXyUL2Feq9r9RGyh2gMwezNpnMYvg
-	 I+X7yPkw5bCN+8e5BlTVtCLJyhyYlG7gCrQbeia4rxu0aebb0cOaLJ3apv+RPirvtt
-	 zigUox79UFgbZgr9JdjAA8Cx99kubSK+aLb4NFHQMp2KTqP2YpQJm3CgtJ6uuGhXOE
-	 3S0EmItccXZ8RCvlYA8Ep0nx5Y3hsiAiLJxZnOXaS7TsHNB94WtRmgQSzSPLwTICiQ
-	 r5q6sdcOQb25i+m7hlPVN2ApgVnjWyPudyD/r08JPr7qEBE+yLV3s/GdR19rqUJi7r
-	 mZW+izhmX5nuA==
-Message-ID: <sashiko-outbox-265668@kernel.org>
+	b=ee53ZYTIorhKVRTQhTmioqUnKPQLOsQKDVtrBOoi/4RHTkB0GU9NgH14KBXHnzDrZ
+	 wUY09J7lcRtbE0vw56DGqhT073HeJ6FO6l8/G4RxL5sOZaUdlGKtqm11FCsGNV1o10
+	 rMvRv/FQ3WGWPoXHyDoUQnkaMNl5vemzLOQhtsbaOBHacst90Uu+094qnpZtY8fNPP
+	 R2mYW2mPMBjS/PgCFYDToLoYwETibnZeqUM6CiLRziCHsapxVFqKRmDxJXPCygxCfz
+	 m8AqdqpVcbjyz4MuYjs+kNrmJMOptowYQPq3mSflvRv2VpbNxwi+CN2zylEeaaS/os
+	 6qwK6tRXq6JLw==
+Message-ID: <sashiko-outbox-265669@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v4 09/10] NFSD: Implement export tagging
+Subject: Re: [PATCH net-next v4 10/10] NFSD: Add allow_tags to the netlink
+ export interface
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chuck Lever" <cel@kernel.org>
 Cc: linux-nvme@lists.infradead.org, linux-security-module@vger.kernel.org, "Jeff
  Layton" <jlayton@kernel.org>, "Anna Schumaker" <anna@kernel.org>
-In-Reply-To: <20261211-tls-session-tags-v4-9-849356f6c73c@kernel.org>
+In-Reply-To: <20261211-tls-session-tags-v4-10-849356f6c73c@kernel.org>
 References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
- <20261211-tls-session-tags-v4-9-849356f6c73c@kernel.org>
+ <20261211-tls-session-tags-v4-10-849356f6c73c@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -65,87 +66,91 @@ Date: Sat, 12 Dec 2026 14:49:02 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] nfsd: missing acquire barrier on CACHE_VALID in
-  svc_export_show()
-- [Low] nfsd: tags_parse() accesses internal stringset field
-  ss_finalized
+- [Medium] nfsd: allow-tags uses NLA_STRING due to missing
+  TypeMultiAttr.attr_policy()
+- [Low] tools/net/ynl: -Wshadow warning in generated nfsd-user.c for
+  allow-tags
 --
 
-commit cc3ac6e2b9900991d13646d13ea65d515dae7991
+commit 5c1e7928c818baf81fe2e50cd626e7387892930a
 Author: Chuck Lever <cel@kernel.org>
 
-NFSD: Implement export tagging
+NFSD: Add allow_tags to the netlink export interface
 
-This commit adds an allow_tags export option so NFSD can restrict mTLS
-exports to sessions carrying at least one matching handshake tag, and
-exposes configured tags via /proc/fs/nfsd/exports.
+This commit adds the allow-tags multi-attr string attribute to the NFSD
+svc-export netlink specification and parser, applying the same
+xprtsec=3Dmtls validation as the legacy exportfs cache path.
 
-> diff --git a/fs/nfsd/export.c b/fs/nfsd/export.c
-> index 80824d7f45e40..a11207d25305e 100644
-> --- a/fs/nfsd/export.c
-> +++ b/fs/nfsd/export.c
+> diff --git a/Documentation/netlink/specs/nfsd.yaml b/Documentation/netlin=
+k/specs/nfsd.yaml
+> index 9ae37bf3ea717..e58856b34b020 100644
+> --- a/Documentation/netlink/specs/nfsd.yaml
+> +++ b/Documentation/netlink/specs/nfsd.yaml
 
 [ ... ]
 
-> @@ -1287,6 +1289,52 @@ static int xprtsec_parse(char **mesg, char *buf, s=
-truct svc_export *exp)
->  	return 0;
->  }
-> =20
-> +static int tags_parse(char **mesg, char *buf, struct stringset *tags)
-> +{
-> +	unsigned int i, listsize;
-> +	int err;
-> +
-> +	/* more than one allow_tags */
-> +	if (tags->ss_finalized)
-> +		return -EINVAL;
+> @@ -297,6 +301,12 @@ attribute-sets:
+>        -
+>          name: fsid
+>          type: s32
+> +      -
+> +        name: allow-tags
+> +        type: string
+> +        checks:
+> +          max-len: handshake-session-tag-max-len
+> +        multi-attr: true
+>    -
+>      name: svc-export-reqs
+>      attributes:
 
 [Severity: Low]
-Can this use !stringset_is_empty(tags) instead of reading the internal
-ss_finalized field directly?  Because tags_parse() rejects listsize =3D=3D 0
-and aborts parsing on error, any earlier allow_tags clause leaves tags
-non-empty, matching the stringset_is_empty() check in check_allow_tags().
+Does adding this multi-attr string to svc-export introduce a -Wshadow
+warning when building tools/net/ynl?
+
+Because svc-export already has single string attributes, _multi_parse() in
+tools/net/ynl/pyynl/ynl_gen_c.py emits a function-scope unsigned int len;
+and then declares a second unsigned int len; inside the allow-tags branch
+of nfsd_svc_export_parse().
+
+tools/net/ynl/generated/Makefile compiles nfsd-user.c with -Wshadow, so
+this produces a compiler warning (or a build failure under -Werror).
 
 [ ... ]
 
-> @@ -1514,6 +1591,7 @@ static int svc_export_show(struct seq_file *m,
->  			}
->  		}
->  		show_secinfo(m, exp);
-> +		show_allow_tags(m, &exp->ex_allow_tags);
->  	}
->  	seq_puts(m, ")\n");
->  	return 0;
+> diff --git a/fs/nfsd/netlink.c b/fs/nfsd/netlink.c
+> index 88a4a4ffcb7fd..146c655757410 100644
+> --- a/fs/nfsd/netlink.c
+> +++ b/fs/nfsd/netlink.c
+
+[ ... ]
+
+> @@ -55,6 +56,7 @@ const struct nla_policy nfsd_svc_export_nl_policy[NFSD_=
+A_SVC_EXPORT_FSID + 1] =3D
+>  	[NFSD_A_SVC_EXPORT_XPRTSEC] =3D NLA_POLICY_MASK(NLA_U32, 0x7),
+>  	[NFSD_A_SVC_EXPORT_FLAGS] =3D NLA_POLICY_MASK(NLA_U32, 0x3ffff),
+>  	[NFSD_A_SVC_EXPORT_FSID] =3D { .type =3D NLA_S32, },
+> +	[NFSD_A_SVC_EXPORT_ALLOW_TAGS] =3D { .type =3D NLA_STRING, .len =3D HAN=
+DSHAKE_SESSION_TAG_MAX_LEN, },
+>  };
 
 [Severity: Medium]
-Can show_allow_tags() dereference a stale or NULL ss_strings pointer on
-weakly-ordered architectures?
+Should NFSD_A_SVC_EXPORT_ALLOW_TAGS use NLA_NUL_STRING instead of
+NLA_STRING?
 
-When /proc/net/rpc/nfsd.export/content is read via c_show() during an
-initial svc_export update, cache_is_valid() skips smp_rmb() if
-CACHE_VALID is still clear.  c_show() still calls svc_export_show(),
-which tests CACHE_VALID with a plain test_bit():
+In tools/net/ynl/pyynl/ynl_gen_c.py, TypeMultiAttr inherits
+Type.attr_policy() instead of delegating to TypeString.attr_policy(), so
+multi-attr strings get NLA_STRING instead of NLA_NUL_STRING even though
+genetlink specs require NUL-terminated strings and disallow unterminated-ok.
 
-CPU0                              CPU1
-svc_export_parse()                c_show()
-  sunrpc_cache_update()             cache_check_rcu() -> cache_is_valid()
-    export_update()                   CACHE_VALID clear -> no smp_rmb()
-      new->ex_allow_tags =3D ...
-    cache_fresh_locked()
-      smp_wmb()
-      set_bit(CACHE_VALID, ...)
-                                    svc_export_show()
-                                      test_bit(CACHE_VALID, ...) =3D=3D true
-                                      show_allow_tags(&exp->ex_allow_tags)
-                                        ss_count > 0, ss_strings =3D=3D NULL
-                                        <-- NULL pointer dereference
+If this uAPI ships with NLA_STRING, fixing TypeMultiAttr and re-running
+tools/net/ynl/ynl-regen.sh later will silently switch this attribute to
+NLA_NUL_STRING and start rejecting previously accepted unterminated
+payloads with -EINVAL.
 
-Without an acquire barrier pairing with cache_fresh_locked()'s smp_wmb(),
-CPU1 can see CACHE_VALID set and ss_count > 0 while still seeing
-ss_strings =3D=3D NULL in stringset_for_each().  Using
-test_bit_acquire(CACHE_VALID, &h->flags) in svc_export_show() fixes this.
+Delegating TypeMultiAttr.attr_policy() to self.base_type.attr_policy(cw)
+and regenerating would keep the policy consistent with the genetlink spec
+and the other string attributes in nfsd_svc_export_nl_policy.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-tls-sessio=
-n-tags-v4-0-849356f6c73c@kernel.org?part=3D9
+n-tags-v4-0-849356f6c73c@kernel.org?part=3D10
