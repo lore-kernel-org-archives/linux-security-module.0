@@ -1,73 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797107095;
-	b=yJ6kHQNTpr98AVMoHK/oZk7ewg1hKWAEny4G8olbJFeGz72lMtuYvZEeXvk940fSnmz0
-	 NMuk6ZTgSxCED5MP45/sYHtIlmNCoVF58miX6weJNCVuMoiPxzKOBE6aod2euslwICe1q
-	 vUl7lmUVVdmnh+zgmvgsVhhInyvFckO1hkdYnOFfXfMNP/A542dxj8PuCtcXEDWR2Ii5e
-	 sJJKhPFuC+SGfhi24qhXk72XJuJ/jCzlMmr9nnJW/wOAWT2VoW1xIk1FSz1Mq98yETXZv
-	 2coqM6B0yELNAesfzdjRc0MQyqYvOND1RLg75ttvKJ0lwOaNJ7H7FIrM8u0oVDVxgHw==
+	t=1797110640;
+	b=zdlOJfd+1qZavfCcqWmUladbYMmgxepVCCEC+Hie61jih9lV2wVOOpzF6lazIOW70egm
+	 Zv8CaszwoP1ubd3gpnrj1Z4gmDP8vji0mo/axZJAVo/W5kIRgiiCXKk3uox7roAcQYm8q
+	 rpYQ4yQnfPR2Gn+C8VIKkSISPdtkwTqoYg/MGQDgm8LBz2bqMh3Y9b5g2Q60/gTogojpA
+	 s2sFKIhpTjuk96l1+715HsYaOxqLnZU5hu70KCxCkvQz8cZ23+96AiKukQgtLf6xAczI+
+	 /18FcRKeKgvI8RL6G8m/DRaw39T3NqJuH5qBE0wyuB6IyzZeFEfaIkVoXTFlFeYZUaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797107095;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
-	b=UTctBZtNhTVe+gr5FnwTTARy9zXxrEJvnPLlkV2MNBDh+aJxgm3luI3oZp0zvyvk/Cxr
-	 8FZ6tjvm0LcukChuW4YdshpeJzl7vFX7EojO/8MyOKMCCqCqdudczoUqt5hAn0QHz69b1
-	 M+KbRho7uYmSbQmldF4ukabG8Le9W6Rvvd7+ageCZsbsl6s9esiyBgbmWJFJ2M+1GO+wv
-	 bjeByuzj8aPZSWZW72+HfHYoCP6HfjFUuTP0Xue1MhPyZ/FGJ1+Lsce4E8jsmQ60Dkgdg
-	 A7ToR8TzrjuxZRpxu1crxeLhvmRcdaqVK+C4J9Qo6UWzKCtLW1rWvAmu55WfIf87WiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797110640;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JO5Ri0duyW2x3JdLpoAccFd53Wcsx7icEYGgYIFoNzA=;
+	b=pzxzQi25gcWnSeAqdKKaLGVDWmYJP6WIRdIammRxyeSVe6ctmdycCOnhkshzuezEfstD
+	 7fuW9C4KXz6sedy9BWxqOUCfopbduPkjZvQGgdMjZsHgo5gUCigVGbxw/dviKZsv/JX4/
+	 6ezBGtb0sB+S7lOKq1uG6iBEGzlr0jXjPWjOo3pT8Y/KGLzYo+AhP7CeQ8M8WrzeMMYxO
+	 517YevgGE+u+nAzzbyJENDRmtLWCX4fKzjMzP2+9QnboYwcX/67PkUCAZhAUICLZuRM0T
+	 rfKsf/MtAsxvQuGbQ/ZI3sQKoKjPs9CzzS6St8L38DQxJsDmayMmxjp3mvzSvRQwDnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YX1+9fo/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52477606A31A;
-	Sat, 12 Dec 2026 20:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6C9BC606A31A;
+	Sat, 12 Dec 2026 21:24:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Re88Ynm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163101F00936;
-	Sat, 12 Dec 2026 20:24:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YX1+9fo/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 898BF1F00936;
+	Sat, 12 Dec 2026 21:23:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797107094;
-	bh=P+d8pdZfRTvT2gijb0c6s8XS6mVX+q2ojC0OzPfDOS4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Re88Ynm41e9bPbceiOxhKT/nixDs5nzMhkSKyPThiVvwnlUZZ/D7AsI3pnsyMdJZB
-	 +xHjnmkI0b0KEcJlHHrrys8RQiT9arcYLDkCgetZVW+eC/DvLS0q9k7YYCE+4Z/gD6
-	 57vecSOyIjuMoTdsW9GRKePK/PAVhHnwFhN/b8lgNF1jZxA5gaRgT4ko9htoHvhPOM
-	 MMjxFU7LJs5sCE0fk+DgwDK4KMK8tdpdc2YV1iGlnIu6Dnd3V+0udZTaNRWPAwzYma
-	 sX35sXXjXVSfH1B/ePX1jBJ+5oykHJ7baKDujs5g1RpZIDHzFIe1CzwxeapTs1IuVP
-	 36b15GSyoTofQ==
-Date: Sat, 12 Dec 2026 12:24:51 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
-	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-	samitolvanen@google.com, atomlin@atomlin.com,
-	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
-	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
-	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
-	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-Message-ID: <20261212202451.GA8422@quark>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261209030904.GC2380@sol>
- <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
- <20261210214330.GA1983@quark>
- <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+	s=k20260515; t=1797110640;
+	bh=JO5Ri0duyW2x3JdLpoAccFd53Wcsx7icEYGgYIFoNzA=;
+	h=From:To:Cc:Subject:Date;
+	b=YX1+9fo/933e2oqbEIkooqmel7wmElZ3un4ZGQFENZOogIokFyr4qBUDS7vu0Xdmu
+	 assM86kBtNUD4pHSPSb3ur87gHno3O4FPs2/ZGpH99+doMJsJHVJpg8tnaoib70J8Y
+	 ViuNMdeCZRggXQeUhk3IIUs/SBv290uwUU/VDhP0Kg1a8rFsZ49bZ60v14zlsBiWsU
+	 olUt0/W9FcrdjUrcxL13UGClgHrvAiGNO7u3uCAI/vp4HP8QPpduK0zOUHTlNVl91E
+	 jWBTx9GY79FzqlJRjrGhP63fCq3UGLlc1Y1HI2N3J/82b0X64MpMd7SyerlwbjbHHx
+	 quYor67D/152g==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Morris <jmorris@namei.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH v2] KEYS: keyctl: Introduce optional CONFIG_ASYMMETRIC_KEY_PKEY
+Date: Sat, 12 Dec 2026 23:20:48 +0200
+Message-ID: <20261212212049.3904104-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -77,120 +68,214 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <716e2678-377b-4dd9-a196-04877b8fddfa@huaweicloud.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 12:10:42AM +0100, Roberto Sassu wrote:
-> > Opening files from the kernel is almost never a good idea.
-> 
-> Yet, we do a kernel read in the following cases:
-> 
-> 	id(FIRMWARE, firmware)		\
-> 	id(MODULE, kernel-module)		\
-> 	id(KEXEC_IMAGE, kexec-image)		\
-> 	id(KEXEC_INITRAMFS, kexec-initramfs)	\
-> 	id(POLICY, security-policy)		\
-> 	id(X509_CERTIFICATE, x509-certificate)	\
-> 	id(MODULE_COMPRESSED, kernel-module-compressed) \
-> 
-> FIRMWARE, POLICY and X509_CERTIFICATE are opened by the kernel itself.
+For the sake of reduced attack surface, make CONFIG_ASYMMETRIC_KEY depend
+on opt-in CONFIG_ASYMMETRIC_KEY_PKEY, which exposes the public key
+operations for the asymmetric keys.
 
-Those are loaded at well-defined points (driver init, boot, or an
-explicit administrative request), and some are legacy use cases that
-should have done something else.
+Updates on affected subsystems:
 
-This series opens files, iterates directories, loads kernel modules,
-etc. inside arbitrary VFS/LSM hooks (file_post_open, bprm_check,
-mmap_file) triggered by file operations by arbitrary tasks.
+1. Turris Omnia and MOX drivers depend now on CONFIG_KEY_PKEY, which
+   exposes only the public key operations.
+2. PKCS#8 private key parser depends on CONFIG_ASYMMETRIC_KEY_PKEY, which
+   selects CONFIG_KEY_PKEY.
 
-That naturally causes a lot of reentrancy and locking problems, along
-with hacks to try to work around those problems.
+Cc: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Ignat Korchagin <ignat@linux.win>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Lukas Wunner <lukas@wunner.de>
+Cc: "Marek Behún" <kabel@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Suggested-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+v1: https://lore.kernel.org/keyrings/20261211181216.963169-1-jarkko@kernel.org/
+---
+ crypto/asymmetric_keys/Kconfig           | 14 ++++++++++++++
+ crypto/asymmetric_keys/asymmetric_keys.h |  3 ---
+ crypto/asymmetric_keys/asymmetric_type.c |  8 ++++++--
+ drivers/firmware/Kconfig                 |  1 -
+ drivers/platform/cznic/Kconfig           |  3 +--
+ security/keys/Kconfig                    |  3 +++
+ security/keys/Makefile                   |  2 +-
+ security/keys/internal.h                 |  2 +-
+ security/keys/keyctl.c                   |  2 +-
+ 9 files changed, 27 insertions(+), 11 deletions(-)
 
-> > > > If this feature is really needed it should work via a "push" model
-> > > > instead, where userspace explicitly loads this data ahead of time via a
-> > > > UAPI for that purpose.  That's how everything else works.
-> > > 
-> > > That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
-> > > the most efficient design, because it forces you to load all the digest
-> > > lists in memory, since you don't know which ones will be used.
-> > > 
-> > > The Integrity Digest Cache solves this problem by loading the digest lists
-> > > on demand, and by making them evictable at any time together with the
-> > > inodes.
-> > 
-> > Mutable files on a live filesystem should not be treated as an in-kernel
-> > security database.
-> 
-> Sure, digest lists can be protected by fsverity, and this is actually how
-> IPE verifies them. For IMA, fsnotify takes care of invalidating the
-> integrity evaluations done with the modified digest lists.
+diff --git a/crypto/asymmetric_keys/Kconfig b/crypto/asymmetric_keys/Kconfig
+index ca2c11f82e32..e09c8721156c 100644
+--- a/crypto/asymmetric_keys/Kconfig
++++ b/crypto/asymmetric_keys/Kconfig
+@@ -10,6 +10,19 @@ menuconfig ASYMMETRIC_KEY_TYPE
 
-I was not suggesting using fsverity for this.  It protects only the
-file's contents, not what file exists at the path -- resulting in this
-series using fsnotify marks, xattr generation counters, etc.
+ if ASYMMETRIC_KEY_TYPE
 
-And even if immutable, it's still a file on a live filesystem that the
-kernel should not be pulling security policy from.
++config ASYMMETRIC_KEY_PKEY
++	bool "keyctl() public-key operations on asymmetric keys"
++	select KEYCTL_PKEY
++	help
++	  Allow userspace to query, encrypt, decrypt, sign and verify with
++	  asymmetric keys through keyctl(). Say Y if you use iwd as the
++	  wireless daemon.
++
++	  In-kernel signature verification, such as module and kexec
++	  verification, does not require this option.
++
++	  If unsure, say N.
++
+ config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
+ 	tristate "Asymmetric public-key crypto algorithm subtype"
+ 	select MPILIB
+@@ -37,6 +50,7 @@ config X509_CERTIFICATE_PARSER
+ config PKCS8_PRIVATE_KEY_PARSER
+ 	tristate "PKCS#8 private key parser"
+ 	depends on ASYMMETRIC_PUBLIC_KEY_SUBTYPE
++	depends on ASYMMETRIC_KEY_PKEY
+ 	select ASN1
+ 	select OID_REGISTRY
+ 	help
+diff --git a/crypto/asymmetric_keys/asymmetric_keys.h b/crypto/asymmetric_keys/asymmetric_keys.h
+index dc854cb737fb..4510260250ce 100644
+--- a/crypto/asymmetric_keys/asymmetric_keys.h
++++ b/crypto/asymmetric_keys/asymmetric_keys.h
+@@ -12,6 +12,3 @@ extern struct asymmetric_key_id *asymmetric_key_hex_to_key_id(const char *id);
+ extern int __asymmetric_key_hex_to_key_id(const char *id,
+ 					  struct asymmetric_key_id *match_id,
+ 					  size_t hexlen);
+-
+-extern int asymmetric_key_eds_op(struct kernel_pkey_params *params,
+-				 const void *in, void *out);
+diff --git a/crypto/asymmetric_keys/asymmetric_type.c b/crypto/asymmetric_keys/asymmetric_type.c
+index 16a7ae16593c..955e76d8787d 100644
+--- a/crypto/asymmetric_keys/asymmetric_type.c
++++ b/crypto/asymmetric_keys/asymmetric_type.c
+@@ -565,8 +565,9 @@ static struct key_restriction *asymmetric_lookup_restriction(
+ 	return ret;
+ }
 
-> > Your Documentation/filesystems/digest_cache/performance.rst cites
-> > ~124000 files across 1883 packages on a Fedora VM.  A flat array of
-> > SHA-256 digests would be under 4 MiB, which is not prohibitive.
-> 
-> It is not the memory that worries me, even if we should always care, it is
-> more the overhead at boot, while all digest lists are sequentially parsed. I
-> already tried that route [1], and from my experience the system gets stuck
-> for a few seconds at boot before it moves forward.
+-int asymmetric_key_eds_op(struct kernel_pkey_params *params,
+-			  const void *in, void *out)
++#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
++static int asymmetric_key_eds_op(struct kernel_pkey_params *params,
++				 const void *in, void *out)
+ {
+ 	const struct asymmetric_key_subtype *subtype;
+ 	struct key *key = params->key;
+@@ -603,6 +604,7 @@ static int asymmetric_key_verify_signature(struct kernel_pkey_params *params,
 
-That isn't inherent to a push model.  That 2019 prototype processed
-~1900 separate lists, and it did a kmalloc(), lookup, and insert in a
-hash table for each of ~124000 digests.  That hash table was
-substantially undersized, and the chosen hash function considered only
-the first byte of each digest, so there were at most 256 hash buckets,
-degenerating into linked lists of length ~500.  When measuring, it also
-did a TPM extend per list.  (practical_examples.rst likewise notes that
-measuring all the digest lists causes a noticeable boot delay.)
+ 	return verify_signature(params->key, &sig);
+ }
++#endif
 
-As a flat array, loading and sorting 124000 SHA-256 digests would take
-milliseconds, and lookups are just a binary search.
+ struct key_type key_type_asymmetric = {
+ 	.name			= "asymmetric",
+@@ -614,9 +616,11 @@ struct key_type key_type_asymmetric = {
+ 	.destroy		= asymmetric_key_destroy,
+ 	.describe		= asymmetric_key_describe,
+ 	.lookup_restriction	= asymmetric_lookup_restriction,
++#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
+ 	.asym_query		= query_asymmetric_key,
+ 	.asym_eds_op		= asymmetric_key_eds_op,
+ 	.asym_verify_signature	= asymmetric_key_verify_signature,
++#endif
+ };
+ EXPORT_SYMBOL_GPL(key_type_asymmetric);
 
-The per-list costs (signature verification, TPM extend) come from
-splitting the digests across ~1900 separate lists rather than from using
-a push model.
+diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
+index a3399b6c5b37..290e9c7df5c9 100644
+--- a/drivers/firmware/Kconfig
++++ b/drivers/firmware/Kconfig
+@@ -225,7 +225,6 @@ config TURRIS_MOX_RWTM_KEYCTL
+ 	bool "Turris Mox rWTM ECDSA message signing"
+ 	default y
+ 	depends on KEYS
+-	depends on ASYMMETRIC_KEY_TYPE
+ 	select CZNIC_PLATFORMS
+ 	select TURRIS_SIGNING_KEY
+ 	help
+diff --git a/drivers/platform/cznic/Kconfig b/drivers/platform/cznic/Kconfig
+index 61cff5f7e02e..850319fb8c67 100644
+--- a/drivers/platform/cznic/Kconfig
++++ b/drivers/platform/cznic/Kconfig
+@@ -80,7 +80,6 @@ config TURRIS_OMNIA_MCU_KEYCTL
+ 	bool "Turris Omnia MCU ECDSA message signing"
+ 	default y
+ 	depends on KEYS
+-	depends on ASYMMETRIC_KEY_TYPE
+ 	depends on TURRIS_OMNIA_MCU_GPIO
+ 	select TURRIS_SIGNING_KEY
+ 	help
+@@ -93,6 +92,6 @@ endif # TURRIS_OMNIA_MCU
+ config TURRIS_SIGNING_KEY
+ 	tristate
+ 	depends on KEYS
+-	depends on ASYMMETRIC_KEY_TYPE
++	select KEYCTL_PKEY
 
-On-demand loading doesn't save much memory either.  Per performance.rst,
-each cached digest costs 64 bytes (vs. 32 in a flat array) plus a
-128-byte mark per accessed inode.
+ endif # CZNIC_PLATFORMS
+diff --git a/security/keys/Kconfig b/security/keys/Kconfig
+index 3f64d60d0f8a..c0cd894d306c 100644
+--- a/security/keys/Kconfig
++++ b/security/keys/Kconfig
+@@ -22,6 +22,9 @@ menuconfig KEYS
 
-> > As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
-> > module loader) to support an out-of-tree module is a non-starter.
-> > 
-> > More fundamentally, package-manager formats like RPM headers do not
-> > belong in the kernel at all, whether in-tree or out-of-tree.  If this
-> > feature is added, the kernel should accept a single, simple, flat binary
-> > digest-list format whose parser is tiny and always built in.
-> > 
-> > Converting distribution metadata into that format belongs in userspace /
-> > build tooling, not in the kernel.
-> 
-> That means that a system administrator is always involved in doing the
-> conversion in user space, signing the converted digest list with their own
-> key and loading that key in the MOK keyring. Would you trust this process in
-> the same way you trust software vendors signing their packages with their
-> HSM? Would RPM maintainers/Linux distribution vendors be willing to generate
-> a custom digest list for every package and inject it into the RPM?
+ if KEYS
 
-As your use_cases.rst notes, verifying the vendor's signature on an RPM
-header requires in-kernel PGP key and signature support, which isn't
-upstream.  So practical_examples.rst already does exactly what you
-describe: it generates a TLV digest list locally and relies on a local
-key.
++config KEYCTL_PKEY
++	bool
++
+ config KEYS_REQUEST_CACHE
+ 	bool "Enable temporary caching of the last request_key() result"
+ 	help
+diff --git a/security/keys/Makefile b/security/keys/Makefile
+index 5f40807f05b3..aafd28f7ee2f 100644
+--- a/security/keys/Makefile
++++ b/security/keys/Makefile
+@@ -22,7 +22,7 @@ obj-$(CONFIG_PROC_FS) += proc.o
+ obj-$(CONFIG_SYSCTL) += sysctl.o
+ obj-$(CONFIG_PERSISTENT_KEYRINGS) += persistent.o
+ obj-$(CONFIG_KEY_DH_OPERATIONS) += dh.o
+-obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
++obj-$(CONFIG_KEYCTL_PKEY) += keyctl_pkey.o
 
-Reusing vendor RPM signatures would require in-kernel PGP, plus either
-an in-kernel RPM parser or in-tree hooks for an out-of-tree one.  The
-latter two have already been rejected.
+ #
+ # Key types
+diff --git a/security/keys/internal.h b/security/keys/internal.h
+index 4cf6b8070227..1821ba1165c1 100644
+--- a/security/keys/internal.h
++++ b/security/keys/internal.h
+@@ -316,7 +316,7 @@ static inline long compat_keyctl_dh_compute(
+ #endif
+ #endif
 
-Vendors who want to vouch for files can sign a simple digest list, or
-ship per-file signatures, which Fedora/RHEL already do.
+-#ifdef CONFIG_ASYMMETRIC_KEY_TYPE
++#ifdef CONFIG_KEYCTL_PKEY
+ extern long keyctl_pkey_query(key_serial_t,
+ 			      const char __user *,
+ 			      struct keyctl_pkey_query __user *);
+diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
+index 22cdec278768..8a905e6d54a7 100644
+--- a/security/keys/keyctl.c
++++ b/security/keys/keyctl.c
+@@ -28,7 +28,7 @@ static const unsigned char keyrings_capabilities[2] = {
+ 	[0] = (KEYCTL_CAPS0_CAPABILITIES |
+ 	       (IS_ENABLED(CONFIG_PERSISTENT_KEYRINGS)	? KEYCTL_CAPS0_PERSISTENT_KEYRINGS : 0) |
+ 	       (IS_ENABLED(CONFIG_KEY_DH_OPERATIONS)	? KEYCTL_CAPS0_DIFFIE_HELLMAN : 0) |
+-	       (IS_ENABLED(CONFIG_ASYMMETRIC_KEY_TYPE)	? KEYCTL_CAPS0_PUBLIC_KEY : 0) |
++	       (IS_ENABLED(CONFIG_KEYCTL_PKEY)		? KEYCTL_CAPS0_PUBLIC_KEY : 0) |
+ 	       (IS_ENABLED(CONFIG_BIG_KEYS)		? KEYCTL_CAPS0_BIG_KEY : 0) |
+ 	       KEYCTL_CAPS0_INVALIDATE |
+ 	       KEYCTL_CAPS0_RESTRICT_KEYRING |
+--
+2.47.3
 
-- Eric
