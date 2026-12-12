@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.34.181.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797037416;
-	b=1ZwGWH8mRZcx/P+rtpXQZRwgkZAgho/5Tjgi685Hgdr9AIVCvjgKtvIphmcL5KwBUP/H
-	 914q2d34adz19L0EG/TGfWygPaFGXNJyhROgnZ5RJphQxu3yDdPP4chb1kAwgWx8msBY0
-	 T09l9kKlyIQ0Sz1QptgYm3DPzFYn2ffkgpJksgTpl+kIO89L3fXDy4mbqQIyJQvnl/5LS
-	 37sIOz3ZJW0plur0iDD4pz6FEpevQAS/2OuhTooAyuJf8japRNp14iPKhz0UVVk5SEYM0
-	 81Hz5CtljMruMG0FvwFUNSiD8PlJZk8AuJz4gjNqxmps819ZLlf2guUJKcJJV3mP2Dw==
+	b=sthwbXq6ugeH+BGokoRlZLH5yYc4z3Bx8u/UosrNzFGU9XXr+dtK7KufyHUz6hSA3vay
+	 ZUbFx7pwpGUw1MsgallLMQKlWYMdk32UacnIW4jY28zUL2QN5IK52DjYylTeEvcAoQ+9m
+	 DFOKXzy7EE5Ylk5s1nB+hLFsd4hE+OrKMbpmBHulFrvhYudR/86Vjx9q/8zTN8mvzHz9z
+	 BLkzUrtL2gAGc4lqIAqnIKVJBqqmDqt/+WAgXjAv+lifhHbkfNWkEcGCV/318CsY5tk1o
+	 a9dteCloOoWRhH5VYlAsEM1k9PDqvshVv5Bj8o05XNDojLKdL/4mnyUVgXaNIF5QZJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797037416;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,52 +13,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=acRqQed2jN4jujhJqLl/OGq8PzWb0QPAMicBVZGYBHU=;
-	b=Xwr/JZhjiAahmvdeHhkcQT3qorfmZiIdJbnc076DxtB8YGwtpHK+87X20HzGYzGUb88R
-	 ac6/Y9FkmF7x9e4y4GOtqN8Oh+NCMm8WjP/ntTdtcaX5cWpG1mEwWLtmQiIwdUPhBptll
-	 wDQZ+nNx0VthYpDyedEPhd/ndMUB7FeaC8Hc2Hffeq5buFcnXwaTkkPy2JHEQ4R1iVQo7
-	 MHdg/9rWQ2k45iEQ4C/21W93b7A6luf5ng8CVeIwQX/88du36HerNeBXgzlJPsRFzFVxY
-	 kHZapJnyGXoyGAs8KucS8bBy45+aSZn+/a/FkoLfwBaI25zmzEL0fnFdAloBxpaY23g==
+	bh=TY0J+76tdM+UFxSTtGFnMEMcTnAPqrDeUpiHeNHgYBo=;
+	b=DIJtJdpyrATbzSZKslO9k8N2JAOT3bPIj0Ha9nYGFaNPE/6iSC5zSvUe0yYwqK/ZRuOD
+	 E6BFqQm8ru5ATDdYpMF8+0DKBplk00cRq7SV3PnPwz1EQKGtYMM/ROpwG1p+o/CzzYkZG
+	 2NZO99WhPQGN9BE+s3Ai1fFh53HpV+9sDn0i8KTS/V4V5l880VhffgABpi/4QOI6T2X3d
+	 JC4ADJAz53LgXeCBV4l4Kg071Qm5ZoqzhnJXNzWqk7x9uX8M3D6a11FhtvR/7r3zzGnvN
+	 yYTnq9PHYLm+R6UxJ7FW3uei4ZVcpDlH7ZkQHHqCb0GEcxNAT8d6tJQ5M/jSd5fsyEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="D79nGDW/";
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=tTrjlrmf;
+	arc=none smtp.remote-ip=52.34.181.151
+Received: from pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.34.181.151])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED52606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB17606A325;
 	Sat, 12 Dec 2026 01:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED52606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AB17606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=D79nGDW/
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=tTrjlrmf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
   t=1797037416; x=1828573416;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=acRqQed2jN4jujhJqLl/OGq8PzWb0QPAMicBVZGYBHU=;
-  b=D79nGDW/nSFsSehslxb3o+acHiBc2F4EI22+Olp4ILYSt/qn67xFn4nT
-   ObCz919BAOzLLpb/SdbIpb/nxkAUrj2qy8VZlcP8FB0iQoGp8FXUm9Scq
-   aaSO7pudZizviI0NOArYaoML4qZZstZcc81cyY6Pbbyyejtq2ySPdKYv/
-   2GTOD9q03js7d0GVdRnUQZtr+HV5/sNSVO7k9K7ngee+Y2on/KoX88Z+1
-   g5EzGeJXlwFvLZ/CB9MGi/8AfNQ5Ea2sJSknbxhM8B4z78PKGwd+toyZx
-   I1urdZXFEVBmFe0J0Dwr+ObP/s5iVcHNXGqzPXnFsjBqHdqJb7NhDO6+0
-   g==;
-X-CSE-ConnectionGUID: InR+69EbQMCTxGwghuH61Q==
-X-CSE-MsgGUID: 6ZpTe4A9TrepjQx2SRuymg==
+  bh=TY0J+76tdM+UFxSTtGFnMEMcTnAPqrDeUpiHeNHgYBo=;
+  b=tTrjlrmfkvNlcUTxxxEM7VBt/MOOrlttVNiXtDENTPbg/PnNliq+DQi4
+   3olx5xlndcLt08kFP9xvVk/GCw9SmQ+o67gniqs8W2nKNX2+9xlnleTbZ
+   MPooHvfJjWfoD+FLD2Y6mhdmb1VqpCJ+0Kj343rJBbsnp5T0FlIS1ifN8
+   WoYTvQpzNAuEJWPWy55g+39kwwg26VOIqm6qBGYlUQ6VVUgIv+PHl9SNr
+   77niAvmYWIPM9uhzj5BqA3hrz8DHc4a8e3WIyhzIABuSpMPU01+SnjXYk
+   GTwklPXnH7rG9gHo1sejYy/A1RXL09YszesFhC8CakTCG2X114jnPHl3m
+   w==;
+X-CSE-ConnectionGUID: xxpHckq9Tp6XN3kJ4TThig==
+X-CSE-MsgGUID: M//gPHkpTXGJRBRXTL5/5w==
 X-IronPort-AV: E=Sophos;i="6.29,95,1794873600"; 
-   d="scan'208";a="36778532"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 01:03:36 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:27626]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
- id 75887806-13a1-4602-9b69-80f1004d6ab0; Sat, 12 Dec 2026 01:03:35 +0000 (UTC)
-X-Farcaster-Flow-ID: 75887806-13a1-4602-9b69-80f1004d6ab0
+   d="scan'208";a="36712444"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 01:03:36 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:10522]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.71:2525] with esmtp (Farcaster)
+ id 97f0564d-aa5f-4342-91cf-3bad304bf57a; Sat, 12 Dec 2026 01:03:35 +0000 (UTC)
+X-Farcaster-Flow-ID: 97f0564d-aa5f-4342-91cf-3bad304bf57a
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
  Sat, 12 Dec 2026 01:03:35 +0000
 Received: from 6c7e67c92ceb.amazon.com (10.187.170.24) by
@@ -72,9 +72,9 @@ CC: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge
  E . Hallyn" <serge@hallyn.com>, Shuah Khan <shuah@kernel.org>,
 	<linux-security-module@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
 	Nathan Gao <zcgao@amazon.com>, <stable@vger.kernel.org>
-Subject: [PATCH 2/2] selftests/landlock: Test reparenting with a rule on the root directory
-Date: Fri, 11 Dec 2026 17:02:38 -0800
-Message-ID: <20261212010238.1210-3-zcgao@amazon.com>
+Subject: [PATCH 1/2] landlock: Fix reparenting checks ignoring rules on the root directory
+Date: Fri, 11 Dec 2026 17:02:37 -0800
+Message-ID: <20261212010238.1210-2-zcgao@amazon.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261212010238.1210-1-zcgao@amazon.com>
 References: <20261212010238.1210-1-zcgao@amazon.com>
@@ -92,116 +92,118 @@ Content-Type: text/plain
 X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Check that the access rights granted by a rule tied to the real root
-directory are taken into account when linking or renaming a file within
-a mount point other than the root one (TMP_DIR is a tmpfs mount
-point).
+When linking or renaming a file to another directory,
+is_access_to_paths_allowed() walks up from the root of the common mount
+point to the real root directory.  For each directory, it first checks
+with no_more_access() whether the file would gain access rights from the
+destination, and only then collects the rules tied to this directory.
+The walk stops right after collecting the rules of the real root
+directory, so these rules are never taken into account by
+no_more_access().
 
-refer_with_rule_on_root checks that rename, link and RENAME_EXCHANGE
-actions are allowed when a rule on "/" grants the access right that is
-otherwise only granted on the destination.  refer_without_rule_on_root
-checks that the same actions are still denied with EXDEV without this
-rule, and that moving a file to a more restricted directory is allowed.
+On the root mount point, this is hidden because
+collect_domain_accesses() already collects the rules of the mount
+point's root, which is the real root directory.  On any other mount
+point, a link or rename can be wrongly denied with -EXDEV.  For
+instance, with /mnt being a mount point and this ruleset
+(LANDLOCK_ACCESS_FS_ prefixes omitted):
+
+  handled access rights: EXECUTE, READ_FILE, WRITE_FILE, REFER
+
+  rule on    granted access rights
+  /          READ_FILE
+  /mnt/in    WRITE_FILE, REFER
+  /mnt/out   READ_FILE, WRITE_FILE, REFER
+
+renaming /mnt/in/f to /mnt/out/f returns -EXDEV, although the file has
+the same access rights at both locations:
+
+  file         granted by "/"   granted by the parent directory
+  /mnt/in/f    READ_FILE        WRITE_FILE, REFER
+  /mnt/out/f   READ_FILE        READ_FILE, WRITE_FILE, REFER
+
+Because the rule on "/" is ignored, READ_FILE wrongly looks like a new
+access right granted by /mnt/out.
+
+EXECUTE is handled but granted nowhere on purpose: otherwise, the rule
+on "/" would grant the last missing access right, and the walk would
+allow the action without relying on no_more_access().
+
+This bug only denies actions that should be allowed: the walked
+directories are ancestors of both the source and the destination, so
+taking their rules into account can only remove differences between
+them, never add one.
+
+Fix this by collecting the rules of the current directory before calling
+no_more_access().
+
+I found this issue with a CBMC model of the Landlock reparenting checks,
+and confirmed it with a reproducer on a running kernel.  I used an AI
+coding assistant (Kiro) to help analyze the issue and to write parts of
+the tests and changelogs.  I reviewed and tested the code.
 
 Fixes: b91c3e4ea756 ("landlock: Add support for file reparenting with LANDLOCK_ACCESS_FS_REFER")
 Cc: stable@vger.kernel.org
 Signed-off-by: Nathan Gao <zcgao@amazon.com>
 ---
- tools/testing/selftests/landlock/fs_test.c | 81 ++++++++++++++++++++++
- 1 file changed, 81 insertions(+)
+ security/landlock/fs.c | 37 ++++++++++++++++++++++---------------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
-diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/selftests/landlock/fs_test.c
-index 26acf6435b27..1744a0191610 100644
---- a/tools/testing/selftests/landlock/fs_test.c
-+++ b/tools/testing/selftests/landlock/fs_test.c
-@@ -2726,6 +2726,87 @@ TEST_F_FORK(layout1, refer_part_mount_tree_is_allowed)
- 	ASSERT_EQ(0, rename(file1_s3d4, file1_s3d3));
- }
+diff --git a/security/landlock/fs.c b/security/landlock/fs.c
+index 2ab67bcad198..5791a4e5a692 100644
+--- a/security/landlock/fs.c
++++ b/security/landlock/fs.c
+@@ -899,6 +899,28 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
+ 	 * restriction.
+ 	 */
+ 	while (true) {
++		/*
++		 * Collects the access rights granted by the current directory
++		 * before the no_more_access() check below, so that every
++		 * directory of the walk, including the last one (i.e. the real
++		 * root directory), is taken into account when comparing the
++		 * source and the destination hierarchies.
++		 */
++		if (get_inode_id(walker_path.dentry, &id)) {
++			allowed_parent1 =
++				allowed_parent1 ||
++				unmask_layers_fs(domain, id,
++						 access_masked_parent1,
++						 layer_masks_parent1,
++						 walker_path.dentry);
++			allowed_parent2 =
++				allowed_parent2 ||
++				unmask_layers_fs(domain, id,
++						 access_masked_parent2,
++						 layer_masks_parent2,
++						 walker_path.dentry);
++		}
++
+ 		/*
+ 		 * If at least all accesses allowed on the destination are
+ 		 * already allowed on the source, respectively if there is at
+@@ -939,21 +961,6 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
+ 				break;
+ 		}
  
-+/*
-+ * Checks that a rule on the real root directory is taken into account when
-+ * reparenting within another mount point (TMP_DIR).  With the rule on "/",
-+ * files have the same access rights in s1d2 and s2d2, so they can move freely.
-+ *
-+ * LANDLOCK_ACCESS_FS_EXECUTE is handled but never granted, otherwise all
-+ * handled access rights would be granted and the reparenting allowed early.
-+ */
-+TEST_F(layout1, refer_with_rule_on_root)
-+{
-+	const struct rule rules[] = {
-+		{
-+			.path = "/",
-+			.access = LANDLOCK_ACCESS_FS_READ_FILE,
-+		},
-+		{
-+			.path = dir_s1d2,
-+			.access = LANDLOCK_ACCESS_FS_WRITE_FILE |
-+				  LANDLOCK_ACCESS_FS_REFER,
-+		},
-+		{
-+			.path = dir_s2d2,
-+			.access = LANDLOCK_ACCESS_FS_READ_FILE |
-+				  LANDLOCK_ACCESS_FS_WRITE_FILE |
-+				  LANDLOCK_ACCESS_FS_REFER,
-+		},
-+		{},
-+	};
-+
-+	ASSERT_EQ(0, unlink(file1_s2d2));
-+	enforce_fs(_metadata,
-+		   LANDLOCK_ACCESS_FS_EXECUTE | LANDLOCK_ACCESS_FS_READ_FILE |
-+			   LANDLOCK_ACCESS_FS_WRITE_FILE |
-+			   LANDLOCK_ACCESS_FS_REFER,
-+		   rules);
-+
-+	EXPECT_EQ(0, test_rename(file1_s1d2, file1_s2d2));
-+	EXPECT_EQ(0, test_rename(file1_s2d2, file1_s1d2));
-+	EXPECT_EQ(0, link(file1_s1d2, file1_s2d2));
-+	EXPECT_EQ(0, test_exchange(file2_s1d2, file1_s2d2));
-+	EXPECT_EQ(0, test_exchange(file1_s2d2, file2_s1d2));
-+}
-+
-+/*
-+ * Same as refer_with_rule_on_root but without the rule on "/": only s2d2
-+ * grants LANDLOCK_ACCESS_FS_READ_FILE, so files cannot move from s1d2 to it.
-+ */
-+TEST_F(layout1, refer_without_rule_on_root)
-+{
-+	const struct rule rules[] = {
-+		{
-+			.path = dir_s1d2,
-+			.access = LANDLOCK_ACCESS_FS_WRITE_FILE |
-+				  LANDLOCK_ACCESS_FS_REFER,
-+		},
-+		{
-+			.path = dir_s2d2,
-+			.access = LANDLOCK_ACCESS_FS_READ_FILE |
-+				  LANDLOCK_ACCESS_FS_WRITE_FILE |
-+				  LANDLOCK_ACCESS_FS_REFER,
-+		},
-+		{},
-+	};
-+
-+	ASSERT_EQ(0, unlink(file1_s2d2));
-+	enforce_fs(_metadata,
-+		   LANDLOCK_ACCESS_FS_EXECUTE | LANDLOCK_ACCESS_FS_READ_FILE |
-+			   LANDLOCK_ACCESS_FS_WRITE_FILE |
-+			   LANDLOCK_ACCESS_FS_REFER,
-+		   rules);
-+
-+	EXPECT_EQ(EXDEV, test_rename(file1_s1d2, file1_s2d2));
-+	EXPECT_EQ(-1, link(file1_s1d2, file1_s2d2));
-+	EXPECT_EQ(EXDEV, errno);
-+	/* Exchanges with a file in s2d3 because file1_s2d2 was removed. */
-+	EXPECT_EQ(EXDEV, test_exchange(file2_s1d2, file1_s2d3));
-+
-+	/* Moving to a more restricted hierarchy is allowed. */
-+	EXPECT_EQ(0, test_rename(file1_s2d3, file1_s1d2));
-+}
-+
- TEST_F_FORK(layout1, reparent_link)
- {
- 	const struct rule layer1[] = {
+-		if (get_inode_id(walker_path.dentry, &id)) {
+-			allowed_parent1 =
+-				allowed_parent1 ||
+-				unmask_layers_fs(domain, id,
+-						 access_masked_parent1,
+-						 layer_masks_parent1,
+-						 walker_path.dentry);
+-			allowed_parent2 =
+-				allowed_parent2 ||
+-				unmask_layers_fs(domain, id,
+-						 access_masked_parent2,
+-						 layer_masks_parent2,
+-						 walker_path.dentry);
+-		}
+-
+ 		/* Stops when a rule from each layer grants access. */
+ 		if (allowed_parent1 && allowed_parent2)
+ 			break;
 -- 
 2.55.0
 
