@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086941;
-	b=D2/89vZOlNfccBOa6AZZZujbypGY/lK6ijZjAURkdgIHd5lDOj4ZzVDKLPCpmDHldlr2
-	 Afmnw7eZaYTnvx8EgzEYEIz0qmhhpYhiYJbKbALKI3QvWUujpbNoT4J6lM2+R+XUwe4aq
-	 a7uzYStnfnkZtzrsYfeAzEYYlUhta76SM4c11E9b2oU16+sVPIf/FypJsedGi8LoVmi8q
-	 8OqXjbPXOZLuNX6YqRNvhsyWt6BTs9ipX+JGDS3sw6iiLH+1uzakszdn137HdDK7HIfpT
-	 WgiVZsjr79WrNLRrpUzs+JMlLFmfJ3GDMqP320YNcg7f5o/EaRfBMo6QSrrqcGLZBEA==
+	t=1797086942;
+	b=LNYY6VDmrjTrYu9K62pukYoe+NlP3K8YvrzzRCxGk2x7ateEeOX5qK6KElL+8cs30Acp
+	 tzChDPHGSJusU4Bg+Q9sXo236SWzmAkAaev7Ib2YTQSRO2LfSjJDtw2abp5ZFu/vSYNYS
+	 n0PWOFbGkApyNXFg2Lhx8bTQ1F/3wssCldbiZ5FLZGJUQWAaC0W5dnmJhQzllXOcC46sU
+	 nSzoyKRsgMy23GcHRoGotqI+siz0ld05yGvTpv2FQUw+1sxsELNpc1/5tDAAhVVoLQuSp
+	 D4+Ia5OTLxsZBtJfSCL7y/4UMyYK8QG39rKZ03P/cUAgCDw+J1QELbHXZVLo4YCuRDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086942;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1m052lF6wkERfY7AFmgb+vm5Y/qHofg144dtpkFq2gY=;
-	b=JAEhX95ohA9SV7XLf5KNROOMhTDTKZNvPIpskTYDQ+owCgg2rGFLCZDfZJSGGTsAgGxt
-	 Z1m0Arya+S7V534nvIwdvZrP8/UrJ/SmA+j/MWPUgHoELa4WzJhTbjDNeSusCW4o+s8YQ
-	 sD6Ryfwjv9NML6OBPx1RTR66wCfoDDciFGf0G+GbCUHBmsVUJGUbsoa3VHo77FD90IMSU
-	 QS4mIQGxj7VkSM5UYdrCWE/Sg2F93oSX/TVY+eBC1BIWcIA9jvCb149APy+gMWb91fa74
-	 MZKkX9RY6uFr7sMqWDX0MLNZv83YHufM2oStL+9AwRIDkzwygubNPWDIlRMgTNqOQEQ==
+	bh=ZGgJ04z4a9HEuqnqy6/Yw+f7+rw/zJecUCqjL0lFFM0=;
+	b=gYde/xoRt3fHbGjBpPlDEkLhXJvGiKfqMWoQiOR/RKR+wBHhXp25wGoG3hk3vh/kfD5/
+	 xOG3onmPjij33Z1DtusLDLGEk4FtovQ1Q0YfJO4rlbK8617LTdeWB2ektaiJih2au/4wf
+	 fYwYLgiSQ6XZb/h9M5cd34SyPWZS7gzrrVKvZBF1j1OisWZGA4OypeiLpwAgnZEQ6TFbm
+	 arX9TznSp7RsAKX0c+PdWCu8D+eyDc+sVS+jZQ3JY0eCULD1Vbn4HmC3aMg3AVffXz+7z
+	 xKKaKcgRcvO15b1zbn1JvSbtcVWN8R8yJ/z51ubquLZN87sdofm/4PqxkQeLDhgOyzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KwgJD1Yu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfOXQ3CC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2181606A31D
-	for <linux-security-module@vger.kernel.org>; Sat, 12 Dec 2026 14:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75ABF606A32E
+	for <linux-security-module@vger.kernel.org>; Sat, 12 Dec 2026 14:49:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KwgJD1Yu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A8D1F01562;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfOXQ3CC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7BF21F01568;
 	Sat, 12 Dec 2026 14:49:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797086941;
-	bh=1m052lF6wkERfY7AFmgb+vm5Y/qHofg144dtpkFq2gY=;
+	s=k20260515; t=1797086942;
+	bh=ZGgJ04z4a9HEuqnqy6/Yw+f7+rw/zJecUCqjL0lFFM0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KwgJD1Yurw3wc2vxrCjaa0o28ZoXMbuHrtgCDE2X+HgWnE+RiTCcQ6nk2MAAgFQud
-	 K+AL/s2wyaXETKoQ+wHoJkXRRfuqlFtfX3bG1io9ktWAXEDCwFAmH16ybRFjJBMv96
-	 J3m/TtzrSDWY6s4WgVtg2AmF+gO1KZSQ7FWl9ifzjvwZiWL8P8tokOJAmBXNE9LbMy
-	 a8x5uvpeM1Wc2yAVjugq4Ca1eDXnsoAO0YPObI0U0uSxROJfUc73rLoMCPpMfTF2lE
-	 hLrQvfKxa71KLObTTKi7s07eKe2RAD0uaYhnvsu0F+1a3ZQSXi2/5Bpu+nFyuI4AM3
-	 k5x5pSH2VzOXQ==
-Message-ID: <sashiko-outbox-265664@kernel.org>
+	b=hfOXQ3CCmNZt0dv0835xt5ueyPES3Vi+EauDfK8tlazGdZ1ozG54HLKz/ugE35Stz
+	 /O+7JMsUhF+mrk/EjSuKhImQ9WHwjjFv8A2LVgCGsPK9yUtp6WtFnBQWfBambLZRzm
+	 lOU/mTYmliV1Adv6eWpnF5OJ8o9pb89lauq4Rf7gnSh5o4IG+kpB048tX8TgzJYRGk
+	 dbRQa6jB84URP+8dOE416JJVRsoDZvgIPA72IhD5scm4/bGqTXgWTiSPJVP0BJ7Uro
+	 vjX6IKgNwuN86v1bMgUAFDbI72FZGiVy8MlKQqQGNuldDEnv+nI5doCX+UpPxJ18sk
+	 /P4wgM8n0Pw+w==
+Message-ID: <sashiko-outbox-265665@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v4 05/10] handshake: Pick up session tags
- passed during the DONE downcall
+Subject: Re: [PATCH net-next v4 06/10] handshake: Add a kunit test for the
+ completion gate
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chuck Lever" <cel@kernel.org>
 Cc: linux-nvme@lists.infradead.org, linux-security-module@vger.kernel.org, "Jeff
  Layton" <jlayton@kernel.org>, "Anna Schumaker" <anna@kernel.org>
-In-Reply-To: <20261211-tls-session-tags-v4-5-849356f6c73c@kernel.org>
+In-Reply-To: <20261211-tls-session-tags-v4-6-849356f6c73c@kernel.org>
 References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
- <20261211-tls-session-tags-v4-5-849356f6c73c@kernel.org>
+ <20261211-tls-session-tags-v4-6-849356f6c73c@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -62,76 +62,126 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:49:00 +0000
+Date: Sat, 12 Dec 2026 14:49:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] handshake: stale extack bad_attr and duplicate trace on DONE
-  EBUSY
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] handshake: deferred fput() in handshake_try_complete_test1()
+  risks module UAF
+- [Low] handshake: early KUNIT_ASSERT aborts leak tags and strand req in
+  new test
 --
 
-commit 26ebb5dd1944c14eb98695cdb6c850c3f526b6c6
+commit 9fac7bbd05c7775582286c097f0cd3e9f4def63b
 Author: Chuck Lever <cel@kernel.org>
 
-handshake: Pick up session tags passed during the DONE downcall
+handshake: Add a kunit test for the completion gate
 
-This commit collects session tags from the HANDSHAKE_CMD_DONE netlink
-downcall into a stringset and delivers them to handshake consumers through
-their completion callback.
+This commit exports handshake_try_complete() and
+handshake_finish_complete() for KUnit and adds
+handshake_try_complete_test1() to verify that the completion gate fires
+hp_done once and exposes transferred session tags.
 
-> diff --git a/net/handshake/netlink.c b/net/handshake/netlink.c
-> index 73b8314d9010c..b03e33f97e60d 100644
-> --- a/net/handshake/netlink.c
-> +++ b/net/handshake/netlink.c
+> diff --git a/net/handshake/handshake-test.c b/net/handshake/handshake-tes=
+t.c
+> index b4a56c4350bda..d0d42caa6f3d7 100644
+> --- a/net/handshake/handshake-test.c
+> +++ b/net/handshake/handshake-test.c
+> @@ -465,6 +465,93 @@ static void handshake_req_cancel_test3(struct kunit =
+*test)
 
 [ ... ]
 
-> @@ -158,10 +241,33 @@ int handshake_nl_done_doit(struct sk_buff *skb, str=
-uct genl_info *info)
->  	status =3D -EIO;
->  	if (info->attrs[HANDSHAKE_A_DONE_STATUS])
->  		status =3D -(int)nla_get_u32(info->attrs[HANDSHAKE_A_DONE_STATUS]);
-> +	err =3D 0;
-> +	if (!status) {
-> +		int ret =3D handshake_get_sessiontags(&tags, info);
+> +static void handshake_try_complete_test1(struct kunit *test)
+> +{
+> +	unsigned long fcount_before;
+> +	struct handshake_req *req, *next;
+> +	struct handshake_net *hn;
+> +	struct socket *sock;
+> +	struct file *filp;
+> +	struct net *net;
+> +	DEFINE_STRINGSET(tags);
+> +	bool first, second;
+> +	int err;
 > +
-> +		/*
-> +		 * A malformed tag casts doubt on the rest of the
-> +		 * agent's tag set, so the consumer sees a failed
-> +		 * handshake.
-> +		 */
-> +		if (ret < 0) {
-> +			err =3D ret;
-> +			trace_handshake_cmd_done_err(net, req, sock->sk, err);
-> +			status =3D -EIO;
-> +		}
-> +	}
-> =20
-> -	handshake_complete(req, status, info);
-> +	if (!handshake_try_complete(req)) {
-> +		trace_handshake_cmd_done_err(net, req, sock->sk, -EBUSY);
-> +		stringset_destroy(&tags);
-> +		sockfd_put(sock);
-> +		return -EBUSY;
-> +	}
+> +	/* Arrange */
+> +	handshake_try_complete_done_count =3D 0;
+> +	handshake_try_complete_saw_tag =3D false;
+> +
+> +	KUNIT_ASSERT_TRUE(test, stringset_alloc(&tags, 1, GFP_KERNEL));
+> +	KUNIT_ASSERT_TRUE(test, stringset_add_dup(&tags, "alpha", GFP_KERNEL));
+> +
+> +	req =3D handshake_req_alloc(&handshake_req_alloc_proto_count, GFP_KERNE=
+L);
+> +	KUNIT_ASSERT_NOT_NULL(test, req);
+> +
+> +	err =3D __sock_create(&init_net, PF_INET, SOCK_STREAM, IPPROTO_TCP,
+> +			    &sock, 1);
+> +	KUNIT_ASSERT_EQ(test, err, 0);
+> +
+> +	filp =3D sock_alloc_file(sock, O_NONBLOCK, NULL);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, filp);
+> +	KUNIT_ASSERT_NOT_NULL(test, sock->sk);
+> +	sock->file =3D filp;
+> +
+> +	fcount_before =3D file_count(filp);
+> +	err =3D handshake_req_submit(sock, req, GFP_KERNEL);
+> +	KUNIT_ASSERT_EQ(test, err, 0);
+> +	KUNIT_EXPECT_EQ(test, file_count(filp), fcount_before + 1);
+> +
+> +	net =3D sock_net(sock->sk);
+> +	hn =3D handshake_pernet(net);
+> +	KUNIT_ASSERT_NOT_NULL(test, hn);
+> +
+> +	/* Pretend to accept this request */
+> +	next =3D handshake_req_next(hn, HANDSHAKE_HANDLER_CLASS_TLSHD);
+> +	KUNIT_ASSERT_PTR_EQ(test, req, next);
 
 [Severity: Low]
-Does this -EBUSY path leave info->extack->bad_attr set and emit a duplicate
-trace_handshake_cmd_done_err() event?
+Can early KUNIT_ASSERT_* aborts here leak tags and filp, or leave req
+stranded in init_net?
 
-When tlshd retries a rejected downcall carrying a malformed
-HANDSHAKE_A_DONE_TAG, handshake_get_sessiontags() sets
-info->extack->bad_attr via NL_SET_BAD_ATTR() before
-handshake_try_complete() fails.
+KUNIT_ASSERT_* exits the test kthread immediately without running later
+cleanup, and handshake_finish_complete() does not take ownership of tags
+until the Act section.
 
-netlink_ack_tlv_fill() then attaches NLMSGERR_ATTR_OFFS pointing at the
-tag attribute to the -EBUSY reply, and tracing records both -EINVAL and
--EBUSY for the same downcall.
+If handshake_req_submit() fails, tags and filp are leaked.  If
+handshake_req_next() returns another pending TLSHD request in init_net,
+tags, filp, and that request's file reference are leaked, and req remains
+on init_net's pending list and rhashtable.
 
-Clearing info->extack->bad_attr on the -EBUSY path and deferring the
--EINVAL trace_handshake_cmd_done_err() until after handshake_try_complete()
-succeeds would keep both consistent with the returned errno.
+Registering cleanup via kunit_add_action_or_reset() (or allocating tags
+just before handshake_finish_complete()) would avoid leaking on setup
+failures.
+
+[ ... ]
+
+> +	fput(filp);
+> +}
+
+[Severity: Medium]
+Can this fput(filp) cause a use-after-free if handshake-test is unloaded
+before delayed_fput_work runs?
+
+KUnit runs tests in a PF_KTHREAD, so __fput_deferred() defers closing
+filp to delayed_fput_work.  Because CONFIG_NET_HANDSHAKE_KUNIT_TEST is
+tristate and req->hr_proto points to handshake_req_alloc_proto_count
+without a module reference, unloading the module leaves it dangling:
+
+kunit / rmmod                     delayed_fput_work
+handshake_try_complete_test1()
+  fput(filp)
+    schedule_delayed_work(...)
+rmmod handshake-test
+                                  delayed_fput() -> ... ->
+                                    handshake_sk_destruct()
+                                      handshake_req_destroy(req)
+                                        req->hr_proto->hp_destroy
+                                          <-- use-after-free
+
+Calling __fput_sync(filp) instead, as handshake_req_destroy_test1() does,
+ensures socket and request teardown completes before the test returns.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-tls-sessio=
-n-tags-v4-0-849356f6c73c@kernel.org?part=3D5
+n-tags-v4-0-849356f6c73c@kernel.org?part=3D6
