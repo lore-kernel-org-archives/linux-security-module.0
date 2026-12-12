@@ -1,84 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797118399;
-	b=KTuD6O7krcSJE8INhnF6DkMFAs6o2W1eE9Mp20qgsLvL7SbP1376LAEKJDEXihNo0zBM
-	 HHJCR981PeP+eEumQ5VUXTAAi0QpFv6epwO4+4cojt+sgzqtJH+ZWixfMCSxY7Sq3bMj3
-	 xEJL7MfIxRd6xKFSEgaOufAi7ZP16NSpOWJqLJgxSUUw7ltNPQb+Bv+2ynoR8dHeRuX9b
-	 lP/Ovj9e6tyoY6f4fkjvwc1My7XiYDpSTlueHbCa8q/UKdl57x2Mp0EA0sHTcTSb2RUxF
-	 89EcF+0Ar+Gbop8aUvVUwUz1Wb9Ykl1Wp8kKxd7iGth6qeD2D8AJJkJ62F0Qv4moc5Q==
+	t=1797118890;
+	b=2K3tTt1gpUaOpJE/pw9cIKN2FqZtL2bDJYnvIK4PY9bAnHs2sw3AcQ7tPc27sO8lBLOd
+	 p9tc1VqUdyd8Z0WJXNXftBGZljN32QCzMkmmy3Rb8DT9iquxoz8X0AHxMs9W6aUYd2PjT
+	 P7CrmlTEmhOicPeWsSTs6R4+JnhugRCt1uIphbnYxU2SXil1rNjaitzjI9zT6yPgTWZnt
+	 9+o4/io2ePA7ILwktT2ILaNg5w4Rpisd7bRA8ARAIzqFtlF9+x3CJ7GWiMKcPNCtyr4mj
+	 Tr0PZHP1aBh8l7DZW8aYMIo+3EjHSIF5+FbdlLxhhktj8dlZ7Y8Vo8ptDWTvxyFsaDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118399;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CuyJJ0bAJVgOh+VMoj1ZkYTqWyTPb2yLwQqUcOnYs+o=;
-	b=taaMTe5iWy2gUunXphziOJZegYUbPxnmC0YcbvefaMHRZHuEIbAkBclOEllGaMKmCiYV
-	 9CztAyLGhkjgsoT1iGFxh0CxEv/zy8UxuD3NUbLdlUmMRdR9giC63IDglPuRPESybv3r1
-	 A04/jDx9lSvqmfbj7WD8ShhFCHGzr8WOgobooPzcm6zf7538athC086aDFUS3WSnlX9F6
-	 UP9lwlCtxcfSFZ7H7dKSfg63KJrDXdg4DG6CR685ju7oUA68j99p/fwLuhlQmMTPOglQt
-	 /pPoo5gDEEiDwhK4D3QesAstZyolcnmheUMO388P6YoPeYwn0Y/JxwO/08wsyq3g38Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797118890;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qAhgPELlqoPr6Jlmpnssd7lJOVHxnGpWaZWth5gtRfQ=;
+	b=rdDIsjbmzYV0nu9pU7egCpaAbNEH3qAOkJbGLq2DrIP3zBjigtKwkQRzp8LLQzbod4Pe
+	 5ccThDfR/sERCusFDM8S06DY9pTwPDC2B8+9smysc32v3qNOU/u3vcV3T+aEVpD7Hq/O8
+	 WQBP5RotwhIVjQM1Ntd2+vWS7234GH0/aubaAeBqFMjY2t4/nVCIGHdNQ/tuBtU2AZPue
+	 fB+Vs3Va8nFtBGFTKGOyWpzDY3DQ0NDnZzsmnWyAafd0NiT4mDxf1LM0/jRQhZG0Yz57j
+	 C+upwkkYkuI8WCxq6V1fCNtE8Hr1OpPgqXd/lhODoWib3nb6BKGvTyNHdWTpwXOIUSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGcboMgs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="exNY/SUw";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D6A79606A31A;
-	Sat, 12 Dec 2026 23:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3822606A31A
+	for <linux-security-module@vger.kernel.org>; Sat, 12 Dec 2026 23:41:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGcboMgs
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A36E71F00936;
-	Sat, 12 Dec 2026 23:33:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exNY/SUw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D0F31F00936
+	for <linux-security-module@vger.kernel.org>; Sat, 12 Dec 2026 23:41:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797118399;
-	bh=CuyJJ0bAJVgOh+VMoj1ZkYTqWyTPb2yLwQqUcOnYs+o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HGcboMgsQO8n2pl6fVejK9EvgKFg0AjikVVccXXk1EMKyfU4weAYDzaURisKnYXm/
-	 ghGff09K6ZtzNhAi8/l8FPQszXZYpAvlXJPnabaXPm9iLUyqYjSV9wfsNJxYTu1G6c
-	 P0aDgm8HpOPu0e/CWItwCMA7nyic7wYUrfWM7XqxSzboB/+I5RX/7bqfkjBmw0LJpR
-	 +JKV0dVJ76pVet6sLfkWMxKu69jICJ0SO/jRsGPpzpdbkIfWEiu6UfB+opbOyA1SNf
-	 QML41J7MgJnOfyPdcmCloLMTmcrydeceQSzeWU5auxCUx2XHi3NwCROHLGGaWLRhe+
-	 CnFBEsnzqMGig==
-Date: Sun, 13 Dec 2026 01:30:35 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
-	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
-Message-ID: <ax3ZG8D_fQjmP_ui@kernel.org>
-References: <20261212225653.4053928-1-jarkko@kernel.org>
+	s=k20260515; t=1797118890;
+	bh=qAhgPELlqoPr6Jlmpnssd7lJOVHxnGpWaZWth5gtRfQ=;
+	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
+	b=exNY/SUwdz8obgy4XuffacXdSecjwP1mXaqxww592pm2nz2wmYAMd0QGHsv9f/npp
+	 Qr98YnsNjWosIx+TCCzp7JDY8XMe0k42/BSDl/qsFfYg/eEHK7D5L0zEVtB/LrBgTU
+	 8ZLYYLXF56okOs7rJTf6d335QHrKP8tKPHeySgL0C68cue9OwaBy66wIgDbZd1Gwod
+	 Me9AO/RCEJ9XDpPqNgC7OvZNLbHGhmBdv09n683enScCtNjqAZC8bWVnystNjBfAG2
+	 nkxuxJ5yQJTVhfdYFLiL/t3S7+vOrGXBYIB+DFbWkgZggdR/gX+YkexX1kZqJ178j/
+	 py9PlO+wVY+Ng==
+Message-ID: <sashiko-outbox-266123@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
+ CONFIG_ASYMMETRIC_KEY_PKEY
+Reply-To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org
+In-Reply-To: <20261212232652.4115402-1-jarkko@kernel.org>
+References: <20261212232652.4115402-1-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -88,30 +59,41 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212225653.4053928-1-jarkko@kernel.org>
+Date: Sat, 12 Dec 2026 23:41:27 +0000
 
-On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
-> When an LKM unregisters a key type, the garbage collector makes multiple
-> passes over the serial tree for collecting live keys of that type, changes
-> their type to key_type_dead and destroy the payloads.
-> 
-> Let  keys and keyring restrictions pin the module that provides their key
-> type until the garbage collector releases them. This removes the need for
-> key_type_dead and its multi-pass teardown. The user-visible change is that
-> rmmod fails while keys or restrictions still pin to the module.
-> 
-> Subsystems caching their keys need to release them before module unload.
-> For keys that can outlive their users, move the key type into a disjoint
-> LKM so that the keys do not pin the client module. Reviews of the
-> individual subsystem changes would be particularly helpful.
+> Many kernels need in-kernel signature verification but do not need to
+> expose KEYCTL_PKEY_* operations on asymmetric keys to unprivileged
+> processes. Enabling CONFIG_ASYMMETRIC_KEY_TYPE currently does both.
+>=20
+> Make these operations opt-in through CONFIG_ASYMMETRIC_KEY_PKEY, which
+> depends on CONFIG_ASYMMETRIC_KEY_TYPE and selects CONFIG_KEYCTL_PKEY.
+> Require the new option for the PKCS#8 private key parser. When it is
+> disabled, omit the keyctl() callbacks and stop selecting CRYPTO_AKCIPHER
+> from the public key subtype. In-kernel verification uses CRYPTO_SIG.
+>=20
+> The Turris Omnia and MOX drivers use their own signing key type. Let
+> TURRIS_SIGNING_KEY select KEYCTL_PKEY so neither driver needs
+> ASYMMETRIC_KEY_TYPE.
+>=20
+> Cc: keyrings@vger.kernel.org
+> Cc: linux-crypto@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-security-module@vger.kernel.org
+> Cc: David Howells <dhowells@redhat.com>
+> Cc: "David S. Miller" <davem@davemloft.net>
+> Cc: Herbert Xu <herbert@gondor.apana.org.au>
+> Cc: Ignat Korchagin <ignat@linux.win>
+> Cc: James Morris <jmorris@namei.org>
+> Cc: Jarkko Sakkinen <jarkko@kernel.org>
+> Cc: Lukas Wunner <lukas@wunner.de>
+> Cc: "Marek Beh=C3=BAn" <kabel@kernel.org>
+> Cc: Paul Moore <paul@paul-moore.com>
+> Cc: "Serge E. Hallyn" <serge@hallyn.com>
+> Suggested-by: Eric Biggers <ebiggers@kernel.org>
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-I went through Sashiko issues and they are mostly. I'll update this
-probably couple of weeks from now.
+Sashiko has reviewed this patch and found no issues.
 
-No need for separate review better to fix those issues first. It's
-important this is now rebased and they are visible (and totally
-fixable).
-
-Br, Jarkko
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212232652.4115=
+402-1-jarkko@kernel.org?part=3D1
