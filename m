@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086944;
-	b=HE4nV5G40Pry/XHyG1jQBKao6RimeX35cYDJ4Cc4Eqa9zZlAVYYDAw8L5nYbeXPThlgW
-	 QSi9cNh+MaW7hDJAxeOZZWoBWTRAzoCuu54+SNkTsKZwWEDcM4gyqEcCDDaJbhBGFuxy1
-	 rHSdEyCuj0KjNeQ33nJTweQdKcXpo58OfkSgIci7jnPOQlkFzfIAINxufMYqyyxw1Q38s
-	 Stt1VWzv/Eq7p8wiuCSdAhwZ7Yk2DVXDwi3zBmsK3L4y11t4k8ha8g4UdNBAM4jUYtKCs
-	 C0aGaA21GryRW7a7HmQEohPVEwL6cGkU+RoLaV6WbQqFy96alrLF1PD1/kVZhw06bMg==
+	t=1797100638;
+	b=nPRi4Ktkqivoh+m92/BmAxWPM1hoveO3ATBLcDOjfYfrBb13RmDQaKjk/yjCjGc4Ys+6
+	 xM5VxRFSCBHzzcucCMs9VCcs6gDJOSA+k6fiSwsAr5m8QPJLmav+QMN6Jiz9qPbviqr6F
+	 pJbJMe2MAEzdDNxhq71zmDDcgg0Rbw/O5kQs6Ld30/wIF3+fQWWm1ADKBTHm8Y34Akrva
+	 +dbrLk8HyP21h1bVWgMLZDTY2K7HHJCautpiDIq9CuGWdJ6FUCsEGB4ot8nd/b10vdGCS
+	 6KQB5jhirL1mafm62GL+zM8bxH/00yfNUlrkkbqKmgNWiNy0HbsMxu2FjvZYXaG69sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086944;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qYOPlvJ1gp3Rb9gypwq8uJksL0olHTS3b3pkTWKNkg0=;
-	b=slyB6blvdbfDtwzZMbCePMp2jovs72IPRoeCbWuSsKjrr2iPr5LaCpkh/QyppgPKFg7y
-	 j99fuoDT/tcTvgZIpU0sbf96OANyts2pIchHnwVA8zWfCaN1gwFINCuHaji1N4kQlJrFp
-	 uhgZvTZ7QsgROna33u89qIQq33fKYJd60lVJtbzeebdDluSq8QbaEHGYyUS2yziHk+3yo
-	 uBSJVTkwGKf4Chv9bqhuI/2ry2M/kNUkLtbaciPdyZVoRV0FY8q88TDobTL49/kOnLi21
-	 qLxb1hP6fAtGntcdt0sJyQeJD9+kT6uVYWIUvBxZqAQWiUQYBk6dkBwZBdsY3XIKP8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797100638;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gapfOn6VAwyC/q+LoUaTQMTp2KMY8w3j17lFkQ0bzyI=;
+	b=ySy+Cbd5RXHOafi1h5CiHMJwrT2SVPTeuusZcX9BXjCzq4xbcmO3GE1hLEzqrtJCIK/M
+	 zJtu0/253rbPjtiBrvn1hmGu+Fk37CrF7iAD2CTdtegCX1ufM88rOhSjIkIAmXExXml/F
+	 D5KHY1wRMSMqwOqdnchbKtKJpgswP4v79YPnB8qkwGZmW7CSCp8Mml3W/PQtXvVTR0dYc
+	 lFC5Rs+k33EElW/hDsfAJGn/mWqHwBjVs59UFINNGLvD8lRlsSPMq9D26PioNITH41w42
+	 8p1aWsJ7bJMFReh9K0s0z5dvhs7GkEe1kDN8nEscBIxVHTaE+9HhuxKfxHTbiEfN/2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojMV+U4d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5gqVDAs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2712B606A325
-	for <linux-security-module@vger.kernel.org>; Sat, 12 Dec 2026 14:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0BBCF606A31A;
+	Sat, 12 Dec 2026 18:37:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojMV+U4d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECFC31F00936
-	for <linux-security-module@vger.kernel.org>; Sat, 12 Dec 2026 14:49:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5gqVDAs
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1FB481F00936;
+	Sat, 12 Dec 2026 18:37:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797086944;
-	bh=qYOPlvJ1gp3Rb9gypwq8uJksL0olHTS3b3pkTWKNkg0=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=ojMV+U4d9aXIeUMBZyo75RTcsrBPswfoUYsoBXNXGAuO+9z/N2eBxP59/tOrFfS12
-	 kypaBIh/G+7cqDrnUQCMlaJgSsV6lUBj3ZL1KcB6KgIxykAZqFSEh9dmLETvF4rrk0
-	 Fe23D0g9lwPt2SAFh0VUzfQosS5H5ZWlfjBwTOJVGFv0pUp0TroXIQ7xEwSbp8L9FQ
-	 yAQKb/qNVnCFhmZmXg7wuVVyPcWzVNbCfxX8bu/aN4Cw10tIDXZ7ggYVWChStWHrKE
-	 d+mRGuHytRHLM8EsyRXB6GJ0GBvyp3XYEW4QiWUUsY7oQ5sJzwQYyO51Jn1Egb1Egt
-	 wCulYWbNCGc9w==
-Message-ID: <sashiko-outbox-265670@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v4 00/10] Deliver TLS session tags to
- upper-layer consumers (NFSD)
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
-References: <20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797100637;
+	bh=gapfOn6VAwyC/q+LoUaTQMTp2KMY8w3j17lFkQ0bzyI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=E5gqVDAsdebDi5Lx753SP1+u72Y0XJpACH66BRZ+BBlsiNr2kUzdRbSWyiWn+U8G1
+	 ROH502RE7HhY1LkI4D/CX2Wjb216oTuBJ+ZzCm8LgyPoLCZhZOo8inkFjsdBUG6+jS
+	 28Wf2o9RmMEMfchZb6cRKg1kUF1MHsaSyPjVhOHKvSqMaMrnkMP4DIfYtmmGeNA2gu
+	 iGaZ2uueTAz/2mNBVUkPf5kJ2f1GIZFV6YPBuf0zyyKZyvmztyf1yT8zyKe3x0VoF5
+	 qIltaGv5y150+KoPFqAb1ZmI3N72OMzEdWNzbqmA8a9Ubhs4SfE7WQXBCwAzhxlCcH
+	 HP2lMgpdE6PSg==
+Date: Sat, 12 Dec 2026 20:34:23 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>
+Subject: Re: [PATCH] KEYS: keyctl: Decouple public key operations
+Message-ID: <ax2Tr9vLTdfd6g5z@kernel.org>
+References: <20261211181216.963169-1-jarkko@kernel.org>
+ <20261212061016.GC15794@sol>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,27 +65,67 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:49:03 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212061016.GC15794@sol>
 
-Sashiko has finished reviewing this 10-patch series:
+On Fri, Dec 11, 2026 at 10:10:16PM -0800, Eric Biggers wrote:
+> On Fri, Dec 11, 2026 at 08:12:16PM +0200, Jarkko Sakkinen wrote:
+> > Turris Omnia routers can have an ECDSA-P256 key burned into MCU's flash.
+> > The private key has been by the physical construction made  unreadable by
+> > the CPU. The board provides operations for signing and public key retrieval
+> > through I2C bus, which are in turn enabled by Turris Omnia MCU driver to be
+> > keyctl accessible.
+> > 
+> > Asymmetric keys and Turris Omnia MCU driver have kconfig-tie only for the
+> > sake of providing keyctl pkey operations but have otherwise very little to
+> > do with each other. Therefore, it makes sense cut this tie with a kconfig
+> > flag, to which both subsystems can then depend on.
+> > 
+> > Introduce a hidden kconfig flag CONFIG_KEYCTL_PKEY controlling the
+> > inclusion of public key operations:
+> > 
+> > 	-obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
+> > 	+obj-$(CONFIG_KEYCTL_PKEY) += keyctl_pkey.o
+> > 
+> > Introduce also a kconfig flag CONFIG_ASYMMETRIC_KEY_PKEY, which gates
+> > keyctl pkey operations from asymmetric keys, and is off-by-default.
+> > 
+> > On the other side, CONFIG_TURRIS_SIGNING_KEY selects CONFIG_KEYCTL_KEY
+> > i.e., it'll be on-by-default.
+> 
+> This really buries the lede: the important thing is in the fourth
+> paragraph.  Maybe mention that first, then only the obscure Turris Omnia
+> router stuff afterwards.
 
-- Patches 2, 4, 7, and 8: no issues found.
-- Patch 1 ("handshake: Add tags to "done" downcall"): 2 potential issues
-  (1 Medium, 1 Low)
-- Patch 3 ("lib: Add KUnit tests for the stringset data structure"): 1
-  potential issue (1 Low)
-- Patch 5 ("handshake: Pick up session tags passed during the DO..."): 1
-  potential issue (1 Low)
-- Patch 6 ("handshake: Add a kunit test for the completion gate"): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 9 ("NFSD: Implement export tagging"): 2 potential issues (1
-  Medium, 1 Low)
-- Patch 10 ("NFSD: Add allow_tags to the netlink export interface"): 2
-  potential issues (1 Medium, 1 Low)
+Sorry, I'll cut off that cruft and reorder, I wanted to know what it
+does with keys, as I own one, which caused this weird emphasis.
 
-Detailed reviews have been sent as separate replies to patches 1, 3, 5,
-6, 9, and 10.
+> 
+> It would also be worth mentioning in the commit message that the new
+> CONFIG_ASYMMETRIC_KEY_PKEY is intentionally off by default, to reduce
+> attack surface and to follow the best practice of defaulting features to
+> off; and that kernels that support iwd will need to turn it on for now.
+> 
+> Actually it would be helpful to mention iwd explicitly in the kconfig
+> help text as well, as it's the only notable user of the KEYCTL_PKEY
+> UAPIs...
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-tls-sessio=
-n-tags-v4-0-849356f6c73c@kernel.org
+OK I'd put emphasis to ASYMMETRIC_KEY_PKEY over KEYCTL_PKEY; other
+than sounds fine.
+
+
+> 
+> PKCS8_PRIVATE_KEY_PARSER should depend on ASYMMETRIC_KEY_PKEY, as
+> Sashiko mentioned.
+> 
+> asymmetric_key_eds_op() could just be made a static function.
+> 
+> Anyway, at a high level this looks good.
+
+Good, thanks.
+
+> 
+> - Eric
+
+Br, Jarkko
