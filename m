@@ -1,54 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797189850;
-	b=LFbMqHwHGhN4ZW0ZK4YoFm+aFabwORFJd0Gkl/IJqNiaiDh0IJTO9PwzT4BX3pE6d1qR
-	 lzRynUcOSBsUUAlYId5JXB/s1no7iCkSuhFyv1k080XZBcvMR3efkfJ1yFW6w2d2kSu9B
-	 Shkl+ck6BA+0ObBwS5utjd9Ng7Mg3nRvfKQZ860Xn5lvpoM72BL9X6fTZAt82NejH3pxk
-	 r3/UDPGF3yXWWDCVmDB33r342fbZgpGdKFaTnUWKH1itdxOhbpckoU6CD2SfMx75Sjbbk
-	 LICtMytPSzbw+TP/kJqzvOX7VevvwYFFCfUY4qqfFygoEZeBNUF8GL89nOn5ffv83Jg==
+	t=1797197138;
+	b=xtlVwNOtSuxBeaCY7CVQg1tHW/nW1VXz04dzuFoEXRswy3+dAWRRuj8u7zCUoJ8rND8l
+	 fFQqXO05peZJR4jkPcoz0TfrdeaXzZgwHl4mMxbPOLds8mCijiz4MGcdbfnkFVyJrrLjd
+	 tuPdwT5N9SvF/cOTSgRmpEbtcY17di1nMhw9I7STR6C88c1f0IzlVNjTSNaHSUYKwbljr
+	 LJ5FRXH+Q8itzjxNEOUOtNMq4c4Yfz45nufxCOkE0uPELflXhZ45lLYFhrJyifT/re9/Y
+	 k74ecUarI9AJn4Fd3tKNpMFHNeKFjcXxClcrNUZ2OzJK8tmyjX65LWzhPeoMN1TNYYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797189850;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Z9RkHPApKzIxwFfb3LZRkeRDud8Y2cS+cG+pQmMeLTQ=;
-	b=Ryq6C8gUxg+R3GfyZM4el/EjeE7qPcRZklq9iOVk+7bmw1REqCxQkJU3BUF/m/bs0Kiz
-	 ybGQWmMqCkfc+relaL/46QmasvTOp0Z6RbLXHHiHH6dS4MnAc7yxGArLxL0P9F7jDkqZ6
-	 2r8LM/ZQs8KKVrg+hf4tPnSIvZAJaAfj278aEtYf+YiXgApz+/rp8iphiVCZtmUvhyDpC
-	 Liqye/I0RGybvA9rUA26eGSiDteBjljaxGhb68Mz8Ej6+1vaMtfcJEell5wx3jL2OC5/E
-	 wFarHiM6+K4r01pdPJzqgVPinBe1s/ju9gXuwTULPwPDASY/O6Xj4nNbL5JyVXCNZHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197138;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bfGsk8FRCeCTljmGL9kv4cKiHWt9VDTcrsCgO2ElMdk=;
+	b=2RB11W76BknuJcKwmhczR9KfLAcxDrCsFwVWdY5pGSMfERUWSoW1bNSU97YxlTGS6Eol
+	 c5wLiYOHe5hV8uMhBoRvcNHb5FsOBjQJ4MBuLu3IhSD3Df+6h8oa7V/sBeRJPAutOH3UR
+	 EcxqjcngAUBbvw3WtFJ0gempI0sWsTvQA5JpfMQxSI/RU59LdV/MaBuulBv7YBOm4WyH8
+	 KFxKpPsiY1nz9ZtMCkr+uNvOOUeXMhEbNj7vuYaZs8xhLMgaj8UijlXzNu2UjwAV2DUmZ
+	 BlnDYylqfUcgcMiPqieuIjHH1tRNP4i8GTRl8DsegAdHV+w4aE+fcLWoG3ZZX6NnEUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmjOsWyJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AT1YN/Uq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3213606A31D
-	for <linux-security-module@vger.kernel.org>; Sun, 13 Dec 2026 19:24:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 75633606A327;
+	Sun, 13 Dec 2026 21:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmjOsWyJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68241F00936
-	for <linux-security-module@vger.kernel.org>; Sun, 13 Dec 2026 19:24:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AT1YN/Uq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 95E941F00936;
+	Sun, 13 Dec 2026 21:25:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797189849;
-	bh=Z9RkHPApKzIxwFfb3LZRkeRDud8Y2cS+cG+pQmMeLTQ=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=UmjOsWyJqIhGAE1ygb8eZf4V3yQI2KzGNgt7wxbi6ABsm1z44jCtUAtowH05SJ8DK
-	 OasUFqGriFy0NlIX4gc2gjz6pQJdNAA99B2Url/P5E6ZBcS8+wNYgylJ20V1FkZ3iD
-	 ptVpd9wEP8lrl2SUzl4I7tb4R1nt9B5cfudG0m/hs2a+BFnXk558+AI4XxJnGFh4nV
-	 QS/F6mepYPU7V0E0/UTPWF9KUodW4pmY1FYGARS7RN1FkCAuPOFsD9reAo9jzxP+KI
-	 P7R8+enlTKER+a8txhKJEUG3RgFA4coUz8opvORSoQKwNXUcN+WdzGEZNnZs+OybJt
-	 3gSN8FCCZ5xDQ==
-Message-ID: <sashiko-outbox-267183@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] landlock: Document missing errno cases
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261213191649.199292-1-m@maowtm.org>
-References: <20261213191649.199292-1-m@maowtm.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797197138;
+	bh=bfGsk8FRCeCTljmGL9kv4cKiHWt9VDTcrsCgO2ElMdk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AT1YN/Uq/QeAsfhgQLRpPiQkd/nkH13ztGvLVB8NK9y6ywUkALRfQSLtrtJsF/d1u
+	 oW0157+v+XRIx0+UC+XrzxvBaQJ0KDPIeNY3rp0+rXHGu1qBNbQQerZOodQ/u53MSC
+	 lkjGf/k/RaREd/OjxcbKIcyS5DxnUYoMNs+HS/vlGaeuli9Akk1M9flj7UOwumFP3w
+	 rzk3vkiH2/FbNmtNN6ValWAHY3qMZjJzHWYbechLkJPCSzL0OiROnilj1Ai2azLGet
+	 +yFmkgJJsX8/bVT+CLnSEC3xjyKqdBywUnPf8FDY/7ZfVSJoIsH2f0Coc82W6MM1uN
+	 o6GGi0pXvGl9w==
+Date: Sun, 13 Dec 2026 23:23:32 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
+	netdev@vger.kernel.org, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Christoph Hellwig <hch@lst.de>, David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>, Keith Busch <kbusch@kernel.org>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v8 00/14] KEYS: Drop key_type_dead
+Message-ID: <ax8M1BdQYIepnxeh@kernel.org>
+References: <20261212225653.4053928-1-jarkko@kernel.org>
+ <ax3ZG8D_fQjmP_ui@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,46 +89,36 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 19:24:09 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax3ZG8D_fQjmP_ui@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] landlock: sys_landlock_create_ruleset() ENFILE doc says file
-  descriptors
---
+On Sun, Dec 13, 2026 at 01:30:35AM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 13, 2026 at 12:56:38AM +0200, Jarkko Sakkinen wrote:
+> > When an LKM unregisters a key type, the garbage collector makes multiple
+> > passes over the serial tree for collecting live keys of that type, changes
+> > their type to key_type_dead and destroy the payloads.
+> > 
+> > Let  keys and keyring restrictions pin the module that provides their key
+> > type until the garbage collector releases them. This removes the need for
+> > key_type_dead and its multi-pass teardown. The user-visible change is that
+> > rmmod fails while keys or restrictions still pin to the module.
+> > 
+> > Subsystems caching their keys need to release them before module unload.
+> > For keys that can outlive their users, move the key type into a disjoint
+> > LKM so that the keys do not pin the client module. Reviews of the
+> > individual subsystem changes would be particularly helpful.
+> 
+> I went through Sashiko issues and they are mostly. I'll update this
+> probably couple of weeks from now.
+> 
+> No need for separate review better to fix those issues first. It's
+> important this is now rebased and they are visible (and totally
+> fixable).
 
-commit 36547cad90f95a124209fb2526fc725873d9b756
-Author: Tingmao Wang <m@maowtm.org>
+I got the issues fixed I think. Surpsingly much had happened since last
+rebase and this caused many mishaps but there were also mistakes of my
+very own. I think I'll send an update after I have cross-checked the
+issues one more time.
 
-landlock: Document missing errno cases
-
-This commit documents missing ENOMEM, EMFILE, ENFILE, and E2BIG error
-codes in the kernel-doc comments for landlock_create_ruleset(),
-landlock_add_rule(), and landlock_restrict_self().
-
-> diff --git a/security/landlock/syscalls.c b/security/landlock/syscalls.c
-> index 29e9d5d7399d6..f3314284efa99 100644
-> --- a/security/landlock/syscalls.c
-> +++ b/security/landlock/syscalls.c
-> @@ -222,7 +222,10 @@ const int landlock_abi_version =3D 12;
->   *   scoped;
->   * - %E2BIG: @attr or @size inconsistencies;
->   * - %EFAULT: @attr or @size inconsistencies;
-> - * - %ENOMSG: all handled access, scope, and permission fields are empty.
-> + * - %ENOMSG: all handled access, scope, and permission fields are empty;
-> + * - %ENOMEM: Out of memory;
-> + * - %EMFILE: Too many open file descriptors for this process;
-> + * - %ENFILE: Too many open file descriptors for the system.
-
-[Severity: Low]
-Should this say "Too many open files in the system" instead of "open file
-descriptors"?
-
-ENFILE is returned by alloc_empty_file() when the system-wide limit on open
-file descriptions (fs.file-max) is reached, whereas multiple file descripto=
-rs
-(e.g. via dup() or fork()) can share one open file description.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213191649.1992=
-92-1-m@maowtm.org?part=3D1
+Br, Jarkko
