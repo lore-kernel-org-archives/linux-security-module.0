@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182265;
-	b=Z4CmKmFmjr4z6Wdru2B19pBpttGpTJ+GHa/lJKEesK5bj2VPg6ET+bH795umvtoYfPWM
-	 2yyxHt+vSC4FMQPz8X5HU74S1pAyBh6W2mIM86//YT9PtMkDxYi0yxClRY9gWknx+VKTJ
-	 d9dkQf+GvCFdNHlyZ1oP+oeIM4WPUsL5sCbb8Lw5r4HHEvgzIp+zZjaP46hhv82UYX2O8
-	 0DMUuofRjGRwcToZcVrIcrHS/JTxgDmsV768Z+AkRBX+5Sx6HCTnAP/ntxJaqrXq2c0Zu
-	 ahnCGoI8SssgFVIsQl7twqNODbZM2E2a2iYe9RNL6x+nIx8Kx77dFy2P1eZ8oxbsOww==
+	t=1797184863;
+	b=bK0uCd1olZxlW43jAmn7414x7ysaG5meB8pmWxs+mHcZTurAyOrSNK9+AXKJJs+H5cky
+	 A9WPNGp/r8obwQUdaWHfdCNgWTZDj45XDvHlZ+wruXl6IConrah+tMZrqn/8FFvOCwvSA
+	 5U94wmW+uSYTxKkRW1edJAcm+7FGEClPpiaveUz//hubJlBr7tZW9uaKzkM9Ssubfh90r
+	 3OXPBQdepvTP0ZjJKwyAV0MEFPo/GUkhBE6Psb8C4Z7z/B+GFoAwtqqPdDsJZVJdyzuwl
+	 igCAp2cKUMZ16VwqjGc9W2CKeGmU2KQFaYHiGgjFmY18bWdW4iNvmLBRk4f3+Y9Qfzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182265;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yJRxyWxm2jSSQU+fRLEbqgQ+Eumq7S5txCMVkcR9/J8=;
-	b=nhp+X0y4z9Kor53TRF/ZuZKZLe12DMucQrU9oBcoVt5NaiRxnIsvitdeHQ52KWjD/moB
-	 oJVkSipTI/p025Sh8ufwYjX3A1zifblRaZB+zdE3Iy0jyh+dFyj58XzhNgesX7UyPWjiN
-	 2HUhNd/V/8sa+Ni0UWnoRb5mTWXx8LDkAnNm4MAN5URabElfXcgE43B59YM4kJaeXqizA
-	 +MXMP/2GShwYb61aOxzk5c8tKNdk5Mk3t+hYzBZAQX25vl7lpqLRnd4ymZmYqUxzYT6WZ
-	 ffw/7JCygCJoY2es32TH2qOymzR4Bparsife2KThiGlWZLAOc5M8oMPz8jvxc5vGXpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184863;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Am3abwE3ODmYxHOUossMh66ABMA3VPSvmULv143ULaM=;
+	b=0dzuk5tf7IiSq3ElBt5oNNrsxLEieDrpQnZXaj8XIqIJ7xl1JPqYfoSXT28m+b/5LuSp
+	 LKjEZyogcnTrjzqkbgVotL9RzZaeXKzdfWSfFmTQ/1lCL+PeaQhMm+A8dV2nxLQA+7mJG
+	 AxlMMX1FO3jYAs3jJLWURLK7u18YO+5aL3skZlOt24gca1voxezzUcB8EfuWvV6IIwrPB
+	 8Wh12Ro67NqioVZZAE8Ax4zRalyqa8KzPN3Us30JFx+d0NmXaVkMsTFdL9yVe+o4Ritp3
+	 2UklLzCbG9DphkfVWdYTbMao+Zn1dulZ+lPBjSYCG7pL077OqR9WwyRGIZ2n6yYReVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbqPjCc8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmaQaYeX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556BD606A688
-	for <linux-security-module@vger.kernel.org>; Sun, 13 Dec 2026 17:17:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EF348606A31D;
+	Sun, 13 Dec 2026 18:01:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbqPjCc8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0A2F1F01562
-	for <linux-security-module@vger.kernel.org>; Sun, 13 Dec 2026 17:17:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmaQaYeX
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 59DAC1F00936;
+	Sun, 13 Dec 2026 18:01:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182264;
-	bh=yJRxyWxm2jSSQU+fRLEbqgQ+Eumq7S5txCMVkcR9/J8=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=HbqPjCc83aTPltiE52FQ1O3QUgX6LWCRZZA0G5X/z7E6ddt+7XsUVRswEHTSaBSMu
-	 iJeFPrGhoN28OVhlJxTIufqimwYnWjt3KFnZ+Pi6NgKgXtbaWN1UYVAxNGjQN18Dm0
-	 xVvMLXfJA5juYP4kUVVtvnWCmQVpT2Rw+3AWokgsy4JbWP9d5gBwJ7EOxJXj+FXyQR
-	 b2Fh5vNxVyot1LfE5aV3nSkMIf0MAbAeiNTiwdrJHw91PPJJBALHacHH+qZINvuAht
-	 1KkJkDX//VCglJn3KW2MbPMVCstOqeUAwKxCL0l2kH4wl4RKwk+4OABjDPbmjy/uU4
-	 AhAfpg0VzC65Q==
-Message-ID: <sashiko-outbox-267051@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] tomoyo: check execute policy for AT_EXECVE_CHECK
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261213170421.632134-1-shawnq1@163.com>
-References: <20261213170421.632134-1-shawnq1@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797184862;
+	bh=Am3abwE3ODmYxHOUossMh66ABMA3VPSvmULv143ULaM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fmaQaYeXe1kY6/qkJcT2heiXwXqvChEYxDq/bVcywDrh/8A6v0lEuWY2329ncg1dn
+	 w4ffGxkDRZ+gau+fQqHlJIGn6qV7U7ypvMlFtPQGlrrXuzAVf2Fc3pojg6YixH36SR
+	 Pd1xddk3P/GB1RFzlKQFtFVkP5kB9lXNhjRSsfXCGLHASNb3r+MYB1M6O130XHfnxt
+	 A8PPWgVF2IWVfVmP6xdQxPQVmqD5kq2Rn5XvNuk0CVIuJhwgSbOVJC+RzbyMprLS3U
+	 al6w4tFA8/UoIlqKT5l9Tcz7CjF40SFf/Gq8GisrGjigEtDnduk1PmgA76DKu2ermz
+	 nEG4gwao7/ZoQ==
+Date: Sun, 13 Dec 2026 19:58:50 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Ding Feng <dingf3ng@gmail.com>
+Cc: David Howells <dhowells@redhat.com>,
+	Chen Ridong <chenridong@huawei.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E . Hallyn" <serge@hallyn.com>, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] KEYS: don't stop at a shortcut when looking for nested
+ keyrings
+Message-ID: <ax7c2jU-j4BKeXx9@kernel.org>
+References: <20261213005534.9426-1-dingf3ng@gmail.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,67 +60,83 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:17:44 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213005534.9426-1-dingf3ng@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] tomoyo: AT_EXECVE_CHECK mutates policy state and leaks phantom
-  domains
---
+On Sun, Dec 13, 2026 at 08:55:34AM +0800, Ding Feng wrote:
+> search_nested_keyrings() goes through the slots of a keyring's root node to
+> find the keyrings linked there. If a slot holds a shortcut, it descends. When
+> it comes back up to the root, it assumes that it was below slot 0 and that
+> there is nothing left to look at, so it ignores the slots after the shortcut.
+> A nested keyring in one of them is missed, and so are the keys in it.
+> 
+> It takes about 17 links to keys whose index hashes are similar to get such a
+> shortcut. From then on KEYCTL_SEARCH does not find the key in the nested
+> keyring, and operations that need possession of it can fail with EACCES.
+> 
+> Keyrings are either in the root node itself or below its slot 0, and slot 0
+> is followed before this loop starts. Anything else that the root points to
+> holds no keyrings, so skip it.
+> 
+> The loop descends since commit 4a74da044ec9 ("security/keys: fix
+> slab-out-of-bounds in key_task_permission"), because it used to mistake a
+> shortcut for a key. Skipping the shortcut avoids that as well.
+> 
+> Found with the help of our verification tool and the AI coding assistant
+> Claude. Claude was also used to write the patch, the test and this text.
 
-commit b41b5214a379fb146e42cedbb05ecab36c623dcb
-Author: Shawn Shao <shawnq1@163.com>
+Could you iterate the commit message a bit, drop the two last paragraphs
+(irrelevant information) and send v2?
 
-tomoyo: check execute policy for AT_EXECVE_CHECK
 
-This commit invokes tomoyo_find_next_domain() from
-tomoyo_bprm_creds_for_exec() for AT_EXECVE_CHECK requests and skips
-updating the current task's domain pointer when bprm->is_check is set.
+> 
+> Fixes: 4a74da044ec9 ("security/keys: fix slab-out-of-bounds in key_task_permission")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+> ---
+> linux-next no longer has this loop. Commit 75b037b3eb6d ("KEYS: Replace
+> assoc_array with rhashtable"), which is in the pull request for v7.5,
+> replaces it with a list walk that looks at every nested keyring. So this
+> patch is only for v7.4 and stable, and there is no upstream commit to
+> backport instead. If v7.4 is too late for it, I can send it to stable only.
+> 
+> Tested on v7.4-rc6 in QEMU. The test makes 200 keyrings, each with a nested
+> keyring, links 17 such keys to each and then searches for the key in the
+> nested one. In three runs the key was lost in 8, 3 and 13 of the 200
+> keyrings without the patch, and in none with it.
+> 
+> With randomly named keys I did not see the problem in 24000 searches, so I
+> don't expect many people to run into it. I can send the test to the
+> maintainers. I have not run the keyutils test suite.
 
-> diff --git a/security/tomoyo/domain.c b/security/tomoyo/domain.c
-> index eeaad421f15ba..4e61581b85dd8 100644
-> --- a/security/tomoyo/domain.c
-> +++ b/security/tomoyo/domain.c
-> @@ -875,8 +875,8 @@ int tomoyo_find_next_domain(struct linux_binprm *bprm)
->   out:
->  	if (!domain)
->  		domain =3D old_domain;
-> -	/* Update reference count on "struct tomoyo_domain_info". */
-> -	{
-> +	/* Check-only requests must not commit a domain transition. */
-> +	if (!bprm->is_check) {
->  		struct tomoyo_task *s =3D tomoyo_task(current);
-> =20
->  		s->old_domain_info =3D s->domain_info;
+It's cool. Should be still fixed in stable kernels.
 
-[Severity: High]
-Does routing bprm->is_check through tomoyo_find_next_domain() permanently
-leak struct tomoyo_domain_info and struct tomoyo_name objects into
-tomoyo_domain_list?
 
-Before out:, tomoyo_find_next_domain() still calls
-tomoyo_assign_domain(ee->tmp, true), inserting a new domain with
-is_deleted =3D=3D false.  Since bprm->is_check skips incrementing
-domain->users, tomoyo_collect_entry() never reclaims these entries.
 
-An unprivileged user calling execveat(2) with AT_EXECVE_CHECK on distinct
-paths can grow kernel policy memory without bound under the default
-zero tomoyo_memory_quota, or exhaust a configured quota so real execve()
-calls fail with -ENOMEM, while permanently slowing tomoyo_find_domain().
+> 
+>  security/keys/keyring.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+> index 357f563..7ed2016 100644
+> --- a/security/keys/keyring.c
+> +++ b/security/keys/keyring.c
+> @@ -785,9 +785,10 @@ ascend_to_node:
+>  		ptr = READ_ONCE(node->slots[slot]);
+>  
+>  		if (assoc_array_ptr_is_meta(ptr)) {
+> -			if (node->back_pointer ||
+> -			    assoc_array_ptr_is_shortcut(ptr))
+> +			if (node->back_pointer)
+>  				goto descend_to_node;
+> +			/* Only root slot 0 can lead to keyrings. */
+> +			continue;
+>  		}
+>  
+>  		if (!keyring_ptr_is_keyring(ptr))
+> -- 
+> 2.56.1
+> 
 
-Check-only requests also keep two other policy mutations: if
-tomoyo_assign_domain() fails in non-enforcing mode,
-old_domain->flags[TOMOYO_DIF_TRANSITION_FAILED] is permanently set,
-suppressing future real transition-failure reports.
-
-In learning mode, tomoyo_execute_permission() and tomoyo_environ() still
-call tomoyo_supervisor() -> tomoyo_add_entry(), appending learned rules
-to old_domain and to phantom domains that no task will ever enter.
-
-For bprm->is_check requests, tomoyo_find_next_domain() could evaluate
-execute, domain transition, and environment checks without creating
-domains, mutating old_domain flags, or adding learning-mode entries.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213170421.6321=
-34-1-shawnq1@163.com?part=3D1
+Br, Jarkko
