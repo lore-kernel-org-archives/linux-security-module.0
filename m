@@ -1,54 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797122624;
-	b=wp/sh7bKfbA0LiIPzzr3/wAp4lGbLQP+PhCHkncaCk0TY8NQzVIleoUjQ9zczDJ2vPGu
-	 r0adcacs+M7fD5Dqcw8VbDjok8MB0FSNr4xZ4HeYCNHbiIe73HaErOZlb86HRp7/v0k/7
-	 x3rscld90DggmHQwVtN42XIwSfDlA6wPvzfvVaXGNqyzuJOXBp8jGaj9sglwH2H43Yu91
-	 C0t4cWU9hwZ6uRO4RuT+x1jmC2fJwALjIiPjO5S1vVVkzSD/6IpVfpfrBDA/wweUGYVDP
-	 2Mbm6PNP3HDAZR6Q20NZEWvRnrJZkSgRnEfiXwxYKLHhceEAio2DityH4PAAj6wBhsA==
+	t=1797122868;
+	b=DRTiEH/xaouc8WuMJOFrB9kyXIZ/3t/XdmPUahBkZs6Ap/l6DyN0aR+qeV34IYN8dPPy
+	 YObmpM829I7vJm43TjZ1QVuMJF9hkXYb+mAcVeC7iBqr+6c/vEdFJDeOrwQKgUlgufGga
+	 syT+2iJjQUy2qOy71RjZsNCihvqdgp5WINuYw3WYSDWXvuDA0skmJOb1Zm6YQ52m+Y/mY
+	 KmPCYp2rdDfp+DVrMzISklFPa+1qhFlMRWQRfPPW90vrTF6YtOTUu+6ELyydc0iWBj9pG
+	 0a19aQlJeCYWbBhiJ8VoJ4mRNtrS237AKRxfR8LlKn/0ybg1gqU9vpMF36ujcOluWlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797122624;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4TOPvCpeulB+hc0xwrYuDuBLaPDmkneuSPJ2kGYx4Y4=;
-	b=0rKHTCWit9q8abG4jUlc0+ODE+ODiN3r+ldElZEV0knh0MgnTOMSFs+CVQOB/xQRRO50
-	 fEVa2YYWpWbTPTs83rXnkEAFg2VqdmKB5AP+ohmzczzsQRgtGBi+EqMhmEif8Af67woFg
-	 xdTPZZlzBV9iAaCSoDNj/inyzBvK9N3yAouMui8Z7GsTP/1mBlu1nOiUQG7WoPGf5S2kv
-	 39GXQRxCF9EEyx02tEkzmO2YgUSJC/YaD+LicqjPVPRrariZJaAhZoCIlgh8KALw9wVPC
-	 2eVcG39gEqd4adO8315Ks5bcDMJClmLte0uWeVin6uYUpcH+1Y/JwNbZfGUBdzQAYUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797122868;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZJglg0uAX6dhBZdS3cm5+MIrqN+a6ZZwJuFID8lTQK4=;
+	b=1l9dkBinhyWeYT78V4Lo2sxgc0f7zfiVy8zh2Z5jGTwtmB4HETEEvosWZjcv/1527dQH
+	 JqmxsV7LC1VWAslCVAW6PSY00xGgcOrmFjRqeq8DmiLlP/ywZMsx2hSguZx0qzOkl6xoD
+	 1MO28kQf3be28anDyl2uBFkiG6VYGWOMNojHH7uAugHjGjtBOBexfQCHVb+X9QZ/QnRWS
+	 8iRR/MtIQP9c9lalOfmYVOoK5LXxJ2MRAdioEqODCv7AhsT2Sy1xYSrtzfxXgxV9sNFcR
+	 FspIjw2PGxGiIXeCwvAjQjEy7ZDTeVCEYPuIij9thqVOFERc784l8Ad0cy7pfGnfjvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HswszmNU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YoWFsnh/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D35606A329
-	for <linux-security-module@vger.kernel.org>; Sun, 13 Dec 2026 00:43:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 54350606A31D;
+	Sun, 13 Dec 2026 00:47:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HswszmNU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38B181F00936
-	for <linux-security-module@vger.kernel.org>; Sun, 13 Dec 2026 00:43:44 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YoWFsnh/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5CC561F01562;
+	Sun, 13 Dec 2026 00:47:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797122624;
-	bh=4TOPvCpeulB+hc0xwrYuDuBLaPDmkneuSPJ2kGYx4Y4=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=HswszmNU4eAnr9BHMB/q5alifxTyxxIlKuwmdcsFH2wRP7jucgekxtuuPfCpp89ab
-	 NYJH7qUI3VYqYihbqCqytudT85kMSGnPJsnkzosqHdlNaR8Z3sggplASGFr6CagCNG
-	 Z62VqWI3S86ZHI/9CSj2MffR1XUeH4tIH8QrhzF3gRTnygYX1yTmyAH7pkhvNGILiL
-	 bdyfuDka+Hs+mE09+YZkMU95/3zgq5WzjZE/YKJbnDjiaoU6ssJmuGIK/V4sH6pw3X
-	 n5Jg+kSDNwi/1yPaEWuOcOEyFF58OUQONOR2yHFAr/yY5GlbZzDLZBx15jmHGzr2C6
-	 KeRWCm/DFESCg==
-Message-ID: <sashiko-outbox-266144@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] tpm: Opt-in HMAC sessions with tpm.integrity
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261213002951.116290-1-jarkko@kernel.org>
+	s=k20260515; t=1797122867;
+	bh=ZJglg0uAX6dhBZdS3cm5+MIrqN+a6ZZwJuFID8lTQK4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YoWFsnh/OTA5/57idlOIhJ8/4afGBTatvACmD9RrokHNnvI387xBstENHQCZV2hl6
+	 aBva7mBqfxsAFr5VIn4t+mDSgVSVy9rVvKbOS5L3M3jHgm/h49WmST4V6ailskfHz3
+	 h6Zo3pS0KET3L97ySiqU43OUM5bFTIQf9CHIlk35rE29U8GROh6m1l/nxXJKLmR2Mo
+	 rfyuEcknRuy4tLCuglvukoAklm07XI0Sj2ceEHVgXqEdKFSbbk4aqcy4WKJiBkFoa/
+	 B65szXuB9OJwmtx8a5dhnBl99nmpaQ6LnOB2R1WOcEKadaPU2T7nnE2JKA0by/oy/u
+	 PP5iRvxJREhWw==
+Date: Sun, 13 Dec 2026 02:45:05 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: keyrings@vger.kernel.org, linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>, Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: Re: [PATCH 2/2] tpm: Replace CONFIG_TCG_TPM2_HMAC with tpm.integrity
+Message-ID: <ax3qkaXDobCEfQbC@kernel.org>
 References: <20261213002951.116290-1-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20261213002951.116290-3-jarkko@kernel.org>
+ <sashiko-outbox-266143@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,16 +65,18 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 00:43:43 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-266143@kernel.org>
 
-Sashiko has finished reviewing this 2-patch series:
+On Sun, Dec 13, 2026 at 12:43:42AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] tpm: removing CONFIG_TCG_TPM2_HMAC silently disables
+>   integrity on upgrade
 
-- Patch 1: no issues found.
-- Patch 2 ("tpm: Replace CONFIG_TCG_TPM2_HMAC with tpm.integrity"): 1
-  potential issue (1 Medium)
+I can relax this change with default opt-out in this case, if wanted.
 
-A detailed review has been sent as a separate reply to patch 2.
+I don't know.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213002951.1162=
-90-1-jarkko@kernel.org
+Br, Jarkko
