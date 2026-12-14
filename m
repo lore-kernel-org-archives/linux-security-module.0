@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254389;
-	b=EnTspuoUU7wk8H6V4oFxvDjY95W/LCJ362vqt2CbTh91zfAvcNFDxi/zuh+vdkT3SDFv
-	 LCqm3s85x7UiJC/ZrXSSRAWyyXiF1zIdB0M9/Tt6MrW3Ts5lu5auvQt2axQlEprI+ccuj
-	 /2ZUNyMXxeJxeQR7Z5gNAOocrwveoeQHZBaAnRqyUWBG2AVldutgdsytFmZZkFoF655Px
-	 IX7oatMKPWbpxv3U7eG4cFeZygdjegjPYl93sH2VHWv3rqYd09zAcLWv3sWrrxaA1goEr
-	 BytQAh3Ll3+dhqBg23yyOTB8RDPL+82/siSfTsS998FZI6Fv/zOi+3O5H5JYHOGbgPg==
+	t=1797257802;
+	b=UNCo8hd1r2YsZkgCDI9RCv0r+aS0grqq31pDChogIRisANR32MLOSg4gmGp110TnvPjU
+	 IsIaf9PFN4EsJKrDJ5lLKmlHpzDYOYstGP9k9Tx2fzB9o/m7pkk+oiB+ufAl0P/HII+xo
+	 4omAzubaIuVxpCz6Hw1l4d+qxgL2BVZXB40d7pFe5QAdQIadZfrjvG45Fnu7FIg0yaw+n
+	 lN5xCke33Im655IXkWfuIj9O6ko3mwINOY30p1Um2WeaVDbGb/ayqs7Dgb4SXviVXwMjA
+	 mSsSh3i6Mf6xQzXqhsvdAFhx8nnCqvH40mYVLACS7fjPf1BR5BcEjFpXLgouqBYLr4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257802;
 	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Virus-Status:
 	 X-Anti-Virus-Server;
-	bh=XzA6QaCQ455wR6hzXvg6ofxDxo0vQuFYoiWqumsTSYA=;
-	b=CU7xmVEgwqITQ3KC2EluHm8oLAT7dA8f2Mh1VJ0r337bPVZcFyfDAx6cpn+y98DLyuol
-	 LXQ/mfDB8cCYIDwVWmaTz3r/fLSM1aZNEM03Dy4gI0hUVMNG6qxak1lArQ4iaGKPIWdVl
-	 MKFI5qfxpM085YggiT0AVIv6Td62XGAepMvoCYQRN4l5y//uuXHSAxTlobA3OGT3EAYVa
-	 OPhNZig08ezSynuqSJygRrZMPNEYe6jRUL7hGJY2F4ut+IYAIDCStr/OtVg6pCMr647uR
-	 m/mj5D5NQ6wVL7HYJxKZHXgjlnh9puV0S3qpA2lQ8F+lFn339OBDNYegedwDk1kyf7A==
+	bh=ZBD1VSJ9/qMTj4SyzjJpXjGGrt1hpcjZlqfe9NiXcbU=;
+	b=OkV2zHgePWavtNKJOJ/5B2PSFudL68CS27kEHzSnCDA22s9+SXX5H6qDC/1dvmjxKRh/
+	 1m8GyfqzPs8QRqon3To6M0aNL+ZlVqT5Re3fmEpJTzvqwL4Q0fBvpXWiPLk7m0sX+N+h3
+	 Tq8BgIe4++eywTrBqm+O3iJGfG7ue7QgFmxmGSR4Yo98+uMoArSGTmyTbgwTJ0zphekK5
+	 HmHoqqA/2m6d9zhHqX6mQ9y8dEUmP5QWqpnwGq3g+Yi7KK3N2EnMtaM10msRBwe8kHq9A
+	 5r4s7x6bfub7vOTQDkjMSA68sG/viXhrEY/G1l6kB4wiG47hccpZnEi2rTuAwAh9BUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=I-love.SAKURA.ne.jp;
 	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
@@ -25,23 +25,23 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A729606A338
-	for <linux-security-module@vger.kernel.org>; Mon, 14 Dec 2026 13:19:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A729606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA14606A32D;
+	Mon, 14 Dec 2026 14:16:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CA14606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
 Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BEDJ4F8033700;
-	Mon, 14 Dec 2026 22:19:04 +0900 (JST)
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BEEGIqm048639;
+	Mon, 14 Dec 2026 23:16:18 +0900 (JST)
 	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
 Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
 	(authenticated bits=0)
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BEDJ3b4033696
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BEEGHRU048633
 	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO);
-	Mon, 14 Dec 2026 22:19:03 +0900 (JST)
+	Mon, 14 Dec 2026 23:16:18 +0900 (JST)
 	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Message-ID: <e562490d-8df4-4835-b51d-cfbe20d7ff0c@I-love.SAKURA.ne.jp>
-Date: Mon, 14 Dec 2026 22:18:59 +0900
+Message-ID: <7b3a28aa-ea62-4006-b766-af668ed5e370@I-love.SAKURA.ne.jp>
+Date: Mon, 14 Dec 2026 23:16:13 +0900
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -52,82 +52,35 @@ List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] tomoyo: check execute policy for AT_EXECVE_CHECK
-To: Shawn Shao <shawnq1@163.com>
-Cc: paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
-        linux-security-module@vger.kernel.org, takedakn@nttdata.co.jp
-References: <20261213170421.632134-1-shawnq1@163.com>
+Subject: Re: [PATCH] tomoyo: Use isdigit() in tomoyo_numscan()
+To: Paul Moore <paul@paul-moore.com>, Thorsten Blum <blum@kernel.org>
+Cc: Kentaro Takeda <takedakn@nttdata.co.jp>, James Morris
+ <jmorris@namei.org>,
+        "Serge E. Hallyn" <serge@hallyn.com>,
+        linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261014165532.329933-2-blum@kernel.org>
+ <CAHC9VhR8=-yiV5p93sDvmnQZK3QmnDdmZS+J12muxx7VXPq5+g@mail.gmail.com>
 Content-Language: en-US
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
-In-Reply-To: <20261213170421.632134-1-shawnq1@163.com>
+In-Reply-To: <CAHC9VhR8=-yiV5p93sDvmnQZK3QmnDdmZS+J12muxx7VXPq5+g@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Virus-Status: clean
-X-Anti-Virus-Server: fsav414.rs.sakura.ne.jp
+X-Anti-Virus-Server: fsav413.rs.sakura.ne.jp
 
-Thank you for reporting. But I'm not convinced that this is a TOMOYO's problem.
-
-I ran a test program shown below (without TOMOYO). It seems to me that
-AT_EXECVE_CHECK checks only whether the file exists and is executable.
-In other words, a successful execveat() with AT_EXECVE_CHECK flag does not
-indicate that the execve() request will succeed if called without
-AT_EXECVE_CHECK flag.
-
-If AT_EXECVE_CHECK flag is intended to indicate whether execve() request
-without AT_EXECVE_CHECK flag will succeed (passes all checks including LSM
-decisions), bprm->is_check should be evaluated immediately before the point
-of no return.
-
-----------------------------------------
-#include <errno.h>
-#include <fcntl.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#define __NR_execveat 322
-#define AT_EXECVE_CHECK 0x10000
-extern char *environ[];
-
-static void test(const char *cmd)
-{
-        char *const argv[] = { (char *) "/tmp/test.sh", NULL };
-        int ret;
-
-        system(cmd);
-        errno = 0;
-        ret = syscall(__NR_execveat, AT_FDCWD, argv[0], argv, environ, AT_EXECVE_CHECK);
-        printf("ret: %d errno: %d cmd: %s\n", ret, errno, cmd);
-}
-
-int main(int argc, char *argv[])
-{
-        test("rm -f /tmp/test.sh");
-        test(": > /tmp/test.sh");
-        test("chmod 755 /tmp/test.sh");
-        test("echo '#!/does/not/exist' > /tmp/test.sh");
-        test("echo '#!/bin/sh' > /tmp/test.sh");
-        return 0;
-}
-----------------------------------------
-
-----------------------------------------
-ret: -1 errno: 2 cmd: rm -f /tmp/test.sh
-ret: -1 errno: 13 cmd: : > /tmp/test.sh
-ret: 0 errno: 0 cmd: chmod 755 /tmp/test.sh
-ret: 0 errno: 0 cmd: echo '#!/does/not/exist' > /tmp/test.sh
-ret: 0 errno: 0 cmd: echo '#!/bin/sh' > /tmp/test.sh
-----------------------------------------
-
-On 2026/12/14 2:04, Shawn Shao wrote:
-> TOMOYO checks file execute permission in bprm_check_security(), but the
-> AT_EXECVE_CHECK path returns after bprm_creds_for_exec() and never calls
-> bprm_check_security(). As a result, TOMOYO's execute policy is not applied
-> to check-only requests.
+On 2026/11/05 5:58, Paul Moore wrote:
+> On Wed, Oct 14, 2026 at 12:55 PM Thorsten Blum <blum@kernel.org> wrote:
+>>
+>> Use isdigit() to replace the open-coded implementation.
+>>
+>> Signed-off-by: Thorsten Blum <blum@kernel.org>
+>> ---
+>>  security/tomoyo/common.c | 3 ++-
+>>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
-> Evaluate TOMOYO's existing domain and execute checks from
-> bprm_creds_for_exec() for check-only requests. Do not commit a calculated
-> domain transition to the current task for a request that only checks
-> executability.
+> Reviewed-by: Paul Moore <paul@paul-moore.com>
 > 
-> Fixes: a5874fde3c08 ("exec: Add a new AT_EXECVE_CHECK flag to execveat(2)")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+
+Applied. Thank you.
+https://sourceforge.net/p/tomoyo/tomoyo.git/ci/0cf16e69e937a181b84bdce0dfe4e0b73db45308/
+
