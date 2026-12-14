@@ -1,47 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257800;
-	b=BBav2MWjw4bCJrElPcEE/PCS/HKyl8MydemS+lqPaTMHNoo98Ns4tgj49yihFddnx5Oc
-	 VeVpoaEBmwo+zD+ZpW5/F4tbO0U9dPQpOOyONnVjhGoAF9hClPPg+eZTwWVOpxidU1M0N
-	 adaysh5T/VGSGCgrISFKKFT9WwTP3rL5cbhbQ6+8W88RDMAWWUxv0ahsO4z8jv7tn3ODK
-	 UtXz/5du6gwWliQNyjrbgX17YqvNYKGUOnuwIdCBY1ptXLcjLkAi6DyQRPIIe1aOCZ4rB
-	 qoRvrcN28QkolyTdLfAbqiXm+5wnOfJAzMV/ss0zsJfroQde0TUsXUOpzSk4zC/msRA==
+	t=1797258276;
+	b=HTkhBHw6/tHajNDjV9c9YRkxYbHPehEhDAjVIqzxiYIWSpp7sm0itj1ZPZyV99uCR/98
+	 ze9OtK/OW1oau+iOiZ5a89YpP+rGKBn7n09BlrwmDBeEOFIIC5wLLip1UWSyY2yb3q0C/
+	 jAZLzzpWe6cQWvPkTdUeTmMHtIgH2t3+XuzzzdWHbkDUR5SHE1re7G0wpczW76NFwla1s
+	 RHd90+ZSE6z09OgM7GMWLW7qHLSG5nJVB8anBfbAQWqiXDwjKTP4LCZyzNpHy9gzPpL12
+	 MZiu5+axNXnzQO1VP0g1X8cBZs0ZF1Rnpsnjf4nbnZgBApsK/cCJ7zJ1+dIxfEEwCtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257800;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Anti-Virus-Server:
-	 X-Virus-Status;
-	bh=XQXqiESpvXTK10f5uaWk5GLdn3oAzfnYCjRopUUlMyg=;
-	b=rzwHkKYxQ9C6VNlsOBk69XrLlRQK5bUb/Bk/gp6/zM0msqtJhHQYZZxlqeBZOcN/u/IE
-	 nKFCFD81aT2hqCRPSpfjomA4D/Tzp7SFa3wBzRkMtzWwRBGzeL4OvtF2bE8rQJNsivFM2
-	 Isb9U3mQ9Y21xXU5WoxGDW9NgFw+gAUdB/6xaymdOKJv6uxzJnBCJG7+zoKge3n0JvLS4
-	 pqOIamsvco5Y2TVi1IvEmAtNiOTHyNWLncA2EcS9lYPc/BTejGYEAAtUBlT7PnuUSEag0
-	 MNNobZU5YeiKdf2Wr2BFEOgXPPGZdMHXc6lULlZ6aJ1SeSQItZL3vt6HEW+MTcdyzfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258276;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=tu1HoUXNEOpEi8qJPbULRUBYNEmpmah2e10azafO6Hw=;
+	b=RYHTnBaZNRa3uswWJVGAHQsqc+t0wqxVb4/Hb+9sR9HxZfLfVvnqhTYf1WIzWLw6k78V
+	 Jh954RqnpUCTdraeDZQ6kIa5bdzBeWI1t7hLxwYOuU92Dy0D45Zzjqy3pRQvoCNtK7eUR
+	 pdBodlItLLhSEAPnMKaFBi4cXUrD0pfCD2/KXWJeE6ypuuAfDqW02UjQXMuenv0t9X41q
+	 bfCg5S5fwp6Xn7JM/qdorSBYS3syTuQNXPIIzdzqvtnb3KNrq918Iy08IUNqfAM2ySL1T
+	 wcN9UegwE2pG3wn4ZJ/OUbkEVFPmT0cveVlN/g4DoWvgUPOKL/yW1XtmicG74DMMWmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=I-love.SAKURA.ne.jp;
-	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
-	arc=none smtp.remote-ip=202.181.97.72
-Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=WtnkFAmW;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7238A606A31D;
-	Mon, 14 Dec 2026 14:16:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7238A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
-Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BEEGLvW048660;
-	Mon, 14 Dec 2026 23:16:21 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
-	(authenticated bits=0)
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BEEGHRV048633
-	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO);
-	Mon, 14 Dec 2026 23:16:21 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Message-ID: <d2ce4d43-0b8a-4df8-80f3-388d62149673@I-love.SAKURA.ne.jp>
-Date: Mon, 14 Dec 2026 23:16:17 +0900
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB83606A327;
+	Mon, 14 Dec 2026 14:24:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB83606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=WtnkFAmW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797258273;
+	bh=8JyT+0z6PWOZNTtMu0CjXD/qIXAXLOUplIjtLA7eD9M=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=WtnkFAmWa9EM5mstKBTILBEWiLdLCYSOOHlLAztzdNCTNqIjjwJfRhaxwyU8B2Ypl
+	 7FUQ6bdnSYcix2+JQuonVibC7hWrBSbUcZR94xHugTm/Pk39PxJszOoq/2FeAwHM3N
+	 mqPLEkAJPiC5/lRMN3BmpZS0gHxlGGuReS9aLvds=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:d341::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 2AFF81C00D6;
+	Mon, 14 Dec 2026 09:24:33 -0500 (EST)
+Message-ID: <bdd16bf5cbf9de3eae58be56302f96d8edcb4cf1.camel@HansenPartnership.com>
+Subject: Re: [PATCH v2 02/32] tcg: Add hash and HMAC helpers for TCG
+ algorithm identifiers
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, Alec
+ Brown	 <alec.r.brown@oracle.com>, Ard Biesheuvel <ardb@kernel.org>, "Daniel
+ P. Smith"	 <dpsmith@apertussolutions.com>, David Howells
+ <dhowells@redhat.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric
+ Snowberg <eric.snowberg@oracle.com>, James Morris	 <jmorris@namei.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet	 <corbet@lwn.net>, Jonathan
+ McDowell <noodles@meta.com>, Justin Stitt	 <justinstitt@google.com>, Mimi
+ Zohar <zohar@linux.ibm.com>, Paul Moore	 <paul@paul-moore.com>, Peter Huewe
+ <peterhuewe@gmx.de>, Randy Dunlap	 <rdunlap@infradead.org>, Roberto Sassu
+ <roberto.sassu@huawei.com>, Ross Philipson <ross.philipson@gmail.com>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Shuah Khan	
+ <skhan@linuxfoundation.org>
+Date: Mon, 14 Dec 2026 09:24:32 -0500
+In-Reply-To: <20261214021420.1799762-3-jarkko@kernel.org>
+References: <20261214021420.1799762-1-jarkko@kernel.org>
+	 <20261214021420.1799762-3-jarkko@kernel.org>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -51,23 +107,33 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] tomoyo: Drop FOLL_FORCE from tomoyo_dump_page()
-To: Chris Down <chris@chrisdown.name>, Kentaro Takeda <takedakn@nttdata.co.jp>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-        "Serge E. Hallyn" <serge@hallyn.com>,
-        linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <3c1a731469fb589685dd2168f7c8def736d806cf.1795863061.git.chris@chrisdown.name>
-Content-Language: en-US
-From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
-In-Reply-To: <3c1a731469fb589685dd2168f7c8def736d806cf.1795863061.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Anti-Virus-Server: fsav113.rs.sakura.ne.jp
-X-Virus-Status: clean
 
-On 2026/11/29 3:04, Chris Down wrote:
->  security/tomoyo/domain.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-Applied. Thank you.
-https://sourceforge.net/p/tomoyo/tomoyo.git/ci/cde3229c62e53217d0623f0332513898831d1411/
+On Mon, 2026-12-14 at 04:13 +0200, Jarkko Sakkinen wrote:
+> From: James Bottomley <James.Bottomley@HansenPartnership.com>
+>=20
+> TPM sessions and trusted keys both need to select a hash by its TCG
+> algorithm identifier. Put the dispatch in linux/tcg_hash.h so users
+> outside the TPM driver need not link against tpm.ko.
+>=20
+> Provide digest sizes and incremental hash and HMAC operations for
+> SHA-1, SHA-256, SHA-384 and SHA-512 using the crypto library.
+
+I think this should also have a selectable Kconfig option somewhere
+(probably in lib or lib/crypto because that's the dumping ground for
+things like this)
+
+config TCG_HASH
+	tristate
+	select CRYPTO_LIB_SHA1
+	select CRYPTO_LIB_SHA256
+	select CRYPTO_LIB_SHA384
+	select CRYPTO_LIB_SHA512
+
+So any consumer can simply select TCG_HASH to enable all the hashes it
+contains (and we only have one place to update if that changes).  There
+should also probably be a guarded error in the header file to cause a
+build failure if a user forgets to select this.
+
+Regards,
+
+James
