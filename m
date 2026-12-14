@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.25
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797236138;
-	b=09skSt9HxkakCS0DrLDcJ/3M30YOzc9IJBGjEbf/Ah9OdFtRr6/7ss8T3KF/OIgzD6Er
-	 JHmFvxeRPBWV4rZuNV0plhnSMyj0cKHxkG2FvJIIYalbiWxuMKnshAepqL0PYJAhajTJl
-	 qvlBeLQYvdyEPWIuzEhUaG0d3LxEQ82w5eI9XGHFyk7jc7jgGv35DEqzXVHD1o8Brlihv
-	 wvG4jdqzkbkKGcyxAjS/CDb1yB1aF6OLjujJLA7iiqJKgmobdb+qANT6OxjdrubiFnDS2
-	 3KqS73kioSeR3V5KuTOjAILn+d9SjWXJUBKl6+/98BnCrujT3/GKJJO1cBTHC9+J+lg==
+	t=1797238868;
+	b=H6Nxkcufg33F8vvkTwp2jwGr/8efX/bSAGhrdaIgEMrgCrvbfVGwFCKj5HyGDFp2kpL2
+	 vhrM4olWIOBQQYMNyS29s7DosBfdb7Y3TOhLprpGR+kY2T3RNRqR7PBXVnXcABHbgs2IC
+	 cBMMb/ZTqrk8gm6hxsThLF2BrmPkvJduh2hty98kNNmD7WbOwIUE8cO+tuRjW9GQ6T0gA
+	 xzlUTdJuIbGlnyLZcymU9dhoK4d8XC/D6pUmn3v1HrlauHc5m4yvv77jjlPirG8WNJMmd
+	 Kto4pZiYztFjjvZuFiwWIR9iLJTjMAnqqu+hz+1hZGpOmW6gs8diRAdI6D9YE+ZON2w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238868;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,68 +24,68 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=U9kHKbOXjD59Eua0BBVA3lI2V9oodhCemkQt3wIn2vk=;
-	b=zPnT2fDKodI7RvY2BsX4uzPDyrkBAKmMJCH9/uTTbu27AsNoIrOU1SBF0Q1g6AhEL6C6
-	 ssFVcKWgoj+ajoOiy0bBbfIuZDJe34PQ+KT0EE9SqIYHWNYcmQGvk9NNU443mUzMCGWVb
-	 zXO3APbITa3VDnvafcj69GsWeCNeTuvni62xhoZLF6uW4+P7eXICrackzb0byNDzE713x
-	 Oe191WQZUKuXUmAMRBU3OtlH4Y0HFrp6hrEmtI5wN/251BVnqYc/cg3vHK/5db25k/HUX
-	 7x1hbGlDoAeb//rTTCx5IYMmswopnpcQOhCLrWKHZIL/T62BTLZs+3RqbwMsEdejR2g==
+	bh=lReSw2JWlGcQqtYKrI21kL7Khw2MsHArG+1GUeZBbDo=;
+	b=S/raidjrkZ4kBcCIly+Fa+D2sUj2bmCfmlkh/swjGiaK4I93M8cVR8qyLb/XY3YSTXpp
+	 uy8oF/1Pqz+ZqdBkU3teWIkZg11RPSxmK7fjXBdfF7MgnbISqh4MRO6AHPPJ3OkPqh/E7
+	 GkGst7oJMrEzzzSgY80+LaVwWYAfGFsGJnl4Ch+mDAtc+0I49lMq9LsiRizYxnW+j7MbS
+	 Y/ceyM6DkY+Idu3npe4m3V7WZ0G2iHhgM+C4hFr2qNoRSGSyxZDsh1zA3qx6kO12yrjMT
+	 JCZ7Rej23cV8HlHj8cc2sUeTVsDF1yO6nCS5bAGlr2a7DrRaEImrqpXngpCtsmib05A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=S5U3rleJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.25
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012025.outbound.protection.outlook.com [40.93.195.25])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5O1ZBIkE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.10
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011010.outbound.protection.outlook.com [52.101.57.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA66606A31D;
-	Mon, 14 Dec 2026 08:15:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DA66606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7946606A32C;
+	Mon, 14 Dec 2026 09:01:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7946606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=S5U3rleJ
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5O1ZBIkE
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uOBEnOgS6lIBQSHMG7Rl2ZgPdYlu6SrxGUIXlywMI/o47NAVy7W8VR+FtoVKGZl7vxbmoNdsZamwfDO3HJymRc/nb5O9jtzG8WadumCBZRDeORJhnCz27uiFdntKhClQ+jm8st/Itpb1AyOD14+k7M16lnnGWEqE7kInM4+5NSlvWscDrrLN825VGMv2c1v1zoDH2JiGvG/BYYPQ6RraWPs7WY4WC+NPhkVDkzHMBHugPFYOYHayW9NdnGqCL0Eo3ZwQRa/wD8R8iflHwkFGCZZiGa5G5X95F1P3HhKVEx329deqhznYGYn6sP+sRPaRu7i+Hi/lmrqLATJ8U5h+Tw==
+ b=qQtTeNOUgsxfanmmiKag/OnZZ7vZI4AzevRfVMQV0mWrPNa5c5opvWEoCLMyXakVz698WyLSPiwdiz8Ym++kV0iyYJDn3GQ40ZKkHKbWQ+X0q0NqbrFtR8tso5EoSD3InjZ7a3oRaOtWKF2lVRAhTVSyDFGBOJImgD9q2q4NdywyLBYpNaN8Zl96ITGJ5WQ3lYGHRhZIjJrrLEPZl726NrtYjqz5eL7ke4mENS/+1xkwxVu2m6my+WP9LTaRs0oUFwB4SuTQz/vsPfFIj3WUSg1w5duMpSewr5x6t98gXXkq5PArwtNfTaXW8KbSgRUHyMIQ9RLtynrNzYgLFF1HwQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=U9kHKbOXjD59Eua0BBVA3lI2V9oodhCemkQt3wIn2vk=;
- b=Jbi6hxYFqxZbW+t0eXiOm6jT4M99KGaouirf5Mj+0n+SCzeZn1Le2YWbWHDWshh1btYC5lvAdEzp7h0c46Px3kkWSa8Xbf/bmmC4k777pn5y6YICLnfneBuH24t2N5vnulRocMDZoZiUz2bpBncthsK/khooyfPcynfmGifII7mqelXmNv5Jf83yA94Zrzk+XsquFzGg3sLTNvFZ0ONQtI5NpGtBRtyZ60iaB69BW4Z/X2Blmkvsxh+YKSAhJ8cXXBkS/hpUeCwiBCFtDIMpHDz/clI4Oz/EGVbhvUL0IIVm7WushA4a25vzaC9HsAfu20MfM/B2iO5afh332RF8TA==
+ bh=lReSw2JWlGcQqtYKrI21kL7Khw2MsHArG+1GUeZBbDo=;
+ b=P7s0Zs4FF36+84Sw7KgrTLI3jG1vVl5+J8lPK8yjN/cmdHkvbXSn9uGN+pjo/muLw+L8+tkxcCO9MsWoX5Vmkpe0ZAk4QYuhrKQMfYi1+L3ejJPCUvBAxSDfveGcfnw9jTFO99Ipi23LQy2v4VYQ4ntCnAWc5dNnLoCwKvwY7gzh0AVc4NNxx36XLrrCt3wlcMFJGEdCgbtVfYh0Y+SKhmKT3pv0xLmskmc/IXvpJUjeSQ4WN/l63JfGwXO3rHenO3Q0YOS0ydpqROAQ7a78CojTAj1dd/4aW0WdYbSZedJgPK3rEx1E0A9/QbWiPKsJS+9pmHaKP2vWOU9MhxWDOg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=U9kHKbOXjD59Eua0BBVA3lI2V9oodhCemkQt3wIn2vk=;
- b=S5U3rleJo2vJTw5ZeuqPtvQ/t5lksr6MTvnVzoddvsXVLNi3qldFojJl8Nb08JIA0yaeP2CaEbZlUb5cJDgRFIDpPVRB5etbUKeRuvxL3PG0l0HNruBh7fqWkcQJdMCJlMtNA4J8TVGdssIYkCuh6/m/KFyJZHPe5thdAGnCzrw=
+ bh=lReSw2JWlGcQqtYKrI21kL7Khw2MsHArG+1GUeZBbDo=;
+ b=5O1ZBIkES80+6wNHPSYjTaoFwv1E3xRfwmitC5i6dzue23ROX7Qr2RgDrmmmgUURor7ZH/mtVHyE0YwcfnqRlBa+r7SQFXf3HRFoNvH6bfbvhxwA4k4EUzXcnzMM4BjDhHaEheAwI53wgIUWHKFtSDhP9U8Be2pN+8p16yA1lAo=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by MN0PR12MB5833.namprd12.prod.outlook.com
- (2603:10b6:208:378::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Mon, 14 Dec
- 2026 08:15:32 +0000
+ (2603:10b6:806:4db::10) by SN7PR12MB7933.namprd12.prod.outlook.com
+ (2603:10b6:806:342::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Mon, 14 Dec
+ 2026 09:01:02 +0000
 Received: from SA1PR12MB999228.namprd12.prod.outlook.com
  ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
  ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 08:15:32 +0000
-Message-ID: <b1557d90-4586-4622-a78e-a93fa12a0ca5@amd.com>
-Date: Mon, 14 Dec 2026 19:15:20 +1100
+ 09:01:02 +0000
+Message-ID: <73832d0f-7da9-4135-960c-4a123ab134af@amd.com>
+Date: Mon, 14 Dec 2026 20:00:52 +1100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH kernel 2/4] crypto/ccp/tio: Do not ask the TIO code for
- the SEV-TIO command lengths
-To: "Serge E. Hallyn (AMD)" <sergeh@kernel.org>
+Subject: Re: [PATCH kernel 4/4] crypto/ccp/tio: Move the SEV-TIO host TSM to
+ drivers/attestation/amd/host as a module
+To: Jason Gunthorpe <jgg@ziepe.ca>
 Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
  linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
  Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
  Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
  "H. Peter Anvin" <hpa@zytor.com>, Sean Christopherson <seanjc@google.com>,
  Paolo Bonzini <pbonzini@redhat.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Jason Gunthorpe
- <jgg@ziepe.ca>, Lukas Wunner <lukas@wunner.de>, Jiri Pirko
- <jiri@resnulli.us>, Tom Lendacky <thomas.lendacky@amd.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Lukas Wunner
+ <lukas@wunner.de>, Jiri Pirko <jiri@resnulli.us>,
+ Tom Lendacky <thomas.lendacky@amd.com>,
  Herbert Xu <herbert@gondor.apana.org.au>,
  "David S. Miller" <davem@davemloft.net>, Ashish Kalra
  <ashish.kalra@amd.com>, "Steven Rostedt (VMware)" <rostedt@goodmis.org>,
@@ -102,14 +102,14 @@ Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
  Ackerley Tng <ackerleytng@google.com>, Fuad Tabba <tabba@google.com>,
  Xu Yilun <yilun.xu@linux.intel.com>, aik@ozlabs.ru
 References: <20261211103813.3880585-1-aik@amd.com>
- <20261211103813.3880585-3-aik@amd.com> <axvv1XmLo+r+1qZo@hallyn.com>
+ <20261211103813.3880585-5-aik@amd.com> <20261211203031.GJ2497031@ziepe.ca>
 From: Alexey Kardashevskiy <aik@amd.com>
 Content-Language: en-US
-In-Reply-To: <axvv1XmLo+r+1qZo@hallyn.com>
+In-Reply-To: <20261211203031.GJ2497031@ziepe.ca>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0175.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:249::26) To SA1PR12MB999228.namprd12.prod.outlook.com
+X-ClientProxiedBy: SY8P282CA0009.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:29b::11) To SA1PR12MB999228.namprd12.prod.outlook.com
  (2603:10b6:806:4db::10)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
@@ -121,199 +121,105 @@ List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|MN0PR12MB5833:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8e37505b-fd98-44e1-e301-08df59ba6c24
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|SN7PR12MB7933:EE_
+X-MS-Office365-Filtering-Correlation-Id: 48d55d9a-ba93-4c56-680a-08df59c0c787
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|7416014|1800799024|366016|10067099003|3023799007|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261021123027099003|261026121527099003|261009223027099003|260925022911599003|4143699003|11063799006|260925021311599003|260925021911599003|56012099006|22082099003|18002099003;
+	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|4143699003|11063799006|6133799003|261009223027099003|3023799007|18002099003|22082099003|56012099006|261022075727099003|261102123227099003|261102130727099003|261028144727099003|261021121427099003|261026140227099003|261022105027099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	wSUwUofHWeens9lUnZHGzi4bDIz3z1/+/Kz/vF5jbeG3oi8y1tQUOkTrf2VE2lU6yObc2a4RLdk8GixDkHkujGJyecc8L8miem0rx0vuyEkRTrUYC1a/TNTxJJazx1IbE3a2VkffPhaXaHpcp1nle2BCIESbYb4Wg7lzqVx6QP0SIK+LASInz71XoG8N6PGNHwD9qQVmIIBei7V4XPbvXYpz6YaIc/c4f1i+dHVdIGMxOzxGrO5GJJR1S982X5pm5BIGeSK2O3qMlqKlG6/qhEYhNkeQHq7C9k7bzirPbny7JdQ6J2ERHuiFXGdxaj6TflpxSlgFEYx+yf5KI1LBB9m1MX0kOnxmJmMCG/7VZLSfTnG5MxLt2dapPx2q5GqbB4dAbJnxBHFRerBNWa8UeK2kvhzJH7UWcgasC/dcT9rgsMKLcTD90rZ1bNuILnVRLlrA1kokXKTh4q3KGblBRY3qjg8LNw8s0Kn7NlPNkel90Jm92vmrqTZoGoQyGhf1tOvoKUtKVO3kMbEirTUzOEFFxLfY5ginbU2EBA//kFZJiiSveANHHyZ5BZtvmVV0KQFdlWV6jjqD6wnvSaRFJz50HQ9V+sO7GikBHJxKXlRDVg9UTKqZJwisAqFzkxjvRNcO8TSMdj+tdboW2yNFdSGGnEogEGB3ABMXV3cfRhw=
+	I+jwp0dS+tYaWFbmnzRlYaOKpKQnDL+F8Rz97Rm4EMJxCzV9lo7jz8VwI++k4ok2+/lOg4xrTqN/Q81LXrJow6gyAFpz1vyWO3WDweHLo1jWSAxv59yQYaRBdh8HuVGlc8VCiW0ZtxCDT0CYVpW9cWUd6CnawBjLWAqRYEuvr1fFzDr/d7v2IiFOgM+IDaUCagva8n4Y1RjgsaZxW5yylGA65hsqhWhfRJlJyBwrVJHToGGhTtRCTmv9Wot8lTCQHz1j33CJkH2DS1YCzv+xSbZMFwuWxkOAPr1LVQMdXMIcbOWEzVJ6T2fSRnyw/SEvPw2Kf+a5kEjHYZ/yItVN2TjKCIW5rLWLHa/yChHEdBDXvGcpyVhMm+X3KsUvca6r5fQMXHQAbPwPbChJkuyeABJBgpEq4hZU18NMV5PCtpdjRbZA3wisBDziwK2pp6KVjUFcZtsQB8mT4E0XcfdbBSj/gn0nXnyQSsL4YBinDkvZqivxdCKDEaULxmFyvJqzZwrcFenjV7YgAy8RQiFnMD5N1/k7vXe7HiAUqpy3GHANcTp+E4Ow5G845jMI86alBD3qPvy1mME1Vv/lXGOhDjR9WtutPPKyi5Bhr89FoTvQMStQvoDHANVbcvITmrZ7XDihjxRrFluDvS+aWZd1LswJWtgui2H5rFhY9sYyAVo=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(1800799024)(366016)(10067099003)(3023799007)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261026121527099003)(261009223027099003)(260925022911599003)(4143699003)(11063799006)(260925021311599003)(260925021911599003)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(4143699003)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(56012099006)(261022075727099003)(261102123227099003)(261102130727099003)(261028144727099003)(261021121427099003)(261026140227099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?elNlanptMmhXM2M2NUpBMis0eWJ4Nys1WmM0eGdGZktqMzNWTy9FQ05MNG5q?=
- =?utf-8?B?eTlVOElnZ2tDc0g2N1lMQXE0ZEYyc2cvcXYrNFVUZ2o2WmNhTVllaUhJZ1NZ?=
- =?utf-8?B?cUY3MElTaSszME1vTDYwMmkxdzlEV0ZlRlV5SDJWOTJhcXNrWE11WlZsaHor?=
- =?utf-8?B?SXp1OWltYkMyMG5xNEVJSjB2aFlZUnhmNnZzLzJtQWlDL3VZNzEvQXNvckky?=
- =?utf-8?B?NEZER1VyakZsS1BZZzdxZXRGN2p4K2FudFVGdGkvMEVCMHEwaUlCQ2hGN3l2?=
- =?utf-8?B?dDNSYkZGQktaNmxsYjdycXExMHk3Y2ZwUmRHZGN3UlcvdzUxdSt4Z3JwMktn?=
- =?utf-8?B?Rml3ZDRmbWpLTkV0M2RHeVBWcG1WUmRZWFhKTnF3SkNEN2RPRHUxbkp6aW5v?=
- =?utf-8?B?NmIrRCtZTjFIYkJ6R0dYanBMZGhJekNXNFRMTFJOajM4cEROYXdzdjdtQkpT?=
- =?utf-8?B?TUFVbW1aKzF2Ky9SZitndG9FSHIwVWN4TVpQZ1BwdmNXaFVzelUxQ2JtU2ZE?=
- =?utf-8?B?UjhSZm9mQW9xS3VGMWd5eTNxWUxsUktQZVB6MTRnQjkvZEM5K09ORHpwcXph?=
- =?utf-8?B?dVc4YnpERXR4TisxK05DY21lbWdXV1ZmSmlsaGMwc3p4L3NmSk5zbnVoS0ty?=
- =?utf-8?B?Ry9Id3l3UWVFaWZndnllR0VkYytsUUx6ZllSaTBKK0ZKWmhkRzAxakxYY0hs?=
- =?utf-8?B?cmJJbUh3cDdKYnUyOVNQQkNBaTdMWC95RHJra0FXTDV5V0x0cm10Z2QvSDZr?=
- =?utf-8?B?eVVOMjlnQWNyT09kU3pGNytWcTVtWGlLVlVVaTBCYmRWUXZlSGd0WHIwbXNr?=
- =?utf-8?B?RGRnckZZdnJQS0paQmd1M1JJN1Z0MTlRRU1lUzB3S2hSRU9ad2p1N21XNUhw?=
- =?utf-8?B?Mm5ueFZPejVyN2xEa3pPME12SHBCRkpNLzJQMDZFZGpsU3pnMzJnTE1iejA4?=
- =?utf-8?B?bko2cU9MNEtvdEltVUpHSnIzcXhCVTM3b3NyUHpad1BKYVNQZXl6WHptRXls?=
- =?utf-8?B?TTlMWmd2V3kvS1pSbFBIdE9WWjlzTjU0Yytrd3ZvaWpmbXJ0OTFidWxxbXZh?=
- =?utf-8?B?ck9qSXNwaE82RDVFVnVPMGZrVW50MGJJY3E1VXhHQk9kRTlPTFhTdGE0YnM1?=
- =?utf-8?B?dDQ3cXg2UlJvTmNhTzFEakJoUmk5ZVIyTGZkNVpENHk5NlZkbER4cStwaTZB?=
- =?utf-8?B?YU1UQUZ5aDUzaCs2ZnVrOU96UDJObGloODRWTFhROWNjOVpDSGwwVTZVdkJy?=
- =?utf-8?B?eDBZR0t1Q3J1UjZSaE9GV09qby8velJkdGxqQllnWkRkWlNFVm5xQWVmZzBC?=
- =?utf-8?B?V3ZHTUZ1RExqV3M0MGNOWGwxMkFYdWVGeVlWTUt4SkdlOWx3N1g0U081a3lL?=
- =?utf-8?B?Y1BKVFY3VFFRZlRiUE5GcGFWbkdIdUJlL0xGcjJ6OTUzYWJtME1Ua21MSXQ4?=
- =?utf-8?B?WG1ib0FrTmZrTzZxcFZDc2oxb05UeWVLM2VaaWhLSGJiNmlwVmx4Vk5SM1FB?=
- =?utf-8?B?Z2JZKzhwU1FiajJyN1dkckpSQSt2YmoxUzRROEEwNjJHWmFiVEorSUhxOVZk?=
- =?utf-8?B?MlBteUVxTENoMWtocEd6bW0wOEwvZ213eVVkVkFpaDloSEQzSk84cVNwc2tJ?=
- =?utf-8?B?emcxQTVFcGR3bEhENVhoWUFweUYrK2tEN29hMit4Q3FoaEdSZWhqRWEzVWx5?=
- =?utf-8?B?REJBeE5ZczJ0ZlZLN0VCTXgrcWpucTI2dCthb3lheEhReStNbER6RE0yalgv?=
- =?utf-8?B?K2ozTDFRWDRCaGRYOUlsK0hiYnhEYTZQUkwrTFFsSnF5SFhWS0xNWVd0Mmpq?=
- =?utf-8?B?akZuZ3RnV3RlVlc1cHpKUGkrU1FzR2FlY3RaZzRDR0g1ckNndlliS3hTY3hP?=
- =?utf-8?B?VjVJV2YzMzlFOStibDV5UWhUNUpuY1k1alN2TEdqTmMyUHBNMEJFajNHb29V?=
- =?utf-8?B?Qno5VWozdnc0MjY2VU1LeEFjQWh5Qis0UzNnU1oxNGgzRnV0NktxZzl4L2V6?=
- =?utf-8?B?aU1xdFo1YkhabnJhcUtKa2NOeGZmL2NaeVY4eUtSNkRTUkI5SzlGQ0pON21N?=
- =?utf-8?B?YTdXVE9qajFObFRiWjVJTXJNOXlKbHFlM0NhVW1wY1EzUDJLelZCcjZyZXRR?=
- =?utf-8?B?ZnQ4cEIyMVI2SnZBbG5Fai9MVFYzbFdNNm9oMUpOQWM4aXZQL0NySkx2WU5Y?=
- =?utf-8?B?Q3JBQlBjenJYUE1GMW4rdVpsSG9YcWZMQ3hSSVd4dkk0Vm9qTkhjZGdZalUv?=
- =?utf-8?B?Um4rMzhNT3owQm9STjFNalJhWTVFS2VzVWFxM2s3WXI0cWdqVGFDVklELzdh?=
- =?utf-8?B?dXZYUUJueHFkWjBPZDBnS0cxNDZUTWhEUGc2UDluY3RFOXVJTkEzZz09?=
+	=?utf-8?B?RUxyWGF5Ynp5RVJsc2JSSE4vRVQrK1RlUDk3Q003enQ3NTl1SEZ6MkRVVnZX?=
+ =?utf-8?B?RmFRRFIzVmZFaWd0bEp5enl1M0hvRzQ2Ylo1VGZnVm5LeFZCd2NGd01Zc0pR?=
+ =?utf-8?B?YTZWTEpFSGQ2ZDRQTTNoS3RpR043UmpOcURkOTFuMVR2YlZWK1o5MzdqSkFY?=
+ =?utf-8?B?SHlSMVNPSmpYYzQ4R0lOZlVNQU11VFVkWlBSUE4vbUtkRlpQK0w4a08reEE3?=
+ =?utf-8?B?NjZtWmJCL1hOQmc4aFQ5SmZZbDl5VGlLeUd2cytYN1B6cTNCYlBBYXFTZFky?=
+ =?utf-8?B?QVVLS0NuU2krNlRuUVJVTUdSVmYrZHYrYTdLMkZKS1hlMGl4SE9oVTk2ZG5X?=
+ =?utf-8?B?OURENTdpTHRjTWRlWHVtc3YzeU15SlBvVFJ6Yml1ckRlMUhiSEIvZjhJSXpv?=
+ =?utf-8?B?Z2Z2OFV0bnA3Uk5qY29QTWVjYVM1c1lZVTIzREM2VDJ3MFNZbGIrVjBCMmVy?=
+ =?utf-8?B?MzI5K2lpR3NLR0R3cG10NFdKbDBLcU5IM2dqZmkyby9IdlpnSTJMTm9OWmNi?=
+ =?utf-8?B?NlBVT1ArN2MybklTUytYKzRWNTR5UUx5REkvUGtCRHFQRE1VVkZpQnYycHVI?=
+ =?utf-8?B?MWQ1NW12U0ZJcGZSTHhFZmpZdkYvc3l0eGlQbkwxb3lqMHBGZXk4QWN0OEFS?=
+ =?utf-8?B?b2ZHUlRETHVpcHEwcWRiSzREcTdBRWJSbHJNMmNtVjByNGpnOEIrLzZyYnlB?=
+ =?utf-8?B?Zkw2VGZPdE10M09EY09BU043SFBrTWoxYTg2THJKNlczczFLQUlTNm5hRHh2?=
+ =?utf-8?B?aDhZSzN0ZWxrb2JCdlYxZllXVGNqVmFlbjdmVzREL2FPVjQxajl0bVUyZXZK?=
+ =?utf-8?B?ZWhsaURyai9NUTFLR3VEZ04yMGhQTFhpMnNvNmFUdTE3Yi9xTDBqOWVKa21l?=
+ =?utf-8?B?RUhpN2ZLTVhjTWVId09Rb0ZxOVZHTlhib085ZXh3RzlQRFRBbjRBcWcwZFkw?=
+ =?utf-8?B?YlRRdlFtYUxBeGlac1lUMGhnbk5mUlhPU2l0TFZGcVhRM0owUDBUUDFuNEdO?=
+ =?utf-8?B?dU5xOFdReFN4OUNIUTZocWRFejFrNzEwQjhFYW00SWhMQlNKbFBTa1dPVUxs?=
+ =?utf-8?B?Y0dPdkVqYkl4c3VkTk9WaG9VSEYxNHl3SktGd0JDNjltVjRiWENLTnFCZith?=
+ =?utf-8?B?bko0THVlNkF1dHhXYXNxSUtzcm80VmtlcVYyZFdnY0EvbExIUTFTa3E5dUxq?=
+ =?utf-8?B?RVczc0hqVnZhSVlWV0FYS1p1N2hZMVZGbjkySEliTFZ5ZFhNMGxSWDFjZGVs?=
+ =?utf-8?B?ZFRRVGJ5U0ZkcUJhNm9rSC9yVm4xNUFuR3BwVTVVT0czMVlPWkdESHRqcTZi?=
+ =?utf-8?B?bndReE9QRlNOYkhEK0oyclREZVdBdS9sbmlGSUszeHNRM091OEZpMUxqVnVr?=
+ =?utf-8?B?aVNDOGJTWG5PLzNIYXV1NVhPczllU21VS1cwOVNsR1pxSHVqSXQzQVRjbTNL?=
+ =?utf-8?B?WTltMlY2Z2hTR1pJUEV2ckJNL1h2aUUzaEt6TytaRWlWaDJkMFozTktLUDd0?=
+ =?utf-8?B?WXpSN0tGZXR1bkNkdzkyZ0JqT1JOcllCYlVkeEduUnpXWU5XREFaWWpCVktZ?=
+ =?utf-8?B?cVhpUEp1d2c1dFJHYTdwSEJwQVlyNEZ4WWh3dlZLTlZGNWdHSUw2MTI3bGFI?=
+ =?utf-8?B?aXhJVCtwaWVzV1RSUkZ2M3AvTFdjL1Rra1NwVDJHZGhLT2h5a0tRNHJGSkVO?=
+ =?utf-8?B?QWlrNEdEcmVSWHYrcCtFZVBaVEowTVFrUWQ3NzRVaGNYcy9BUVJyc1NIWXh0?=
+ =?utf-8?B?Ny9YNFpMeHFzRHdRT3RMa1hUQWxUNUlaWnFwM0w1UDlHV1FDQ2orS1ZOd1ZD?=
+ =?utf-8?B?MGRkOVRKRXZqVjg3OW92VjllUkdrSDk1WUx6UGFpVnNTU2VRc01nZ2ZlaEN0?=
+ =?utf-8?B?K2tIbXY4Y3d1ZGNzTU1KYzhjc3J5MDB2ZkoyTEFHQS9hcm44WEF0TnpDYU1y?=
+ =?utf-8?B?STdwU1FYemxRZ0hjeXJqVzFId2ttN1hYWmVWTnJWTFNUMFVXa0pYcFNHaGF1?=
+ =?utf-8?B?SUtsZ2h5M0hhK21OZ01ZcklKNXNWZ0M3TzcrSStYVFBDVGJnbENmNldEUVNW?=
+ =?utf-8?B?dEtOZkpiSlNlWTFFU1lmd1lEOXB4OEFMYjFFdWZ5TlZEaWxuUDd2bDJjeFBm?=
+ =?utf-8?B?bDd2QlIzdnhqcFAzVkdEMU5jYXFCYXVRKzlia3E4amVLekFubEMxMkh4Z0JX?=
+ =?utf-8?B?c2JoUVhTNDJqT2FQQUZGRFNhQXVXb1p1TkE3Z2UyR0ZmV2xvdW8zazFlNUFq?=
+ =?utf-8?B?Mno5RFhodjdBeWNqclJKTXpIazhXcmVOditHcThLenJvdTdlZ1Y2YndaZ1B0?=
+ =?utf-8?Q?3V5qGkL4iWtv6cPFnd?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8e37505b-fd98-44e1-e301-08df59ba6c24
+X-MS-Exchange-CrossTenant-Network-Message-Id: 48d55d9a-ba93-4c56-680a-08df59c0c787
 X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 08:15:32.4067
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:01:02.6819
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8WWjg9XbBqES3DRJPzPLyZISwmqxEXUE6KCqTlN5KP8cHB0sF6UILon443I+5GIKwaYI0k6yNWTI4O3TLOh4Cw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5833
+X-MS-Exchange-CrossTenant-UserPrincipalName: jZ/hgdEsGmb5veZ+kPFu9hjyK9VBSX63tFQeiv+zrfECS82xXRnjpG2ZsTR68nBsZprYzDsfDENHLc0uqJ90NQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7933
 
-On 11/12/26 23:43, Serge E. Hallyn (AMD) wrote:
-> On Fri, Dec 11, 2026 at 09:38:11PM +1100, Alexey Kardashevskiy wrote:
->> sev_cmd_buffer_len() asks sev_tio_cmd_buffer_len() for the size of the
->> command buffer of every command it does not know, which makes ccp depend
->> on the TSM code and its list of commands.
+On 12/12/26 07:30, Jason Gunthorpe wrote:
+> On Fri, Dec 11, 2026 at 09:38:13PM +1100, Alexey Kardashevskiy wrote:
+>> Move the SEV-TIO host TSM sources (sev-dev-tio.c, sev-dev-tsm.c and their
+>> headers) out of crypto/ccp to drivers/attestation/amd/host/ and build them
+>> as a separate module, sev-tio-host, instead of linking the objects into
+>> ccp. ccp does not know about the TSM anymore.
 >>
->> SEV-TIO commands start with the length of the command buffer so take it
->> from there. This is done only for the SEV-TIO commands, i.e. up to the
-> 
-> Oh, that's scary :) , so
-> 
->> new SEV_CMD_TIO_MAX, as the commands which may be added later are not
->> necessarily SEV-TIO ones and may have no parameters or length. The rest is
->> treated as having no parameters, as before.
+>> The module calls what ccp exports: sev_do_cmd(), snp_alloc_firmware_page(),
+>> snp_free_firmware_page() and sev_get_device() which is exported now.
+>> SEV-TIO commands start with the length of the command buffer, ccp uses it
+>> so it does not have to know the structure of every command.
 >>
->> Since the length now comes from the caller, make sure it fits the command
->> buffer page. Remove sev_tio_cmd_buffer_len().
->>
->> SEV_CMD_TIO_MAX is added before SEV_CMD_MAX which stays the last one.
->>
->> Signed-off-by: Alexey Kardashevskiy <aik@amd.com>
->> ---
->>   drivers/crypto/ccp/sev-dev.h     |  1 -
->>   include/linux/psp-sev.h          |  1 +
->>   drivers/crypto/ccp/sev-dev-tio.c | 13 -------------
->>   drivers/crypto/ccp/sev-dev.c     | 15 +++++++++++----
->>   4 files changed, 12 insertions(+), 18 deletions(-)
->>
->> diff --git a/drivers/crypto/ccp/sev-dev.h b/drivers/crypto/ccp/sev-dev.h
->> index affeacb154537..7e288c499a270 100644
->> --- a/drivers/crypto/ccp/sev-dev.h
->> +++ b/drivers/crypto/ccp/sev-dev.h
->> @@ -79,6 +79,5 @@ void snp_free_hv_fixed_pages(struct page *page);
->>   
->>   void sev_tsm_init_locked(struct sev_device *sev, void *tio_status_page);
->>   void sev_tsm_uninit(struct sev_device *sev);
->> -int sev_tio_cmd_buffer_len(int cmd);
->>   
->>   #endif /* __SEV_DEV_H */
->> diff --git a/include/linux/psp-sev.h b/include/linux/psp-sev.h
->> index fab62228f9817..4f8060931517c 100644
->> --- a/include/linux/psp-sev.h
->> +++ b/include/linux/psp-sev.h
->> @@ -150,6 +150,7 @@ enum sev_cmd {
->>   	SEV_CMD_TIO_DEV_RECLAIM		= 0x0D3,
->>   	SEV_CMD_TIO_DEV_CONNECT		= 0x0D4,
->>   	SEV_CMD_TIO_DEV_DISCONNECT	= 0x0D5,
->> +	SEV_CMD_TIO_MAX = SEV_CMD_TIO_DEV_DISCONNECT,
->>   	SEV_CMD_MAX,
->>   };
->>   
->> diff --git a/drivers/crypto/ccp/sev-dev-tio.c b/drivers/crypto/ccp/sev-dev-tio.c
->> index a424fc4a9e9e7..c8c00e4acc1a0 100644
->> --- a/drivers/crypto/ccp/sev-dev-tio.c
->> +++ b/drivers/crypto/ccp/sev-dev-tio.c
->> @@ -847,16 +847,3 @@ int sev_tio_dev_disconnect(struct tsm_dsm_tio *dev_data, bool force)
->>   	return sev_tio_do_cmd(SEV_CMD_TIO_DEV_DISCONNECT, &dc, sizeof(dc),
->>   			      &dev_data->psp_ret, dev_data);
->>   }
->> -
->> -int sev_tio_cmd_buffer_len(int cmd)
->> -{
->> -	switch (cmd) {
->> -	case SEV_CMD_TIO_STATUS:		return sizeof(struct sev_data_tio_status);
->> -	case SEV_CMD_TIO_INIT:			return sizeof(struct sev_data_tio_init);
->> -	case SEV_CMD_TIO_DEV_CREATE:		return sizeof(struct sev_data_tio_dev_create);
->> -	case SEV_CMD_TIO_DEV_RECLAIM:		return sizeof(struct sev_data_tio_dev_reclaim);
->> -	case SEV_CMD_TIO_DEV_CONNECT:		return sizeof(struct sev_data_tio_dev_connect);
->> -	case SEV_CMD_TIO_DEV_DISCONNECT:	return sizeof(struct sev_data_tio_dev_disconnect);
->> -	default:				return 0;
->> -	}
->> -}
->> diff --git a/drivers/crypto/ccp/sev-dev.c b/drivers/crypto/ccp/sev-dev.c
->> index 06f09d4dfe21a..07dc237bcdabc 100644
->> --- a/drivers/crypto/ccp/sev-dev.c
->> +++ b/drivers/crypto/ccp/sev-dev.c
->> @@ -200,7 +200,7 @@ static int sev_wait_cmd_ioc(struct sev_device *sev,
->>   	return 0;
->>   }
->>   
->> -static int sev_cmd_buffer_len(int cmd)
->> +static int sev_cmd_buffer_len(int cmd, void *data)
->>   {
->>   	switch (cmd) {
->>   	case SEV_CMD_INIT:			return sizeof(struct sev_data_init);
->> @@ -253,7 +253,14 @@ static int sev_cmd_buffer_len(int cmd)
->>   	case SEV_CMD_SNP_COMMIT:		return sizeof(struct sev_data_snp_commit);
->>   	case SEV_CMD_SNP_FEATURE_INFO:		return sizeof(struct sev_data_snp_feature_info);
->>   	case SEV_CMD_SNP_VLEK_LOAD:		return sizeof(struct sev_user_data_snp_vlek_load);
->> -	default:				return sev_tio_cmd_buffer_len(cmd);
->> +	default:
->> +		/*
->> +		 * SEV-TIO commands start with the length of the command buffer,
->> +		 * other commands which are not listed above have no parameters.
->> +		 */
->> +		if (cmd >= SEV_CMD_TIO_STATUS && cmd <= SEV_CMD_TIO_MAX)
->> +			return data ? *(u32 *)data : 0;
+>> sev_tio_host_init() and sev_tio_host_uninit() are exported by the module,
+>> KVM calls them as before. The module also tries to create the TSM device
+>> when it is loaded, and destroys it when it is unloaded. The state of the
+>> host TSM is the driver data of the TSM device, the module finds it there,
+>> it does not keep it in a global.
 > 
-> I could be missing it, but you don't seem to be checking it here, and,
-> 
->> +		return 0;
->>   	}
->>   
->>   	return 0;
->> @@ -863,8 +870,8 @@ int __sev_do_cmd_locked(int cmd, void *data, int *psp_ret)
->>   
->>   	sev = psp->sev_data;
->>   
->> -	buf_len = sev_cmd_buffer_len(cmd);
->> -	if (WARN_ON_ONCE(!data != !buf_len))
->> +	buf_len = sev_cmd_buffer_len(cmd, data);
->> +	if (WARN_ON_ONCE(!data != !buf_len || buf_len > PAGE_SIZE))
-> 
-> here you don't look for buf_len, which is a signed int, < 0. 
+> The module init/exit functions seem really weird, can this exist
+> independently of KVM or not? If we have to wait for kvm then kvm
+> should be the only one to init. If we don't then kvm shouldn't be
+> involved..
 
-True, int vs unsigned :-/ I'll move "buf_len > PAGE_SIZE" above to *(u32 *)data.
+The module init/exit for the built-in KVM (which is allowed), otherwise not needed. I moved the setup calls to KVM to make the cross module calls simpler (like that now dropped __sev_do_cmd_locked).
 
-> So caller could
-> pass -1?  Is the caller trusted?
+In general we do not init SNP in the PSP until KVM asks for it, and TIO is initialized by the same SNP_INIT_EX call. Which would not be really needed if we wanted baremetal IDE without SNP but this is what it is now.
 
-The calls are from another (TSM) driver so yes, trusted. Thanks,
+
+> I think this series is a decent step forward toward establishing some
+> modularity here.
+
+Thanks!
 
 
 > 
->>   		return -EINVAL;
->>   
->>   	/*
->> -- 
->> 2.55.0
->>
+> Jason
 
 -- 
 Alexey
