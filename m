@@ -1,73 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281192;
-	b=PC3c6WxfxECxJoE0UoRUetWN+ad6Y4HWdFhIkNRZc5wGGp5msvHxtvlGzuGdQoT9fm3k
-	 EOE6cCuiqnOuXTnTICTB893SUSvCLErMEDXCwOrtIyk1aU+5pDBjhl6g+6Zv9GERjb3dt
-	 P5eTrtMHPlkbX0VlB2JwoeVS7fGDuEcUrisNcoc9jTFYJoQRG9XvsczH1ef3rcJmXqJ+k
-	 6OiZRTphI8dqMRwOc1/Ack4f2elMYZwXIWGv7uysAKbrmAgbjcPYOxunDFo9hROdF03lQ
-	 d3koCWUJ0Z37SJaFJX6V3A8nx1w322JpnR4ABV9MxZ6nyN8PHbQa0P4XukLnDgwvXoA==
+	t=1797282461;
+	b=dYen45ySTtfuv0//UaboCByw/Neg1FH5xHsF+IsMNPI6C8+crJVRK3i8ZEenZftFHDIC
+	 xjDzozaLLHYZyZPP9MywdMXwS9SXhluWloUDS0pZE6yEFWQ78Lz4XeNx6FsUAUne5nmfX
+	 G8oHnyBgSHJTYc9ceFT8nF55HCfe2sHDpl9TpT65tJVnamBzXTVqzxfgAqMvJbXEyxn2p
+	 +K4kJ2CJ7nTTNtWQgBJwa/8KwOXk7Aw5hAPwuaj0k4wMVsGVYZ2GvPV1OvthtZljq9aJJ
+	 YBX6xBWadgTWqLmyu+e4c5Uk9UsBAp3buq2ahebfwiwZfpggNPaQvlz/qG6YQA9Pkhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281192;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jCl8KaDECNoFlA3wKg/Q8jM30T+7Z58laVEf5Kf6ZnA=;
-	b=nIFRpG19SAnObfrh33IrMjhcZxznKniUmyyngQh4mFR7V8bqUKS0Xy/PNJ1s9jt7cX+d
-	 TBciloNdbp0XGjrMSUySiOmygu6Rs2+4kVRvfkm9SBAPXT/rbkxQPJ0cu8y2K8EG7e4gi
-	 K78/c4Aa5RlxHhaI6T2DxAySVi9eCMbNLBxXG5t5gQd0IGG9hMegMwP5gwaMeMfz+OPpT
-	 UUdxbnnICnesIT3M1EntxLxcoljLpyVFvaem5HB2E7s18Liam1eacGbI013y/h29nM6PX
-	 ATe2wK+sP8zIYj1nTZkhZ+3sp6+Vcygef5fVVIAUroYIZbp4COZu6q6hIx0t2tfvHZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282461;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=z8Ng95z6vrxhDxHqW/Np93Xou+AIklemN4m8ejGJZpE=;
+	b=twVQFEy3j/MazgveScMyA8/UuE1a0+pGgTwflzvBFydOzKMr+iYECLUwaJwhTOa5Fqut
+	 Q5JWSxSuBNd6yf+4i+qB+WZv9tDyij0GhQa1y6dfzk97dkO5oeAwa9EpN9zC1APqUcbKq
+	 BEADwQrUYiFMNSnJz40WZPo70fToijboTSyY3JDjw6jH0n/hZ0ZiPaJVhQPC7n8qYUrt9
+	 GCj6jnag2NAJOZihD89bzruhtLYsbkx56HFVH+QBgZs/rVf9nMolBL04pyz4py7BtALbc
+	 x/inJKG9WRKiWatQShTOWN9s4Uruby95iMNw8Zj+yvq9o2sGxp/3/3V9b7iOy5pBWFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evz01w+a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=R7D86ZMq;
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3FFF3606A336;
-	Mon, 14 Dec 2026 20:46:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E12606A31D
+	for <linux-security-module@vger.kernel.org>; Mon, 14 Dec 2026 21:07:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1E12606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evz01w+a
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4E44D1F00936;
-	Mon, 14 Dec 2026 20:46:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797281191;
-	bh=jCl8KaDECNoFlA3wKg/Q8jM30T+7Z58laVEf5Kf6ZnA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=evz01w+ajHQ5+9sMHZvsx+LLh8qLY3Pba6Hr+kTovGrfXvNXzWfLXndeLyYma5QQu
-	 fUnNKf7hUOEVJtF6IVWu3FcFqL9xbg6CYSv8Kl1hf3fVi0R9WmxCo142QJ1v/lrkQo
-	 0CvmwNm/4Pj5clEal6P+EcF2102vD6g1DEXcbRr2QFfilZtyvaA4zjOwx2dBweHFUm
-	 XGWDarJZArLayHCyY0coRPjIAnEQZRbKMR+DUypMRDqNVTEoomXjUylKsD2RIu5ghC
-	 ns8NP89DM+8uDePVOiRClepFg6ZdqCW7SrS5T0xq2/zcLy0E3Bk2lzCx8TVIivunY/
-	 OUEF/xCt0TpfQ==
-Date: Mon, 14 Dec 2026 22:46:28 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: James Bottomley <James.Bottomley@hansenpartnership.com>
-Cc: keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Alec Brown <alec.r.brown@oracle.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Daniel P. Smith" <dpsmith@apertussolutions.com>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	James Morris <jmorris@namei.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Ross Philipson <ross.philipson@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH v2 29/32] KEYS: trusted: Support TPMKey PolicyOR branches
-Message-ID: <ayBVpJ7BogKMC5m_@kernel.org>
-References: <20261214021420.1799762-1-jarkko@kernel.org>
- <20261214021420.1799762-30-jarkko@kernel.org>
- <f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com>
- <ayBT319uW3J5ajJR@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=R7D86ZMq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797282460; x=1828818460;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=z8Ng95z6vrxhDxHqW/Np93Xou+AIklemN4m8ejGJZpE=;
+  b=R7D86ZMqOK9TqjVuQjH+Wq6e0M7DuRmpxRIN6FfxuLcJ36eLmgzP6k2V
+   ByEC4tJAoNMnD/Bx0D4zblmFUN86rx+btHpIU/CkhauBqY/iPM3dMI6Wk
+   +Ovcyo/jCBpSka3bpSfo+6mA/vJDWUW0oK7Hw/5mQ9w2cs2ymI1zg1wP+
+   Gpkmt+180KD4e6p6RuVf7uVUoJC6xKAajtF3bpkGAOaONc9UdJG0uEQYe
+   duLVRMeDr0xzwKv7MdesZWttB6P78PEcNgolJPtcnckko4uNHVaWN6/0a
+   UcXofkbpW+DqUjglgDp7oNBC5YV34gZUXDbTluC25hr+J3hPoGdUBHDWb
+   w==;
+X-CSE-ConnectionGUID: FwusWwRmTRG23/OsOdFuaA==
+X-CSE-MsgGUID: H+MzlpoJT2Cjgk7bFClYhA==
+X-IronPort-AV: E=Sophos;i="6.29,101,1794873600"; 
+   d="scan'208";a="36939430"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 21:07:33 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:1648]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
+ id b30d95d4-06a1-4d0a-a803-20b4424065a2; Mon, 14 Dec 2026 21:07:33 +0000 (UTC)
+X-Farcaster-Flow-ID: b30d95d4-06a1-4d0a-a803-20b4424065a2
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 14 Dec 2026 21:07:33 +0000
+Received: from 6c7e67c92ceb.amazon.com (10.187.170.39) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 14 Dec 2026 21:07:33 +0000
+From: Nathan Gao <zcgao@amazon.com>
+To: <sashiko-bot@kernel.org>
+CC: Nathan Gao <zcgao@amazon.com>, <linux-security-module@vger.kernel.org>,
+	<mic@digikod.net>, <gnoack@google.com>
+Subject: Re: [PATCH 1/2] landlock: Fix reparenting checks ignoring rules on the root directory
+Date: Mon, 14 Dec 2026 13:07:23 -0800
+Message-ID: <20261214210725.94466-1-zcgao@amazon.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <sashiko-outbox-264857@kernel.org>
+References:
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -77,65 +84,21 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayBT319uW3J5ajJR@kernel.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Mon, Dec 14, 2026 at 10:38:59PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 14, 2026 at 01:43:56PM -0500, James Bottomley wrote:
-> > On Mon, 2026-12-14 at 04:14 +0200, Jarkko Sakkinen wrote:
-> > > A PolicyOR digest alone does not tell the kernel which assertions to
-> > > execute. Follow the tpm2-library policy compiler: each branch starts
-> > > with PolicyRestart and the closing PolicyOR supplies the ordered list
-> > > of branch digests.
-> > > 
-> > > Verify each branch before replay and hash the concatenated digests
-> > > without their wire lengths. Skip the remaining alternatives after a
-> > > successful branch and try the next one only on an assertion mismatch.
-> > > Also accept a single path whose digest is in a PolicyOR list.
-> > > 
-> > > Allocate the branch stack for the root and at most one branch per
-> > > command. Keeping the digests on the kernel stack exceeds the default
-> > > frame size limit on i386 with Clang.
-> > 
-> > The current ASN.1 spec has no PolicyOR statement, largely because it
-> > already contains Signed policy, which is effectively a mutable
-> > implementation of PolicyOR ... and you can make it immutable simply by
-> > shredding the key if that was the desire.  The reason is it's simply
-> > easier to add single policy strands to existing keys one at a time to
-> > make up the complete OR policy ... which can't be done with the true
-> > policyOR because it has to be created all at once because of the lack
-> > of mutability.
-> > 
-> > However, if PolicyOR were to be implement, it would be implemented
-> > identically to how signed policy works using the authPolicy sequence.
-> > 
-> > https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-5
-> > 
-> > except that the prefix in 
-> > 
-> > https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-5.1.2
-> > 
-> > would allow for the PolicyOR as well as PolicyAuthorize (and the prefix
-> > would become mandatory).  That way the same mechanisms would easily
-> > work for both.
-> > 
-> > You can see how this works (for PolicyAuthorize) in the original policy
-> > patch posting:
-> > 
-> > https://lore.kernel.org/linux-integrity/20240524130459.21510-7-James.Bottomley@HansenPartnership.com/
-> > 
-> > Where most of the added complexity is processing the signatures and
-> > looping over the policy strands is quite easy.
-> 
-> I'll extend to PolicyAuthorize as it does not require a lot and is
-> important, and retain Or.
+On Sat, 12 Dec 2026 01:10:23 +0000 sashiko-bot@kernel.org wrote:
+ 
+> [Severity: Low]
+> Is the inner "if (allowed_parent1 && allowed_parent2) break;" at the end
+> of the is_dom_check block still needed?  Now that the get_inode_id()
+> lookup has moved above that block, control falls straight into the
+> identical break check right below it.
 
-This came up also at work where the infrastructure would be used for
-school laptop provisioning (for upper secondary / high schools at 
-Germany and Finland), and PolicyAuthorize is required.
+Right, the inner check is now immediately followed by the same check.
+I'll drop it in v2. 
 
-So yeah, let's do both, and give robustness to choose for each use
-case.
-
-Br, Jarkko
+Best,
+Nathan
