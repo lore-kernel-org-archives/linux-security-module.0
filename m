@@ -1,116 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797240883;
-	b=SmJK07euXZ5IPLp+RWFhWY6bK3qOG/42A8M4CnsgBToVXt6pDw0goz8ai7Bk+KYUU/j8
-	 gDbSw+JwtH6Y2n+N0oTEINV7r273pRezqJ4DiXccWJOXU/VPyU+XfF2BbDG/ePoLQVZuM
-	 uekGUJoq/AcY8JnzI4P0qtOQWtaY4FqbHZHQrDTDR9hqRa7juo4uyaDN6Z/th80gRG7H3
-	 iQUjn7jxFjSdQy3GA64vcPvNvZj+bFDyK3LuK/Oyyo9gfIlBqwX8+QuDAJSmm3MzEyUgi
-	 T4vLcDDF9BjQNcvE7IVg/E1KOflW5UFHNHRyfg9l/fsLk40/KaIgcnkm3IqObfp7EnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240883;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XdbqUhI2Sm0rHHr3JrHYdYNndfCUDbvgMyrmRflTX7s=;
-	b=wxAWC87Xfqbrs29/0WCQ79/T6SyNCzd43n+iCiu6UYZZXBW1Cpu8OEyyunu3VRULoBFk
-	 tbWVMFu/ouR5c5EL0r1aYNSoNyZCFHrhI9fFQJ3vCx1snXlkExvg2+2otXPQZsY16LQMG
-	 oD68qF9mw3JixYrUzcKJVLgLxxBHwZNePRvCVbtqQ+Fg6IqKKM/a6pJPZksvKl3m2Fni4
-	 EONnVrUG1x0OHKi/ZC9cEpoMrGhkypkwJaclRP/X8hCD0YVs+W8N7JJLZKq4z6+YLeFaG
-	 8WfORhq/qk+S+n+CmRwTVV4yC6tnlOTbDCj6ns1EK0s1z8LTHpBv4IGZtEidVG2fhFw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="h/u77ZQZ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.24
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010024.outbound.protection.outlook.com [52.101.61.24])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797241218;
+	b=nwvqi/pzWuZqgtZiiwNME48lOrT39RNM141zu22IULuXVy8KjOWV8d3BOgl40WmDIHcr
+	 aidSbI/mutHgRr3ThRCq+2SU2jtOnArLSCuDmke2iyyLos0xKY3bGhPk1OoYNH147a8tq
+	 /Je3u/k7vG8oItdFney9N4iBU/hvRE/4aXbsNvrxKKBqHtqVqTm6jovAyDVuMv9Ku1HeM
+	 zzqh5tvw0uLYTvjR25rlBYfHTzaSBqSiWn1y9192+/83SNo5482IMOBdyoL4h6jGbqmEA
+	 lUBS6wLAAvwwAFbBggTCIpT+FhuwKLJbpTir/pdnDIPhHzOAGaAvPXS+SbjKshZNaTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241218;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+	b=Bnyf+1GcDhvSkUMXNpy7YeNqiGbYBUZefRmvoOsnlA6YiKMzDPDfN8hZc03E1MhjU0k1
+	 S9/s1P8JuQ84cW12E/ojvy21yaRy/fcNd30i9oOewSFH/fTsQFNr26za5N34td59WR5if
+	 LP5AAvLNITD1XmBJSdgwL+oxqpAY48Vva13CB+MeSARj4t3+1liwdYEwwHedJEL97uXf1
+	 8FZNyGQfHYSV4HKC4iijcFfwOlUNlw7YOgd0s5IbH1h5Kr0UmG/M+rNToohpsROTV2MBx
+	 gCQVaXlbtZHITu3x270WYTc1NnvpCQpHTgFjbAnXgXHgL8G/xhobSeAL9PQeBsPUbEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bro/h44Q";
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C1E606A69A;
-	Mon, 14 Dec 2026 09:34:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8C1E606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED18606A32F
+	for <linux-security-module@vger.kernel.org>; Mon, 14 Dec 2026 09:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ED18606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=h/u77ZQZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kXYK7oMhxdCqH8/KS3/YIhuOaGuuyy3Rap81WGTj/3UuFOzhfj+jws2/1p1v8SiMureea9thYIkm+HYZ0R2ex3JWdGPv/2fUUMo6J/RV9l0IzzPnDO4A42MPooz7QWAOWWLznzPnqQjmEU4GN6xhihI794k6keUsZvDU4HDZ32EXDH+qq1yD9cDZR2N0l6qE3VKUVrtj5gqoneRYbz9KHjUKLCEWK0Jw3wthXBHfWYDeTVmh9N5/KSwzd6Q2K34Udv1MrCvpXZmA+petk2nzU8jFrhOvTiiSSHPxRTf3+eapVPu6ZLDrf4lNRdwAkEA+x+KJkLvd/RkQhcEci7U7Pg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XdbqUhI2Sm0rHHr3JrHYdYNndfCUDbvgMyrmRflTX7s=;
- b=KBdLRAioXfsg8OTRAEp+AYXodcB/KPm2v6O1Q++YzKImUndRFC7K43EOG4mlfYgfC8Y25FWtcsVlpTesJC4QvPv/wXpLngzfEWbx20xwOjvtwTNAdaz0MSz01fQ1yyIrbPcEEfSoJ8/sgJQ+tfai0XcM6rW+JPIZPofW8tTRg9TB962fz03h65u/XwqUKXtPRAK4d1IJ1TG9YiDN2YLG5xopZ96tMukIc1Sj2TCdmKpG43OiL9eEk6VM+0CWIwfIeHb15N5cqdwygY0hKe8rumXR/91xjj6Bbx/HXpohMngxfkX9PhYaZ3Gvi1SmWKzKS1/yOPgvLxmbxDMnsbpgzg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XdbqUhI2Sm0rHHr3JrHYdYNndfCUDbvgMyrmRflTX7s=;
- b=h/u77ZQZzAOmydvYmA2+t4pCwoBdeKNNHyHErE4v1NccxQfbWg/ZKScuNOZne2U/Iv7ByYxCXS7tPb6yPRnTmn6A8Pil10lzjrgdK8HMD4MBeOx9iySIbQuqX8jFZRGtRP4sO63RCTxLc1LhVdD9udwdatjZ4MVh1qpw3ui48C0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by MW4PR12MB7143.namprd12.prod.outlook.com
- (2603:10b6:303:222::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
- 2026 09:34:38 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 09:34:38 +0000
-Message-ID: <6317bee5-4c01-4aca-bcf6-611539d3e601@amd.com>
-Date: Mon, 14 Dec 2026 20:34:25 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH kernel 3/4] crypto/ccp/tio: Let KVM create and destroy the
- SEV-TIO host TSM
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
- linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Lukas Wunner
- <lukas@wunner.de>, Jiri Pirko <jiri@resnulli.us>,
- Tom Lendacky <thomas.lendacky@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Ashish Kalra
- <ashish.kalra@amd.com>, "Steven Rostedt (VMware)" <rostedt@goodmis.org>,
- Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
- Vincent Donnefort <vdonnefort@google.com>,
- Randy Dunlap <rdunlap@infradead.org>, "Tycho Andersen (AMD)"
- <tycho@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
- Eric Biggers <ebiggers@kernel.org>, Michael Roth <michael.roth@amd.com>,
- Liam Merwick <liam.merwick@oracle.com>, Pavan Kumar Paluri
- <papaluri@amd.com>, Joerg Roedel <jroedel@suse.de>,
- "Pratik R. Sampat" <prsampat@amd.com>, linux-coco@lists.linux.dev,
- Santosh Shukla <santosh.shukla@amd.com>,
- Scott Soule Cheloha <scott.cheloha@amd.com>,
- Ackerley Tng <ackerleytng@google.com>, Fuad Tabba <tabba@google.com>,
- Xu Yilun <yilun.xu@linux.intel.com>, aik@ozlabs.ru
-References: <20261211103813.3880585-1-aik@amd.com>
- <20261211103813.3880585-4-aik@amd.com> <20261211202649.GI2497031@ziepe.ca>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261211202649.GI2497031@ziepe.ca>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5PR01CA0044.ausprd01.prod.outlook.com
- (2603:10c6:10:1f8::7) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bro/h44Q
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a358881793so1863413f8f.0
+        for <linux-security-module@vger.kernel.org>; Mon, 14 Dec 2026 01:40:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797241216; x=1797846016; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=bro/h44Q7nOn81u+8e2cYFNHK3pBxq/9PKM7O/HDjLXIGzkj0G+ufO8ZUlK4MVD/nl
+         Z2tbTJ7vc9DprN+mmZxzYhxwqX7YOg52q9Avu9pK3m4SaeuoujOZTlU+MIvIlqrDsbsx
+         mCCe1sequKkM9KAILzAprsSr+K5EK941BVEeU1K8f9Ma152G0glDvzRGQvBqBVV6OKHK
+         M+gcBCk5YRReu75mSAxWZTXiFRl5RaCRfgVDgkEpzBiYf5MwSBowFxJwE6q5PMPA67oy
+         ZIR6e96h3+MEIjSCP4c9pMfz0meyNDtN+RwnDgtk6R2gtWXWkyL1YRlGL/RhRX4SUTrb
+         H0Ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797241216; x=1797846016;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=fxvHsBN2aYFI1wFEw3/INhmaVVg94vpcM021DTvFIfRn1rtGLWPUPPe5IHJCjrgdb1
+         ixOhWhKAVrK60d55xbE8GFOXh8GY5sGttskfWAYqWOQJE4bZpHvbbHL0rhc5P5GqxIMW
+         pzY0yRRTqt7aK08gzKEuBa/yMxfPLIVnEpEZkboQ5KUIWAJln/zWxtVlGJYMT+n51e7d
+         BkeQrgI3KVtRL9kqkj5SfRYMkmmy5UAJalWcfSItqV59fP7MPjVl13ffq1ly1yNm1Xmg
+         0Rhsh4832WcdmsGenU9XoCGRSt6p8k5gPFCdF+H4xz9HASYIrz6PfmiO69+ciG+14Xh5
+         /wwQ==
+X-Forwarded-Encrypted: i=1; AL+hErEoQqxaf2QEKLOXsYnLlBdSn72Y9M+jp4wtHld6hlFBWj93w1dO6+PdvjItGyW6IgYIK5hrPKEBk8uJ58uw1IARbWY1Mtk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgWCFD79g+mt36oSZpZ7qE6iHcZu14a3v6QzVjv5ZJUhZXRdrt
+	yjkm8EuiM4AYoGpwMQfW12jUt9btknU3Cdlb9ahXb6Joyk0/9sAiMb98
+X-Gm-Gg: AZFdTZcF2HRRHiH7AdgPk9Qg/oUbHWtlrphGlCcRxWj7cKyRoYu+/dHk0r7CuIjuoIK
+	lI8TMm334IZmjBWGn4xHdvht18gHE09cfsnnCEy5+23PUthSQ3fFxkmoUuwm6hPJXr0GDiqw4uR
+	qnWc9dF2Jm/GZ5/NsaJjSpIkHPIWqsM4Cx4Bqybwjf1bzAlZ7XkzubU7A7Ols0BaUiXr8tt4sOX
+	PNhv6Kz6P4comkjqkl1BProyC57FZXKTydk2yqjvABV42/JVcciodRWvFbsJF1t2kcfqtm57ARx
+	sQfRzXxAKpVIRGCnzTNHHamylZU8lvyNQi/qc0eIVe2iWG4TrIQKSuK/MoyAauZWItlnMy0DGYh
+	opQOFkmk3X5MakNHDMB/dYkIV050IMKx+7Rtknn07amtbnfMgAhUx6IYVJzCoPzPwO5eC0Xy03W
+	i4hNoRfbHivZvEyxRrEYPqPA4ojNkeWsaJEoaliHC9lBFf+Vai01Ec3PB6uHQfvzYINBAsE0vhe
+	g2W9bBOBvtjXJwrgrHr5xE98XLZ7JeZgqi6zdE/BgWa/lhC6OsXYjLDiuzqIUvprUpvsURjuQaG
+	Sg==
+X-Received: by 2002:a5d:5c81:0:b0:492:20e0:f200 with SMTP id ffacd0b85a97d-4e4e472a57fmr9512794f8f.14.1797241215436;
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm9237747f8f.51.2026.12.14.01.40.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Mon, 14 Dec 2026 10:40:11 +0100
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
+ can't be unmapped
+Message-ID: <ax-5e60hEViZVZSn@krava>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+ <axrwVvcMM0ROzTFG@gremlin>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -120,111 +138,74 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|MW4PR12MB7143:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3763d4c5-1354-49ce-4f14-08df59c578e8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|7416014|23010399003|366016|5023799004|56012099006|11063799006|4143699003|6133799003|3023799007|22082099003|18002099003|261022075727099003|261102123227099003|261022105027099003|261028144727099003|261021121427099003|261026121527099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	E76UKrHzTUndaS6oCn/CtyTI0QtP7DBabF9ZBdfShgbENhL7T7kPrVjpERWNx/6QuqANsWr0J3srnFuupAfwh/6uaFfSltEx1yDbM+nmcJkKGVeDrEtKiNXyLK8b3zYZ4s5CB2YHNysG9Yo3Fjzw4/yFZcrK+B6Qj5IOHzBpAcpiV6vn/mEtdRfket27UgLNt03usxDe8UZNhloN6b/57WEmVVKMRC+mNzAx9Qd7a2dWXRoBLk6A4C/cVZUorYZARD9kDUDmQf8EVSqPRymm2cErbFDYImTg9LglWKwk+zFKNVMBWIXZ6cFD0fiOK1EHodhogJypD9+opUsKvvXHYoDsF3robidmjoz8QBgqhgRcEVtp8a5tzzcMRdemkcN0FJHPFJY6KWsJc+Rfm63anMQ4S4NPq6pnOAiIYNWWXez7Z3iEd70jopddSYszTMSHGYsucUuhhkLfpsJ21zsoW3A7fg6hGk9XRh0M1hs0OqvB2rWDRnxG/++aYiPrvvJeJ8e92H6xsQgPwTHVeF5KOms/iTCSRX1fPjaDqetqpEKt/fz/ocnic/MpPvzV3MGMWBeNP2uH2alRgMD3jnTPkDMxsiP92OsytkcUPCgOsUh6hmmbSK3T51a6Fh0WrXyUuvYYU5nnj564ygfk3F/s28wcyaYbW2iq99293F4/eMs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(23010399003)(366016)(5023799004)(56012099006)(11063799006)(4143699003)(6133799003)(3023799007)(22082099003)(18002099003)(261022075727099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MVdVa1IreDgzQ2daL2RjeFBDWjBERFNvMzdveEljQlppMlRxM0VlSkNhbVd1?=
- =?utf-8?B?bzlVcEloM291ZEUxdUV4RURhc3F2UzlaYzBXVFd2MC9HUzJPTCtEbVcvOFlM?=
- =?utf-8?B?Z3l6L3Y5bGhtRjErWGkzUmx6SkFpOEVsdXdYdGY2Q0RLTWZxOVMvemtPMkdJ?=
- =?utf-8?B?Q3RtaUhkMmdhM2ZnT2hrVUJidC9rV0RLN1hDL0hlcU1pVDRJU0ZndzBWQzlE?=
- =?utf-8?B?SVBicVF4VDlIVGtENVR5UUNNeUdsQTY4MjYrQi9tSWlYdlRlZDhZWWN5V1Vu?=
- =?utf-8?B?d0lRVWlzY2NUMmpWTU5GUlh4eU5aMTF0U2R6L2dMQ002MU1jdkhCSTBsZ21i?=
- =?utf-8?B?MjZ6WFZxTEZIWEY4VXEyV3crWVNReGE1OHpReTRtQ2wzT2dwM2c3NUl1Vzkw?=
- =?utf-8?B?dDRoUFgyVEZyL1lBOThUVkdIM1BUWkQzRjNQSXpsL0hiYzhUTnNLREZjcmxi?=
- =?utf-8?B?ZVU4VDZhZFIwb0dudnR6eUdzcGhYNzI3dE1CVVpyUm15eDRTWjMvam43cEZG?=
- =?utf-8?B?OWRNNzN5QUt5eTlyYXArWmlPd21hZy9DclNzZk04M0xHLzRQQjEvZWlqV1lj?=
- =?utf-8?B?M3M3OGhYdXpIY1I3M0h4UGEwT2YvV25Bd3BvY2FtSzE0eWcwdmZpOHN4KzI3?=
- =?utf-8?B?N3kyQVZGTHUzb1QxanN0dVpzK2l0NDNqUmlQdktGWlhtUGRlMHUwUzhPVmpX?=
- =?utf-8?B?Y25zUGVHMjlOSWdWbnZrM1VkTVJZVmF2Njdqdi9FMTJSNXhNbWtoTUd5ZVcv?=
- =?utf-8?B?QXNwdEl2dDgyVm5nQ0x3Umc2K2lWNml2OVhWRzlTcy9GOG1SMzJ4Mk5MbUVO?=
- =?utf-8?B?Qk9Ua3FoQ1ptOUg0OS8rWWtkS3lsTnNhRkI5K0pmZXdlOHkvL1ZYQ29XQVJU?=
- =?utf-8?B?MlhYRDA0Sm8wbFI0ZXpjcmYvSUozRWRoRTl4dWh6TDd5a0dDazc0WlVGOHd6?=
- =?utf-8?B?dzBITGNiSVI4RldVbFlSSncySHVuMnRrUnFRRHlwdStuSG5QZmk4a2Y5QS9p?=
- =?utf-8?B?cnlBS3N4eXlwR1YrVGhGdk9FYlRvRlhLMHFTblpkSUFOWElnT0p3YlNSYkd3?=
- =?utf-8?B?dG5DY1ZDS2lVMlZPTWEzUkN3MG1Vdk5UUitmMWpkMnFlTCtvb2o0Qi8vN3Yz?=
- =?utf-8?B?bGpyZWFGeU5FMklnK3dSOVg0SE1sai8xZWt5bXRBRlVQT3c4WjYrb2daZFN6?=
- =?utf-8?B?Nm52bDRmaDhBZjI1dk1OcWNRMjVjRjdRdkdCc2lVUEtGeERRSU9lalM1VTh1?=
- =?utf-8?B?S1RZZ1NPWmtMR3pxTDFrbElMaHNRY245NHhwSUphWjArN3gxbm1mYVZHR0lN?=
- =?utf-8?B?M3N4cG4yMWZjNzc4ZGQ4N0lZVW1XL2hsQzhORE9MK2wzWlVPaUdJY2xiQUxZ?=
- =?utf-8?B?Y3RZUzR2N1JKa2tqd3lqekR0SDNGNmNlN09hYmlDQVQxWEZIcWVXd0o5dkhD?=
- =?utf-8?B?YldQQTNsODFCUnJJeXBTNVg5R08vWU81U0pveUJsQjZLVzJQYStNaWpRVmcz?=
- =?utf-8?B?UlBQTDlMNyttN0RrNEdGWDFWNytyS3FxNFRrNFFzSkhqcHgyODZ0cVJuZ3pq?=
- =?utf-8?B?bjJ5N0hWNU5DdmdlUS94NFdXYzFXVDdNc3ZKSndCaW15cGdqK1hOSEV5bm9X?=
- =?utf-8?B?Q1lVWmFydlFkMTVLdGhuYzMwQmUyaEEzS2VoVHU5RlRyTzNwNm9CdVZyWnVZ?=
- =?utf-8?B?Y3B6Wm10VS9nZ2hVTFhsSDlrZVVIS0plUkQ4b1JmOFZzYWF2UStCSlF1MDlL?=
- =?utf-8?B?ZHVxdnN6djBlb2U1ZlVuQ2NwMzRwdkJBbGJMTFppRzNEMDVzL1RTWitZZGk1?=
- =?utf-8?B?UTBsQXp5SjhQSjJWWnkvRElxZlcxbktsODVLdEhxaTJ3WHR1M2JmWFdlOXo1?=
- =?utf-8?B?d0Z3UXdCWHFwa0VyYzFJVzhyRExuSE0xc2VWNUxtc1FUa0gxeEVRYzdjcmFH?=
- =?utf-8?B?OU5BNGQvT2l5UndQYnRWNE9yWWRzSUxqZjFKTlFUNDhyankxd2J4ZHd3eERN?=
- =?utf-8?B?YU56MnBWMklZK3BnVmczL3RYSlJ4SDBBWitwNVBMaEJSTDlyczdwTFFFRFcz?=
- =?utf-8?B?UHFzVnJXZmpTU2FEVnBpSlV3T0RMbzRDeHUrekFHdnExS3VnV3ZCSjFKWkk5?=
- =?utf-8?B?YU9ac2tWL3UzRjdERU9NeW9FWXpDZkw5Uy9aL1NEbTlERWtDaE5ua3NTV0Z3?=
- =?utf-8?B?TWFjaHZrdFROdzlJeU9KNEU4ZXpxNTZteVNhOE5GaWUyL014WXJqYjN2YmJM?=
- =?utf-8?B?cFhCc1ZHdUt5TmU0VGZSYkZrTDE4S0dtYmpmUU9WVzJrTUtxSnh3dXpCZXRk?=
- =?utf-8?B?L1JoaDdKaGVjZUpKQjh1b2JqNnNFSzJjVGZkZVJ3YW0zenRVUWlzdz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3763d4c5-1354-49ce-4f14-08df59c578e8
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:34:38.2899
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Sj909qvF1oQZlJWhLrxmGD/CAMQtfT5EoQDNNuwVZDNhaVzONvITfTvGtJHoR6tdDObAVZcyVsKWOlwDu3hCAA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7143
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axrwVvcMM0ROzTFG@gremlin>
 
-On 12/12/26 07:26, Jason Gunthorpe wrote:
-> On Fri, Dec 11, 2026 at 09:38:12PM +1100, Alexey Kardashevskiy wrote:
->> ccp creates the TSM device from __sev_snp_init_locked() with sev_cmd_mutex
->> held, so the TIO commands have to use __sev_do_cmd_locked() and the status
->> page has to be allocated by a special path to avoid a deadlock in
->> snp_reclaim_pages(). The TSM is also destroyed from sev_firmware_shutdown().
->>
->> Make the creation and destruction an interface of the TSM code instead:
->> sev_tio_host_init() and sev_tio_host_uninit(), called by KVM from
->> sev_hardware_setup() once SEV-SNP is initialized and from
->> sev_hardware_unsetup() before the PSP is shut down. They are called without
->> sev_cmd_mutex held so the TIO commands use sev_do_cmd() and the status page
->> comes from snp_alloc_firmware_page(), and the init/uninit calls are removed
->> from sev-dev.c. sev_tio_host_init() does nothing if the TSM device exists
->> already, and sev_tio_init() does not fail if TIO_INIT has been done already
->> (it survives kvm_amd reloads).
+On Thu, Dec 10, 2026 at 06:39:47PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Wed, Dec 09, 2026 at 07:32:54PM -0500, Chris Down wrote:
+> > If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
+> > trampoline it has just created. The next patch seals all special
+> > mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
+> > uprobe trampolines, and then this do_munmap() would fail with -EPERM
+> > and warn a second time.
+> >
+> > Nothing is really leaked if the trampoline stays mapped, since
 > 
-> We really should not be directly linking drivers together like this
-> with direct function calls cutting across all kinds of subsystems. It
-> is especially strange that arch kvm code is direct calling into the
-> tsm driver.
+> Really? The commit that established the WARN_ON_ONCE() is commit 07c308eb2bcf
+> ("uprobes/x86: Do not leak trampoline vma mapping on optimization failure")
+> whose whole raison d'etre was to eliminate a leak.
 > 
-> If PSP is offering a multi-functional command interface then it needs
-> to instantiate devices for its subfunctions, not just cross link
-> everything together with direct calls.
-
-I can remove sev_tio_host_init() calls from AMD KVM and rely on modprobe(sev-host) instead and make it fail to load unless SNP_INIT_EX was called (by drivers/crypto/ccp directed by arch/x86/kvm/svm/sev.c) so there is this modules dependency.
-> With some AI help, if we start from the Secure Processor driver, it
-> looks like it gets split up into about 14 different subsystems. That
-> seems a bit extreme, I'm surprised this has not been brought up before??
-
-It just evolved too much over the years so now it requires extra time/courage to split/move it :)
-
-> So, can you think about in moving toward that direction? Look at what
-> ARM did in drivers/firmware/smccc/, that might inspire something?
+> And this seems contradictory to the documented requirement of mseal sysmap (even
+> though it's already incorrect in practice) that you're not allowed to remap or
+> unmap special mappings over their lifetime, but here you now are in fact doing
+> that and just hiding the error?
 > 
-> This seems to be gently moving in that direction as we get a cleaner
-> compartmentalization at least, so OK for now?
+> That seems broken?
 > 
-> Jason
+> > get_uprobe_trampoline() reuses any existing trampoline which is in
+> > reach of the probe. The failed optimisation has already warned as
+> > well, so let's just drop the warning on do_munmap().
+> 
+> But the warning is now a direct product of this not being sealed?
+> 
+> This feels like a lazy fix - honestly I think the series must actually establish
+> the invariant that mseal sysmaps was supposed to have, i.e. figure out a way not
+> to unmap if you really want something sealed, or if it's sensible to unmap, then
+> don't seal.
 
--- 
-Alexey
+ok, I think it's better to keep unmapping the trampoline when the
+optimization fails.. is there a way we could seal the mapping only
+after the optimization succeeds? from that point on it needs to
+stay mapped anyway
 
+jirka
+
+
+> 
+> >
+> > Reviewed-by: Jeff Xu <jeffxu@google.com>
+> > Signed-off-by: Chris Down <chris@chrisdown.name>
+> > ---
+> >  arch/x86/kernel/uprobes.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+> > index fc07bcd0f462..f3e99ec2c635 100644
+> > --- a/arch/x86/kernel/uprobes.c
+> > +++ b/arch/x86/kernel/uprobes.c
+> > @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+> >  		return PTR_ERR(tramp);
+> >  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+> >  	if (WARN_ON_ONCE(ret) && new_mapping)
+> > -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> > +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+> >  	return ret;
+> >  }
+> >
+> > --
+> > 2.56.1
+> >
+> 
+> --
+> Cheers, Lorenzo
