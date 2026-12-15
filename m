@@ -1,111 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350208;
-	b=mLP7dLFDw36TC+IHtFWNnzgmF3a8bgg5AeCYvAqk/yrMNrqsTL6aLXhQbkri84rSf0C8
-	 yW71T4jX9HXQlgqcb0YMqhCzHlAVcKXr7GocQ7bEUKkYDtO+TZYtR4isv5y6RRxerC1iN
-	 V79spCRhN57SJ7bXMTbUd0ZS3x29EOYgdiOBFSuIJf+XID7iLIBSCjft7J+ftILg74Wks
-	 bnHp4OxDorU8Jc6yVJWtZ6C7XBN3od6ccgzmSCHwXVFM2BPzeDagZgN40SqK+ZzHPl6xr
-	 9QgbSp4KMDiehMSh5jTKBu/EGkbqV7NzTtTAacQ5U05baNdunPDfksYckK7ePDgS7NQ==
+	t=1797353195;
+	b=IpOmAcI3oGO+eBUIAoQCTeMKRpQ4lzRq9Bf8FrbwMs9lG5sxXFHeY2TzvAUD1hnqxsjr
+	 yQC1JEpxNhW7n/HE4ckBhMRH7K2OK/3W5/6w0ANMutLvGBihAIB4GmCYUuj012nAWBPwO
+	 BWGj5OWlS5+0YnoUs5RwsbEOtu7AU9IOTNsR4ReETqMUK3LXm9vdYt49wKpbzzkpIbu/1
+	 4+5E7RmqxwKhAMzFZUpxuY2fozXe6hjf+7bx4g8gk8YGEIA+G0OFD8e4shNrvl1trwgZk
+	 2W8Ta7FuxlyPYfSp7bIw3flY/dBCg4vVQtR05/vVPNqlKfSHqsT4N1kiFFzwjSTYrhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350208;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=3zi6CbQnnATN9rGC87D9KnIg0kA2TXtOMZ1IErdvoS4=;
-	b=3L3Si1kHPUZgDFHi0NM7XjoY33D0B5NlTrD3WHylBqpJDfACipjyZsDFhaUd3ZCCEWiU
-	 PJp4VksVw9qN2iN3SE4EqAB7xLZzrG0otOXF+yNkHUQN4I0FjOvyO4QdOTdi+3f8bPjsV
-	 huDReqDOsSaIxNcuRdaAbHHRMSZQdx8++XHbXOgzrrsoCOeWWRaCQwY3MTKV/n9989yQc
-	 CcIyEuN3gUGtkwixSRbfWVFKuodA8JElT5jWxD0d7TwNGCub7F7Fa5cwZX3KfwS7ukz9v
-	 ZlEssVdV39sfAM/hQ59lSALU/Nbh7E/BneKELVRSA9NgN5VFLcSZSn+MFVkFDOcH39w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353195;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=XJlgNo/8KEB8F0Wxh0TR5EFBVNfSilA4W3kd5EZwJsg=;
+	b=HVPmT1fTYl8yGYd9v0vPaMgoRlSuRgIgGLo0HrP8PoyXbXNGArVBWhQTwEig2v0icuZa
+	 vCtaIOGb65NvCBcEdQuU5e57PK84aq/cDIakBGna5j2z0XfqrxFaexdTFpnYHj1YC42aD
+	 yYcbXXOPdQgogkeVfb401CghDckz8OlIxgvwZPf7yWRv0Bgeewcd48FBjhijM5B5dpiIt
+	 bUsXgYwbi3PZ2p+KSlR0TUtfeXakIJLikcfI6npIdGtVw6V3xa9S5LAQ5JuYufcIYn8ic
+	 QJj98vWx8d93ABk08jzwuBsDNbJNepy5fU+Q39IyoUectaBC9XnAiz0+4HNsR0l5M4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=FHZZbEnZ;
-	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Br5OHpGZ;
-	arc=none smtp.remote-ip=103.168.172.141
-Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hC0VyLr3;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E9DB606A32C
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 15:56:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E9DB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1545606A31D;
+	Tue, 15 Dec 2026 16:46:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1545606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=FHZZbEnZ;
-	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Br5OHpGZ
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id 91C6E1380250
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 10:56:41 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 10:56:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797350201;
-	 x=1797353801; bh=3zi6CbQnnATN9rGC87D9KnIg0kA2TXtOMZ1IErdvoS4=; b=
-	FHZZbEnZnN3pVFcc5wlTOMTy6xfk3vzkDGmsmvN6x5cmYL4NyyGKge1uUSWh2S/y
-	cPFHovNBXSALezuQsQAtH09jrfiLT5lc+J4EO/unfK/l9ToBlHDIBRgYFmtKXwbx
-	2b2Jqr7oAaJ8sVb9kWT5FNEYJKBeHttwwkexTjqSVNwaWvWOljHhfEpof3k+j7rz
-	lRFlMCJn+Rr3vVF+Pm/jb6rH8c99jpPjt1HS/InPLAhFq/LVBuhK+yl7ze9BKZ8T
-	UzaFEB70PRSrI7qM5bYW4oz2JHJ1DYCAtW8JsgxqyOCmALCJlWuXdlFPpKgnMPQ1
-	GYnOheq9JRfhaUxBEZDzoA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797350201; x=
-	1797353801; bh=3zi6CbQnnATN9rGC87D9KnIg0kA2TXtOMZ1IErdvoS4=; b=B
-	r5OHpGZSgf+TzZT1L9ZZnfmWE8/OP2Y2FcfY4oPgXIYkDF+MxcIyjlS9oLycRQ4E
-	i8mi2QiA2M1yFioSAd6inwYm0bL39rOuKCWMDo8k6G1/DgOZHTExNiSqNQKUIASy
-	FJAKKPFiTMhPY2rZLLDsUaBcM2qSgjjyL687l2FFZf9IlgqSLLhgYD2nZxXhJ6Wd
-	yjJ/aANvFjsssQ7p/y6jQroftlLahnBlCtWobi8ihUk1RAU9zl9XstuZPclDohnK
-	E6sinAtaujgb2Qw5XJttlbR489aSbWsWIJm79HC5EfWTU+SbQZWQCuehfQg3Qi+V
-	M60hKk49FyaI6pf6yZmUg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797350201; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LXNlY3VyaXR5LW1vZHVsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:AguaS9oMDykVkb+wcQWtz/qhLWiUL8Xe3HXcoVi8f3dpW0b
-	VAkX2VBnSj+xnWfE+vO9htQYXJ+Jeiybjnh2hu+sDmMYEm7GVIio8N4SbNHrJmjm
-	FdBQ4TE/g1rUWOFZ30isl0bsDqK/XEpdJMRrKJdAWzPbGFY4CmTfsUEDbkoWZ0Ao
-	VzhHKp2yO703iZEW7DQkCkNuRC6X8QtCdr5ozbZ/AxaDiMi7YkkEpFGuFKh5owUu
-	fr8vKY5PFgMpmJDKBVbZZX40pQ6js308U4X4+RY0DYtPcYznNxvOXFM0Hn2IU4/g
-	YvXU4pE0uL8/pqz0gJclb/dxNAKekfK/vqEJjkw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SOQyWOxZRGqyIJUwD9ewsjHbDv8DOdstSlomOSrA9Og=:pJWN6zk9RphwT+KfCPhoa7uJzcOfEfxoc5Vk2ivyPt0=;
-X-ME-Sender: <xms:N2Mha961hiWyyDupFg922qULUe7n490X30xEwKC8d2l8nvaJMglHbw>
-    <xme:N2Mha1u39wlS5xPWbFMvJDsrVfjWyjXTiuFo9wn4GA9hE2YWo0L5xIUdeYvcS4X7R
-    Ai1ccoWF8ixSGXcoF4RHfJFnBgDfhNUxkUbTJZEjl2UuvWTcZjQ9UM>
-X-ME-Proxy-Cause: dmFkZTFL8fUGbtp7iE6k2v0sOzCRe4cXmrK0oCRvagtncv+bGx4Kjuzb5pQqARm39dvVak
-    ArJRBaY2QWIj0VT6ZTIfrpPBIcmbGnzqveGFeNxaC6vfmBEJjkAOgTpBk4z58Y5CQrohvp
-    qm/2R3pBI3wiF1bczQyvQ0MXWB/MIjhq5AMHXjjeAxMmU39V1MOw2wJUaGlB5TDW7gVt7+
-    RZ5pLzgGXNz9AWEM+HVDJh78M59MSMb4R333MLtmWcdZNleMHhwXwlih3fQq9/0Vc6b+UL
-    t50YmNmJ+1W7NzbB+2dmfepEYbDFsowk2KCFCNa+Nmovffp8f2YAaHFiBI9XAYN15vD3tT
-    ngairn7cUZEvWrwfVlzsgRBfcoscZ7TwwLXOt2X9oeyEwbgLiIfR103NRkE21Vcov0GF+B
-    5tGX8EwP4hRCehtsXjxU7qR8ZuUQe82FjWG1+By6qJJl4PK9O2jRGznOP0jIwKfrzWFicq
-    5eX0XUJ2y6SzS1hHxI4ckkZberFTcjs6uhZfnrbUIBJiSvNUE30/7kUnm5aeDqNVq5S7n2
-    jBkRwh7oXCQYbCCS+KEVDmlhlo5VaHCTq8jQnTIjPeYuWzrwn81eNy2z/l40ceXPuUtKcV
-    KW3EJT1BdSZPSsky9OmLj4t1l5BBOLDpR03zowNRhOOu4AwgxtYo5klkI37Q
-X-ME-Proxy: <xmx:N2Mha5dgEiPrwzUGI3QDMjdUl2RQSh61kqHog2sQsSn_wsHOkz4j5w>
-    <xmx:N2Mha8j_QTnwdtM0XlBVogoktaPO1v-TmUpOhQJpxfBN6DupNvaCSA>
-    <xmx:N2Mha-mPFUbxcSIWnUkHTJGpV7BlPoToPJUWD6timmpkgQHx6cnb1Q>
-    <xmx:N2Mha_h-0sydN_6bjB8NlcOrHaLWXV1bVV7yHzbtLe9XShyVUbKqNg>
-    <xmx:OWMha-4ZKMmgTo-YwK5cCwO9DVpWpvVYtVzpwl0fvcKmrdFtUl5pYbCS>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 71361B6006E; Tue, 15 Dec 2026 10:56:39 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hC0VyLr3
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0DpP747288;
+	Tue, 15 Dec 2026 16:46:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=XJlgNo
+	/8KEB8F0Wxh0TR5EFBVNfSilA4W3kd5EZwJsg=; b=hC0VyLr3I1TY1ig74PNSHW
+	C1Veo1TXwv1S8Qmaj1XgLYD863xoQfgJci4/GYpN+HA3NbBMvZIxPdX+dV7Hai11
+	YyhwycC81G0vAUoRrfFPxEJBPWXrSUQ7bZt/Piq92YZDN/YO7mi2JE0g3/mbNfWv
+	8sx0kxYVYxM57mFLCt8tNmni6asF2zajjeHIwb3/ygLTENIxPrW+dWJGHuGXANiv
+	7DytJ710oWlzMdwpNohXi9iwgcvWkR1XLg0uMdmnQd/w2sywnasij60qxfcLILN3
+	2S2LVRYIgYXc4HTIsHLIGgXAjB+BK5JTErEmZqXjnmmQ9NGCP/JCgDv+ZiiosTIg
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpn3em-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 16:46:02 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4PPi1379098;
+	Tue, 15 Dec 2026 16:46:02 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtgj3ud-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 16:46:02 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFGk1GJ11666114
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 16:46:01 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 335E658045;
+	Tue, 15 Dec 2026 16:46:01 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AC75458050;
+	Tue, 15 Dec 2026 16:45:59 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.180.181])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 16:45:59 +0000 (GMT)
+Message-ID: <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
+Subject: Re: [PATCH v4] ima: fix races when deleting measurement list
+ records
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>,
+        Weibin Liu
+	 <liuwb@xiaopeng.com>, linux-integrity@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Roberto Sassu <roberto.sassu@huawei.com>,
+        Dmitry Kasatkin
+ <dmitry.kasatkin@gmail.com>,
+        Eric Snowberg	 <eric.snowberg@oracle.com>,
+        Paul Moore <paul@paul-moore.com>, James Morris	 <jmorris@namei.org>,
+        "Serge
+ E. Hallyn" <serge@hallyn.com>,
+        Steven Chen	 <chenste@linux.microsoft.com>, stable@vger.kernel.org,
+        Zhu Guanglei	 <zhugl3@xiaopeng.com>, Lin Qiaojie
+ <linqj@xiaopeng.com>
+In-Reply-To: <c1c13dec-5234-4df9-ab88-3317f5483485@huaweicloud.com>
+References: <20261113145610.1826692-1-liuwb@xiaopeng.com>
+	 <7d0ec1b06038d1a6f3279e28447602342835c1e3.camel@huaweicloud.com>
+	 <09e4d8ab77804ed42709f0c59778f988e450656a.camel@linux.ibm.com>
+	 <c1c13dec-5234-4df9-ab88-3317f5483485@huaweicloud.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 11:45:59 -0500
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -115,90 +109,182 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AB-iJVyrODcZ
-Date: Tue, 15 Dec 2026 10:56:19 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>
-Cc: "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
- "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
- "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- "Andy Lutomirski" <luto@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- "Jens Axboe" <axboe@kernel.dk>, "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <1797349608.06d0fd44ccfeebdf@bacik.io>
-In-Reply-To: <ayFabYutgXp3UohF@google.com>
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
- <ayFabYutgXp3UohF@google.com>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: 1xFT_MNQjJRFh3FGABojt5ImEdOEsRuy
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b216ecb cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=i0EeH86SAAAA:8
+ a=VwQbUJbxAAAA:8 a=EgahoUkMAAAA:8 a=-0j4kb2h9bcxCFmbAkIA:9 a=QEXdDO2ut3YA:10
+ a=D2SkTF70-_n5gOfERQdM:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfX01lSf7lCwUEF
+ hPDl1iEvPsJougLERncFBFaduHsLqcerlWAQEIyWUkUqULuv5AcNrtY5pDzprvmX52dWQ/6wQJK
+ 423R4Abj2qhic5pYKQUiA/JUXKwDrL0=
+X-Proofpoint-ORIG-GUID: YGJXqYalpoJE0-n8xWujQV2eDrO-lLhM
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfXwbXzbjxlIuvL
+ afKG7/LdSWxNwqBmk/29bx4BQRFjTAZSiHZ9Z8lI4S3cSdZZP7V3PKHEHouBFGK63st3QZIJ+Zf
+ T3JbxZgKQKyT3kxKofY0RUb+ZEOq73/vZAxK23sCyvgfwoDoUEXKrmqldEmBaD3p0zFyBEdZjGb
+ pTw/LoiFZ5ht5nSVrvtIcOQscQ19bxbLqC/NG4rSi/B2mLXeyHDCROpV48J7F3UtKxDp1DAqI0i
+ tomf2j6Tyuj0444i0uErdTuSh8O+FF17ZjTG67E1Lp8U3yBOVqTyNmXKmgjJP/9kHWOzT3cuCIb
+ MSe31OL8ZD5ix9RfpFwctkH9GRDG2bpdBRZOr+SrdeoM0dZnq4jgfh1cjkGM0kJJ48X8dXNjs5+
+ JxFNxMSXjS6LG4hLLWBV9zrWn3Pxx+rKXEwf3YPu/t7au+oOd8YIJlUyvnV0T9F0SNQ5Rxy1n6r
+ SsMRK4vvMQfq8A8httw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150065
 
-On Tue, Dec 15, 2026 at 04:19:09PM +0100, G=C3=BCnther Noack wrote:
-> I assume that "mode" is considered part of flags here?  (Might be worth
-> mentioning)
+Hi Weibin, Roberto,
 
-You can only change that by opening the file again, and that's what
-F_OFD_SEAL_REOPEN is for.
+The patch description is really long and could be cleaned up a bit.  It
+definitely shouldn't start "Without this patch".  I could just remove that
+phrase, or we could replace it with Claude's cleanup below.  I'm fine eithe=
+r
+way.  What do you think?  No need to repost the patch.
 
-> (a) Aspirationally, I wish it was possible for the child to seal the f=
-ile even
->     further for its own use case, without that affecting the parent's =
-use.
->     (Dropping the things that you can do yourself feels generally like=
- a good
->     thing for sandboxing.)
->
-> (b) How about programs that already do file descriptor sharing across =
-processes
->     today?  Does that mean that they would now have a spooky sealing i=
-nteraction
->     that they would need to fix by adding SEAL_SEAL?
+ima_queue_delete_partial() looks up the queue entry at which the
+measurement list is cut without holding ima_extend_list_mutex, relying
+on ima_fs.c's "single-writer exclusion".  That exclusion is only
+enforced at open()/release() time, and the same task may open the file
+several times.  Each open() creates its own struct file, so f_pos_lock
+serializes neither those writers nor their readers.
 
-Yeah, good point.  How about only letting the process that opened the fi=
-le
-seal it, instead of everybody with the same uid?  Then a child can't bre=
-ak its
-parent's files anymore, and I can drop F_OFD_SEAL_SEAL.  For (a), it can=
- open
-the file again and seal that, unless it's a socket.
+Two racing writers can resolve the same or overlapping trim position;
+the second then dereferences an entry the first has already detached.
+Depending on timing this corrupts the list, reads freed memory in
+__list_cut_position(), or double-frees the entry.  A concurrent reader
+thread can also race with deletion, since seq_read()/seq_lseek() walk
+the list without ima_extend_list_mutex.
 
-I'd put an id for the process into struct cred, so f_cred says who opene=
-d the
-file, and struct file doesn't have to grow again.
+Reproducer: generate tens of thousands of records, open the
+measurement list for writing several times from one task, and write
+"20000\n" from as many threads.  KASAN reports a stack-out-of-bounds
+access in ima_queue_delete(); adding a reader thread triggers a GPF in
+ima_measurements_show().
 
-> The other alternative that would address it is presumbably to attach i=
-t to the
-> FD like FreeBSD did with FD_RESOLVE_BENEATH, so that the flag does not=
- affect
-> other processes?  That feels a bit cleaner and then presumably wouldn'=
-t require
-> SEAL_SEAL?  On the other hand, it requires more care for propagating it
-> correctly (e.g., https://nvd.nist.gov/vuln/detail/cve-2026-101306).
+Add ima_measure_rwsem at the file-operation layer: writers take it with
+down_write_killable() around _ima_measurements_write(), readers with
+down_read_killable() around seq_read() and seq_lseek().  A fatal signal
+while waiting returns -EINTR.  This covers the binary/ASCII and
+current/staged file operations.  The existing open-time exclusion is
+unchanged.
 
-Right, SCM_RIGHTS, io_uring and so on would all have to pass the seals o=
-n,
-and if we miss one, they're gone.
+thanks,
 
-> FYI: Landlock does track a small subset of Landlock access rights atta=
-ched to
-> the opened file (TRUNCATE and IOCTL_DEV, and probably the one about me=
-tadata
-> editing in the future) - these are in the LSM blob in struct file.
+Mimi
 
-Ok, I'll fix that in the cover letter.  Thanks for going through all thi=
-s,
-
-Josef
+On Thu, 2026-12-10 at 08:43 +0100, Roberto Sassu wrote:
+>=20
+> On 12/9/2026 9:02 PM, Mimi Zohar wrote:
+> > On Wed, 2026-11-18 at 10:21 +0100, Roberto Sassu wrote:
+> > > On Fri, 2026-11-13 at 22:56 +0800, Weibin Liu wrote:
+> > > > Without this patch, ima_queue_delete_partial() looks up the queue e=
+ntry
+> > > > at which the measurement list has to be cut without holding
+> > > > ima_extend_list_mutex, and only takes the mutex afterwards for
+> > > > __list_cut_position().  The comment above the cut justifies this wi=
+th
+> > > > "ima_fs.c enforces single-writer exclusion".
+> > > >=20
+> > > > That exclusion only covers cross-process opens and is only enforced=
+ at
+> > > > open() and release() time.  ima_measure_lock() registers measure_wr=
+iter
+> > > > at open() time and even lets the same task open the file again by
+> > > > incrementing measure_writer_extra_writes, while
+> > > > _ima_measurements_write() never checks the caller's identity.  A
+> > > > privileged task can therefore open several descriptors for the
+> > > > measurement list and use them concurrently from its own threads.  E=
+ach
+> > > > open() creates a separate struct file, so the f_pos_lock taken by
+> > > > fdget_pos() serializes neither these writers nor their readers.
+> > > >=20
+> > > > Two racing writers can then resolve the same, or an overlapping, tr=
+im
+> > > > position, and the second one dereferences a queue entry that the fi=
+rst
+> > > > one has already detached and handed to ima_queue_delete().  Dependi=
+ng
+> > > > on the interleaving this corrupts the measurement list, reads freed
+> > > > memory in __list_cut_position(), or frees the same entry twice.
+> > > >=20
+> > > > Reproducer: generate some tens of thousands of measurement records,
+> > > > open() the measurement list for writing several times from one task=
+,
+> > > > then write "20000\n" from that many threads using one descriptor ea=
+ch.
+> > > > KASAN reports a stack-out-of-bounds access in ima_queue_delete(),
+> > > > called from ima_queue_delete_partial().
+> > > >=20
+> > > > The extend mutex alone cannot protect readers: the binary and ASCII
+> > > > file operations call seq_read()/seq_lseek(), which traverse the lis=
+t
+> > > > without taking ima_extend_list_mutex.  Readers from other processes
+> > > > are already excluded at open time, but an independent O_RDWR descri=
+ptor
+> > > > lets a reader thread of the writer process race with deletion from
+> > > > another thread.  Adding a concurrent reader to the writer reproduce=
+r
+> > > > triggers a general protection fault in ima_measurements_show(), rea=
+ched
+> > > > from seq_read().
+> > > >=20
+> > > > Introduce ima_measure_rwsem at the file-operation layer.  Writers u=
+se
+> > > > down_write_killable() around _ima_measurements_write(); readers use
+> > > > down_read_killable() around seq_read() and seq_lseek().  If a fatal
+> > > > signal interrupts lock acquisition, return -EINTR without entering =
+the
+> > > > protected operation.  Cover the binary/ASCII and current/staged fil=
+e
+> > > > operations, since they all expose the same list traversal and delet=
+ion
+> > > > commands.  The resulting lock order is rwsem followed by seq_file's
+> > > > lock on the read side, or ima_extend_list_mutex on the write side.
+> > > > Freeing the private trimmed list remains outside the extend mutex b=
+ut
+> > > > inside the rwsem write-side critical section.  The existing open-ti=
+me
+> > > > exclusion remains unchanged, so one task cannot delete a staged lis=
+t
+> > > > belonging to another.
+> > > >=20
+> > > > Keep the existing list_for_each_entry_rcu() traversal outside
+> > > > ima_extend_list_mutex.  The rwsem serializes staging/delete writers=
+, so
+> > > > only ima_add_template_entry() can race with the traversal by append=
+ing
+> > > > an entry.  The selected entry stays valid until the cut.  Take the
+> > > > extend mutex only for the suspended check, the cut and the accounti=
+ng
+> > > > updates.  Preserve the error precedence: a short list returns -ENOE=
+NT
+> > > > before the suspended check.
+> > > >=20
+> > > > Suggested-by: Roberto Sassu <roberto.sassu@huawei.com>
+> > > > Fixes: e9b491e27bf6 ("ima: Add support for staging measurements wit=
+h prompt")
+> > > > Fixes: fcb0318a2969 ("ima: Support staging and deleting N measureme=
+nts records")
+> > > > Cc: stable@vger.kernel.org # v7.2+
+> > > > Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+> > > > Signed-off-by: Weibin Liu <liuwb@xiaopeng.com>
+> > >=20
+> > > Reviewed-by: Roberto Sassu <roberto.sassu@huawei.com>
+> >=20
+> > Can your Reviewed-by tag be converted to either a Reviewed-and-tested-b=
+y or
+> > Acked-by tag?
+>=20
+> Sure:
+>=20
+> Acked-by: Roberto Sassu <roberto.sassu@huawei.com>
+>=20
+> Roberto
+>=20
