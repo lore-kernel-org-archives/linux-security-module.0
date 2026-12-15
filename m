@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364087;
-	b=3oNt6wGvXj/dr2DvGT5ePnWSuFR6lp7pSRiy7XQZ1IKsWmUoXMt8KuByTy3iQ+QJN2xp
-	 1EXKtRXJgpV2789ex//Mpa1zCq0+M35j4P7+V4uD1IfRN3H/wjicunXUjRajFzZvEdUpq
-	 8F77K/8fPjDQotD7pxwg6uyhNc+Vzbyhc9pWG4/O86SEM+5CZ2wqJseOh/jDv1Os+RUlg
-	 2yOf1qUcodLJZ4dciyp3pK5n7lMfmwRcuKessRkw2NIrLembnAR1bbYE3ctD/tLld5g7s
-	 6Xc1TR6QnLa4bOFBxQnqjCfrV6s+8d/Oy5TYAsJog30qqddlrTQaLTxfktAgT7BlPrA==
+	t=1797364121;
+	b=18A722+/T2pCVwF+EWmu8BOXaGVf0M+uFB7tD6LTNWpLoCsmiivEe2j8S5Dfp7BSnZvy
+	 ZuBeT3XDU5n8I4rmIa3e20ZpO4M7eIMh9PDdvvoLXn6iRoOIZ2hvMb7412JCvqc4TH6Sr
+	 gPyg7S9mq0dAlZ1ZyGxVDCyn1l4hcGiabW01Gxr7cKH9tAAqnCj31Q52gnnf5mKBBw4vq
+	 W6oR0lmdQFRlHKrfzOoJuXfItmDce070CJgxu8Mz1IQ4RR8Qpww2591YHUshqmPZkWjfT
+	 1McXvqHBUUtXOk4bBImnNniGV0rhvqlJ+Vf6fO8EByGb+76NmPMIomx8CAYLAqIheKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364087;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0vCnhF2nkXG6yOxl46V6wPnnFcBqCmLl22vueOCNvys=;
-	b=WIPYIRJrV5KoyNmAXuDF0Y4YeKir85EMdsoWyWricbi/7d3CyySAVupc1ZKtrJeF9mcW
-	 Qyc4IgSRUAEoeXDFfIfJcv4YOkscj5qnhALMnqCNUjaBHCg1d5Z3kDtLsXk/lyJnlyAhA
-	 xo6uZQokSPl6tvXagZmFqAPTksZImaZJ7YculJthOLtRnUiXEPM0y+gW9c97uQjW/7dD/
-	 T0nzcyzVhP/Wb6yDIOp3BSjrj/b4Ap0VzrSaeHxmshFAHN7LvyDT+dVmHCd70r4nSsxIx
-	 KO4hNNHloh3fR+zMXw+BKLn6/lnXIrw6+gZXGMmiDAuTBiQ2utCEU08AncwfOMnhmhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364121;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WXH3Y/fivMvuQkSW+Fq7clmatDrzbUip5SkahNSa4cs=;
+	b=py/s5XNutLOif6qKfsk3uOVJBPCYUSzxnJHOVC1LU0GuXGLP0dn3NCA5kz0ObELkbI+r
+	 Uc8IXs+TRLBYoVAY3pmOejQk6PhjtE8evstWcsFCc+3hJv6XSWAbioxDIaddMjMZn8uWf
+	 1ILLhxWdsSA9D7JyCR4mkgPO9TtV734ZohfY0NNwEbEXuhj/AvfC1GDibmoLG0mC4GlCQ
+	 1k2h+kUHsfy/EtBSCwQZVThq66SecfCe3i7aqyIYlduYKhd9WNpOqfxtqqVBRZLXfxAou
+	 F8kBGEh/23ZpdRNhDgwQNXj6rykfZ9rJC5TXrbKy8xss+t/yeXHCzRSWCjEv0ro1qkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTlCcdON;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+DRB1NW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B48606A31F;
-	Tue, 15 Dec 2026 19:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 858E6606A31D
+	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:48:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTlCcdON
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AB4B1F00936;
-	Tue, 15 Dec 2026 19:48:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+DRB1NW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1529D1F00936
+	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:48:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797364086;
-	bh=0vCnhF2nkXG6yOxl46V6wPnnFcBqCmLl22vueOCNvys=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KTlCcdONhxc54GXGNUqyAkum/bp9CXiSBLfH8iMKzt0Q9Z7cxDGYDf1Gjr1xZaots
-	 lhxsHIeTPoc4nReiW3xnvQ0Vg1epcD/RJky3WCShtNnE9d4tTDcByTVeN9XQesZKWn
-	 9Sqpi8TYNZtrAfrZ+j6+/zXPpegcrMTMXhGBPiglO6nM0vpPmLZj4rgGEqbYSwuAPC
-	 b/qKV55B4YQ6aUJIHCdU94Xtk1SunumjHYTtMDFxOEI2L7Bt5xFLUzHHtisAS53b+m
-	 Iq9yNm4Lf7kgLUnRsRPxCYDwAbqc7kqDkHfqRV6q2dNKxB2TA/ouwLmhaeKsmGZAVP
-	 tAvNm2IolYcew==
-Date: Tue, 15 Dec 2026 19:48:04 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Volker Diels-Grabsch <v@njh.eu>
-Cc: sashiko-reviews@lists.linux.dev, Mimi Zohar <zohar@linux.ibm.com>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Dan Williams <djbw@kernel.org>, keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-	nvdimm@lists.linux.dev
-Subject: Re: [PATCH] KEYS: encrypted: Add soft dependency on aes
-Message-ID: <20261215194804.GB3183571@google.com>
-References: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
- <sashiko-outbox-271276@kernel.org>
- <ayGVlxJxiM6HTS8d@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+	s=k20260515; t=1797364121;
+	bh=WXH3Y/fivMvuQkSW+Fq7clmatDrzbUip5SkahNSa4cs=;
+	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
+	b=D+DRB1NWrui+vV9GOzTnlhbCssux0TaFloARBxgg1rSlyoaEFSp+MhOvri5qhcmRS
+	 mVWRHLA1j87ByD/DOuuOhdFljythKU3AWDehHjCZbP5jkRyDxmz/mmsZtMfQJ+o/8b
+	 VHedj8hL8teBT93LG6vHk49oJDHDSftNFK7sDYT+Ai/U0tdxiJFecZ/o5hkyZDA/hc
+	 CSyPXwo4+fUzGdbr1uNoY16653RV7A+AcFrz75zEqghGngUBEvsQ1RMdjIoPMgmL2p
+	 ZGUJ/7pvL9DA/nwtD1j/O0NjGp7sKbMxi72CuSEIDsyWjdks7ak2Xn4ytOLjwuXdTr
+	 Eblzu8plndvLw==
+Message-ID: <sashiko-outbox-271373@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
+ is unavailable
+Reply-To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org
+In-Reply-To: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -64,33 +59,32 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayGVlxJxiM6HTS8d@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+Date: Tue, 15 Dec 2026 19:48:40 +0000
 
-On Tue, Dec 15, 2026 at 08:31:35PM +0100, Volker Diels-Grabsch wrote:
-> Correct. aes-neonbs on arm and arm64 is registered with module_init()
-> and is only loaded through request_module() for "crypto-cbc(aes)",
-> which crypto_larval_lookup() skips once aes.ko has registered
-> cbc-aes-lib.
-> 
-> Alas, I have no arm64 setup to confirm this.
-> 
-> The suggested "pre: crypto-cbc(aes)" does work with kmod 31 and dracut
-> 060 on x86, but the review of the 6.18.y version found a second gap in
-> the list there, so I will not go on with soft dependencies.
-> 
-> v2 will remove the allocation from init_encrypted() instead: the IV
-> size and block size it reads are AES_BLOCK_SIZE for "cbc(aes)", and
-> without it the module no longer depends on the cipher being available
-> at load time.
+> init_encrypted() allocates "cbc(aes)" only to read its IV size and
+> block size, and fails the module init if the cipher cannot be
+> instantiated at that moment. That is the case where the modules
+> providing it are neither loaded nor loadable through request_module(),
+> as in an initramfs or VM image whose module set was computed from
+> modules.dep: encrypted-keys has no symbol dependency on them.
+>=20
+>   (with CONFIG_CRYPTO_AES=3Dm on >=3D v7.3)
+>   (with CONFIG_CRYPTO_CBC=3Dm on < v7.3)
+>=20
+>   # echo /bin/false > /proc/sys/kernel/modprobe
+>   # modprobe encrypted-keys
+>=20
+>   trusted_key: encrypted_key: failed to alloc_cipher (-2)
+>=20
+> [ ... ]
+> Not tested on real hardware or on other architectures.
+>=20
+> Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Volker Diels-Grabsch <v@njh.eu>
 
-Yes, the runtime query of AES's block size using a "cbc(aes)" instance
-is very silly, since it's just the constant AES_BLOCK_SIZE (16 bytes).
-If fixing that is enough to solve this problem for now, that sounds
-good.
+Sashiko has reviewed this patch and found no issues.
 
-(Of course, encrypted-keys will later be converted to use the AES-CBC
-library, which eliminates the problematic dynamic loading by name too.)
-
-- Eric
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ayGX-DLLSRHTFDHe@61=
+53f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu?part=3D1
