@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363529;
-	b=jCvHF16nqgH66IJeQiw2G7lHC1iQe+rD/YstDn+vdyVE337+fOaYWcP8Xbs2QO0J8pAX
-	 q5u7UwowQ+zloVlQ5rv0/CYYbgVmtiVUvY4ix3Y+Jo5HUQjatEPmMTiZcUyR4nyAKzKqu
-	 bcgehaPtQo8NsKPRh88RpRId76gnFw+Ps9W/DFnoOAkc/Y8bhK2JHDD/IbEq0kHGVsGTP
-	 yHHdCZwGbWxvibAe4tNJnDwxNYvEoy5kIuB4AacuYuhyex9gTjO6h+pkxjO0dJdjGJvJ0
-	 yObqsLPQQGNKgW8aQEFwgDaL+8YKQWp+6ZnlDteioUAQTfRxoz0smDpAp9WYZ4jQ/aA==
+	t=1797363530;
+	b=VnQVw+Ck6dnh3q2vG1epmz5MQocaEZZp6jH0uGWcGWgUgh1CoMHa0wpMaUQc45+c+mb+
+	 t37kMrTc2kr+gyLyZ1UBdZ3VHKQmgU/QpMgUce6J+l53oKn5og7ObYvW++Gcwxd3A7QFf
+	 KiEy/r8M3lpQLKJgyJZRvL89BqNYSlSbJfSNzUGAmcTMM9F+uxV/XlMYcFpLqJ4EmcY0q
+	 09uPDypkxQWl8AHWUUgXpQXpVCKQb2IKWSM3KT7UfxcBAkl4UCMEkjsONoJC+0oB/xvLA
+	 3JxwYhaQKQszt8vc5EJVwBes7Iak6C1TALiMx/Vi+vxFLELAHOmP46aTEu2jIk0r6jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363530;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZFrOZXrYjxkIKzPaJ52sZaLQqTVn8RgxIycqAjSGbtM=;
-	b=j28M9fbO8/pv3IhahYxiRRCNA7+XsYFPM7l0Q+bLqVb5CuAR9xUrMdfIswa5JuW2migv
-	 qevVqS55D3Fqj89SZsJCrN3VVVafq9aK5itIYWImT5eSBdbnXTTMTNLeLA1oMQKdBpRtQ
-	 t+OtQ966RDQcNxfYS2r7rKqwno7HoeRWXgBTLRG++XLon6h41sHHIax/mre7V/uOpWoWH
-	 S9r2Z+Q/tuw39/Yv0a5FVpsJKV+IcvIa4XqEGPSQrHCIYROYbVsQ9BQ+vo6cpw9yb+ZOQ
-	 jTvQO7t3Y2VzuOB9g4TfpdwiW/9fWYrbuD2ulLL+C5XO+u4Z2yoG1DwxFnRhsOyB58Q==
+	bh=GwLQs8Jv5TGKwDIaUlF6E8nLNhEPKJojKVH3TGH/VfM=;
+	b=nsbbKBfU/E36E8yGA82o+/J/40Q7IvBKQF65p/+hwswm2yzvol0Em+9uRTHRUr5mFFy1
+	 odol7NYzCM5BO0xf+XNmsT8cV5Y4yDHSwASsv4HZTRND4FEdX9oFvPzhLtnU7+S80lZBn
+	 Ci/hsmCj5ApIMJvaYogT0AdDya8hZffjOptIQNkTg9lTR+H15SYxwrrJW/Qsn3LT+W2l8
+	 rhLhnVudLMv9eq4A6Xz13CWcpcnQA8KZ6z3IS1Res++39gPZqJwHzmlzfmekeOBPtJ995
+	 mM5SFQLSqL4icOLBv4AG/eYYXS26Bs8MWctRBnHUUg8gHFhtXelIKdfpF+X+tbGdl5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTled4KT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWUWvlKw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B52606A327
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B182606A32F
+	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTled4KT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776231F00936
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWUWvlKw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F24E41F00936
 	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363529;
-	bh=ZFrOZXrYjxkIKzPaJ52sZaLQqTVn8RgxIycqAjSGbtM=;
+	s=k20260515; t=1797363530;
+	bh=GwLQs8Jv5TGKwDIaUlF6E8nLNhEPKJojKVH3TGH/VfM=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=dTled4KTApgiVEogDI6txyCUF7c0ikotSoWWREg9ZpHC9Xn2Go8ip07s/zdutcsmO
-	 +mRES4ng/gow3+cADEEkXcrtFTPy6K+htdIjxHIe1RK5S4vb9poGEZFo7tGTG4UBTk
-	 19D54jveDafnaidW0mJ+ovbgPepHitTkD/b2ILffCcLusz9dj6WEB+7yIWLCKRk7d6
-	 lsrwvaOr/b+7b1Nlc1hjxyfXRELnzp1hE9Qtbwo9dmhmghqSB/XRyWZieTdeaqd0+L
-	 WtngkzLdOOE8wUP5Davb5cScqOGtol18Dgu/CXKJ+Q8L8dtyqG4FLiH0juhZWF6eCv
-	 fW9A7JnkPZdtw==
-Message-ID: <sashiko-outbox-271351@kernel.org>
+	b=RWUWvlKwQkor8B6oQEKSvkOMH+rpcsjKwZ32skOhmKnFWW/0COT7FkRifoatHjg1Q
+	 DW6w8uxjYo2Tfr/DNpK3F773ETtLgN21nYiue/TP7V69lKszah5Un8NMNawU9dJAC7
+	 37e2HIGIERBnOa7nh6oGAFZ4e6p4xuSsAq3kvQGzA9SfKd89h4foJd7L2Bx8B6AJEf
+	 Ez5nSz/8/7Z3tPdvIl+pnYqxLLdjAs9Xgj7hSux/vo7T7Bk/pQKg2ZcI8iTZkh+DYm
+	 1fiyKvEKA8NdF2YqjaWSdqJW2qWk9vQB8Gny9xFE4Gv9bqM5H5geZSzATwqVecGW0a
+	 B5onthv7iSDQg==
+Message-ID: <sashiko-outbox-271352@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 07/13] fs: add F_OFD_SEAL_BENEATH
+Subject: Re: [PATCH RFC 08/13] net: add F_OFD_SEAL_ADDR
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261214-b4-ofd-seals-v1-7-568b92b95aa7@bacik.io>
+In-Reply-To: <20261214-b4-ofd-seals-v1-8-568b92b95aa7@bacik.io>
 References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
- <20261214-b4-ofd-seals-v1-7-568b92b95aa7@bacik.io>
+ <20261214-b4-ofd-seals-v1-8-568b92b95aa7@bacik.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -61,198 +61,154 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 15 Dec 2026 19:38:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] fs: open_by_handle_at() bypasses F_OFD_SEAL_BENEATH via
-  regular file fd
-- [Medium] fs: dotdot_raced() leaves m_seq/r_seq stale causing repeated
-  path_is_under()
-- [Medium] fs: path_init() reads f_seals on cacheline 2 sharing a line
-  with f_ref
-- [Medium] fanotify: fanotify_find_path() bypasses F_OFD_SEAL_BENEATH
-- [Medium] xfs: handle ioctls bypass F_OFD_SEAL_BENEATH
+- [Medium] net: __sys_shutdown_sock() TCP_LISTEN check misses non-TCP
+  listening sockets
+- [Medium] net: smc_switch_to_fallback() races with sock_sealed() on
+  AF_SMC sockets
+- [Medium] net: TIPC group and Netlink multicast setsockopts bypass
+  F_OFD_SEAL_ADDR
+- [Low] net: lockless sk_state check in __sys_shutdown_sock() races with
+  listen()
 --
 
-commit 0f924e379e8f9468573dc612c633ae8a0d253de0
+commit 65d9f76ad79bef41a831df14c228fdd9d085b83c
 Author: Josef Bacik <josef@bacik.io>
 
-fs: add F_OFD_SEAL_BENEATH
+net: add F_OFD_SEAL_ADDR
 
-This commit adds the F_OFD_SEAL_BENEATH open file description seal for
-directories so lookups starting at a sealed directory stay beneath it,
-newly opened subdirectories inherit the seals, and operations that convert
-the open file into a path are rejected.
+This commit adds the F_OFD_SEAL_ADDR open file seal to reject bind(),
+connect(), listen(), sendto() with a destination address, and shutdown() on
+a listening socket with EPERM, and propagates the seal to sockets returned
+by accept().
 
-> diff --git a/fs/fhandle.c b/fs/fhandle.c
-> index 0af3f557eaf67..4770245eef29c 100644
-> --- a/fs/fhandle.c
-> +++ b/fs/fhandle.c
-
-[ ... ]
-
-> @@ -173,6 +174,9 @@ static int get_path_anchor(int fd, struct path *root)
->  		CLASS(fd, f)(fd);
->  		if (fd_empty(f))
->  			return -EBADF;
-> +		/* The handle may be of a file that is not beneath @fd. */
-> +		if (file_sealed(fd_file(f), F_OFD_SEAL_BENEATH))
-> +			return -EPERM;
->  		*root =3D fd_file(f)->f_path;
->  		path_get(root);
->  		return 0;
-
-[Severity: Medium]
-Can open_by_handle_at() still bypass F_OFD_SEAL_BENEATH by using a regular
-file opened beneath the sealed directory as the mount anchor?
-
-nd_inherit_seals() only propagates seals to directories, so opening or
-creating a regular file beneath the sealed directory yields an unsealed fd
-on the same mount.
-
-Passing that fd to open_by_handle_at() bypasses get_path_anchor().  When
-may_decode_fh() omits HANDLE_CHECK_SUBTREE (global CAP_DAC_READ_SEARCH, or
-CAP_SYS_ADMIN over s_user_ns with CAP_DAC_READ_SEARCH), the caller can open
-an unsealed fd for the sealed directory or an ancestor directory.
-
-[Severity: Medium]
-Should the XFS handle ioctls also reject F_OFD_SEAL_BENEATH to match
-get_path_anchor()?
-
-On XFS, xfs_khandle_to_dentry() and xfs_khandle_to_inode() do not check
-F_OFD_SEAL_BENEATH.  Without F_OFD_SEAL_IOCTL, a CAP_SYS_ADMIN caller can
-use XFS_IOC_OPEN_BY_HANDLE (or the other *_BY_HANDLE ioctls) on the sealed
-fd to open an unsealed fd for the directory or any file on the same mount.
-
-Rejecting F_OFD_SEAL_BENEATH with -EPERM in xfs_khandle_to_dentry() and
-xfs_khandle_to_inode() would keep XFS consistent with open_by_handle_at().
-
-> diff --git a/fs/namei.c b/fs/namei.c
-> index 81af41d36e220..23b1bc7589e3f 100644
-> --- a/fs/namei.c
-> +++ b/fs/namei.c
-
-[ ... ]
-
-> @@ -2292,6 +2304,23 @@ static struct dentry *follow_dotdot(struct nameida=
-ta *nd)
->  	return dget(nd->path.dentry);
+> diff --git a/net/socket.c b/net/socket.c
+> index 8691e9e83f4bf..ce15f75497498 100644
+> --- a/net/socket.c
+> +++ b/net/socket.c
+> @@ -671,6 +671,14 @@ static ssize_t sockfs_listxattr(struct dentry *dentr=
+y, char *buffer,
+>  	return used;
 >  }
 > =20
-> +/*
-> + * A rename or a mount raced with "..", which may have led above nd->roo=
-t.
-> + * Callers of openat2() asked for a scoped lookup and have to retry.  Bu=
-t if the
-> + * lookup is scoped because of F_OFD_SEAL_BENEATH, the caller does not e=
-xpect
-> + * -EAGAIN, so check where the walk is.
-> + */
-> +static const char *dotdot_raced(struct nameidata *nd)
+> +/* sock->file is NULL for the kernel's own sockets */
+> +static bool sock_sealed(const struct socket *sock, unsigned int seals)
 > +{
-> +	if (!(nd->state & ND_SEAL_SCOPED))
-> +		return ERR_PTR(-EAGAIN);
-> +	if (nd->flags & LOOKUP_RCU)
-> +		return ERR_PTR(-ECHILD);
-> +	if (!path_is_under(&nd->path, &nd->root))
-> +		return ERR_PTR(-EXDEV);
-> +	return NULL;
+> +	const struct file *file =3D READ_ONCE(sock->file);
+> +
+> +	return file && file_sealed(file, seals);
 > +}
-> +
->  static const char *handle_dots(struct nameidata *nd, enum last_type type)
+
+[Severity: Medium]
+Can sock_sealed() race with smc_switch_to_fallback() on an AF_SMC socket
+and observe a NULL sock->file?
+
+On a sealed AF_SMC socket in SMC_INIT state, a holder can trigger
+smc_switch_to_fallback() (for example via send() with MSG_FASTOPEN and no
+msg_name).  smc_switch_to_fallback() assigns smc->clcsock->file and then
+publishes smc->clcsock into file->private_data with plain stores and no
+release barrier:
+
+CPU0                              CPU1
+send(..., MSG_FASTOPEN)
+  smc_switch_to_fallback()
+    clcsock->file =3D file
+    file->private_data =3D clcsock
+                                  bind()
+                                    sock =3D sock_from_file(file)
+                                    sock_sealed(sock, ...)
+                                      READ_ONCE(sock->file)  <-- NULL
+
+The plain store to clcsock->file concurrent with READ_ONCE(sock->file) is
+a data race.  Without release/acquire ordering between setting
+clcsock->file and updating file->private_data, CPU1 on a weakly ordered
+architecture can observe clcsock->file as NULL, causing sock_sealed() to
+return false and bypass F_OFD_SEAL_ADDR.
+
+Adding release/acquire ordering to the fallback publication, or checking
+the struct file directly in the syscall paths that already hold it, would
+avoid this race.
+
+[ ... ]
+
+> @@ -1945,6 +1958,9 @@ int __sys_bind_socket(struct socket *sock, struct s=
+ockaddr_storage *address,
 >  {
->  	if (type =3D=3D LAST_DOTDOT) {
-> @@ -2322,9 +2351,9 @@ static const char *handle_dots(struct nameidata *nd=
-, enum last_type type)
->  			 */
->  			smp_rmb();
->  			if (__read_seqcount_retry(&mount_lock.seqcount, nd->m_seq))
-> -				return ERR_PTR(-EAGAIN);
-> +				return dotdot_raced(nd);
->  			if (__read_seqcount_retry(&rename_lock.seqcount, nd->r_seq))
-> -				return ERR_PTR(-EAGAIN);
-> +				return dotdot_raced(nd);
->  		}
->  	}
->  	return NULL;
-
-[Severity: Medium]
-Does dotdot_raced() leave nd->m_seq and nd->r_seq stale for the rest of the
-path walk?
-
-Those seqcounts are only sampled in path_init().  After a single unrelated
-rename or mount anywhere on the system, __read_seqcount_retry() in
-handle_dots() stays true for every remaining ".." component in the walk,
-calling dotdot_raced() -> path_is_under() each time.
-
-On the same mount this repeats O(depth) is_subdir() parent walks, and inside
-a submount path_is_under() takes the global exclusive mount_lock via
-mount_locked_reader on every subsequent "..".
-
-Sampling fresh m_seq and r_seq with smp_rmb() before path_is_under() and
-storing them in nd on success would avoid re-running it unless another race
-occurs.
-
-[ ... ]
-
-> @@ -2838,6 +2879,17 @@ static const char *path_init(struct nameidata *nd,=
- unsigned flags)
->  		if (!*s)
->  			nd_lands_on_file(fd_file(f));
+>  	int err;
 > =20
-> +		if (unlikely(file_sealed(fd_file(f), F_OFD_SEAL_BENEATH))) {
-> +			if (flags & LOOKUP_UNSEALED)
-> +				return ERR_PTR(-EPERM);
-> +			nd->start_seals =3D READ_ONCE(fd_file(f)->f_seals);
-> +			if (!(flags & LOOKUP_IS_SCOPED)) {
-> +				nd->state |=3D ND_SEAL_SCOPED;
-> +				nd->flags |=3D LOOKUP_BENEATH;
-> +				flags |=3D LOOKUP_BENEATH;
-> +			}
-> +		}
-> +
->  		nd->path =3D fd_file(f)->f_path;
+> +	if (sock_sealed(sock, F_OFD_SEAL_ADDR))
+> +		return -EPERM;
 
 [Severity: Medium]
-Does reading fd_file(f)->f_seals here pull a second struct file cacheline
-into every non-AT_FDCWD relative lookup?
+Can AF_TIPC and AF_NETLINK sockets still change their address bindings via
+setsockopt() when sealed with F_OFD_SEAL_ADDR?
 
-For single-threaded *at() lookups (files->count =3D=3D 1), fdget_raw() ->
-__fget_light(fd, 0) avoids touching f_mode and f_ref, so path_init()
-previously only touched f_path on cacheline 1.
-
-In struct file, f_seals sits on cacheline 2 alongside the atomic f_ref
-counter.  Checking it unconditionally doubles the struct file cacheline
-footprint on unsealed relative lookups and introduces false sharing with
-f_ref when a directory open file description is shared across processes.
+tipc_setsockopt() handles TIPC_GROUP_JOIN and TIPC_GROUP_LEAVE by calling
+tipc_sk_publish() and tipc_sk_withdraw(), and netlink_setsockopt() handles
+NETLINK_ADD_MEMBERSHIP and NETLINK_DROP_MEMBERSHIP by calling
+nlk->netlink_bind() and netlink_update_socket_mc().  Neither path checks
+F_OFD_SEAL_ADDR, so a holder of a sealed socket without F_OFD_SEAL_SOCKOPT
+can still bind or unbind service addresses and multicast groups.
 
 [ ... ]
 
-> diff --git a/include/linux/namei.h b/include/linux/namei.h
-> index 2aae71fb39093..12feca607336c 100644
-> --- a/include/linux/namei.h
-> +++ b/include/linux/namei.h
-> @@ -26,7 +26,8 @@ enum { MAX_NESTED_LINKS =3D 8 };
->  #define LOOKUP_CACHED		BIT(9) /* Only do cached lookup */
->  #define LOOKUP_PARENT		BIT(10)	/* Looking up final parent in path */
->  #define LOOKUP_INSPECT		BIT(11)	/* Caller won't use the file, only look =
-at it */
-> -/* 4 spare bits for pathwalk */
-> +#define LOOKUP_UNSEALED		BIT(12)	/* Don't start at F_OFD_SEAL_BENEATH */
-> +/* 3 spare bits for pathwalk */
+> @@ -2555,6 +2584,11 @@ int __sys_shutdown_sock(struct socket *sock, int h=
+ow)
+>  {
+>  	int err;
+> =20
+> +	/* This would make the socket stop listening for everybody. */
+> +	if (sock_sealed(sock, F_OFD_SEAL_ADDR) &&
+> +	    READ_ONCE(sock->sk->sk_state) =3D=3D TCP_LISTEN)
+> +		return -EPERM;
 
 [Severity: Medium]
-Is fanotify_find_path() missing F_OFD_SEAL_BENEATH and LOOKUP_UNSEALED
-checks?
+Does checking sk_state =3D=3D TCP_LISTEN miss listening sockets from protoc=
+ol
+families that use their own state values?
 
-When filename is NULL, fanotify_find_path() copies fd_file(f)->f_path
-directly without checking F_OFD_SEAL_BENEATH; when filename is non-NULL, it
-calls user_path_at() without LOOKUP_UNSEALED.
+sk_state is protocol-private, and several families do not use TCP_LISTEN
+for listening sockets: AF_BLUETOOTH uses BT_LISTEN, AF_RXRPC uses
+RXRPC_SERVER_LISTENING, AF_IUCV uses IUCV_LISTEN, and AF_NFC LLCP uses
+LLCP_LISTEN.  Calling shutdown() on a sealed listening Bluetooth RFCOMM or
+RxRPC socket bypasses this check and tears down the listener in
+rfcomm_sock_shutdown() or rxrpc_shutdown(), stopping it from listening for
+every holder.
 
-With CAP_SYS_ADMIN, a caller can mark the sealed directory (or its mount or
-filesystem) and receive events whose create_fd() -> dentry_open_nonotify()
-returns brand-new unsealed fds, bypassing the invariant that turning a
-sealed open file into a path fails with -EPERM.
+[Severity: Low]
+Can the lockless sk_state check here race with a concurrent listen() and
+let shutdown() disconnect a listening socket?
+
+CPU0                  CPU1                   CPU2
+listen()
+  sock_sealed() =3D=3D 0
+  inet_listen()
+                      fcntl(F_ADD_SEALS,
+                        F_OFD_SEAL_ADDR)
+                                             shutdown()
+                                               sock_sealed() =3D=3D 1
+                                               sk_state =3D=3D TCP_CLOSE
+                                               inet_shutdown()
+                                                 lock_sock(sk) (blocks)
+  lock_sock(sk)
+  sk_state =3D TCP_LISTEN
+  release_sock(sk)
+                                                 (acquires lock_sock)
+                                                 disconnect(sk) <-- bypass
+
+Because __sys_shutdown_sock() checks file->f_seals and sock->sk->sk_state
+outside the protocol socket lock, a shutdown() called after sealing can
+observe TCP_CLOSE, block on lock_sock(sk) in inet_shutdown(), and then
+disconnect the socket once inet_listen() moves it to TCP_LISTEN.  On weakly
+ordered architectures, the two relaxed READ_ONCE() loads also lack
+load-to-load ordering, so sk_state can speculatively observe stale
+TCP_CLOSE even against sequential listen() and fcntl(F_ADD_SEALS) on
+another CPU.
+
+Checking F_OFD_SEAL_ADDR against the listening state under the protocol
+socket lock would close this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-ofd-sea=
-ls-v1-0-568b92b95aa7@bacik.io?part=3D7
+ls-v1-0-568b92b95aa7@bacik.io?part=3D8
