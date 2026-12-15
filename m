@@ -1,55 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.10.199.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359011;
-	b=VNTXkHcMf+v+/yoaUl2PiRsGMV+SOvnaq+rfZFc8MtZfPJJLBR1YtNWx0ZZgileCXSd/
-	 LmL8MwFL9xN120xqojPL3y2dgbdaPHfqTf46kQDJIW1d4yl0o+OSfGYrhYfbj/IultNKu
-	 WsHL0jfjDL9ZOrehMmrBL4BdcCmRlrGrtpAjYNUPXKcEWEuHsRKvafh+A9CEn1Ljv6GCx
-	 RIUJ/pLeq6akN9DuICLQ6stORHzv5FmgR+4nlXAo9YZ765TpcD4t/iwPVKKkBLW9iXLbV
-	 yYq6arXKROeH+MkQS58ERxdjjaYnHmNW1sTZR/la5sN5OJ0JVM+AcndhY3TVfx1jT2A==
+	t=1797359979;
+	b=gJoCCcujDfqqMaFmr7D/l6O6JkSPZCw9t8+cYZFHIHUIubtRGTMi1/xvFYSkqYUOnROh
+	 u0eQTfRHqb9SEfAJhuPmsCq/q4Xc3De3llg0x9eYX73I0mtiAgkti/fWTcnCSvEXyrftc
+	 BTM+dxPhMyysH8kVx6U63jziVatt5h47Am8e5Yajic2XE3Y+XGDqXa7tR1CcDe8ENxn9N
+	 8OBiNeQPiV4p7qhpfUeQkvw7+ZTOJ6ibdnVKue4/t2QNpN05/rOwTqeZWtihV2csfcyl+
+	 o/ij8m6yX+Tb7UUTqwQjrgn6lisRxzit8RU1R5GlLxAY+kyEcwEV+Al+9LwtNC0HS5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359011;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=D05rV5vK4xKdx8QBaJfdvfr7Xeypy+JApvWmPQVPpyk=;
-	b=LJnvGsipNDFnDzcOR1nTWSlacpkP5UAv0EfhGKX/rEa+mwvngmrVpoveS+XR7iq/xX8a
-	 jKoKlBbz6QbULJW9z01hPC0YjdRBKzdyU1yL0v3I8TqswFCQdzpEHWfGo4dQPH6sgBpcc
-	 WE83Ey7YkFqeSScPUvlgY+eVso5TanqgyzbBegfWJ0vYp4vGxJSqmVbPHpufe9s/PUL/4
-	 Hevmo97/kuQbKcl2E1RzzdM293HZ50yJwscRJrheTifKUE7PCxrckXJB/9Dr07dU+61XQ
-	 B/wpiva/NB8CqszwO0jhmqPnc9Sf4joS+GLmnaHY7e89JtPKUSweTJMZIO6ayAi4Ztw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359979;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=7PJm0N7rwA+cTOIqYtlhWpchd3scFed75PAE7IHTrPg=;
+	b=nXHER394PsSOPIUNm7fQ/sXgtLeelnq0r1ev/2V7+V4jdNkWKUmAagjB3iZSq7OUJx2I
+	 uvP7r3EMNjmmOae7jJOdz8mhiio78zYmfIOLXq8PWj67YDo74YTc/0g4ZkUCvysd08+Ms
+	 EhY+2XcnO0F161nXwU0e2bsLeLZrjnuNU944r+sMZ0yNqYTAiRCXR+B7kKMVhFmqggikG
+	 sGHMtWtLjrey01dWM2oie1Hdgi8qZLkZs6AkJuHO39r28rDH1F9DWXxrNyQaPoLbc5Otz
+	 8OAEPVb8baZi0EMRgusAaZHPgJBqLzo3z8pzhhZupluczyhJSoLI5c6HdbAG+2TUsPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aa5s6fT+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=njh.eu;
+	spf=pass smtp.mailfrom=njh.eu;
+	arc=none smtp.remote-ip=85.10.199.6
+Received: from mail.notjusthosting.com (mail.notjusthosting.com [85.10.199.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D19606A31F
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 18:23:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aa5s6fT+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 387781F0156F
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 18:23:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359011;
-	bh=D05rV5vK4xKdx8QBaJfdvfr7Xeypy+JApvWmPQVPpyk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=aa5s6fT+3jNdv8T8J3khRwGRbFanEm5h42qvSIniYoaOcoK+OIsOEblXSbK2mFeEH
-	 Grm53FupVfEGOX1wKkjGgYg1enrCy6o13SO6eXzT9lePYj0vc8nfHrjLwySui5NIEO
-	 6h4xOKpLObNUyKFKv9ipA2DON/Si9M6dvqUbWmXWFYENrqTZjsMviGUiL8VrqpHK+1
-	 NkrNpMV6PTRkR3rOHTY92G/IAPx4ZzK64pnv4CaxFd5gWVeR61SqxX3SO82vzZOLlI
-	 7M7U2U6Si6CskJoel4t3QkFD0YeoQifMJsEiJ7H7oJr499jyhZywcRyDGfwd4FlByg
-	 OXYMbHZOFsUVw==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b01cbdd3c5so10450151fa.2
-        for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 10:23:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFVpk/HJ11kveLjAf1MS/teiYG08hgf01TPY676JecTWr8WcAVxKDO+tYOau++gdbG3zDHgUeoYSeHnMx2nAOchg5sEZ8Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2tADVgXKFTQcLMDtTkrv+VPybsZsfJur3n3RwDmdaQhyEJXY3
-	z4nc7x0r6c+uik0GrMvY49E0K4+8izlJLZTkkrCZGPgJd4/1eVjn08YTE/RHU2UhJNCm87Bo4cy
-	4ILv/K6JqowQrE/2MFXpLt4AQVPHBSkZgvWK1noR/
-X-Received: by 2002:a05:6512:3d8b:b0:5bf:f1fe:6c0e with SMTP id
- 2adb3069b0e04-5c51892208fmr3611703e87.30.1797359009561; Tue, 15 Dec 2026
- 10:23:29 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83B8606A31D;
+	Tue, 15 Dec 2026 18:39:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=njh.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=njh.eu
+Received: from dynamic-2a02-3100-1ace-8b00-f606-adec-f3fd-b6f9.310.pool.telefonica.de ([2a02:3100:1ace:8b00:f606:adec:f3fd:b6f9] helo=vlap)
+	by mail.notjusthosting.com with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.89)
+	(envelope-from <v@njh.eu>)
+	id 1xdXQl-0003bl-7j; Tue, 15 Dec 2026 19:39:19 +0100
+Date: Tue, 15 Dec 2026 19:39:18 +0100
+From: Volker Diels-Grabsch <v@njh.eu>
+To: Mimi Zohar <zohar@linux.ibm.com>, David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>, Dan Williams <djbw@kernel.org>,
+	keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: [PATCH] KEYS: encrypted: Add soft dependency on aes
+Message-ID: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,94 +54,83 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
- <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com> <1797358464.571a96e4613e0f53@bacik.io>
-In-Reply-To: <1797358464.571a96e4613e0f53@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Tue, 15 Dec 2026 10:23:15 -0800
-X-Gmail-Original-Message-ID: <CALCETrV_-TC3tnuFLWKmZbBJU_9JuTj-h87-mB5qNrTVkw6Xeg@mail.gmail.com>
-X-Gm-Features: Aa3M54ouitX7TZbrAoDiPFUzh6mJ6AYq3zJHUidXlMZBIyukaVbPTYx0M0vhiko
-Message-ID: <CALCETrV_-TC3tnuFLWKmZbBJU_9JuTj-h87-mB5qNrTVkw6Xeg@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
-To: Josef Bacik <josef@bacik.io>
-Cc: Andy Lutomirski <luto@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
-	Aleksa Sarai <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <eric.dumazet@gmail.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
-	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Tue, Dec 15, 2026 at 10:20=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
-:
->
-> On Tue, Dec 15, 2026 at 09:26:46AM -0800, Andy Lutomirski wrote:
-> > I've actually thought about this quite a lot, and I like the concept.
-> > Sadly I think the formulation you gave has a big hole in it that will
-> > either make it have quite limited utility with normal software or will
-> > make it unsound: non-OFD paths.  The big obvious ones are cwd and
-> > root.  If you have an F_OFD_SEAL_WRITE OFD to a directory (did you
-> > really mean to omit that from the list?) and you fchdir to it, then
-> > you have just exposed the struct path without the associated struct
-> > file.
->
-> It's the first one.  A sealed directory always has F_OFD_SEAL_BENEATH, an=
-d
-> then fchdir(), fchroot(), open_tree() and everything else that turns the =
-file
-> into a path fails.  That's in patch 7, I should've put it in the cover le=
-tter
-> too.
+init_encrypted() allocates "cbc(aes)" and fails the module init if that
+does not succeed. With CONFIG_CRYPTO_AES=m the cipher is in aes.ko, and
+because it is looked up by name, neither modules.dep nor
+modules.softdep says so. The crypto API falls back on request_module(),
+which cannot help where modprobe or aes.ko is missing, as in an
+initramfs or VM image whose module set was computed ahead of time:
 
-Oh, so "BENEATH" doesn't mean that openat is restricted to only
-operating beneath?  It means that you can't use it for resolution at
-all?
+  (aes not loaded yet)
 
->
-> So you can use it as a dirfd, but not as the cwd or root of normal softwa=
-re.
-> That's enough for what I want it for, and FreeBSD doesn't allow fchdir() =
-with
-> FD_RESOLVE_BENEATH either.  If somebody needs more than that, we can put =
-the
-> seals into fs_struct like you say, and then fchdir() can keep them instea=
-d of
-> failing.
->
-> > Less insurmountably, there are whole lot of code paths that use
-> > struct path and forget the association with the struct file
-> > internally.  And there is even code that never has a struct file to
-> > begin with, including basically every *at API that doesn't actually
-> > open the result.
->
-> That's why I left out F_OFD_SEAL_WRITE.  For a directory you'd have to ch=
-eck
-> it in all of those places, and for a file you can just open it read-only =
-and
-> add F_OFD_SEAL_REOPEN.  F_OFD_SEAL_BENEATH doesn't have that problem, bec=
-ause
-> it's only about the lookup, and that has the file.
->
-> If you want to pass a read-only directory, you can clone the mount with
-> open_tree(), make that read-only and seal it.  In v2, mount_setattr() is =
-going
-> to fail for a sealed directory too.  But you need CAP_SYS_ADMIN to clone =
-it,
-> so it's not as nice as what you describe in your brain dump.
+  # echo /bin/false > /proc/sys/kernel/modprobe
+  # modprobe encrypted-keys
 
-Hmm.
+  trusted_key: encrypted_key: failed to alloc_cipher (-2)
 
-How would this interact with my brain dump if someone were to
-implement the latter?  I think my brain dump is both prettier and more
-generally useful :)
+With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
+cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
+pmem device is then unusable although no encrypted key is involved:
 
---Andy
+  libnvdimm: Unknown symbol key_type_encrypted (err -2)
+
+Add a soft dependency on aes, so that modprobe loads it before
+encrypted-keys and image builders that follow soft dependencies include
+it. Tools that read only modules.dep are not helped by this.
+
+Backporting note: before commit
+
+  20df21a482aa ("crypto: aes - Add CBC and CBC-CTS support using library")
+
+in v7.3, the generic "cbc(aes)" was built from the cbc template, so
+v7.2 and earlier need "pre: aes cbc", even with
+CONFIG_CRYPTO_AES=y. That is how the problem was found, in a 6.18 VM
+that could not use its virtio-pmem device. This patch applies to those
+trees unchanged but does not fix them. 7.3.y can take it as it is.
+
+Tested in QEMU (x86_64) on v7.4-rc7 with CRYPTO_AES=m: the commands
+above fail without this patch and succeed with it, and virtio_pmem then
+loads as well. dracut 060 puts aes.ko into an initramfs for virtio_pmem
+only with this patch. With CRYPTO_AES=y the problem does not occur.
+
+Not tested on real hardware or on other architectures.
+
+Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 7.2
+---
+The 6.18.y version ("pre: aes cbc") follows as a reply to this mail, so
+that both can be reviewed together. It is meant to be applied only once
+this patch is in mainline.
+
+Eric's conversion of encrypted-keys to the AES-CBC library (patch 19 of [1])
+would make the soft dependency unnecessary in mainline, but it is not
+stable material. If you would rather have a single patch for all trees,
+I can declare cbc here as well.
+
+Tool use: I ran into the failure myself in a NixOS 6.18 VM, and used an
+LLM (Claude) to track this down.  The LLM then found out that mainline
+is affected in a different way, and assisted me with the test setup
+to check all this in a QEMU VM.
+
+[1] https://lore.kernel.org/r/20260707053503.209874-1-ebiggers@kernel.org
+
+ security/keys/encrypted-keys/encrypted.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/security/keys/encrypted-keys/encrypted.c b/security/keys/encrypted-keys/encrypted.c
+index fca809819f8e..32768ec21661 100644
+--- a/security/keys/encrypted-keys/encrypted.c
++++ b/security/keys/encrypted-keys/encrypted.c
+@@ -1008,3 +1008,4 @@ module_exit(cleanup_encrypted);
+ 
+ MODULE_DESCRIPTION("Encrypted key type");
+ MODULE_LICENSE("GPL");
++MODULE_SOFTDEP("pre: aes");
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.43.0
+
