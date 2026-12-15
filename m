@@ -1,55 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326458;
-	b=zZY2Bpy7bMPH5BxzivBthXGKKWs41J4xm81HvzvpDyPF0i6s4wcyafIUSP+JMhg6dUjH
-	 0qHfhdX/Lwrd+ZWCqEChAUfZ4PJcuO9IN3n8dpv01jw4+S/JqXbyxrT1jYRglxQsE3lbL
-	 OiNNF3fJJLMWgUTMPyN7OFZz+jaYhkGEhi+snX/Bkfz7PKuU5QWMtY5kcRputMinFIy4X
-	 DtKjc8WVN97IbydM9sQqUZiC6wuoru3/rEaA4v+s9hXTlkukxiFluHJBXzOJS5DMzK4Jg
-	 egwkU7tJVSJdziX7C3h155g4zshUOWa6cb3NTsw29D99zjtAkNOOZwZoBr7jzRBUXVQ==
+	t=1797327022;
+	b=qL/QbpYKG7+OUIRi8M//7In1pJAKuq7jPd9Mr2XjyYC8GDWToSZ/RTPj9M5eGI9+cq1L
+	 Fli9BliWN57fAzr2YbwtcmLKoekuKYCAdzvTh5Se9vJmkU9+ZOFy26bqs9GnYYb6wzXwl
+	 E0uv3SUV6eDVbyb0goEsoZcpLBF9NjLek1cdW9fcfkiqvBQxOQtRxD4dcNgN7pbLPhN1F
+	 Ihev/RnuF/8Bwc676owaYIi8R0Y2lnyMgR+FNo2+3NcUgVVCM2CKTHfNnjNtm/CbeN1RW
+	 a2BNJOChdC6uM2acRaUYX9g+AxJXw6y4klU8OmKiiURKQTOIKrR5wCOWWsAF5jkruuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326458;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wt8NvR7YpLXRpL3GaIY0SdiOolFgm4ywC/vIWJ9NIk4=;
-	b=b8TmInQjYM5Qrx38jhmmKyInJh0ZLrfv05UkbmU9RVm9rZ08KbRnsXZ5R7NM+28aZILe
-	 2UDlHbH7hNb9oX40u6K1Muq8029bDHlEm8glhdtx5PSRKRH2N/G+vOWMGJo5TWcLP8+Ua
-	 CNdyPMD1Y8cxCR1xUfYMRbYPNjUTdi30v+zKXxMOZho+wNZ4QJ8TsTje1mWDbiY6WRchu
-	 8h8Eo7Pqgke1lpYpFwJkjhumdBpFtKOIYvB8MQTA8AgTxy1SP8wr2E4ANiM1XiJfkTm+E
-	 1P5gWsLwxUh4YiGI/vh17bJH5xQU6SecIsBEGiE7Om7vlrubIkqMKR3DVS0IwY0vf3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327022;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:DKIM-Signature;
+	bh=Q20NgBIp8kxYa6oNEo3TEEJPhTUb9/tExVhnWZpB2xE=;
+	b=c1BVZdwsCj2LOZYtjE+7TurjCRNy9E+zYdEbkHI5oVQNJ5XMdEOSxP9GeJ4p6+IsMflW
+	 URwhvCM2qfvJSi69o8CMQ0rA6lFRhp9Gts5nGENbc8eTuWWXjaRK0AlqT4VeMkRF02vWX
+	 aI1P3Km9j40j/RqOu076dmWcGQoXy7mrcmM84Xy6/vciijVg5+oZ2JOEw0WL+v7u64/Ol
+	 yH5b+C6MKsRGp7fNbpa/QgOI1nuteXySwymDZkyb/Mv5QnvGbMVBdmDClKDCPxjIm9qPj
+	 6ddZLUDatAKMs93a0f192H+rSSU/zHJos0xVHU4H57/1idogN71JGvDh0/qsiKrbmRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSZzWqox;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6292C606A31D
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 09:20:58 +0000 (UTC)
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=gMFGdFAh;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id 6B9F6606A322
+	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 09:30:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B9F6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSZzWqox
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EFEE1F01564
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 09:20:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797326458;
-	bh=wt8NvR7YpLXRpL3GaIY0SdiOolFgm4ywC/vIWJ9NIk4=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=SSZzWqoxrHQIsnZt4Vuy0Tp9Q6ZhV2ra+hpNd8qky1p/SHFvY3EtGBGGOomnPVpXO
-	 UC9uonKXRMM8naOJHAV4sjJTMkWLyk3lyiYNLT8lm9p0k24BVvmfZKpXYr9agsSQ55
-	 /4kx4zU3Q97OpjfQG03PRK99Gz9dzAdy4QAZHjCPaJOcV+3+AoZ7TXz6z1Vzf1YoDf
-	 4iGIZMi8MoBPC7myzvviJ/8mblwkdp+HLhDz2hyl4nIWDxx0kMMecYiEp/6yNqX/Hl
-	 4Ey7d2Aamv0f4RVpj/Lnd+peJlFZuydLQaugPPJNQiim/FQPQvRXMTjhO+zASC97rW
-	 +bQXjXNfpSAcw==
-Message-ID: <sashiko-outbox-270293@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 0/9] Extend PKWM to support user-created wrapping
- keys
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261215084516.445037-1-ssrish@linux.ibm.com>
-References: <20261215084516.445037-1-ssrish@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=gMFGdFAh
+X-MD-Sfrom: zhangyili01@baidu.com
+X-MD-SrcIP: 172.31.51.15
+From: Yili Zhang <zhangyili01@baidu.com>
+To: <sashiko-bot@kernel.org>
+CC: <linux-security-module@vger.kernel.org>, <sashiko-reviews@lists.linux.dev>
+Subject: Re: [PATCH] apparmor: fix out of bounds read in unix mediation for short addresses
+Date: Tue, 15 Dec 2026 17:29:58 +0800
+Message-ID: <20261215092958.84504-1-zhangyili01@baidu.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <sashiko-outbox-270096@kernel.org>
+References: <sashiko-outbox-270096@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,20 +51,23 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 09:20:57 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: bjkjy-exc8.internal.baidu.com (172.31.50.52) To
+ BJKJY-Exc19.internal.baidu.com (172.31.51.15)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1797327007;
+	bh=Q20NgBIp8kxYa6oNEo3TEEJPhTUb9/tExVhnWZpB2xE=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=gMFGdFAhRhbzJJjjVv5HEijEf/vux6Odq7trT5cbBItf+TVwBroTd5dJy2ZI9ooOo
+	 4ZO9+aAN8E3W8DUGvGfCPTu1iKswFz1g7qVoOjuq55W0wzzUaPDILamQDYeT+6NMDX
+	 dsJcTtt3PqTYAwqjb8Tv5gs1U8epu3GmqmrFNKPox6mx5k0T+pOngF3CTW0V7sSBEp
+	 fC535BA8+SYVCotS1ndbs+yQPc/6G+QZH2b2RTUEYr3xAZXVFr+Fysqblk1g6myTvW
+	 9IxL3DoAR0Wfz1L+0EB1G3OATCGIRYz4h4Xs+X2C8NZRpRBNsxblSTTh/bOp2SYkUi
+	 SsysXjdgPrpMA==
 
-Sashiko has finished reviewing this 9-patch series:
+Sorry for missing that upstream already handles this. The issue should only
+occur on Ubuntu 24.04 with the noble 6.8 kernel - I can still reproduce
+the bug on 6.8.0-149-generic. 
 
-- Patches 1-6: no issues found.
-- Patch 7 ("pseries/plpks: add HCALLs for PKWM wrapping key life..."): 8
-  potential issues (2 Medium, 6 Low)
-- Patch 8 ("keys/trusted_keys: enable PKWM wrapping key selectio..."): 1
-  potential issue (1 Medium)
-- Patch 9 ("pseries/plpks: expose PKWM wrapping key management t..."): 8
-  potential issues (5 Medium, 3 Low)
-
-Detailed reviews have been sent as separate replies to patches 7-9.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215084516.4450=
-37-1-ssrish@linux.ibm.com
+Please disregard this patch.
