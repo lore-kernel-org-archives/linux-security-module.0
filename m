@@ -1,55 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797317814;
-	b=wWpDC+ODvqQGvj0egJJ09TeRPAJsvQJOmj/UAsYZ77CsNQV7Ldbfi37RpeIWUMvMOO03
-	 qJR9ZeXSY5CPEDQhsatRm3ZJXRaGurJDqaMezJuEriCj01v2g7ujdgTIvx9plNVpGqWPQ
-	 wnIvL/mzEcVB86fByM8KVeVbWzuHeuQ8oc5JHuna6jXc1y81KBm3xZnmIVVvnKGAHaTnk
-	 LTl8phjJAmuCpw/hbD0GXE4MNKkJnXQPleHF4Br/HztyBjCb0rCILWEPToMfZ5AFhYcTC
-	 TWeUCGvKg6bQOEGz8r7Td+pDb1DjFhYpoe40ebIfGgksiNkGcuBhiHKAvFoyn2YD1yA==
+	t=1797324351;
+	b=d3TydFf6sryJoYgpoASni6ew2xy0/ETJRg7Bii9OBineOJaBjkJlfqlt/pDU1iaD4ZnU
+	 PpdMKY0hAjyNpXJiSJrXmA8rJjFK/CWFIGx7lnn5UMJBxeA1Meyl03XxubWo774B1Ch76
+	 qVh2uUW+G5znBwwRlRVU1UizMz/T0Tu3MwWr6yz5uW0BrW9tj7gUeevuGzMvnzFiQEBMk
+	 mp7eAPVRSnlGdNCTQibhQ1uATmLvpoL6fJqn5AQxYy4HFck1Hw2FAHoX4ItQhP92yN22m
+	 7RW9yMsYxjZp12FRva25kMEjMm8TSJxe9iwHub8B7jpqKSr8nY/VWyIZH/sf+dYnnEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317814;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JuTn0Fz6+TO+9Kux+Ec66v765PXhndAhBqEpzd/m5ZE=;
-	b=uyU1WRHtWm8OnKTxDFQ+m08Ad+1FiCY2byGmCW7kVRTCqcgeZN1dFowY1TORcPUtpExS
-	 cuOm6LsbOSNGAdwm/GOmpiHcY3nbRjTBnB6NDTm6kC3cRpQfljwcDca35FtEMC2t69QXh
-	 6pxa63e/lfhQbxXAHwEIwe48W+uax7Ex3HJz3D2CAaweF5HSZW/aTcMGdrRHOmTik8gY1
-	 mww3vcyutvw+0I3AsoJto7jAUWbgb68D6pZh9DLw8POLJZedi9cHsXXO4clLuFqVicfeb
-	 acjdjuqlFibm32xBnmbvZlcltn+BkpoKl1ZNLMmZOTPlts+zuwEBHhyKebwtvAGB2pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324351;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Ia47f2Tk2LFAL6TFVdwOz7bmWaDCcb09EHiZEEfZeww=;
+	b=Ys5Nc3TWYu+koYpAgzE31j+iyBCYrYHkUDPAPfgJdR0+wjILkhZhZSfPW+K6G1QVaM1d
+	 HHW20R2OnC3Iw3mVSiV2KkcKEcLQKKDND8PzEVoEk1IcED076A1X/no9RF8pfPUf688yx
+	 srzLgs6o9ipBhn4rvozQFlJrStRn7JEPsxH3c3tdUUPBHQqxOix+gC5NZZvxxL/J5yA5g
+	 MSVhJeLDrRTkfY6w+NYjvyO/AGbLDmRSqKzi0eJqPY5xzZsL145WC5nldr2CGVrSpKfNa
+	 HOihi8cgOwzr/cjF6aqxHeJeHw57ldQhnzTAo+eKpcbY+gO98FLkCKM3AYvtcvlUfdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cDKHqGIK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CC9azs65;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC2D8606A31D
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 06:56:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63029606A31D;
+	Tue, 15 Dec 2026 08:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63029606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cDKHqGIK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B85C1F00936
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 06:56:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797317814;
-	bh=JuTn0Fz6+TO+9Kux+Ec66v765PXhndAhBqEpzd/m5ZE=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=cDKHqGIKM71ozRrVQ8RJsOrX61zUjb8ZiN4LvLIcXn0fpzpJpi6rH0jqvWExAJjvo
-	 oZD/t+Lx8d07xOnc/BHPjJFxWat6ydjcdSNEy5nBRihPeDEq+HahHmC0Svm5mYnRX0
-	 AyELAXmYVPRgnCGE1xzRu37BTdWbw5zcvB4w54A1jUyY36iguMk5fTlYJm6wxA7u2E
-	 KN0bFPy/CIWG43b8r5pxNis59OsUclGEUhM8YOCilUSiubiGB+JWsIDp6o2BR9fHPk
-	 eiNiPZKnAtXnadm1jexB/Kgn3Utnn7LvH1buHR3XuuHN47wDs261FWQHAY2Up6Enht
-	 YBKZwdCU3VrDg==
-Message-ID: <sashiko-outbox-270096@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] apparmor: fix out of bounds read in unix mediation for
- short addresses
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261215064547.75938-1-zhangyili01@baidu.com>
-References: <20261215064547.75938-1-zhangyili01@baidu.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CC9azs65
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3U6SD3624780;
+	Tue, 15 Dec 2026 08:45:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=Ia47f2Tk2LFAL6TFVdwOz7bmWaDCcb09EHiZEEfZe
+	ww=; b=CC9azs65vjK6qASeaCqdb9yrD0PyxoIXNouzrM1nVyUorri6XjllcVD6e
+	cMYe0PIJP7Ap1dzWx0Ih8GmW86mp297jiWdOeyZYQu6nGKbKwb2XPLDJTIOpOEAG
+	u8aXPoFr1eFB9i46YwgSxGmnHcQNOJVzrM1WmIXFRg/p42ke2/lq5lr47GsSED+I
+	wtARDrBdnnDyJaUC0rDKAB7n/BQf0H1O+OKKCNSXRwTzQ8LM93VgF1eBk8A1f5se
+	xg50eoxysQlCkoQTfNd7Mkpcfy8YNC3LY66eS2kq3UCH5txC+Bm2pW61ryxMJhBV
+	TXlT6xQRsIqjRQroY9PBsLxDgu7uQ==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpjtra-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:45:28 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8IWFq740338;
+	Tue, 15 Dec 2026 08:45:27 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtggeg6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:45:27 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8jPDD13042324
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 08:45:26 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B420558060;
+	Tue, 15 Dec 2026 08:45:25 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1BE055805C;
+	Tue, 15 Dec 2026 08:45:20 +0000 (GMT)
+Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.122.238])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 08:45:19 +0000 (GMT)
+From: Srish Srinivasan <ssrish@linux.ibm.com>
+To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org
+Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
+        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
+        zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
+        linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
+        rnsastry@linux.ibm.com, ssrish@linux.ibm.com
+Subject: [PATCH v7 0/9] Extend PKWM to support user-created wrapping keys
+Date: Tue, 15 Dec 2026 14:15:07 +0530
+Message-ID: <20261215084516.445037-1-ssrish@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,128 +95,143 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 06:56:54 +0000
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: G9G8QD2aLlyccLTZ-A0934grKLwNoLi4
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b20fe29 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=nZs6LokO8riUzepm8dwA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfXwj1tjjejovn5
+ 5WeeQqsjeVO3BWoh82PsUs1HQ+Ata8Ody/TPM7vC5TzHQm1hHk8EZsbbpXdf2BDaTfibBrOz9tD
+ +Kg14m89+BuKA9kZgW+94uqtOj2eoaI=
+X-Proofpoint-ORIG-GUID: 7wuFVtPuVLv7PSgngMG3bXNGmC7KIhMY
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX+W9wy7JbnatL
+ 0kkixKqT14QwgseAKIsm/Zligsp9Ni6UTZ66Gdlk2aEcLgWuu0dVfKnAvGkOaACEaFf3/C2ckXC
+ Aq/0rN2hc0lZsPNeGBsNMp0qx0Z3rVXcEg48ecq8Y8uzJps5ju4obUwj6epHQljAwvmCuMFOIYX
+ g6I+Z7/+IABzAfHtYx6EstbQhGcOUgQoRFJ2RuJUnWIrBnu79hHgK7sYFpw6bZNQWiZSHgaYCDA
+ f5tDLWEsd6KCuARbHpnswtBIxzvcYhgWnIxL/Q7eRPzMqm4MJe+DTsKSGwGAmPj40KzpDils5Zx
+ aZrcF24Q4izh4075AedvEUgKyK15Pmtpt2QdZ+SZrqpihZO0qj8LYSUpJpbKmg68zcqa1F41Kw7
+ 8zMLmy0WBoenkTop25xlHsyROWYMsCsgoUUi8fWc5zoeoJYzPcr12vwc8atJ5SYOqUM/3qESb56
+ JV1gXD9yYyfGc/jWvtg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] apparmor: match_addr() breaks AF_UNIX autobind mediation for
-  len =3D=3D 0
-- [Medium] apparmor: commit message contradicts mainline af_unix and
-  query code
-- [Low] apparmor: inaccurate Fixes trailer citing c05e705812d1 for
-  mainline
---
+The PKWM trusted source currently uses a single default wrapping key per
+LPAR. This key is created during trusted source initialization, and all
+trusted keys backed by PKWM are sealed and unsealed using it.
 
-commit b6404bc12462bb381265779530a0700912c61563
-Author: Yili Zhang <zhangyili01@baidu.com>
+Recent versions of PKWM allow users to create and manage their own wrapping
+keys through a set of lifecycle operations. This patch series brings these
+PKWM capabilities into the kernel, allowing users to create, manage, and
+select wrapping keys for sealing their trusted keys, rather than requiring
+all trusted keys to use the default wrapping key.
 
-> apparmor: fix out of bounds read in unix mediation for short addresses
->
-> The bind() LSM hook is invoked with the user supplied sockaddr and
-> addrlen before unix_validate_addr() rejects addresses shorter than
-> offsetof(struct sockaddr_un, sun_path) + 1, so an addrlen of 0 or 1
-> reaches AppArmor unchanged.
->
-> match_addr() passes unix_addr_len(addrlen), which is negative for such
-> an addrlen, to aa_dfa_match_len(), whose match loop
->
->         for (; len; len--)
->
-> only stops when len reaches 0, so it walks *str++ past the on-stack
-> sockaddr_storage and off the end of the task's 16K vmap kernel stack
-> until it faults on the stack guard page.
->
-> Any process confined by a profile that mediates AF_UNIX can
-> trigger this with a single bind(fd, &sunaddr, 1), as seen on an
-> Ubuntu 6.8.0-124 system:
->
->   BUG: unable to handle page fault for address: ffffd41daf820000
->   #PF: supervisor read access in kernel mode
->   #PF: error_code(0x0000) - not-present page
->   RIP: 0010:aa_dfa_match_len+0xe5/0x150
->   Call Trace:
->    match_to_local+0x6a/0x100
->    profile_bind_perm+0x1ad/0x1d0
->    aa_unix_bind_perm+0x6d/0x110
->    apparmor_socket_bind+0x4f/0x80
->    security_socket_bind+0x3c/0x70
->    __sys_bind+0xe6/0x110
->
-> Fix this by treating a zero or negative sun_path length as an
-> anonymous address, like is_unix_addr_anon() and audit_unix_addr()
-> already do, and by changing the match loop condition to len > 0.
-> The latter also covers the apparmorfs profile query interface,
-> which passes match_len - 1 to the file dfa and can be called with
-> match_len =3D=3D 0.
->
-> The short bind() then fails with EINVAL from unix_validate_addr(),
-> the same as for a profile without unix rules.
+This series extends PKWM to support user-created wrapping keys. It adds
+the required HCALLs, allows users to select a wrapping key by label when
+creating PKWM-backed trusted keys, and introduces a sysfs interface for
+managing wrapping keys from userspace.
 
-[Severity: Medium]
-Does this commit message accurately describe mainline behavior?
+This patchset also includes six preparatory fixes. These correct double
+conversion of PLPKS write, remove, and wrapping key flush errors; align
+wrapping length types with the underlying HCALL interfaces; preserve the
+original error returned when default wrapping key generation fails;
+initialize PKWM output buffer pointers before cleanup; and clear sensitive
+PKWM seal and unseal buffers before freeing them.
 
-In mainline, aa_unix_bind_perm() calls valid_addr() first and already retur=
-ns
--EINVAL for addrlen < 2, so bind(fd, &sunaddr, 1) never reaches match_addr()
-or unix_validate_addr().
+Changelog:
 
-Also, is_unix_addr_anon() does not handle negative lengths because
-unix_addr_len(L) subtracts sizeof(sa_family_t) as size_t, wrapping L < 2 to=
- a
-large unsigned value.
+v6 -> v7:
+- Addressed issues reported by Sashiko:
+  - Fixed handling of no-match and empty H_CONTINUE responses in
+    plpks_get_object_labels()
+  - Replaced the PAGE_SIZE-limited list_active and list_revoked
+    attributes with per-key directories
+  - Serialized wrapping key lifecycle operations to prevent races
+    between deletion and state changes
+- Replaced the revoke and unrevoke attributes with a per-key state
+  attribute
+- Excluded the default wrapping key from the sysfs interface
 
-Similarly, profile_query_cb() cannot reach the match_len - 1 call when
-match_len =3D=3D 0 because multi_transaction_new() leaves a NUL byte at
-*match_str, which fails the *match_str =3D=3D AA_CLASS_FILE check.
+v5 -> v6:
+- Hardened wrapping key lifecycle HCALL helpers
+  - Default wrapping key check
+  - Component prefix and wrapping key handling
+  - Label length validation
+  - -ENXIO when revoke/unrevoke are unsupported
+- Rejected non-ASCII characters in wrapping key labels
+- Added stable prerequisite to the wrapping key flush error fix
+- Re-ordered the stable fixes
 
-> Fixes: c05e705812d1 ("apparmor: add fine grained af_unix mediation")
-> Signed-off-by: Yili Zhang <zhangyili01@baidu.com>
+v4 -> v5:
+- Addressed issues reported by Sashiko
+  - Added HCALL-defined length validation for wrapping operations
+  - Cleared stale PLPKS sysfs kobject pointers on initialization failure
+  - Documented "default-wrapping-key" as a reserved label without assuming
+    it exists
+- Dropped Tested-by tags from modified patches
 
-[Severity: Low]
-Is this Fixes tag accurate for mainline?
+v3 -> v4:
+- Addressed issues reported by Sashiko
+  - Fixed double conversion of PLPKS object flush errors
+  - Initialized PKWM output buffer pointers before cleanup
+  - Corrected the documented H_PKS_GET_OBJECTLABELS output field order
+  - Prevented stale policy use and caller data modification during
+    revocation checks
+  - Fixed wrapping key sysfs kobject cleanup
+  - Restricted wrapping key sysfs initialization to pseries
+- Dropped Tested-by tags from modified patches
 
-valid_addr() was already present in aa_unix_bind_perm() in c05e705812d1
-("apparmor: add fine grained af_unix mediation"), so that commit did not
-allow addrlen < 2 to reach match_addr().  The for (; len; len--) loop in
-aa_dfa_match_len() came from e06f75a6a2b4 ("AppArmor: dfa match engine").
+v2 -> v3:
+- Moved most of the refactoring and hardening patches into a separate
+  series:
+  https://lore.kernel.org/all/20260923182816.151451-1-ssrish@linux.ibm.com/
+- Added a fix to clear sensitive PKWM seal and unseal buffers before
+  freeing them
+- Added Nageswara's Tested-by tag
+- Refined error handling and documented default wrapping key restrictions
 
-> diff --git a/security/apparmor/af_unix.c b/security/apparmor/af_unix.c
-> index b908e744818c9..b58764117dbdb 100644
-> --- a/security/apparmor/af_unix.c
-> +++ b/security/apparmor/af_unix.c
-> @@ -70,10 +70,11 @@ static int unix_fs_perm(const char *op, u32 mask, con=
-st struct cred *subj_cred,
->  static aa_state_t match_addr(const struct aa_dfa *dfa, aa_state_t state,
->  			     struct sockaddr_un *addr, int addrlen)
->  {
-> -	if (addr)
-> +	int len =3D unix_addr_len(addrlen);
-> +
-> +	if (addr && len > 0)
->  		/* include leading \0 */
-> -		state =3D aa_dfa_match_len(dfa, state, addr->sun_path,
-> -					 unix_addr_len(addrlen));
-> +		state =3D aa_dfa_match_len(dfa, state, addr->sun_path, len);
->  	else
->  		state =3D aa_dfa_match_len(dfa, state, ANONYMOUS_ADDR, 1);
->  	/* todo: could change to out of band for cleaner separation */
+v1 -> v2:
+- Addressed parameter validation issues reported by Nageswara
+- Tweaked PLPKS_WRAPKEY_SYSFS Kconfig help text
+- Added two preparatory bug-fix patches
+- Cc'd stable@vger.kernel.org where applicable
 
-[Severity: High]
-Does changing this check to len > 0 break AF_UNIX autobind mediation?
+Srish Srinivasan (9):
+  keys/trusted_keys: propagate wrapping key generation errors
+  keys/trusted_keys: fix PKWM output buffer cleanup
+  keys/trusted_keys: clear sensitive PKWM buffers
+  pseries/plpks: fix double conversion of write and remove flush errors
+  pseries/plpks: fix double conversion of wrapping key flush errors
+  pseries/plpks: fix length types for wrapping operations
+  pseries/plpks: add HCALLs for PKWM wrapping key life cycle management
+  keys/trusted_keys: enable PKWM wrapping key selection by label
+  pseries/plpks: expose PKWM wrapping key management to userspace via
+    sysfs
 
-For autobind, valid_addr() permits addrlen =3D=3D offsetof(struct sockaddr_=
-un,
-sun_path) (len =3D=3D 0), which previously matched zero bytes before
-aa_dfa_null_transition().  With len > 0, autobind takes the else branch and
-matches ANONYMOUS_ADDR instead.
+ .../ABI/testing/sysfs-firmware-plpks          |  97 +++
+ Documentation/arch/powerpc/papr_hcalls.rst    |  33 +
+ .../security/keys/trusted-encrypted.rst       |   4 +-
+ arch/powerpc/include/asm/hvcall.h             |   5 +-
+ arch/powerpc/include/asm/plpks.h              |  40 +-
+ arch/powerpc/platforms/pseries/Kconfig        |  15 +
+ arch/powerpc/platforms/pseries/Makefile       |   1 +
+ arch/powerpc/platforms/pseries/plpks-sysfs.c  |  14 +
+ .../platforms/pseries/plpks-wrapkey-sysfs.c   | 363 +++++++++++
+ arch/powerpc/platforms/pseries/plpks.c        | 600 ++++++++++++++++--
+ include/keys/trusted_pkwm.h                   |   3 +
+ security/keys/trusted-keys/trusted_pkwm.c     |  52 +-
+ 12 files changed, 1165 insertions(+), 62 deletions(-)
+ create mode 100644 arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
 
-As a result, profiles allowing unix bind addr=3Dauto will deny autobind, wh=
-ile
-profiles allowing unix addr=3Dnone without addr=3Dauto will now allow confi=
-ned
-processes to autobind abstract sockets.  Checking if (addr && len >=3D 0)
-would guard against negative lengths without altering autobind.
+-- 
+2.52.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215064547.7593=
-8-1-zhangyili01@baidu.com?part=3D1
