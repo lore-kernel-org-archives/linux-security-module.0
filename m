@@ -1,50 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.10.199.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359979;
-	b=gJoCCcujDfqqMaFmr7D/l6O6JkSPZCw9t8+cYZFHIHUIubtRGTMi1/xvFYSkqYUOnROh
-	 u0eQTfRHqb9SEfAJhuPmsCq/q4Xc3De3llg0x9eYX73I0mtiAgkti/fWTcnCSvEXyrftc
-	 BTM+dxPhMyysH8kVx6U63jziVatt5h47Am8e5Yajic2XE3Y+XGDqXa7tR1CcDe8ENxn9N
-	 8OBiNeQPiV4p7qhpfUeQkvw7+ZTOJ6ibdnVKue4/t2QNpN05/rOwTqeZWtihV2csfcyl+
-	 o/ij8m6yX+Tb7UUTqwQjrgn6lisRxzit8RU1R5GlLxAY+kyEcwEV+Al+9LwtNC0HS5g==
+	t=1797360573;
+	b=ODCNmu4C9TEOfvMulEYu0BJE2Y4hsjG5YD+qjEo5QoNaFwWf06tu9gwqHCrotVm/vDMm
+	 NczX7r4BlfIEul3gm+b0kbRRdv+doEP9XJCQUcVsSlTNyVYLUz5d0uzx3n7IpQIp9R46X
+	 1vjNm6QW1OtVnZwDyPTZGidkSsFGw90ENAg8kqlzkUWCUyNWOP2ProMWaEYPqJBBkKDgV
+	 t/U87VAqR1S14YuBG1Wng69f0VsT3j3SYarnkwWfy5Ris6iquoWnRSoPva1dHUB8XA3LL
+	 1q+gdYMwUT68Wd9UdBTQjqubyfcskzb5eT5U4Ud3qxLbC1y+ef+9/fD3+3MVXFCRUGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359979;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=7PJm0N7rwA+cTOIqYtlhWpchd3scFed75PAE7IHTrPg=;
-	b=nXHER394PsSOPIUNm7fQ/sXgtLeelnq0r1ev/2V7+V4jdNkWKUmAagjB3iZSq7OUJx2I
-	 uvP7r3EMNjmmOae7jJOdz8mhiio78zYmfIOLXq8PWj67YDo74YTc/0g4ZkUCvysd08+Ms
-	 EhY+2XcnO0F161nXwU0e2bsLeLZrjnuNU944r+sMZ0yNqYTAiRCXR+B7kKMVhFmqggikG
-	 sGHMtWtLjrey01dWM2oie1Hdgi8qZLkZs6AkJuHO39r28rDH1F9DWXxrNyQaPoLbc5Otz
-	 8OAEPVb8baZi0EMRgusAaZHPgJBqLzo3z8pzhhZupluczyhJSoLI5c6HdbAG+2TUsPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360573;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
+	b=jTy2L0kShGwvyPAavO03Q28CwznmgxZYLPACELOCtvetZMcP2VXLN7OrtURko5/VICee
+	 N0WY3CiFMeX17Ii9A6wGICPXWGtRIDKW6MUM+x/2uPJlre4N8dZ+ccB8He6vsarV+kJFJ
+	 uHURmVOuLT7pMYl9u602iOrpiIjOTdZoZDJktJVkYhKukxV8FFB49rVGFWagyTDY+FoAp
+	 xoAD29vvUkh2nGN1tXt3tifoYyCcjZyZi3OP0DrWfR7VZM7T+ExsG329dt+Nwzc968tJk
+	 fguDX1V9lnP0wK2ST6rg69+WYR1/DA16SGSMVLbH1oNcqU9z/uOkG1KRyEUv5QNsf1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=njh.eu;
-	spf=pass smtp.mailfrom=njh.eu;
-	arc=none smtp.remote-ip=85.10.199.6
-Received: from mail.notjusthosting.com (mail.notjusthosting.com [85.10.199.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kTMpvXTn;
+	arc=none smtp.remote-ip=95.215.58.11
+Received: from mta1.migadu.com (out-11.mta1.migadu.com [95.215.58.11])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83B8606A31D;
-	Tue, 15 Dec 2026 18:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83B8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=njh.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=njh.eu
-Received: from dynamic-2a02-3100-1ace-8b00-f606-adec-f3fd-b6f9.310.pool.telefonica.de ([2a02:3100:1ace:8b00:f606:adec:f3fd:b6f9] helo=vlap)
-	by mail.notjusthosting.com with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.89)
-	(envelope-from <v@njh.eu>)
-	id 1xdXQl-0003bl-7j; Tue, 15 Dec 2026 19:39:19 +0100
-Date: Tue, 15 Dec 2026 19:39:18 +0100
-From: Volker Diels-Grabsch <v@njh.eu>
-To: Mimi Zohar <zohar@linux.ibm.com>, David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Eric Biggers <ebiggers@kernel.org>, Dan Williams <djbw@kernel.org>,
-	keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: [PATCH] KEYS: encrypted: Add soft dependency on aes
-Message-ID: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F4E606A687
+	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 18:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F4E606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kTMpvXTn
+X-Envelope-To: linux-security-module@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797360570; v=1; x=1797965370;
+ b=kTMpvXTnOKEnM4wPhPG/2ruqfK4iMxwYIYMtdLhGBxRZfd+YHIRO2asUop3C/e99YDQC6Tiq
+ EDpYQGPdbqb1kHUWHL9LFV5q+YgkF/DaZ+ujZeKUTJbaU+CuPMOqAB1oKXiLIQ6vrCfLIufPo2s
+ 9e6PYQHKk7mKkMUlZhNZHku8=
+X-Envelope-To: linux-security-module@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
+	Tue, 15 Dec 2026 18:49:26 +0000
+X-Mizu-Trace-ID: 62ff0bc1d206a7b8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
+Date: Tue, 15 Dec 2026 10:49:08 -0800
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -54,83 +58,196 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
+ the IPv4 stack
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton
+ <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
+ Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
+ <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Sven Eckelmann <sven@narfation.org>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
+ linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
+ linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
+ linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
+ linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
+ bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
+ rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
+ tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
+ linux-security-module@vger.kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-init_encrypted() allocates "cbc(aes)" and fails the module init if that
-does not succeed. With CONFIG_CRYPTO_AES=m the cipher is in aes.ko, and
-because it is looked up by name, neither modules.dep nor
-modules.softdep says so. The crypto API falls back on request_module(),
-which cannot help where modprobe or aes.ko is missing, as in an
-initramfs or VM image whose module set was computed ahead of time:
+在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
+> Acked-by: Chuck Lever <cel@kernel.org>
+> Acked-by: Allison Henderson <achender@kernel.org> # rds
+> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
+> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
+> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+> ---
+>   drivers/infiniband/Kconfig                    |  2 +-
+>   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
+>   drivers/net/Kconfig                           | 23 ++++++++++---------
+>   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
+>   drivers/net/ethernet/intel/Kconfig            |  2 ++
+>   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
+>   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
+>   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
+>   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
+>   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
+>   drivers/net/ethernet/rocker/Kconfig           |  1 +
+>   drivers/net/ethernet/sfc/Kconfig              |  1 +
+>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
+>   drivers/net/ethernet/sun/Kconfig              |  2 +-
+>   drivers/net/ethernet/via/Kconfig              |  1 +
+>   drivers/net/ppp/Kconfig                       |  1 +
+>   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
+>   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
+>   drivers/nvme/host/Kconfig                     |  2 +-
+>   drivers/nvme/target/Kconfig                   |  2 +-
+>   drivers/s390/net/Kconfig                      |  1 +
+>   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
+>   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
+>   drivers/target/iscsi/Kconfig                  |  2 +-
+>   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
+>   fs/Kconfig                                    |  1 +
+>   fs/afs/Kconfig                                |  2 +-
+>   fs/nfs/Kconfig                                |  2 +-
+>   fs/nfsd/Kconfig                               |  2 +-
+>   net/Kconfig                                   | 12 ++++++----
+>   net/batman-adv/Kconfig                        |  6 ++---
+>   net/bridge/Kconfig                            |  2 +-
+>   net/bridge/netfilter/Kconfig                  |  3 ++-
+>   net/ipv4/Kconfig                              | 21 ++++++++++++++---
+>   net/ipv4/Makefile                             | 21 ++++++++---------
+>   net/ipv4/netfilter/Kconfig                    |  2 +-
+>   net/ipv6/Kconfig                              | 17 ++++++++++----
+>   net/ipv6/netfilter/Kconfig                    |  2 +-
+>   net/l2tp/Kconfig                              |  2 +-
+>   net/mptcp/Kconfig                             |  2 +-
+>   net/netfilter/Kconfig                         |  2 +-
+>   net/netfilter/ipset/Kconfig                   |  2 +-
+>   net/netfilter/ipvs/Kconfig                    |  2 +-
+>   net/rds/Kconfig                               |  1 +
+>   net/rxrpc/Kconfig                             |  2 +-
+>   net/sched/Kconfig                             |  2 +-
+>   net/sctp/Kconfig                              |  2 +-
+>   net/smc/Kconfig                               |  2 +-
+>   net/sunrpc/Kconfig                            |  2 +-
+>   net/tipc/Kconfig                              |  1 +
+>   net/xfrm/Kconfig                              | 10 ++++++--
+>   security/smack/Kconfig                        |  1 +
+>   52 files changed, 120 insertions(+), 66 deletions(-)
+> 
+> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
+> index 086195758a8a..e9302002b6ea 100644
+> --- a/drivers/infiniband/Kconfig
+> +++ b/drivers/infiniband/Kconfig
+> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
+>   	tristate "InfiniBand support"
+>   	depends on HAS_IOMEM && HAS_DMA
+>   	depends on NET
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on !ALPHA
+>   	select DMA_SHARED_BUFFER
+>   	select IRQ_POLL
+> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
+> index 1ed5b63f8afc..e4272f863944 100644
+> --- a/drivers/infiniband/sw/rxe/Kconfig
+> +++ b/drivers/infiniband/sw/rxe/Kconfig
+> @@ -1,7 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   config RDMA_RXE
+>   	tristate "Software RDMA over Ethernet (RoCE) driver"
+> -	depends on INET && PCI && INFINIBAND && 64BIT
+> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
+>   	depends on INFINIBAND_VIRT_DMA
+>   	select NET_UDP_TUNNEL
+>   	select CRC32
+For RDMA_RXE
 
-  (aes not loaded yet)
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
 
-  # echo /bin/false > /proc/sys/kernel/modprobe
-  # modprobe encrypted-keys
-
-  trusted_key: encrypted_key: failed to alloc_cipher (-2)
-
-With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
-cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
-pmem device is then unusable although no encrypted key is involved:
-
-  libnvdimm: Unknown symbol key_type_encrypted (err -2)
-
-Add a soft dependency on aes, so that modprobe loads it before
-encrypted-keys and image builders that follow soft dependencies include
-it. Tools that read only modules.dep are not helped by this.
-
-Backporting note: before commit
-
-  20df21a482aa ("crypto: aes - Add CBC and CBC-CTS support using library")
-
-in v7.3, the generic "cbc(aes)" was built from the cbc template, so
-v7.2 and earlier need "pre: aes cbc", even with
-CONFIG_CRYPTO_AES=y. That is how the problem was found, in a 6.18 VM
-that could not use its virtio-pmem device. This patch applies to those
-trees unchanged but does not fix them. 7.3.y can take it as it is.
-
-Tested in QEMU (x86_64) on v7.4-rc7 with CRYPTO_AES=m: the commands
-above fail without this patch and succeed with it, and virtio_pmem then
-loads as well. dracut 060 puts aes.ko into an initramfs for virtio_pmem
-only with this patch. With CRYPTO_AES=y the problem does not occur.
-
-Not tested on real hardware or on other architectures.
-
-Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
-Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 7.2
----
-The 6.18.y version ("pre: aes cbc") follows as a reply to this mail, so
-that both can be reviewed together. It is meant to be applied only once
-this patch is in mainline.
-
-Eric's conversion of encrypted-keys to the AES-CBC library (patch 19 of [1])
-would make the soft dependency unnecessary in mainline, but it is not
-stable material. If you would rather have a single patch for all trees,
-I can declare cbc here as well.
-
-Tool use: I ran into the failure myself in a NixOS 6.18 VM, and used an
-LLM (Claude) to track this down.  The LLM then found out that mainline
-is affected in a different way, and assisted me with the test setup
-to check all this in a QEMU VM.
-
-[1] https://lore.kernel.org/r/20260707053503.209874-1-ebiggers@kernel.org
-
- security/keys/encrypted-keys/encrypted.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/security/keys/encrypted-keys/encrypted.c b/security/keys/encrypted-keys/encrypted.c
-index fca809819f8e..32768ec21661 100644
---- a/security/keys/encrypted-keys/encrypted.c
-+++ b/security/keys/encrypted-keys/encrypted.c
-@@ -1008,3 +1008,4 @@ module_exit(cleanup_encrypted);
- 
- MODULE_DESCRIPTION("Encrypted key type");
- MODULE_LICENSE("GPL");
-+MODULE_SOFTDEP("pre: aes");
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-2.43.0
-
+ZhuYanjun
+> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+> index cb4d4bb87afc..cfee984cbc64 100644
+> --- a/drivers/net/Kconfig
+> +++ b/drivers/net/Kconfig
+> @@ -40,7 +40,7 @@ if NET_CORE
+>   
+>   config BONDING
+>   	tristate "Bonding driver support"
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on TLS || TLS_DEVICE=n
+>   	help
+>   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
+> @@ -73,7 +73,7 @@ config DUMMY
+>   
