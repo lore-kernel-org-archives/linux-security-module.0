@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797363532;
-	b=W+QcgEmDCERkGJj7LmP7H5d5qlqDa2QWZB0ZUjPZ0n982WOkJtPfs9WdwRc+OrHC9Dv9
-	 S025Q593sXfsTsyPnFKGT7YuSIHkP6FriG46bd6Uk/tUh+I3yEpAS+qQSpsfdLIgtvFmO
-	 B82zmQRQjdgpyrvZjG2+q1S4s1qshXNx2wxy40IrjF4v0JoFx5x553b0+tyVN/EFFRAsY
-	 ie+SzglFzUmQW2Z0ng6yliGt5A5i0Wl/X+/6d7k6AF8dNqUiwSHRbip30gKYASgi6SetG
-	 uigdh9HtBtjHwNo93E6s2VpYC9fYRLPfGk7JMnCokT3mkZbYkfKVRdizwePE8h8DsAQ==
+	b=vBdo+2hdQc2X4dVecWvGi0lINk8kdBlwTNfTLKfkVAQAE4nQQPPdx9GuyDPS87P6BQdd
+	 JGR0bVzp85HT8jEVXp0fDbqA+4f7F7tTlvhsQ16Is2czw5J8e71uLsmTGN1B1UotXt2eR
+	 PwV0q3HOOY3e6zX3hakEtLI9f1iMOBgRLHbjPoMvkHkCI7tWlPDdHnS4SnuJ+rFZSymCG
+	 AR5Dd54Z2Q4+Q0EZKxT2te4YFFGFfL1bjpl5GvF/+raYCh5Itc/zL815DhIZH4ArfXylO
+	 gnxa/smcRawzmHbS33pqfvE2RehkRa6kqFuuaDHm/CkQ6P5/FXnwI0jKnceaUogXXZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797363532;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hfB/Dtnh8eVHhCw9WNJyMK2dPDtLyT0cNo6h75+V7ww=;
-	b=FqHCHWBSoXtE7diXr15iBCjN4VayRryLxJUY0j72xuRCxCqmMOX0jZ2e2mCFuez4huxG
-	 1qtP5DlSAnrG1/2g6NDASJcIXtunteDh/WodGRO5kFO9azEyX5DjMwaAUN+tg53uNXIpY
-	 SybQmNI6CUWga+/JfHtSctSv0PsMXNjRw+7OIp0ORDkaANhFe1GwscVD+NSv3iO0LgJqN
-	 z/Vn3IKQ6U45Gi5pvHjdTHWI4BGM8RQno9gNNRe0lNO2e9LoS8pC+rGVI4ekP+Jn6sVrU
-	 RRggLU1i6VByaO1RMCFSA1owX1NQM/+uNnItOAqWBpnAC1C19j+1mPxhOdBaid7JW6w==
+	bh=wYLPprbtmtv3lYGWlsS0m6MkDa0YKfdT6I0tXcPjKJI=;
+	b=HleqGuRmVlJZpjW6aa48Spl38b2S6/johX43Q5nlqmStpDbWzPpHGzWfEhRkBBptE2pb
+	 1Pe+XBHCDvT9iZ1jCGYKbNAoSWMXr2YtH7Z4ULf5vCuBaNfdS15DQOfWvGvOqU6HJlQLG
+	 eQzONbxWxGLV0yNWGAf6CJ7Ld3E1fCXvM9B9HciLMezxI/9WZozT9sTImQoIqq5nxZ89n
+	 mnIYvcVILNNPPcAFscL9mBxhhUhkVnRcg+0GTzDh+cYgcdaQUWCO9dv7VIK74M/B3zYQ6
+	 W+tVISlfTLNMG/YdQL3gItQLlTxqAjy9SbdrS9AHK9y8BqJIAn1esbqlU1YXcYXCyAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvmGUw7Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpIABSbs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A726606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE34F606A32F
 	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvmGUw7Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1814C1F0156C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpIABSbs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946661F0156D
 	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797363532;
-	bh=hfB/Dtnh8eVHhCw9WNJyMK2dPDtLyT0cNo6h75+V7ww=;
+	bh=wYLPprbtmtv3lYGWlsS0m6MkDa0YKfdT6I0tXcPjKJI=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=XvmGUw7QsnUaehk9kcti3vsYuyH9YxhICuAge/PaFThwro2dBnwdaG0d3uI3/TFN0
-	 J+zTXCzQu5a2XigHRxFh8T/2gQ84n2jMuEMAjwrmBlLHxgK5R4u5ONe5PdS58Dns09
-	 M5w0XPDkp1khHNvbBW///VbBjE2qZv1B3C4KgKZ8SVJupbHCsoKdv0vVbVH0Ha7UJY
-	 lBZRb8koSGJAMxX6RYc97XvMokjuDi3t4Drl0P+qkesG/BIIOgSqXwfnXHn31aKyct
-	 O+tewz3ixHt2w76QEnsDq6B/jphyP0mtC4lnC49dyd5xhz5Y0H7cp+ymFfU6I+Pu86
-	 06TmGtQaWYQ2w==
-Message-ID: <sashiko-outbox-271356@kernel.org>
+	b=XpIABSbsX9Ko6zKa+n2attaybdQ5Gjheg6tHMU/MKq25IJLY0KCfOejjpeBCRkiV0
+	 Goyo0fsO83rkq7Udys/Ok9oQU4kwhs7YmO4TauHWX3citLhTNlpRKG9eQl2E1XHirg
+	 aQGoalHP8ky05HRCfMiZoT/ElauGOF4tXPNcVMCA/SSs0fzesEfTVGesNbtSOYweYM
+	 y+6XP+Gpt/NfmFcD2VeMc0dqgSnBHMIlED7GXDWvehsPH5zE/ZoXAFt54NpYqwB1+j
+	 De90RPt9CfJJi6G83GsW2XgKqFxO3OQPa7ezHDJFOMUX09hl8ZIqtV3X6VuwsFvB7B
+	 SWey/LDoeD9Ew==
+Message-ID: <sashiko-outbox-271357@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 12/13] selftests: test F_OFD_SEAL_BENEATH
+Subject: Re: [PATCH RFC 13/13] selftests: test the seals of sockets
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261214-b4-ofd-seals-v1-12-568b92b95aa7@bacik.io>
+In-Reply-To: <20261214-b4-ofd-seals-v1-13-568b92b95aa7@bacik.io>
 References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
- <20261214-b4-ofd-seals-v1-12-568b92b95aa7@bacik.io>
+ <20261214-b4-ofd-seals-v1-13-568b92b95aa7@bacik.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -59,162 +59,195 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 19:38:51 +0000
+Date: Tue, 15 Dec 2026 19:38:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Low] selftests/ofd_seals: a_binary_still_runs() fails instead of
-  skipping script
-- [Low] selftests/ofd_seals: missing /proc guard in
-  no_cwd_and_no_root_of_it
-- [Low] selftests/ofd_seals: storm_goes_on() uses wall clock before
-  round 0
-- [Low] selftests/ofd_seals: no_eagain_under_a_rename_storm fails on
-  openat2 ENOSYS
-- [Low] selftests/ofd_seals: FIXTURE_SETUP(beneath) leaks temp dir on
-  failure
+- [Low] selftests/ofd_seals: compat_entry() skips on int80_works() error
+- [Low] selftests/ofd_seals: SO_DEVMEM_DONTNEED fallback 80 is wrong on
+  parisc/sparc
+- [Low] selftests/ofd_seals: owner_stays() probes CAP_CHOWN with
+  hardcoded uid/gid 1
+- [Low] selftests/ofd_seals: ring_run_sqe() conflates ring errors with
+  CQE results
+- [Low] selftests/ofd_seals: ring_init() callers format errno instead of
+  return value
+- [Low] selftests/ofd_seals: in_child() duplicates wait_for() from
+  ofd_seals_test.h
+- [Low] selftests/ofd_seals: failed EXPECT_EQ send/recv can hang or
+  close invalid fd
 --
 
-commit 0c31ae4aecb20cdacd2d92982b8f62635999b358
+commit b117af69088bd0955d389222fda61109d95ff0c0
 Author: Josef Bacik <josef@bacik.io>
 
-selftests: test F_OFD_SEAL_BENEATH
+selftests: test the seals of sockets
 
-This commit adds the beneath selftest under tools/testing/selftests/ofd_sea=
-ls/
-to test F_OFD_SEAL_BENEATH lookup containment, seal inheritance on
-subdirectories, and restrictions on turning sealed directory descriptors in=
-to
-paths.
+This commit adds kselftests for F_OFD_SEAL_ADDR and F_OFD_SEAL_SOCKOPT
+under tools/testing/selftests/ofd_seals/, covering standard socket
+syscalls, io_uring operations, and x86_64 32-bit compat entry points.
 
-> diff --git a/tools/testing/selftests/ofd_seals/beneath.c b/tools/testing/=
-selftests/ofd_seals/beneath.c
+> diff --git a/tools/testing/selftests/ofd_seals/addr.c b/tools/testing/sel=
+ftests/ofd_seals/addr.c
 > new file mode 100644
-> index 0000000000000..bea75bff6b67b
+> index 0000000000000..efc537dc593b0
 > --- /dev/null
-> +++ b/tools/testing/selftests/ofd_seals/beneath.c
-> @@ -0,0 +1,1201 @@
+> +++ b/tools/testing/selftests/ofd_seals/addr.c
+> @@ -0,0 +1,366 @@
 
 [ ... ]
 
-> +FIXTURE_SETUP(beneath)
+> +TEST(io_uring)
 > +{
-> +	char p[160];
-> +	int fd;
+> +	struct sockaddr_in sin, to;
+> +	struct io_uring_sqe sqe;
+> +	struct ring ring;
+> +	int fd, rfd;
 > +
-> +	strcpy(self->top, "/tmp/ofd_beneath.XXXXXX");
-> +	ASSERT_NE(NULL, mkdtemp(self->top));
-> +	snprintf(self->root, sizeof(self->root), "%s/root", self->top);
-> +	ASSERT_EQ(0, mkdir(self->root, 0755));
+> +	if (ring_init(&ring))
+> +		SKIP(return, "no io_uring: %s", strerror(errno));
 
 [Severity: Low]
-Does FIXTURE_SETUP(beneath) leak self->top in /tmp if any assertion after
-mkdtemp() fails?  kselftest_harness.h sets no_teardown during setup, so
-FIXTURE_TEARDOWN(beneath) will not run to remove the temporary directory.
+Should this format the return value of ring_init() instead of errno?
+ring_init() saves -errno before calling close(r->fd) on mmap failure and
+returns it, so errno can be clobbered by close().  The same pattern
+appears in io_uring_accept and sockopt.c's TEST(io_uring), and all three
+also close(ring.fd) directly instead of calling ring_exit(&ring) like
+the other ofd_seals tests.
 
 [ ... ]
 
-> +TEST_F(beneath, no_cwd_and_no_root_of_it)
+> +	if (int80_works() !=3D 1)
+> +		SKIP(return, "no 32-bit system calls on this kernel");
+
+[Severity: Low]
+Does this mask a broken 32-bit syscall path as a skip?  int80_works()
+returns 0 when IA32 emulation faults as unavailable, but -1 when fork()
+or waitpid() fails or int 0x80 returns an unexpected PID.  Skipping on
+!=3D 1 hides a -1 failure instead of failing the test, unlike ioctl.c
+which skips only on 0 and asserts 1; sockopt.c's TEST(compat_entry) has
+the same check.
+
+> diff --git a/tools/testing/selftests/ofd_seals/sock_util.h b/tools/testin=
+g/selftests/ofd_seals/sock_util.h
+> new file mode 100644
+> index 0000000000000..3165f6d997a34
+> --- /dev/null
+> +++ b/tools/testing/selftests/ofd_seals/sock_util.h
+> @@ -0,0 +1,68 @@
+
+[ ... ]
+
+> +static inline int in_child(int (*fn)(int), int fd)
 > +{
-> +	char p[64];
-> +	pid_t pid;
 > +	int status;
+> +	pid_t pid =3D fork();
 > +
-> +	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
-> +	snprintf(p, sizeof(p), "/proc/self/fd/%d", self->dirfd);
-> +
-> +	pid =3D fork();
-> +	ASSERT_LE(0, pid);
-> +	if (!pid) {
-> +		if (fchdir(self->dirfd) !=3D -1 || errno !=3D EPERM)
-> +			_exit(1);
-> +		if (chdir(p) !=3D -1 || errno !=3D EXDEV)
-> +			_exit(2);
-> +		if (chroot(p) !=3D -1 || errno !=3D EXDEV)
-> +			_exit(3);
-
-[Severity: Low]
-Will the chdir(p) and chroot(p) checks fail instead of skipping when /proc =
-is
-not mounted?  Unlike proc_fd_link above, this test does not check whether
-/proc/self/fd is available before asserting EXDEV, so chdir(p) fails with
-ENOENT and exits with status 2.
-
-[ ... ]
-
-> +TEST_F(beneath, a_binary_still_runs)
-> +{
-> +	char *const argv[] =3D { "true", NULL };
-> +	int plain;
-> +
-> +	if (copy_program("/bin/true", self->dirfd, "true") &&
-> +	    copy_program("/usr/bin/true", self->dirfd, "true"))
-> +		SKIP(return, "no true(1) to copy");
-> +	plain =3D dup(self->dirfd);
-> +	ASSERT_LE(0, plain);
-> +	/* It may be a script, or go by a name that the copy has not got. */
-> +	if (run_at(plain, "true", argv)) {
-> +		close(plain);
-> +		SKIP(return, "the copy of true(1) does not run here");
-> +	}
-> +
-> +	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
-> +	EXPECT_EQ(0, run_at(plain, "true", argv));
-> +	close(plain);
+> +	if (pid < 0)
+> +		return -1;
+> +	if (!pid)
+> +		_exit(fn(fd));
+> +	if (waitpid(pid, &status, 0) !=3D pid || !WIFEXITED(status))
+> +		return -1;
+> +	return WEXITSTATUS(status);
 > +}
 
 [Severity: Low]
-Can the pre-seal probe with plain miss a #! script true(1) and cause the
-post-seal check to fail instead of skipping?
-
-dup(self->dirfd) clears FD_CLOEXEC, so before sealing alloc_bprm() does not
-set BINPRM_FLAGS_PATH_INACCESSIBLE and a #! script runs and returns 0.  Once
-sealed, load_script() returns -ENOENT and EXPECT_EQ(0, run_at(...)) fails.
-Probing with self->dirfd (which keeps O_CLOEXEC) would skip as intended.
+Can in_child() reuse wait_for(pid) from ofd_seals_test.h instead of
+duplicating the waitpid() and WEXITSTATUS() check?
 
 [ ... ]
 
-> +static int storm_goes_on(int round, time_t began)
+> +/* Run the request in @sqe and return its result: what the call would re=
+turn. */
+> +static inline int ring_run_sqe(struct ring *r, const struct io_uring_sqe=
+ *sqe)
 > +{
-> +	return round < STORM_ROUNDS && time(NULL) - began <=3D STORM_SECONDS;
+> +	int res, err;
+> +
+> +	*ring_sqe(r) =3D *sqe;
+> +	err =3D ring_run(r, &res);
+> +	return err ? err : res;
 > +}
 
 [Severity: Low]
-Can using wall-clock time(NULL) before round 0 cause spurious failures in
-no_eagain_under_a_rename_storm and a_storm_never_carries_a_walk_out?
+Can merging ring_run()'s transport error with the CQE result cause false
+passes?  In addr.c's TEST(io_uring), fd is sealed before any SQE is
+submitted and all four checks expect -EPERM, so if io_uring_enter()
+itself fails with -EPERM (for example under seccomp or an LSM policy),
+every check passes without exercising F_OFD_SEAL_ADDR.
 
-If CLOCK_REALTIME steps forward by more than STORM_SECONDS or the parent is
-delayed before entering the loop, storm_goes_on(0, began) returns 0 and
-EXPECT_LT(0, round) fails; a backward step defeats the time cap.  Using
-CLOCK_MONOTONIC and allowing round =3D=3D 0 avoids both.
+> diff --git a/tools/testing/selftests/ofd_seals/sockopt.c b/tools/testing/=
+selftests/ofd_seals/sockopt.c
+> new file mode 100644
+> index 0000000000000..adb67ed44332f
+> --- /dev/null
+> +++ b/tools/testing/selftests/ofd_seals/sockopt.c
+> @@ -0,0 +1,453 @@
 
 [ ... ]
 
-> +#ifdef __NR_openat2
-> +		fd =3D syscall(__NR_openat2, plain, "a/b/../../a", &how,
-> +			     sizeof(how));
-> +		if (fd >=3D 0)
-> +			close(fd);
-> +		else if (errno =3D=3D EAGAIN)
-> +			asked_again++;
-> +		else
-> +			asked_other++;
-> +		fd =3D syscall(__NR_openat2, self->dirfd, "a/b/../../a", &how,
-> +			     sizeof(how));
-> +		if (fd >=3D 0)
-> +			close(fd);
-> +		else if (errno =3D=3D EAGAIN)
-> +			asked_again++;
-> +		else
-> +			asked_other++;
+> +#ifndef SO_DEVMEM_DONTNEED
+> +#define SO_DEVMEM_DONTNEED	80
 > +#endif
 
 [Severity: Low]
-Does this fail EXPECT_EQ(0, asked_other) if openat2() returns ENOSYS at
-runtime?  Unlike TEST_F(beneath, openat2), this loop counts ENOSYS in
-asked_other instead of skipping the openat2 checks when the syscall is
-unavailable or blocked by seccomp.
+Will this fallback break TEST(setsockopt_refused) on parisc and sparc?
+On those architectures the kernel defines SO_DEVMEM_DONTNEED as 0x4050
+and 0x0059 rather than 80, so if sys/socket.h does not provide it,
+setsockopt() passes the wrong option number, fails with EPERM, and trips
+EXPECT_NE(EPERM, errno).
+
+[ ... ]
+
+> +TEST(owner_stays)
+> +{
+> +	int fd =3D socket(AF_INET, SOCK_DGRAM, 0), path;
+> +	char link[64], old[64];
+> +	struct stat st;
+> +
+> +	ASSERT_LE(0, fd);
+> +	if (fchown(fd, 1, 1))
+> +		SKIP(return, "may not give a socket away: %s", strerror(errno));
+> +	snprintf(link, sizeof(link), "/proc/self/fd/%d", fd);
+> +	path =3D open(link, O_PATH);
+> +	ASSERT_LE(0, path);
+> +	snprintf(old, sizeof(old), "/proc/self/fd/%d", path);
+> +	ASSERT_EQ(0, chown(old, 2, 2));
+
+[Severity: Low]
+Does probing with fchown(fd, 1, 1) fail to skip when running
+unprivileged as uid 1 / gid 1 or in a user namespace without uids 2 and
+3 mapped?  Changing an inode to its own owner succeeds without
+CAP_CHOWN, so fchown(fd, 1, 1) passes as a no-op and the later
+chown(old, 2, 2) or fchown(fd, -1, 3) fails with EPERM or EINVAL instead
+of skipping.
+
+[ ... ]
+
+> +	EXPECT_EQ(1, sendmsg(sv[0], &msg, 0));
+> +	memset(&u, 0, sizeof(u));
+> +	msg.msg_controllen =3D sizeof(u.buf);
+> +	iov.iov_base =3D &byte;
+> +	EXPECT_EQ(1, recvmsg(sv[1], &msg, 0));
+> +	EXPECT_EQ('c', byte);
+> +	cmsg =3D CMSG_FIRSTHDR(&msg);
+> +	ASSERT_NE(NULL, cmsg);
+> +	EXPECT_EQ(SCM_RIGHTS, cmsg->cmsg_type);
+> +	memcpy(&copy, CMSG_DATA(cmsg), sizeof(int));
+> +	close(copy);
+
+[Severity: Low]
+Can a failed sendmsg() or recvmsg() here hang the test or close fd 0?
+Because EXPECT_EQ continues on failure, a failed sendmsg() falls into a
+blocking recvmsg() on the same thread until the harness times out, and a
+failed recvmsg() leaves u.buf zeroed with msg_controllen non-zero so
+CMSG_FIRSTHDR() succeeds and close(copy) closes stdin.  Using ASSERT_EQ
+for send/sendmsg/recvmsg (and checking cmsg_level, cmsg_type, and
+cmsg_len before closing copy) avoids this; the same send-then-recv
+fallthrough is in control_data and in addr.c's udp_connected and
+unix_datagram.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-ofd-sea=
-ls-v1-0-568b92b95aa7@bacik.io?part=3D12
+ls-v1-0-568b92b95aa7@bacik.io?part=3D13
