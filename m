@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797363532;
-	b=baJqCLvU1c6dPtM9EU2qBjG+cHvw+i2LQgOfCchmk9X1SXhpEcsKBzhSmzVFclfFHBhw
-	 oXh7ifNacmWYIMUwYD9up4MyPKvmy5bRk/Xz7LnP/dkBbgpUF/eBFdJTZ1dGnFv9lU0x7
-	 AuCp78VmHohNQqXfbLfUkqac377fUsDfln5lTv34ffMo2J/59xSPQjM7jfzS83hGwsZ4i
-	 2H85epk5KIOtb3oL82+2NtnY03Vl+eWa60c/0rR+CyBH0q4KnJCgR9jAmV+jkPwr6VkXB
-	 Q0iwsPGC07DMM6d0WqhFcyYkjfESXeVw0LMZyPUEGumLyx/UvtQNxLHww969y4+OtlA==
+	b=W+QcgEmDCERkGJj7LmP7H5d5qlqDa2QWZB0ZUjPZ0n982WOkJtPfs9WdwRc+OrHC9Dv9
+	 S025Q593sXfsTsyPnFKGT7YuSIHkP6FriG46bd6Uk/tUh+I3yEpAS+qQSpsfdLIgtvFmO
+	 B82zmQRQjdgpyrvZjG2+q1S4s1qshXNx2wxy40IrjF4v0JoFx5x553b0+tyVN/EFFRAsY
+	 ie+SzglFzUmQW2Z0ng6yliGt5A5i0Wl/X+/6d7k6AF8dNqUiwSHRbip30gKYASgi6SetG
+	 uigdh9HtBtjHwNo93E6s2VpYC9fYRLPfGk7JMnCokT3mkZbYkfKVRdizwePE8h8DsAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797363532;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ppZNMWtOjtxJnmhV0jw+BgXmhPfLpXwA+iQuYbZBgfQ=;
-	b=2Aa/FtjbMKKSRteF3NKOepfiaftqVoRQ1IYsWAzCbhM8loMkfrQIh4Uwh+RjfF3M17x6
-	 q15f8Sj626JVh9zOeJIVG0didzbh1XXTaue5tVFTI2Kn8AJ/nIo4BFOFfjiFTt7Eq+tpM
-	 SsZuf5fsv5817EiNsOOjiBWpS7t1t/zeANTCbKPeq3t7rRtikWPjxiG7eS6A2xmMCIG1b
-	 XCGkm96yGVjwGouoozKWCQpS2QvSu+ccAZJhDxvv0+WrP4IQgd/n5LRZCvYh8EuoucgGH
-	 IDYyhGHNebCoQ387FmLk42LPXcmM/nUDiU7z/py4bFe/4+h5C3qYaJhof8R7A/Ok3kQ==
+	bh=hfB/Dtnh8eVHhCw9WNJyMK2dPDtLyT0cNo6h75+V7ww=;
+	b=FqHCHWBSoXtE7diXr15iBCjN4VayRryLxJUY0j72xuRCxCqmMOX0jZ2e2mCFuez4huxG
+	 1qtP5DlSAnrG1/2g6NDASJcIXtunteDh/WodGRO5kFO9azEyX5DjMwaAUN+tg53uNXIpY
+	 SybQmNI6CUWga+/JfHtSctSv0PsMXNjRw+7OIp0ORDkaANhFe1GwscVD+NSv3iO0LgJqN
+	 z/Vn3IKQ6U45Gi5pvHjdTHWI4BGM8RQno9gNNRe0lNO2e9LoS8pC+rGVI4ekP+Jn6sVrU
+	 RRggLU1i6VByaO1RMCFSA1owX1NQM/+uNnItOAqWBpnAC1C19j+1mPxhOdBaid7JW6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tbe0Nhr3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvmGUw7Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC397606A321
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A726606A32D
+	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tbe0Nhr3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879841F00936
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvmGUw7Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1814C1F0156C
+	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363531;
-	bh=ppZNMWtOjtxJnmhV0jw+BgXmhPfLpXwA+iQuYbZBgfQ=;
+	s=k20260515; t=1797363532;
+	bh=hfB/Dtnh8eVHhCw9WNJyMK2dPDtLyT0cNo6h75+V7ww=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=Tbe0Nhr3LTGCmiy+M0284gmqIYQpt8PsCgKQAlb8pkfh+S6JVdWhePyuzasTZiAXy
-	 eHLgnZX/4M4Tditnr1efaQ2tQqxrAZBIOtBeByR44R1bjTN+cCtnhsu0KVvjKHJ62N
-	 Q5CkILdoghe4cxJZ0meJTX3+iqWnlBOyDFyAOmB/lWyR7vFj8gfrOuhhkM6/mZJkhU
-	 F+TX0Sdz/RzbZH6AND0kvP7TS1Kp+Ghu9gmrOauC7vyOCCVDpx2miqTPK5IFtUsig+
-	 Wt2AMqWA6vxnSGiM/AWzQa270Lel4wfJu2/jlie4R7maB/OLGN7xRsMv5dvwHoHKML
-	 2NrGQpIwE0odg==
-Message-ID: <sashiko-outbox-271355@kernel.org>
+	b=XvmGUw7QsnUaehk9kcti3vsYuyH9YxhICuAge/PaFThwro2dBnwdaG0d3uI3/TFN0
+	 J+zTXCzQu5a2XigHRxFh8T/2gQ84n2jMuEMAjwrmBlLHxgK5R4u5ONe5PdS58Dns09
+	 M5w0XPDkp1khHNvbBW///VbBjE2qZv1B3C4KgKZ8SVJupbHCsoKdv0vVbVH0Ha7UJY
+	 lBZRb8koSGJAMxX6RYc97XvMokjuDi3t4Drl0P+qkesG/BIIOgSqXwfnXHn31aKyct
+	 O+tewz3ixHt2w76QEnsDq6B/jphyP0mtC4lnC49dyd5xhz5Y0H7cp+ymFfU6I+Pu86
+	 06TmGtQaWYQ2w==
+Message-ID: <sashiko-outbox-271356@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 11/13] selftests: test the seals of open files
+Subject: Re: [PATCH RFC 12/13] selftests: test F_OFD_SEAL_BENEATH
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261214-b4-ofd-seals-v1-11-568b92b95aa7@bacik.io>
+In-Reply-To: <20261214-b4-ofd-seals-v1-12-568b92b95aa7@bacik.io>
 References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
- <20261214-b4-ofd-seals-v1-11-568b92b95aa7@bacik.io>
+ <20261214-b4-ofd-seals-v1-12-568b92b95aa7@bacik.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -61,213 +61,160 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 15 Dec 2026 19:38:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Low] selftests/ofd_seals: constructor ofd_seals_required() breaks
-  harness CLI
-- [Low] selftests/ofd_seals: fixed 64-byte flistxattr() buffer in
-  reopen.c
-- [Low] selftests/ofd_seals: wrong Alpha/MIPS fallback syscall numbers
-  in meta.c
-- [Low] selftests/ofd_seals: flags.c skips on any child signal instead
-  of int80_works()
-- [Low] selftests/ofd_seals: unchecked ptsname() NULL and errno clobber
-  in ioctl.c
-- [Low] selftests/ofd_seals: leaked /tmp files on mid-setup failure in
-  FIXTURE_SETUP
+- [Low] selftests/ofd_seals: a_binary_still_runs() fails instead of
+  skipping script
+- [Low] selftests/ofd_seals: missing /proc guard in
+  no_cwd_and_no_root_of_it
+- [Low] selftests/ofd_seals: storm_goes_on() uses wall clock before
+  round 0
+- [Low] selftests/ofd_seals: no_eagain_under_a_rename_storm fails on
+  openat2 ENOSYS
+- [Low] selftests/ofd_seals: FIXTURE_SETUP(beneath) leaks temp dir on
+  failure
 --
 
-commit d9fec26b0adda398b29ddbd4dc5051dfcc416b2c
+commit 0c31ae4aecb20cdacd2d92982b8f62635999b358
 Author: Josef Bacik <josef@bacik.io>
 
-selftests: test the seals of open files
+selftests: test F_OFD_SEAL_BENEATH
 
-This commit adds kselftests under tools/testing/selftests/ofd_seals/ to
-test adding and reading open file description seals and enforcing
-F_OFD_SEAL_REOPEN, F_OFD_SEAL_FLAGS, F_OFD_SEAL_META, and
-F_OFD_SEAL_IOCTL.
+This commit adds the beneath selftest under tools/testing/selftests/ofd_sea=
+ls/
+to test F_OFD_SEAL_BENEATH lookup containment, seal inheritance on
+subdirectories, and restrictions on turning sealed directory descriptors in=
+to
+paths.
 
-> diff --git a/tools/testing/selftests/ofd_seals/flags.c b/tools/testing/se=
-lftests/ofd_seals/flags.c
+> diff --git a/tools/testing/selftests/ofd_seals/beneath.c b/tools/testing/=
+selftests/ofd_seals/beneath.c
 > new file mode 100644
-> index 0000000000000..895c818390473
+> index 0000000000000..bea75bff6b67b
 > --- /dev/null
-> +++ b/tools/testing/selftests/ofd_seals/flags.c
+> +++ b/tools/testing/selftests/ofd_seals/beneath.c
+> @@ -0,0 +1,1201 @@
 
 [ ... ]
 
-> +TEST_F(flags, the_32_bit_entry_points)
+> +FIXTURE_SETUP(beneath)
 > +{
-> +	int fl =3D fcntl(self->fd, F_GETFL);
+> +	char p[160];
+> +	int fd;
+> +
+> +	strcpy(self->top, "/tmp/ofd_beneath.XXXXXX");
+> +	ASSERT_NE(NULL, mkdtemp(self->top));
+> +	snprintf(self->root, sizeof(self->root), "%s/root", self->top);
+> +	ASSERT_EQ(0, mkdir(self->root, 0755));
+
+[Severity: Low]
+Does FIXTURE_SETUP(beneath) leak self->top in /tmp if any assertion after
+mkdtemp() fails?  kselftest_harness.h sets no_teardown during setup, so
+FIXTURE_TEARDOWN(beneath) will not run to remove the temporary directory.
+
+[ ... ]
+
+> +TEST_F(beneath, no_cwd_and_no_root_of_it)
+> +{
+> +	char p[64];
+> +	pid_t pid;
 > +	int status;
-> +	pid_t child;
-
-[ ... ]
-
-> +	ASSERT_EQ(child, waitpid(child, &status, 0));
-> +	if (WIFSIGNALED(status))
-> +		SKIP(return, "no 32-bit system calls here (signal %d)",
-> +		     WTERMSIG(status));
-> +	EXPECT_EQ(0, WEXITSTATUS(status));
-> +}
-
-[Severity: Low]
-Could this mask a crash in the compat fcntl/ioctl checks as a skip?  Any
-fatal signal in the child is reported as missing 32-bit syscall support,
-whereas ioctl.c and seals.c probe 32-bit syscall availability first with
-int80_works() so signals during the actual checks fail the test.
-
-fl is also bitwise-ORed with O_ASYNC and O_NONBLOCK without checking
-ASSERT_LE(0, fl) first.
-
-> diff --git a/tools/testing/selftests/ofd_seals/ioctl.c b/tools/testing/se=
-lftests/ofd_seals/ioctl.c
-> new file mode 100644
-> index 0000000000000..8c1d7334f90d7
-> --- /dev/null
-> +++ b/tools/testing/selftests/ofd_seals/ioctl.c
-
-[ ... ]
-
-> +FIXTURE_SETUP(regular)
-> +{
-> +	strcpy(self->path, "/tmp/ofd_seals_ioctl.XXXXXX");
-> +	self->fd =3D mkstemp(self->path);
-> +	ASSERT_LE(0, self->fd);
-> +	ASSERT_EQ(5, write(self->fd, "hello", 5));
-> +	ASSERT_EQ(0, lseek(self->fd, 0, SEEK_SET));
-> +}
-
-[Severity: Low]
-Does this leak temporary files in /tmp if setup fails partway through?
-kselftest_harness.h skips FIXTURE_TEARDOWN when an ASSERT_* fails inside
-FIXTURE_SETUP, so a failed write() or lseek() here leaves self->path
-behind.
-
-FIXTURE_SETUP(meta) in meta.c and FIXTURE_SETUP(reopen) in reopen.c have
-the same issue if open() or write() fails after mkdtemp(), unlike
-FIXTURE_SETUP(taking) in flags.c which removes self->dir on failure.
-
-[ ... ]
-
-> +TEST(terminal)
-> +{
-> +	struct termios tio;
-> +	struct winsize ws =3D { .ws_row =3D 30, .ws_col =3D 100 };
-> +	int master, slave, n =3D -1;
-> +	pid_t pgrp;
 > +
-> +	master =3D posix_openpt(O_RDWR | O_NOCTTY);
-> +	if (master < 0)
-> +		SKIP(return, "no /dev/ptmx: %s", strerror(errno));
-> +	if (grantpt(master) || unlockpt(master))
-> +		SKIP(return, "no pty: %s", strerror(errno));
-> +	slave =3D open(ptsname(master), O_RDWR | O_NOCTTY);
-> +	if (slave < 0)
-> +		SKIP(return, "cannot open %s: %s", ptsname(master),
-> +		     strerror(errno));
-
-[Severity: Low]
-Can ptsname(master) return NULL here?  Passing NULL to open() and then to
-snprintf() via SKIP() with %s is undefined behavior and crashes with
-SIGSEGV on musl, turning an intended skip into a test failure.
-
-Calling ptsname(master) a second time in the same argument list as
-strerror(errno) can also clobber errno before strerror() reads it.
-Saving the result in a local pointer and checking it for NULL avoids both
-issues.
-
-> diff --git a/tools/testing/selftests/ofd_seals/meta.c b/tools/testing/sel=
-ftests/ofd_seals/meta.c
-> new file mode 100644
-> index 0000000000000..38e8e0d617786
-> --- /dev/null
-> +++ b/tools/testing/selftests/ofd_seals/meta.c
-
-[ ... ]
-
-> +#ifndef __NR_fchmodat2
-> +#define __NR_fchmodat2		452
-> +#endif
-> +#ifndef __NR_setxattrat
-> +#define __NR_setxattrat		463
-> +#define __NR_removexattrat	466
-> +#endif
-> +#ifndef __NR_file_getattr
-> +#define __NR_file_getattr	468
-> +#define __NR_file_setattr	469
-> +#endif
-
-[Severity: Low]
-Are these fallback syscall numbers safe on Alpha and MIPS when building
-against older headers?  On Alpha, 452, 463, 466, 468, and 469 map to
-unrelated syscalls (mknodat, pselect6, set_robust_list, splice, and
-sync_file_range) rather than 562..579, and MIPS requires the __NR_Linux
-ABI base offset (4000, 5000, or 6000).
-
-> diff --git a/tools/testing/selftests/ofd_seals/ofd_seals_test.h b/tools/t=
-esting/selftests/ofd_seals/ofd_seals_test.h
-> new file mode 100644
-> index 0000000000000..e19cb08d3fcfa
-> --- /dev/null
-> +++ b/tools/testing/selftests/ofd_seals/ofd_seals_test.h
-
-[ ... ]
-
-> +/* Skip all tests if the kernel does not have the seals. */
-> +static void __attribute__((constructor)) ofd_seals_required(void)
-> +{
-> +	int fd =3D open("/dev/null", O_RDWR | O_CLOEXEC);
-> +	int ret =3D fcntl(fd, F_ADD_SEALS, (unsigned long)F_SEAL_OFD);
+> +	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
+> +	snprintf(p, sizeof(p), "/proc/self/fd/%d", self->dirfd);
 > +
-> +	close(fd);
-> +	if (ret >=3D 0)
-> +		return;
-> +	ksft_print_header();
-> +	ksft_exit_skip("The kernel does not have F_SEAL_OFD\n");
-> +}
+> +	pid =3D fork();
+> +	ASSERT_LE(0, pid);
+> +	if (!pid) {
+> +		if (fchdir(self->dirfd) !=3D -1 || errno !=3D EPERM)
+> +			_exit(1);
+> +		if (chdir(p) !=3D -1 || errno !=3D EXDEV)
+> +			_exit(2);
+> +		if (chroot(p) !=3D -1 || errno !=3D EXDEV)
+> +			_exit(3);
 
 [Severity: Low]
-Does calling ksft_exit_skip() from a constructor break kselftest_harness
-command-line options like -l and -h?  Because constructors run before
-main(), test_harness_argv_check() never executes on kernels without
-F_SEAL_OFD and the binary exits early with skip output instead.
-
-fd is also not checked for open("/dev/null") failure before calling
-fcntl() and close(), so an open error is misreported as missing
-F_SEAL_OFD support.
-
-> diff --git a/tools/testing/selftests/ofd_seals/reopen.c b/tools/testing/s=
-elftests/ofd_seals/reopen.c
-> new file mode 100644
-> index 0000000000000..8be40b82401e5
-> --- /dev/null
-> +++ b/tools/testing/selftests/ofd_seals/reopen.c
+Will the chdir(p) and chroot(p) checks fail instead of skipping when /proc =
+is
+not mounted?  Unlike proc_fd_link above, this test does not check whether
+/proc/self/fd is available before asserting EXDEV, so chdir(p) fails with
+ENOENT and exits with status 2.
 
 [ ... ]
 
-> +TEST_F(reopen, other_reads_through_the_link_are_refused)
+> +TEST_F(beneath, a_binary_still_runs)
 > +{
-> +	char p[64], buf[64];
-> +	struct statfs sfs;
-
-[ ... ]
-
-> +	/* The descriptor itself answers all of them. */
-> +	EXPECT_EQ(0, fstatfs(self->fd, &sfs));
-> +	EXPECT_LE(0, flistxattr(self->fd, buf, sizeof(buf)));
+> +	char *const argv[] =3D { "true", NULL };
+> +	int plain;
+> +
+> +	if (copy_program("/bin/true", self->dirfd, "true") &&
+> +	    copy_program("/usr/bin/true", self->dirfd, "true"))
+> +		SKIP(return, "no true(1) to copy");
+> +	plain =3D dup(self->dirfd);
+> +	ASSERT_LE(0, plain);
+> +	/* It may be a script, or go by a name that the copy has not got. */
+> +	if (run_at(plain, "true", argv)) {
+> +		close(plain);
+> +		SKIP(return, "the copy of true(1) does not run here");
+> +	}
+> +
+> +	ASSERT_EQ(0, seal(self->dirfd, F_OFD_SEAL_BENEATH));
+> +	EXPECT_EQ(0, run_at(plain, "true", argv));
+> +	close(plain);
 > +}
 
 [Severity: Low]
-Can flistxattr() fail spuriously here with a fixed 64-byte buffer?  On
-systems where default xattrs (such as LSM, integrity, and POSIX ACL
-attributes) exceed 64 bytes, flistxattr() returns ERANGE even though the
-seal allowed it.
+Can the pre-seal probe with plain miss a #! script true(1) and cause the
+post-seal check to fail instead of skipping?
 
-Passing (NULL, 0) as meta.c does, and tolerating EOPNOTSUPP while
-checking errno !=3D EPERM, would avoid false failures on both such systems
-and filesystems without listxattr support.
+dup(self->dirfd) clears FD_CLOEXEC, so before sealing alloc_bprm() does not
+set BINPRM_FLAGS_PATH_INACCESSIBLE and a #! script runs and returns 0.  Once
+sealed, load_script() returns -ENOENT and EXPECT_EQ(0, run_at(...)) fails.
+Probing with self->dirfd (which keeps O_CLOEXEC) would skip as intended.
+
+[ ... ]
+
+> +static int storm_goes_on(int round, time_t began)
+> +{
+> +	return round < STORM_ROUNDS && time(NULL) - began <=3D STORM_SECONDS;
+> +}
+
+[Severity: Low]
+Can using wall-clock time(NULL) before round 0 cause spurious failures in
+no_eagain_under_a_rename_storm and a_storm_never_carries_a_walk_out?
+
+If CLOCK_REALTIME steps forward by more than STORM_SECONDS or the parent is
+delayed before entering the loop, storm_goes_on(0, began) returns 0 and
+EXPECT_LT(0, round) fails; a backward step defeats the time cap.  Using
+CLOCK_MONOTONIC and allowing round =3D=3D 0 avoids both.
+
+[ ... ]
+
+> +#ifdef __NR_openat2
+> +		fd =3D syscall(__NR_openat2, plain, "a/b/../../a", &how,
+> +			     sizeof(how));
+> +		if (fd >=3D 0)
+> +			close(fd);
+> +		else if (errno =3D=3D EAGAIN)
+> +			asked_again++;
+> +		else
+> +			asked_other++;
+> +		fd =3D syscall(__NR_openat2, self->dirfd, "a/b/../../a", &how,
+> +			     sizeof(how));
+> +		if (fd >=3D 0)
+> +			close(fd);
+> +		else if (errno =3D=3D EAGAIN)
+> +			asked_again++;
+> +		else
+> +			asked_other++;
+> +#endif
+
+[Severity: Low]
+Does this fail EXPECT_EQ(0, asked_other) if openat2() returns ENOSYS at
+runtime?  Unlike TEST_F(beneath, openat2), this loop counts ENOSYS in
+asked_other instead of skipping the openat2 checks when the syscall is
+unavailable or blocked by seccomp.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-ofd-sea=
-ls-v1-0-568b92b95aa7@bacik.io?part=3D11
+ls-v1-0-568b92b95aa7@bacik.io?part=3D12
