@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797363527;
-	b=q3HqhHnjy4SdNemuV94NS8cwnrn/Ql0RxDZTq0cDK3RN1lE9ODTFMmP+MxGU2X4Jee3p
-	 9+ekqJBJzAmf0XMq6rJgJv2BzrCuAg3iqT9CPmEIP4TfkmcUKbCZb76iav5sIo5o39zIb
-	 aF2P91UX7bBNRoBvhQ/KLBH63aOAZvzNShHwEsz3xsgE7f7+UhlYZnYCY//fDoZCoGQUF
-	 6WQK3nkFZzfY0MJFc4/b5Emwsbwd42GbRNc1BBcMrbX32k07FYsvn4JrHKSIxuKyDzDD5
-	 cnDji+OVrgqSJQFeoRJgVaN+B7rFFbPdwqsCGed3GNCzuyPBrYSi62hje/X5yRwGMCQ==
+	b=fdQN3BRzzXrZYinghFrJ/q2xkCPh58AQcDvcTGZ8CH41nWXSdxDQjYyepKyZS7JtD8p8
+	 CJTEaCK9qXVAmIR4vl+oDQmckL3NbPJ1HLiMdGi6GMmCdIFnvEW9umRG7pYi+VpsKOZYg
+	 2kmg216Syt7cK+rBQ/i0mMSi2W6PS8/K7hA52L5DsrujZuHzNZk5mB/d4bu6zid0JW3Oy
+	 HuT46YzHyeMYvpCafvOv/f52vdwwo5k3FDJiPG6jQCU/HhNd+KoBhaLWGFIZVJxK38Jvq
+	 DCIKb8rEAyJQUy7OJbV6+m8hjdNo0d96fhRHEWiApdm6pGjczkl2YIZVsun8D1NbbxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797363527;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tH+WnAUq7JMjTLzbZEAf0D9pFBJUYKMQ7NNlUaEQttE=;
-	b=NIKSFLTfvng5Pmzn2efbnJirGxFMvvi4NELlaxR41JLIzeuFqnKMRDV78Dnqu8cnB8WL
-	 gLuqz++dWsey1vei8rAHiHHm9SdmqiCv9ll6uNh2gEOU3GniKJJ7aJWtAdn7HKbwyPf0A
-	 oUh4LazjZSix43Yisa8ZbJz9kwMc9y9LKnYAsH47n5gquTFGLCfK7O81VATBzPJbVgejE
-	 yBmeIiuJpICao4o/gbSDobI2goZsALM8N2X06YaLhfx7qmMnRGEMPZGoTzx3Ga8PJKnQ9
-	 Ws1GL3q4q5AjVuyIXhh2B13oMiiOsPTbsN1bCvia5uX2CmZNz7iLbeUfUkg9LnLja5Q==
+	bh=8xgPDRK4Qbr6hssAR1Sboj795V+HjhgqkxJjlR0zuu4=;
+	b=AZMwrq9wJb8XzdSxglWhXY3OTJ2PvGjHC+2CEAqTTioNR3FoNWK6gWRqkdSKYR/kkXqV
+	 lxFw4cGwb+N+jnAGSTnkH1O5cz9vmanTxpix5XzUp7/5yOBey8H6RMTG4UYvgT2IsdbmV
+	 BNKE3SfmrozhUOhPJZoM83Q35pxvdk6ieYGO2wzd9Wb1mreszdIEwl4k5zcUf1Nm2wNtP
+	 gZdGVQ+O18wp5FamIPJ7Kh4HT/W+gu5vQmmq6NYAiyObT3mvxicn6VjjkhbgjBqIGnhLe
+	 FSh6XetYNfXKyfrfGUjsqJa3OClZA+PEYb3PcgmRDMrBYoaWo/y2dwUTmGqo+UryGjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krcWn1xh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qa6T5T+B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE08606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 921E7606A321
 	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krcWn1xh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7C21F01565
-	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qa6T5T+B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643841F00936
+	for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 19:38:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363526;
-	bh=tH+WnAUq7JMjTLzbZEAf0D9pFBJUYKMQ7NNlUaEQttE=;
+	s=k20260515; t=1797363527;
+	bh=8xgPDRK4Qbr6hssAR1Sboj795V+HjhgqkxJjlR0zuu4=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=krcWn1xhFKt0AT5+8hB6BOzA7TDDOr5JAhd4q+iJgKhLK6X1alvd2XjsxaGZNDO3D
-	 m+XDtwo6hC6gAXYJyWMshQizbg3VBFHaej2qoRKxXSCfz2tSHPXNcmMpzo2ITS86AT
-	 whJFqInLCsPvaMm5bTtYJ8q5ymFTMrYEy+9POhkuaZGB8TdLdZKWqTP+D9Y/or1ntX
-	 wyodxO0Cxv+r1AMowzIa4vsMDFBVhpYW3VxMtY0CdqzYChXzpZea61nwmeYFi+bZUy
-	 JTxihlmDEcZk45mYZ1ZrE4HxjalJJPEyyUwteRmlQ5qQVd9SFqfVCH/mp5pt06bUBy
-	 jwa89x4E5Ikmg==
-Message-ID: <sashiko-outbox-271345@kernel.org>
+	b=Qa6T5T+BbiR30b5sqvHgPkdeu/stGZAww+fHljh3I+81Wv6IuCmVYgWoqOHe6w7Or
+	 cu2Z+S9KgRRaei6VfzGqyAk94AvIEKf73rosQ8dF2jFv6iT4yaBL0gcMSNc5pJn3Qm
+	 dFFla+vxqWCOUT/ZKWVRE+v6l7Prv5jHL5bYPnf6ri75vLyBOz+MlzS1ClnlGBI7fJ
+	 jzV8b2V/j32s65+txMJzp+8Uq318ZcnbuAxiD6cSl8N5updwsGN+YRDA9/3K1rb524
+	 SW0kNeHY54822iPeGB8dTX2udRAgOldKUO90Mh91r8rwnodjJj9wlCJod5wg0TXTGF
+	 Um8GX73AdCttg==
+Message-ID: <sashiko-outbox-271346@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 01/13] fs: let F_ADD_SEALS seal open files
+Subject: Re: [PATCH RFC 02/13] fs: add F_OFD_SEAL_REOPEN
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261214-b4-ofd-seals-v1-1-568b92b95aa7@bacik.io>
+In-Reply-To: <20261214-b4-ofd-seals-v1-2-568b92b95aa7@bacik.io>
 References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
- <20261214-b4-ofd-seals-v1-1-568b92b95aa7@bacik.io>
+ <20261214-b4-ofd-seals-v1-2-568b92b95aa7@bacik.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -59,197 +59,94 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 19:38:46 +0000
+Date: Tue, 15 Dec 2026 19:38:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] security: missing SELinux/Smack file_fcntl() checks for
-  F_SEAL_OFD seals
-- [Medium] fs: ofd_seals_may_add() bypasses set-id and user_ns
-  boundaries
-- [Medium] fs: f_seals placement bloats 32-bit struct file slab by 50%
-- [Medium] fs: F_OFD_SEAL_ALL creates UAPI forward-compatibility hazard
-- [Medium] fs: overloading F_ADD_SEALS with F_SEAL_OFD widens seccomp
-  policies
+- [Medium] fs: F_OFD_SEAL_REOPEN bypassed via /proc/pid/exe and
+  PIDFD_GET_EXE
+- [Medium] xfs: XFS_IOC_FD_TO_HANDLE bypasses F_OFD_SEAL_REOPEN check
+- [Low] fanotify: NULL-pathname fanotify_mark() bypasses
+  F_OFD_SEAL_REOPEN
 --
 
-commit 158f5f17b9ef14f15931ac8dee54cb544f327bd7
+commit b74e05709cc33d984a04653e2d8c7e774141c011
 Author: Josef Bacik <josef@bacik.io>
 
-fs: let F_ADD_SEALS seal open files
+fs: add F_OFD_SEAL_REOPEN
 
-This commit adds open file description seals to struct file, controlled
-through fcntl(F_ADD_SEALS) with F_SEAL_OFD set, starting with
-F_OFD_SEAL_SEAL and F_OFD_SEAL_ALL.
+This commit adds the F_OFD_SEAL_REOPEN open file description seal to prevent
+a sealed file from being reopened through /proc/pid/fd, empty-path lookups,
+move_mount(), FUSE_DEV_IOC_CLONE, or PR_SET_MM_EXE_FILE.
 
-> diff --git a/fs/fcntl.c b/fs/fcntl.c
-> index d83c3f929bc61..d3bc9c1634888 100644
-> --- a/fs/fcntl.c
-> +++ b/fs/fcntl.c
+> move_mount(), FUSE_DEV_IOC_CLONE and PR_SET_MM_EXE_FILE don't do a lookup,
+> but can also lead to another open file, so they check for it too.
+
+[Severity: Medium]
+Does XFS_IOC_FD_TO_HANDLE bypass F_OFD_SEAL_REOPEN?
+
+In fs/xfs/xfs_handle.c, xfs_find_handle() copies fd_file(f)->f_path directly
+for XFS_IOC_FD_TO_HANDLE without going through path lookup or calling
+file_sealed().  Unlike name_to_handle_at() with AT_EMPTY_PATH, it hands out
+a file handle for a sealed descriptor.
+
+A caller with CAP_SYS_ADMIN can then pass that handle to
+XFS_IOC_OPEN_BY_HANDLE (xfs_open_by_handle() -> dentry_open()) to reopen the
+sealed file into a fresh unsealed descriptor with arbitrary open flags.
+
+[Severity: Low]
+Should fanotify_find_path() check F_OFD_SEAL_REOPEN when filename is NULL?
+
+In fs/notify/fanotify/fanotify_user.c, fanotify_find_path() copies
+fd_file(f)->f_path directly when filename is NULL, bypassing the pathwalk
+check that rejects fanotify_mark() on /proc/self/fd/N.
+
+Even though CAP_SYS_ADMIN fanotify opens are excluded from F_OFD_SEAL_REOPE=
+N,
+an unprivileged FAN_REPORT_FID caller can still attach a FAN_MARK_INODE mark
+to a sealed descriptor and extract its file handle on access, inconsistent
+with name_to_handle_at() with AT_EMPTY_PATH.
 
 [ ... ]
 
-> @@ -555,6 +556,11 @@ static long do_fcntl(int fd, unsigned int cmd, unsig=
-ned long arg,
->  		err =3D pipe_fcntl(filp, cmd, argi);
->  		break;
->  	case F_ADD_SEALS:
-> +		if (arg & F_SEAL_OFD) {
-> +			err =3D ofd_seals_fcntl(filp, arg);
-> +			break;
-> +		}
-> +		fallthrough;
->  	case F_GET_SEALS:
->  		err =3D memfd_fcntl(filp, cmd, argi);
->  		break;
+> diff --git a/kernel/sys.c b/kernel/sys.c
+> index b341910f24ee5..044ca24f20383 100644
+> --- a/kernel/sys.c
+> +++ b/kernel/sys.c
 
-[Severity: Medium]
-Do selinux_file_fcntl() and smack_file_fcntl() need to mediate F_ADD_SEALS
-when F_SEAL_OFD is set?
+[ ... ]
 
-Neither hook handles F_ADD_SEALS and both return 0.  Unlike memfd seals
-(which require FMODE_WRITE on a memfd), F_SEAL_OFD queries and permanently
-mutates file->f_seals on arbitrary O_RDONLY and O_PATH descriptors, while
-ofd_seals_may_add() checks only DAC fsuid or CAP_SYS_ADMIN.
-
-Under SELinux, a confined domain whose fd:use permission was revoked can
-still query and seal the file description.  Under Smack, a read-only
-same-UID domain can permanently mutate shared struct file state without
-MAY_WRITE.
-
-> @@ -582,9 +588,11 @@ static long do_fcntl(int fd, unsigned int cmd, unsig=
-ned long arg,
->  	return err;
->  }
+> @@ -1979,6 +1980,10 @@ static int prctl_set_mm_exe_file(struct mm_struct =
+*mm, unsigned int fd)
+>  	if (!S_ISREG(inode->i_mode) || path_noexec(&fd_file(exe)->f_path))
+>  		return -EACCES;
 > =20
-> -static int check_fcntl_cmd(unsigned cmd)
-> +static int check_fcntl_cmd(unsigned int cmd, unsigned long arg)
->  {
->  	switch (cmd) {
-> +	case F_ADD_SEALS:
-> +		return !!(arg & F_SEAL_OFD);
->  	case F_CREATED_QUERY:
->  	case F_DUPFD:
->  	case F_DUPFD_CLOEXEC:
-
-[Severity: Medium]
-Does multiplexing OFD seals onto F_ADD_SEALS with F_SEAL_OFD widen existing
-seccomp allowlists?
-
-Existing seccomp-BPF policies that allow F_ADD_SEALS by command number assu=
-me
-it applies only to writable memfds.  With F_SEAL_OFD and this change to
-check_fcntl_cmd(), a same-UID sandboxed child under such a policy can
-permanently seal arbitrary inherited O_RDONLY, O_PATH, pipe, or socket
-descriptors against its supervisor.
-
-Using F_ADD_SEALS for read-only queries (arg =3D=3D F_SEAL_OFD) also preven=
-ts
-seccomp filters from allowing queries separately from mutations, gives
-F_ADD_SEALS split return semantics (0 for memfd vs a seal bitmask for OFD),
-and conflicts with the comment in include/uapi/linux/fcntl.h reserving bit =
-31
-for signed error codes.  Dedicated fcntl commands (such as F_ADD_OFD_SEALS
-and F_GET_OFD_SEALS) would keep existing F_ADD_SEALS filters scoped to memf=
-ds
-and preserve command-based dispatch.
-
-> diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
-> new file mode 100644
-> index 0000000000000..85b3e3ab56717
-> --- /dev/null
-> +++ b/fs/ofd_seals.c
-> @@ -0,0 +1,107 @@
-
-[ ... ]
-
-> +/*
-> + * A seal binds everybody who holds the file, so a task that was only ha=
-nded
-> + * the file must not be able to add one.
-> + */
-> +static bool ofd_seals_may_add(const struct file *file)
-> +{
-> +	const struct cred *opener =3D file->f_cred;
+> +	/* It could be opened again with /proc/pid/exe or PIDFD_GET_EXE. */
+> +	if (file_sealed(fd_file(exe), F_OFD_SEAL_REOPEN))
+> +		return -EPERM;
 > +
-> +	return uid_eq(current_fsuid(), opener->fsuid) ||
-> +	       ns_capable(opener->user_ns, CAP_SYS_ADMIN);
-> +}
+>  	err =3D file_permission(fd_file(exe), MAY_EXEC);
+>  	if (err)
+>  		return err;
 
 [Severity: Medium]
-Can ofd_seals_may_add() be bypassed across set-id credentials or descendant
-user namespaces?
+Can a file installed into mm->exe_file still be reopened through
+/proc/pid/exe or PIDFD_GET_EXE if F_OFD_SEAL_REOPEN is added afterwards?
 
-Comparing only current_fsuid() against opener->fsuid lets an unprivileged
-recipient seal a file opened by a root daemon that temporarily used
-setfsuid(), or by a setgid binary.  Using cred_ids_allow_control() checks
-uid, euid, suid, gid, egid, and sgid together.
+prctl_set_mm_exe_file() only checks file_sealed() before calling
+replace_mm_exe_file().  If the descriptor is sealed after prctl() succeeds
+(or while replace_mm_exe_file() sleeps on mmap_lock), mm->exe_file holds a
+reference to the sealed struct file, and dup_mm_exe_file() propagates it.
 
-Because uid_eq() compares global kuid_t values without checking namespace
-containment (such as in_userns()), a sandboxed task in a descendant user
-namespace mapping the same host UID can also permanently seal an open file
-description inherited from an ancestor namespace.
+Neither get_task_exe_path() (used by proc_exe_link() and PIDFD_GET_EXE) nor
+pidfd_ioctl() calls nd_lands_on_file() or checks F_OFD_SEAL_REOPEN, so later
+open("/proc/pid/exe") and PIDFD_GET_EXE calls succeed indefinitely and retu=
+rn
+unsealed descriptors.
 
-> diff --git a/include/linux/fs.h b/include/linux/fs.h
-> index 0b638cb096e51..3e44bf6efa3d0 100644
-> --- a/include/linux/fs.h
-> +++ b/include/linux/fs.h
-
-[ ... ]
-
-> @@ -1286,6 +1287,7 @@ struct file {
->  	/* --- cacheline 2 boundary (128 bytes) --- */
->  	errseq_t			f_wb_err;
->  	errseq_t			f_sb_err;
-> +	unsigned int			f_seals;
->  #ifdef CONFIG_EPOLL
->  	struct hlist_head		*f_ep;
->  #endif
-
-[Severity: Medium]
-Does placing f_seals before f_ep grow the filp slab from 128 to 192 bytes on
-32-bit architectures?
-
-On 32-bit SMP with 8-byte alignment for u64/loff_t (such as ARMv7 with
-CONFIG_SECURITY and CONFIG_EPOLL), struct file is 128 bytes with a 4-byte
-trailing hole after the 4-byte file_ref_t f_ref.  Inserting f_seals before
-f_ep creates a 4-byte alignment hole before the 8-byte-aligned f_ra union a=
-nd
-pushes f_ref past 128 bytes, growing struct file to 136 bytes.
-
-Because __filp_cache uses SLAB_HWCACHE_ALIGN, that rounds up to 192 bytes on
-64-byte cacheline CPUs and isolates f_ref on a third cache line.  Moving
-f_seals after f_ref fills the existing 4-byte trailing hole on 32-bit while
-keeping the same 184-byte size on 64-bit.
-
-> diff --git a/include/uapi/linux/ofd_seals.h b/include/uapi/linux/ofd_seal=
-s.h
-> new file mode 100644
-> index 0000000000000..f706662b4a3d8
-> --- /dev/null
-> +++ b/include/uapi/linux/ofd_seals.h
-> @@ -0,0 +1,22 @@
-
-[ ... ]
-
-> +/* every seal that the running kernel has for this kind of file */
-> +#define F_OFD_SEAL_ALL		0x0001
-
-[Severity: Medium]
-Does F_OFD_SEAL_ALL create a forward-compatibility trap for future seals?
-
-Expanding F_OFD_SEAL_ALL to the running kernel's known mask in
-file_add_seals() means unmodified userspace silently picks up every new
-restriction added in later kernels, risking regressions on kernel upgrade or
-freezing the set of known seals.
-
-In addition, file_get_seals() synthesizes F_OFD_SEAL_ALL whenever all
-currently known seals are set, making queried seal masks depend on the kern=
-el
-version and causing a mask copied from one file type to another (for exampl=
-e,
-from a regular file to a socket) to expand to unintended seals.
+Calling nd_lands_on_file() in get_task_exe_path() and checking
+F_OFD_SEAL_REOPEN for PIDFD_GET_EXE would close this gap.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-ofd-sea=
-ls-v1-0-568b92b95aa7@bacik.io?part=3D1
+ls-v1-0-568b92b95aa7@bacik.io?part=3D2
