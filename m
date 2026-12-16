@@ -1,62 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458349;
-	b=XjoVizD8LIX3xRxd7TXr9gBUlcdvmiUavbw5I02N1L3FUQQR+xEB0htyatddmhb3cepa
-	 OTw9cufpv+Cxa44q7ynYXAXIqW+d9k4RrQZka+pLD05IIlRKiA6UP4LSBk4e6sweJ8Teb
-	 Vx0gfkp543IWKursvmiAnFoUG6o340DXUerTD737Yp0miB4kW3KZdHwIbxiczQHqlx3Xw
-	 GUe0fZSwK338xJoKOW7b2Hg+QFlN7F9r3mssbiOvD1VSUNz1LOcpuCG75nBF+SObYyYo0
-	 CRmBhA/HqccpbImj99UZorIEX8oZLaNK8/1dacdmpbIrXl0HqQypFyrErIj2VVJCz9Q==
+	t=1797458359;
+	b=J2gAqw2/alBKcgINiU9TVqWBvEKfxqT/YK84YgFA4fpD1v3kxKi4E63C/qNs3RXVa5CT
+	 2BG9MTnVna+CI+nXSFoC/Hj9dWDOCIVcFyrXrlXt6fap/GmaGeNtjN+c2flC+JMFfEI5D
+	 1ONdpBzlZfzGvPzU83GLJ4H5K/r06CHzwBMNUy4uBW/y9NEEOfZDpkvJ7F9jEPsEzUQNY
+	 6zJTkfd1zZwfCAs7U6Bwpp2e+tS+3GBahwr1MvyYbmnf0ZOnNjLE6XSQFfGiKow60DbFi
+	 P8NGFvsizTIeCfaxRWaB6AcDSyKPJnBaLOUVzYuSeL4Q+jGvCzaQRvSI0M8XzOcZA3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458349;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=72DcnCzH/Fxp0DfDk9Sedy5qXFHNp49xAA77fM56b/k=;
-	b=p578PisjPtU6xYzaBVWMRaaoxLIA8rLTLfaH4h/MHgxjHbqzc6JsUtb7ZclqKpnF3+ye
-	 ma0hnZIVbpCGlD0O24bqBUNbotdwRhJmz8hz6vSu3k8DWyARluRHQfH8gzTLuuVWpemZB
-	 rJ7U+F3HnXwYq5bSYcDW+2I5AuX03E7GjeJdAisR6HPPSpRcpm5KfPEcF/UrdnXPlulhM
-	 RE+A27SGFmG0aztBkZ2vL1zwq9OjVtPFUkqcoAEtnxZvP38gXjNXuPtKQi0+U5OTIRncY
-	 lGHmYH9Rt0kICjl2ktvPN+bbUZIy5EnIQSXYBVeQIUU2cbcb12ZtvonzaS3+h+CzWOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458359;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WZPZ4vytFw3n7GBK4E6xutaiHRUiLXfRsXskFUYSgU4=;
+	b=4EjTblVxMhEi0NqnZ7koZ4oCCJDJ3pfFWVv8SB7iC7vdVenZBq577M0ZKQspdG/yrN/V
+	 /Giv8MLpSlElLNG+hxVqdd1QKZQuDKsrkHO7DXDHLu0hdfTSiJke7Ju8rY8AObKRPiN4/
+	 6J7yhXPpk0xXGmcN8cUdY+Yny1i2N5XyyX+78EXgdHVwUks0xSxT0TXiJ0REk+WJFXsNS
+	 SQcOygGdCC4RJkiTE9cLkv5vYyqdk0+wRFEABSZm/2SYXzkw4WdDomJh9WZut0ydu9qiu
+	 ua65J5S+r3nnMhiEYIA1H5xhYQFb73D6z6+auzEDqM6qLM0L0ffBk9vsDIgMqasLVJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=(null) smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=Xz9+MHQp;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEDMDTUE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7CE606A31D;
-	Wed, 16 Dec 2026 21:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC7CE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E8DA606A33D;
+	Wed, 16 Dec 2026 21:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=Xz9+MHQp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797458345; bh=cELTwRS+YtOALej1FvlPEi3Jj9/BesJe9/kwRpPG2nc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Xz9+MHQpkqHCIHPedNQgPzxu77wnXaaKGc0X6bs1x37Rhhxh1HbZxyMN8YLrjkmUl
-	 6g4MmIgSKRjlGbeLSjzCmiXULrQ/Q+7MkIzvfzO2CbqWIJgYkN2TcSKBS+YmqJptN/
-	 zhUPzebNs5TXLV4cncZG0I9VEcIMkdoy8kiKsykg10vsPGV2uhSGQuI6JQXPcEthtU
-	 TsN80IpF4L0rB0iMIwIBcCz40vKgW0mjZu+mzqJ2T7c7c3AQh768eU6KigS28OiVhI
-	 KomKwnAF3S/q3KyP04MMaQHP6gsMOz+h4ExsoMvAZI8en28HdbkbGljgZKx+UEcFpB
-	 /PfaKNzW4v5jg==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id 802BB565; Wed, 16 Dec 2026 15:59:05 -0600 (CST)
-Date: Wed, 16 Dec 2026 15:59:05 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Josef Bacik <josef@bacik.io>, Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ima: don't print the raw value of a kuid_t
-Message-ID: <ayMJqQ8tNQvMmQ7x@hallyn.com>
-References: <20261215-b4-ima-show-ids-v1-1-ab25149a44c5@bacik.io>
- <85375dc867b33a59cc40e5ea8e6b5fc74cc27b28.camel@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEDMDTUE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753161F01562;
+	Wed, 16 Dec 2026 21:59:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797458358;
+	bh=WZPZ4vytFw3n7GBK4E6xutaiHRUiLXfRsXskFUYSgU4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OEDMDTUEI0EwL0A/gQ9bV9SSp8ryBvrQq+k98XMXjpFGLgsXRkeQJIHhYDFR5O1Eh
+	 YYEOUcAh/mILAlOpnJpsEZ2wYiv6dNYhSMRXgDhqcE+dAXq5f8SKLjIuGxLzxpdA0z
+	 oKAWCOvD76aB/s8F3Cwnu8yJI78aHOKDDzLOVmPpaCbjGKKtglOt0wsTO4NCnsnXt0
+	 KIM/EEJpguICu41jH5gDTtB1QLzoAVOI8/yaITpUZvOqd5wKd/r60fuBgZQJs0XS1V
+	 lfPrBP7BruL9xU4TyqCcgxqqVtXTZ9j+99mQvg3ZQfjRkASoENI+m5FU+z5ImX5iEw
+	 BleX1885KmrhQ==
+Message-ID: <sashiko-outbox-274075@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 33/37] KEYS: trusted: Support signed TPMKey policies
+ with PolicyAuthorize
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ahmad
+ Fatoum" <a.fatoum@pengutronix.de>, "Ard Biesheuvel" <ardb@kernel.org>, "David
+ Gstir" <david@sigma-star.at>, "David Howells" <dhowells@redhat.com>, "Dmitry
+ Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Biggers" <ebiggers@kernel.org>, "Eric
+ Snowberg" <eric.snowberg@oracle.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, "James
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "James Morris" <jmorris@namei.org>, "Jason
+ A. Donenfeld" <Jason@zx2c4.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Kees Cook" <kees@kernel.org>, "Mimi Zohar" <zohar@linux.ibm.com>, "Paul
+ Moore" <paul@paul-moore.com>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Peter
+ Huewe" <peterhuewe@gmx.de>, "Randy Dunlap" <rdunlap@infradead.org>, "Roberto
+ Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "sigma star Kernel Team" <upstream+dcp@sigma-star.at>, "Sumit
+ Garg" <sumit.garg@kernel.org>
+In-Reply-To: <20261216210111.2704474-34-jarkko@kernel.org>
+References: <20261216210111.2704474-1-jarkko@kernel.org>
+ <20261216210111.2704474-34-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -66,28 +73,130 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <85375dc867b33a59cc40e5ea8e6b5fc74cc27b28.camel@linux.ibm.com>
+Date: Wed, 16 Dec 2026 21:59:14 +0000
 
-On Wed, Dec 16, 2026 at 04:49:49PM -0500, Mimi Zohar wrote:
-> Hi Josef,
-> 
-> On Wed, 2026-12-16 at 15:18 -0500, Josef Bacik wrote:
-> > ima_policy_show() prints the raw values of kuid_t and kgid_t, which only
-> > happen to be the ids in the initial user namespace.
-> > 
-> > Use from_kuid() and from_kgid() instead.  No functional change.
-> > 
-> > Signed-off-by: Josef Bacik <josef@bacik.io>
-> 
-> The patch looks fine, but what is the motivation for it? Reading the securityfs
-> IMA policy file requires CAP_SYS_ADMIN in the initial user namespace, so the IDs
-> displayed will be the same as before.
-> 
-> Is there a cover letter, or a link to an LWN article, that explains the reason
-> for the change?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] keys: tpm2_policy_try_paths() selects non-unseal
+  PolicyCommandCode branch
+- [Medium] keys: PolicyAuthorize uses signer->alg instead of
+  policy->hash_alg for aHash
+--
 
-And again, as with 20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io ,
-the from_kuid(&init_user_ns, kuid) is effectively the same as __kuid_val(kuid),
-just with a bit more work.
+commit a5badc6ef213a019c125271ae1fc19cb52f15550
+Author: Jarkko Sakkinen <jarkko@kernel.org>
+
+KEYS: trusted: Support signed TPMKey policies with PolicyAuthorize
+
+This commit adds support for signed TPMKey policies using
+TPM2_PolicyAuthorize, verifying the signer and approved policy digests
+before loading the signing key and authorizing matching branches in the
+TPM.
+
+Link: https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#sect=
+ion-5
+Link: https://lore.kernel.org/r/20240524130459.21510-7-James.Bottomley@Hans=
+enPartnership.com
+
+> diff --git a/security/keys/trusted-keys/trusted_tpm2_policy.c b/security/=
+keys/trusted-keys/trusted_tpm2_policy.c
+> index c6c27992b7648..7b31f0af80fce 100644
+> --- a/security/keys/trusted-keys/trusted_tpm2_policy.c
+> +++ b/security/keys/trusted-keys/trusted_tpm2_policy.c
+
+[ ... ]
+
+> @@ -326,15 +426,107 @@ static bool tpm2_policy_mismatch(u32 code, int rc)
+
+[ ... ]
+
+> +static int tpm2_policy_authorize(struct tpm_chip *chip,
+> +				 const struct tpm2_policy *policy, u32 handle,
+> +				 u32 key, unsigned int n)
+> +{
+> +	const struct tpm2_policy_cmd *sig =3D &policy->cmds[policy->end[n + 1] =
+- 1];
+> +	const struct tpm2_policy_signer *signer =3D policy->signer;
+> +	const u8 *approved =3D signer->approved[signer->digest_index[n]];
+> +	const size_t header =3D offsetof(struct tpm2_verified_ticket, digest);
+> +	const u8 *ref =3D policy->cmds[0].params + signer->pub_len;
+> +	u16 size =3D tcg_hash_digestsize(signer->alg);
+> +	struct tpm_buf *buf =3D tpm_chip_buf(chip);
+> +	struct tpm2_verified_ticket ticket;
+> +	u16 name_len =3D sizeof(u16) + size;
+> +	u8 digest[TPM2_MAX_DIGEST_SIZE];
+> +	union tcg_hash_ctx hash;
+> +	u16 len;
+> +	int rc;
+> +
+> +	tpm2_policy_hash_ref(policy, &hash, signer->alg, approved, digest);
+> +
+> +	tpm_buf_reset(buf, TPM2_ST_NO_SESSIONS, TPM2_CC_VERIFY_SIGNATURE);
+> +	tpm_buf_append_u32(buf, key);
+> +	tpm_buf_append_u16(buf, size);
+> +	tpm_buf_append(buf, digest, size);
+
+[Severity: Medium]
+Should aHash here use policy->hash_alg instead of signer->alg?
+
+Per TPM 2.0 Part 3 Section 23.16 (TPM2_PolicyAuthorize), the TPM checks
+the verification ticket against H_{session->authHashAlg}(approvedPolicy ||
+policyRef), where session->authHashAlg is policy->hash_alg.  signer->alg
+is the signing key's nameAlg, which only determines signer->name.
+
+When signer->alg differs from policy->hash_alg (for example, an ECDSA
+P-384 signing key authorizing a SHA-256 sealed key), tpm2_policy_signed()
+rejects a valid signed policy with -EINVAL, and hashing with signer->alg
+here produces a ticket that TPM2_CC_POLICY_AUTHORIZE rejects.
+
+tpm2_policy_signed() should validate the signature hash algorithm against
+policy->hash_alg, and tpm2_policy_authorize() should hash with
+policy->hash_alg and pass policy->digest_size to TPM2_CC_VERIFY_SIGNATURE,
+using tcg_hash_digestsize(signer->alg) only for name_len.
+
+[ ... ]
+
+> @@ -349,12 +541,26 @@ static int tpm2_policy_try_paths(struct tpm_chip *c=
+hip,
+>  			rc =3D tpm2_policy_assert(chip, policy, handle, cmd);
+>  			if (tpm2_policy_mismatch(cmd->code, rc))
+>  				break;
+> +			if (rc)
+> +				goto out_flush;
+> +		}
+> +		if (i !=3D end)
+> +			continue;
+> +		if (!authorize)
+> +			break;
+> +		if (!key) {
+> +			rc =3D tpm2_policy_load_signer(chip, policy, &key);
+>  			if (rc)
+>  				return rc;
+>  		}
+> -		if (i =3D=3D end)
+> +		rc =3D tpm2_policy_authorize(chip, policy, handle, key, n);
+> +		if (rc <=3D 0 || tpm2_rc_value(rc) !=3D TPM2_RC_SIGNATURE)
+>  			break;
+>  	}
+
+[Severity: Medium]
+Can tpm2_policy_try_paths() select a signed branch bound to a command
+other than TPM2_CC_UNSEAL and skip later unseal branches?
+
+tpm2_policy_path() now allows TPM2_CC_POLICY_COMMAND_CODE in signed
+branches, and tpm2_policy_step() accepts any 32-bit command code.  In the
+TPM, TPM2_PolicyCommandCode succeeds for any valid command code and only
+enforces it later.
+
+If a validly signed branch for another command (such as TPM2_CC_DUPLICATE)
+precedes an unseal branch, tpm2_policy_authorize() succeeds and breaks out
+of the loop.  tpm2_unseal_cmd() then fails with TPM2_RC_POLICY_CC without
+trying the remaining branches.
+
+Treating a TPM2_CC_POLICY_COMMAND_CODE operand other than TPM2_CC_UNSEAL
+as a branch mismatch in tpm2_policy_try_paths() would let later branches
+run.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216210111.2704=
+474-1-jarkko@kernel.org?part=3D33
