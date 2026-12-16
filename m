@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453082;
-	b=dlLxwiDAydNwUyH1hJGLWD5rrcKk8JcNT3YO6KNIwomvA1rYv/mXEc4/Uf3D9fZHzQrr
-	 z8L59H7Md98rVOjYMKgg1gkvFInHthCx8AxmnFMwYcRFsD+fYHySd5xPUiyJy6GyaBaG0
-	 /VruK6PLT8gVS7YS62TxYbO+FyJzb9zxBZBj64gCVxUuc60S+tGeebUbAkQx3apw0gNyb
-	 BXjNhUmxsnJx99PuNWZsynO3yrkR/DgDPZTmmjHdyXEUyRJ/Fq2xoacmXhs1HxrXMGuQD
-	 918+3k+CwKMgPuZJhOx8rjJrAHUyd10OGTKMSdB+5f58hvwWC77VRclV73ubuqOtLAA==
+	t=1797453163;
+	b=2ZL1oWho9VfR5RnvWSrjYEKNmuhlPudRjeqdmD54OpoZMVeK0wqYKCfX+pffF2KNBT0a
+	 2tCNfJf93yuS6oIv78ldS40LDg7O+HjNkCbalxiyN0Z0+xD4Dhg3iMn1Di2EH9H7ZTTO7
+	 sEnOdoOb5d2oWa357+Pm5W0sL8zpAG4DFkosMmtGS4bM2yXDKeH37V/X9BOUlDbczIvZG
+	 UBX9GhY05Qm/FocTPZa28+bnAEqEm74ofvdRnOpOTsT8/j76p67Y47rlhY60cCVBW2dYu
+	 3avPkV2JoC5QZBA3bw7P0M0SLgg6EbOCDl7O8Xn0GFBanwYK+asDgBXvW8s2mXzzF9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453163;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NG/OdPed+Ebj3V6LTSV/e+ATGa6cEPcPPiyHgNdvVHc=;
-	b=KwTkbMxtp1CJOXpVeXqkvVxpu9W2u2LFw3lnhwR/M7/7p7/sPEsTVTy3ZrxemlFAPuOl
-	 O29hY6fB4D8n/vW0cpEqrix75r+i1vq/u/79adJB0sLtY8dzv1txhtvHM0IS7b/Y96zDo
-	 zYoo9Yr7RJ63IzwrUIWaYvhjXc7KDhJ7MRk8XBIRpZM3+9L+WmQGibUR9A3hDebtLH9KD
-	 6yjFMc0dSqDctmQQMJyqGsvgEfIwVNVS09zps8CMO4duf4d/I1v+kmohV+OrLZQQK9bMa
-	 ti/Y2K18hkjzXaYiasYbbrsBDXEm1a8yPgMHUqDIyGmN93/Jl7wfOX2D3HBYc5J9Y2Q==
+	bh=GNUVRjytzC2x7rNu+P+JstTJIMfIiKA8O6SecKDxPGY=;
+	b=SlviHf7ZB/SbvaiBmj3OKTlgvT7OqY3fDf2b10UGLd9Ef7f/S7kTw0E+Ty1J7S5EJmfS
+	 RUr8wuvVWQBacnq9t1YTCODmhCcq9XekuUH5uhaI3MONmwOTzpeLtJZTYmFC4CBpXO88i
+	 4vi7duGS2jsELEwqkxBRLEAhtIhY+xQ0KsQPSE9VhW7WbRRre+UWf0PxkDQT3f3bg86IM
+	 R9FvaBQ8cU5K1JxIS5Kw8dMNV0RndPYV4cXSQo9dNjMwmw1DQj6LgEAEGzXE39OVPgl7g
+	 //ibQtgC/5C5zGkWVQ/qBfgsslbQ2Px67q4YE387jrjQlYDMFVc5FRRL5OkFhECGaAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5YrBAdC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxzdV4kw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E1D606A690
-	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 20:31:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4E7606A686
+	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 20:32:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5YrBAdC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A1FC1F00936
-	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 20:31:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxzdV4kw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BD71F01808
+	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 20:32:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453082;
-	bh=NG/OdPed+Ebj3V6LTSV/e+ATGa6cEPcPPiyHgNdvVHc=;
+	s=k20260515; t=1797453163;
+	bh=GNUVRjytzC2x7rNu+P+JstTJIMfIiKA8O6SecKDxPGY=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=X5YrBAdCU9FVm+9oTavNFBDDp3Unl81cTNYmI5am/Gcuhp41xVq7h2+xBfCIH0Oqa
-	 FnQbazNzw1T+dmCheTdFuBS0bOB+OiF/ZnmwupK8UgbTPXopRaichUEJUse9BIKpLm
-	 Cztj051K/CmKib18yK4YxtmDcGt7K7dIIXgNWmLTtAXJdRGAMQrA8SH/WgbrMCz0MF
-	 U+Lq5qpRHoLqb62hdJIWZes2qi00PLlP3R/6fMgIrdJYOTHWB1y/1DYRE/z+4SWth/
-	 aRO11ZQkKFQ28HLqUj4lvdY+aT1FOUh5WQMAvyseUKdTAntrbrx+HdTd7Is4FxkV29
-	 C0PJmk2hQSzvg==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b2069b8551so624881fa.1
-        for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 12:31:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF4vVgepXb1BMgfBj3vINKqcrwvTcYYicMtPAQoHK5Qknf1yWq2vSROi78G68xlRe4YyiiOzBUJygF7tkNbGEc3TcceGQc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrcbXk4uKHpbaORGiVMIqRUGgNpKKpTmZriqqEdsqQWYbRQlS1
-	jrZ9yLhAXI305Vtbgwej1Xnd/0JVD9ZAMrPx+UxxciWJEc56LfzQbNcgLra5uuwy4dA/N4aDpTg
-	S62yuLzznANQClIgPXM2O44PvdyhLRVJhYcB9Eqnn
-X-Received: by 2002:a05:6512:a8e:b0:5c3:a7d4:392 with SMTP id
- 2adb3069b0e04-5c54bff6da3mr1177699e87.51.1797453080886; Wed, 16 Dec 2026
- 12:31:20 -0800 (PST)
+	b=FxzdV4kwHuya491fc9U28cSIZWobYppfkOvJjT2jIoWkmGUIZTZ5r9I3rdsHdcSNR
+	 5dMn4vh5KRjgFjLaHH8XHLHu65VEf+3X+sKaPFXTaZQeklRlfx7Lhitg7x34xAAmAF
+	 eL8KNuweIpq8TEbsIwvj0rLnO3jS08Um8CqCnEru0wWilFQldKXanl5X85dg/DAcnC
+	 jsRSoFSHhybzM/6uw4LjtLPpysZqzHIV406dTTqRRIhbFgT5OKWsk1SGzPrY5tjeZ/
+	 j17NtBzye1L6djpw6f8Enna72lRqQDqjB5m7DQ9iseoE8PkD4rjHUBcDRBfyXta0mN
+	 MoZySDRiO+urw==
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so800351fa.0
+        for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 12:32:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHjfkE7WyWZqHc5pI8615fWON5nAxr3rzm+2fIlNAmlJLhKO+ExNTkEo4hgUhR5RgEntKYkcRZsvjkGqa20aOaSIJpPTbQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbZXXmGTWryRLH+T4PCvoI8jNkhpgfVGDaK0yKaT057AJUGyBz
+	KnkklwXoPeVoPtxrVn7fiCFR5U+uorOic8lJTbSRZI1nJIySHJ9KmSbqqU6NR+OKHjPlhlbCg1+
+	D8ty0Fjz8mjBTXMnKyByXycEWepeTeeC5VCulJeHP
+X-Received: by 2002:a05:6512:3ca9:b0:5c3:994a:404f with SMTP id
+ 2adb3069b0e04-5c54bfdb85emr1333981e87.46.1797453161464; Wed, 16 Dec 2026
+ 12:32:41 -0800 (PST)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,14 +59,14 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
-In-Reply-To: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io> <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
+In-Reply-To: <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
 From: Andy Lutomirski <luto@kernel.org>
-Date: Wed, 16 Dec 2026 12:31:08 -0800
-X-Gmail-Original-Message-ID: <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
-X-Gm-Features: Aa3M54r9gfFGmUKrAPdBxfxisZGvneWi8PGWb6pMUR26PnO3XeX8-fzJJb8TRuo
-Message-ID: <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
+Date: Wed, 16 Dec 2026 12:32:30 -0800
+X-Gmail-Original-Message-ID: <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
+X-Gm-Features: Aa3M54pUPwfOcU-SVvyjqDFQ3B9ugD-fyifVBLIu4DuXvMrRregMKgE6M5wmQQs
+Message-ID: <CALCETrUXPdxGt4ziCtn5hkWByap58WSxZXuWRgxx-P0uOCjQhA@mail.gmail.com>
+Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
 To: Josef Bacik <josef@bacik.io>
 Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
 	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
@@ -91,33 +91,15 @@ Content-Transfer-Encoding: quoted-printable
 On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote=
 :
 >
-> v1: https://lore.kernel.org/all/20261214-b4-ofd-seals-v1-0-568b92b95aa7@b=
-acik.io/
+> F_OFD_ADD_SEALS needs to know if it was the current process that opened a
+> file.  f_cred has the credentials that it was opened with, but they don't
+> say which process they're from.
 >
-> v1->v2:
-> - Added F_OFD_ADD_SEALS and F_OFD_GET_SEALS instead of using F_ADD_SEALS,=
- as
->   Jeff suggested.
-> - Kept F_OFD_SEAL_ALL, but in a patch of its own, and F_OFD_GET_SEALS doe=
-sn't
->   return it anymore.  Jeff and G=C3=BCnther would rather not have it, but=
- a container
->   manager that passes files to something it doesn't trust should get new =
-seals
->   without having to be updated.
+> struct cred already has the keyring of the process, so add a cookie to it
+> too.  fork() sets a new one, and threads, execve() and everything that
+> changes the credentials keep it.
 
-And if someone adds F_OFD_SEAL_READ?  I don't see how this can work
-well in practice without causing obnoxious breakage.
 
-> - Only the process that opened a file can seal it now, instead of everybo=
-dy
->   with the same uid.  Otherwise a child could use it against its parent
->   (G=C3=BCnther).
-
-I continue to think that this is problematic.  And I still kind of
-think the best solution is to make sealing be an open/reopen-time
-operation instead of something that one does to an existing OFD.
-
-A middle ground might be to only allow sealing an OFD if the refcount is 1.
-
---Andy
+Doesn't the fact that execve doesn't change it (and setuid doesn't
+change it, etc) seem like a further indication that this design is
+problematic?
