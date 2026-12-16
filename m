@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392193;
-	b=cLKrN0/PfIJRGo8DIz4VHoGKc48DkNSUvEf8TfTVwdDpm9IvfKZ6K1YdP+2mIImTo5xj
-	 +iVlH6Uwm9rzooLf3e/erKXI/to3V9lNKzCICX1Tj2sznfHlWOu11oGwVL4aeZwL7f4kr
-	 gi898z6MyFUBt+9Lvb8eAMWV9RkF+KTymonNhnnw1VCGtMQu/J7V5T/GnGcxbOI0wAWIW
-	 UvR+F2UcVWGhCpuS5tzvJ3QdJOpnFn9AdXl5b/ehGxQ0PcSQuiDaHXNbnZY5/y96vtdNg
-	 b5kpVUGZWWmB47fXqASUvHbY9E8m+lFPK7jDKJeZL0WZ9dk33i9sdAIWCyWRXEG8vuw==
+	t=1797395315;
+	b=w9j+/UjX4PnRgj+6tNR4oA5UJHh8aIJ4GQ5EZMq4qW7ZsiTs4ykoK7sPds8cGAMiRtV+
+	 tZfnZvZBsPH7MejfH4N+bDEjtZIyZk5YqUN9hVOer2wvB1SIrlWrgIBKiAjHvsgzviCqX
+	 yl+aYDbTReTS3mMs9NxG+2G/PXURzMRYgNNsqzuZGe6EUizvXpybpwA4VLojYEf92TJ/N
+	 IfGmkHFf5unQmGOA/TuOAwtchLNiZLNCdEDsvTIVYJYI0ogXQ0nQT0oGGWfQJxFxH8unq
+	 9VlIy2efYrSdkO6o0TsOt0E1m8FIzk84ulGhNL5ixRBiACMoVJJBt9BkIeVGJpgZP6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392193;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=n/cT75nMrNuoyWT2KyEbWMzsfUSZRzFeaRqs7NeDDxg=;
-	b=b/JuSejorttTrikopxIWQ68LY5Uo7DhYPEXBRQRDVRvZQfwT1hBWFUTFq+sMKi6NfheF
-	 FHQrHZbCR8ewG4rcfpVBPx1A81uRJbwspoFq5j7US40wIzQ8BpZWjZz/oKlCmXSPihxU2
-	 +F7dGDoEvsQpgZjILCVKKl8MxwerUg8rAX+/ArdPUANisqblca6bczJhQdwvppfpUt8IP
-	 aZUSjIfVnBukCBTrU6mBySoRaucKBYeQo9rbUi2lfmzwEzdbGqWd6CMxcMdwDSnouXMzG
-	 2Z4mbXL1VnXIBcBujUnh//mFcWZrFNdBaz6GskKW40NR+dkh+iZlua3ZLcJuQ6NL+gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395315;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=aq0qMElxksJTtzNEGddLqUTmMAHdQaSWUcPVYx9apjA=;
+	b=akoIl60vIjeLeTmS2NwblPuRuVU7KB/t9ul9+msBG6yTXZ//GSkkL0E7pHZWdo1RlrPo
+	 LbDB7aTP8PCJ3bDpV5UkmyiMyJTqzSjA3BBmF970Q2RkAPpXbluA1Ao/TfsZcfwbBXgrE
+	 WnbjqKClrNlm+sYNt6LuDVBGTJc7B9E1lT+8W1fFt9kSz0K7M0yTV5bllVUQ6++OgcweP
+	 667pprnaSmWWNRNA8Ec7IuvhpaTUQkYUetikdWtKVgGUp4Poh0fAM9V+Ij38vVOUyripj
+	 38ZYi0J8i4Iu2TGedpCjCsKjrfD3NhzltMRjGTLOqHAVGb5H0g9xjJSGEv//LgrZlkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=taI+nvor;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7JTVRX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4082C606A324;
-	Wed, 16 Dec 2026 03:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4082C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C45606A31D
+	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 04:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=taI+nvor
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=n/cT75nMrNuoyWT2KyEbWMzsfUSZRzFeaRqs7NeDDxg=;
-	b=taI+nvorijkMNRuS4oicZ5y6eqEbGMMeRT2Eh110kpPW1vbH29e4Ku7EabcmauYsNvlAv/g0b
-	jcWOBj3Lw8lmnwdS4zJCY7Plf16dfZzVPN2hPoaKg9TzVmfZ+mAi4nSLhB10C6KIwkEU/qrX31q
-	nOX8fFhAFbSDUezfXs7PM8E=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jq00P6wrTz1cyPF;
-	Wed, 16 Dec 2026 11:34:45 +0800 (CST)
-Received: from kwepemk300018.china.huawei.com (unknown [7.202.194.246])
-	by mail.maildlp.com (Postfix) with ESMTPS id 9192E40561;
-	Wed, 16 Dec 2026 11:36:24 +0800 (CST)
-Received: from [10.82.5.125] (10.82.5.125) by kwepemk300018.china.huawei.com
- (7.202.194.246) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
- 2026 11:36:23 +0800
-Message-ID: <c6a14184-2e3a-4e83-81aa-04f97ae376f2@huawei.com>
-Date: Wed, 16 Dec 2026 11:36:22 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ax7JTVRX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6083F1F0156C
+	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 04:28:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797395315;
+	bh=aq0qMElxksJTtzNEGddLqUTmMAHdQaSWUcPVYx9apjA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ax7JTVRX3jzfiM8+s8WqiuofRP2zTqRttT5dLVAPNhL3752XAIy8ib05SYppxg08o
+	 drV/oBBOLnBhQrkMZia4RnqPJxMuJ54Ar62sLGKU4Qfw0q6zE5RtrH5BwF3O3rPnwc
+	 BtJkr8jV8TdawnS6az5yc8yxtpPlGDqRhoewuxsGf560FlIxC3mkuUuNZLf9f+GFA6
+	 G0h2cnW4+JPILKh2hRj5+1s8rn1D8Kb8A7z0WxFZjvs8QZWb31LxE8gR/m5MCHpERI
+	 B81t+FXfVhzY8Jaoyst2TYOdzA4tggXjB2BoVRPhfDUFkLypapZMr7JK6plouREyhb
+	 K4AFZtR9JNigA==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so13202721fa.2
+        for <linux-security-module@vger.kernel.org>; Tue, 15 Dec 2026 20:28:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGK7Pyf4g9nIMJTl9pKwDZLNMzsp1KmuwBPxCGsQ4mpboH8p80LFFdNlk5NGrsXIkyf1L8ToS22dxupymdWtV+c26I8eSM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEo2oM+dL74MQFPNd1uINjrTJ3MvP4Rf8y3p9ApI0tCx2r8fVUC
+	vI9UyaSMYTCimhrUZt1URnIWgNfzPE7N9yPRPDHOq71Bodo4MGv+F2bCwB5Q/s2K1D45ClInfCA
+	bXQYNfpDYmzS8AC9PNOifzcgDRFVO3NBpwN+ckgRs
+X-Received: by 2002:a2e:b888:0:b0:3a9:7f37:9bbc with SMTP id
+ 38308e7fff4ca-3ba09750040mr1856281fa.11.1797395313773; Tue, 15 Dec 2026
+ 20:28:33 -0800 (PST)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -62,408 +59,125 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 8/8] selftests/lsm: add lockdown securityfs test
-To: Cai Xinchen <caixinchen1@huawei.com>,
-	<nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
-	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
-	<shuah@kernel.org>, <kalevi@kolttonen.fi>, <maguicai@kylinos.cn>
-CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<lujialin4@huawei.com>
-References: <20261207114433.2340643-1-caixinchen1@huawei.com>
- <20261207114433.2340643-9-caixinchen1@huawei.com>
-From: Xiu Jianfeng <xiujianfeng@huawei.com>
-In-Reply-To: <20261207114433.2340643-9-caixinchen1@huawei.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk300018.china.huawei.com (7.202.194.246)
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+In-Reply-To: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+From: Andy Lutomirski <luto@kernel.org>
+Date: Tue, 15 Dec 2026 20:28:22 -0800
+X-Gmail-Original-Message-ID: <CALCETrXDLtm-0ce=knphMN=-S_yGMrbbNTH457U_+4vsdC6GVA@mail.gmail.com>
+X-Gm-Features: Aa3M54psWdrdMYKRVkWyGX7OVHgVnBWTYRwoUdWapufuyfbcmtDtpZ2mgGjfWjM
+Message-ID: <CALCETrXDLtm-0ce=knphMN=-S_yGMrbbNTH457U_+4vsdC6GVA@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <edumazet@kernel.org>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/7/2026 7:44 PM, Cai Xinchen wrote:
-> Add a kselftest for the lockdown securityfs interface.  The fixture
-> checks the exact status format documented in
-> Documentation/ABI/testing/securityfs-lockdown and derives the active
-> level from it.  The tests reject unknown levels, verify that an already
-> locked down kernel neither accepts the current level nor a lower one,
-> and check that the level can be upgraded.  The fixture skips when
-> lockdown is not enabled or the status cannot be read, when not run as
-> root, or when the file cannot be opened for writing.
-> 
-> The upgrade test irreversibly raises the lockdown level, so it only runs
-> when LOCKDOWN_TEST_UPGRADE=1 is set; the other tests run by default.
-> Run "make -C tools/testing/selftests/lsm run_lockdown_test" to run all
-> of them, preferably on a disposable test system.  The upgrade test runs
-> before the tests that expect an already locked down kernel, so they do
-> not run at the none level.
-> 
-> Enable CONFIG_SECURITY_LOCKDOWN_LSM and its EARLY variant in the
-> selftest config fragment, so that the lockdown LSM is ordered in even
-> when another fragment pins CONFIG_LSM without it, and the test has
-> something to exercise.  Note that the LSM selects MODULE_SIG when
-> modules are enabled, and MODULE_SIG_ALL then defaults to signing all
-> modules, so merging the fragment adds the module signing build
-> dependencies.
-> 
-> Use the shared file read helper from common.c instead of duplicating
-> it, and share the read, root and writability checks between the tests
-> through a fixture setup.
+On Mon, Dec 14, 2026 at 11:37=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
+:
+>
+> Hello,
+>
+> If you pass an fd to another task, it can do a lot more with it than you
+> might want.  It can open the file again through /proc/self/fd with a
+> different mode, do any ioctl, fchmod() it, connect a socket to something
+> else, or leave a directory with "..".  There's no way to tell it "this is=
+ a
+> handle, use it, but don't change what it is".
+>
+> I want this for cells [1], which get their files from whoever creates the=
+m,
+> but I think it's useful for everybody who passes fds to something that th=
+ey
+> don't trust.  So this adds seals to struct file, a bit like those of a
+> memfd.  Each of them takes something away from everybody who has the file=
+,
+> and nobody can remove it:
 
-The whole commit message looks a bit too verbose to me, Would you be
-okay with trimming it down?
+Contemplating more concretely:
 
-> 
-> Reported-by: Guicai Ma <maguicai@kylinos.cn>
-> Closes: https://lore.kernel.org/r/20261127021029.2562038-1-maguicai@kylinos.cn/
+>
+>     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
 
-Please don't use Reported-by/Closes for issues that came up during
-review of an earlier version of this series. As I understand it, those
-two tags are meant for reports of bugs in existing upstream code.
+I'm wondering whether this one should be implicit.  If an OFD has
+seals at all, then don't you kind of have to set this to avoid
+bypassing them all?  Maybe the rule should be that the kernel will not
+allow reopening a sealed OFD until such time as someone adds support
+to the kernel to propagate the seals to the reopened OFD.  (Or just do
+that as part of this patchset.)
 
-> Suggested-by: Guicai Ma <maguicai@kylinos.cn>
-> Suggested-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
-> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
-> ---
->   tools/testing/selftests/lsm/Makefile        |   8 +-
->   tools/testing/selftests/lsm/common.c        |  45 ++++-
->   tools/testing/selftests/lsm/common.h        |   2 +
->   tools/testing/selftests/lsm/config          |   2 +
->   tools/testing/selftests/lsm/lockdown_test.c | 202 ++++++++++++++++++++
->   5 files changed, 249 insertions(+), 10 deletions(-)
->   create mode 100644 tools/testing/selftests/lsm/lockdown_test.c
-> 
-> diff --git a/tools/testing/selftests/lsm/Makefile b/tools/testing/selftests/lsm/Makefile
-> index 3f80c0bc093d..e8b3e2966e5f 100644
-> --- a/tools/testing/selftests/lsm/Makefile
-> +++ b/tools/testing/selftests/lsm/Makefile
-> @@ -6,12 +6,18 @@ CFLAGS += -Wall -O2 $(KHDR_INCLUDES)
->   LOCAL_HDRS += common.h
->   
->   TEST_GEN_PROGS := lsm_get_self_attr_test lsm_list_modules_test \
-> -		  lsm_set_self_attr_test
-> +		  lsm_set_self_attr_test lockdown_test
->   
->   include ../lib.mk
->   
->   $(OUTPUT)/lsm_get_self_attr_test: lsm_get_self_attr_test.c common.c
->   $(OUTPUT)/lsm_set_self_attr_test: lsm_set_self_attr_test.c common.c
->   $(OUTPUT)/lsm_list_modules_test: lsm_list_modules_test.c common.c
-> +$(OUTPUT)/lockdown_test: lockdown_test.c common.c
-> +
-> +# The upgrade test changes the machine's lockdown level, so only run it
-> +# when explicitly requested.
-> +run_lockdown_test: all
-> +	export LOCKDOWN_TEST_UPGRADE=1; $(call RUN_TESTS, $(OUTPUT)/lockdown_test)
->   
->   EXTRA_CLEAN = $(OUTPUT)/common.o
-> diff --git a/tools/testing/selftests/lsm/common.c b/tools/testing/selftests/lsm/common.c
-> index 927dce4f04cb..a94df4afd188 100644
-> --- a/tools/testing/selftests/lsm/common.c
-> +++ b/tools/testing/selftests/lsm/common.c
-> @@ -7,6 +7,7 @@
->   
->   #define _GNU_SOURCE
->   #include <linux/lsm.h>
-> +#include <errno.h>
->   #include <fcntl.h>
->   #include <string.h>
->   #include <stdio.h>
-> @@ -50,23 +51,49 @@ int read_proc_attr(const char *attr, char *value, size_t size)
->   	return 0;
->   }
->   
-> -int read_sysfs_lsms(char *lsms, size_t size)
-> +int read_file(const char *path, char *buf, size_t size)
->   {
-> -	FILE *fp;
-> -	size_t red;
-> +	ssize_t len;
-> +	int fd;
-> +
-> +	if (!size) {
-> +		errno = EINVAL;
-> +		return -1;
-> +	}
-> +
-> +	fd = open(path, O_RDONLY);
-> +	if (fd < 0)
-> +		return -1;
->   
-> -	fp = fopen("/sys/kernel/security/lsm", "r");
-> -	if (fp == NULL)
-> +	len = read(fd, buf, size);
-> +	if (len < 0) {
-> +		int err = errno;
+Otherwise we may end up in the awkward state where programs want to
+seal REOPEN but only on kernels that aren't smart enough to not need
+it.
 
-Since this test requires the kernel to have CONFIG_SECURITY_LOCKDOWN_LSM
-and CONFIG_SECURITY_LOCKDOWN_LSM_EARLY enabled, and your earlier patch
-also selects SECURITYFS, /sys/kernel/security/lockdown is guaranteed to
-exist. So the test doesn't need to handle the ENOENT case, and this
-function no longer needs to handle errno either. Does that make sense?
+>     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
 
-> +
-> +		close(fd);
-> +		errno = err;
->   		return -1;
-> -	red = fread(lsms, 1, size, fp);
-> -	fclose(fp);
-> +	}
-> +
-> +	close(fd);
->   
-> -	if (red <= 0 || red == size)
-> +	/*
-> +	 * An empty file is not a valid status string, and a completely
-> +	 * filled buffer means the string did not fit: no room is left
-> +	 * for the terminating NUL.  Fail in both cases, like the
-> +	 * previous read_sysfs_lsms() implementation did.
-> +	 */
+On the one hand, this is kind of critical to making read-only stick.
+On the other hand, I think it's somewhat gross to express no-writes by
+setting the readonly flag and then sealing flags.  I have mixed
+opinions here.
 
-This comment mostly restates the code, and the historical note about the
-previous implementation doesn't add value for readers, could you
-drop the entire comment?
+>     F_OFD_SEAL_META      changing its inode, like with fchmod()
+>     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
+>     F_OFD_SEAL_BENEATH   leaving the directory
 
-> +	if (!len || len == (ssize_t)size)
->   		return -1;
-> -	lsms[red] = '\0';
-> +
-> +	buf[len] = '\0';
->   	return 0;
->   }
->   
-> +int read_sysfs_lsms(char *lsms, size_t size)
-> +{
-> +	return read_file("/sys/kernel/security/lsm", lsms, size);
-> +}
-> +
->   int attr_lsm_count(void)
->   {
->   	char *names = calloc(sysconf(_SC_PAGESIZE), 1);
-> diff --git a/tools/testing/selftests/lsm/common.h b/tools/testing/selftests/lsm/common.h
-> index 06d12110d241..2f824de2d1ad 100644
-> --- a/tools/testing/selftests/lsm/common.h
-> +++ b/tools/testing/selftests/lsm/common.h
-> @@ -31,3 +31,5 @@ static inline int lsm_list_modules(__u64 *ids, __u32 *size, __u32 flags)
->   extern int read_proc_attr(const char *attr, char *value, size_t size);
->   extern int read_sysfs_lsms(char *lsms, size_t size);
->   int attr_lsm_count(void);
-> +
-> +extern int read_file(const char *path, char *buf, size_t size);
-> diff --git a/tools/testing/selftests/lsm/config b/tools/testing/selftests/lsm/config
-> index 1c0c4c020f9c..b895f64f301f 100644
-> --- a/tools/testing/selftests/lsm/config
-> +++ b/tools/testing/selftests/lsm/config
-> @@ -1,3 +1,5 @@
->   CONFIG_SYSFS=y
->   CONFIG_SECURITY=y
->   CONFIG_SECURITYFS=y
-> +CONFIG_SECURITY_LOCKDOWN_LSM=y
-> +CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y
-> diff --git a/tools/testing/selftests/lsm/lockdown_test.c b/tools/testing/selftests/lsm/lockdown_test.c
-> new file mode 100644
-> index 000000000000..885c5fa5091b
-> --- /dev/null
-> +++ b/tools/testing/selftests/lsm/lockdown_test.c
-> @@ -0,0 +1,202 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Linux Security Module infrastructure tests
-> + * Tests for the lockdown securityfs interface
-> + */
-> +
-> +#define _GNU_SOURCE
-> +#include <linux/lsm.h>
-> +#include <errno.h>
-> +#include <fcntl.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <unistd.h>
-> +#include <sys/syscall.h>
-> +#include <sys/types.h>
-> +#include "kselftest_harness.h"
-> +#include "common.h"
-> +
-> +#define LOCKDOWN_PATH "/sys/kernel/security/lockdown"
-> +
-> +enum lockdown_level {
-> +	LOCKDOWN_NONE,
-> +	LOCKDOWN_INTEGRITY,
-> +	LOCKDOWN_CONFIDENTIALITY,
-> +};
-> +
-> +/* The level labels, in ascending order, as written to the status file. */
-> +static const char *const lockdown_level_names[] = {
-> +	[LOCKDOWN_NONE] = "none",
-> +	[LOCKDOWN_INTEGRITY] = "integrity",
-> +	[LOCKDOWN_CONFIDENTIALITY] = "confidentiality",
-> +};
-> +
-> +/*
-> + * The exact status string for each active level, as documented in
-> + * Documentation/ABI/testing/securityfs-lockdown.
-> + */
-> +static const char *const lockdown_active_states[] = {
-> +	[LOCKDOWN_NONE] = "[none] integrity confidentiality\n",
-> +	[LOCKDOWN_INTEGRITY] = "none [integrity] confidentiality\n",
-> +	[LOCKDOWN_CONFIDENTIALITY] = "none integrity [confidentiality]\n",
-> +};
-> +
-> +static int write_status(const char *value)
-> +{
-> +	ssize_t len;
-> +	int fd, err;
-> +
-> +	fd = open(LOCKDOWN_PATH, O_WRONLY);
-> +	if (fd < 0)
-> +		return -1;
-> +
-> +	len = write(fd, value, strlen(value));
-> +	err = errno;> +	close(fd);
-> +	if (len < 0) {
-> +		errno = err;
-> +		return -1;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int status_writable(void)
-> +{
-> +	int fd;
-> +
-> +	fd = open(LOCKDOWN_PATH, O_WRONLY);
-> +	if (fd < 0)
-> +		return -1;
-> +
-> +	close(fd);
-> +	return 0;
-> +}
-> +
-> +static int get_active_level(const char *status)
-> +{
-> +	int level;
-> +
-> +	for (level = LOCKDOWN_NONE; level <= LOCKDOWN_CONFIDENTIALITY; level++) {
-> +		if (!strcmp(status, lockdown_active_states[level]))
-> +			return level;
-> +	}
-> +
-> +	return -1;
-> +}
-> +
-> +static int read_lockdown_status(char *buf, size_t size)
-> +{
-> +	errno = 0;
-> +	if (!read_file(LOCKDOWN_PATH, buf, size))
-> +		return 0;
-> +
-> +	return errno == ENOENT ? 1 : -1;
-> +}
-> +
-> +FIXTURE(lockdown)
-> +{
-> +	char status[128];
-> +	int level;
-> +};
-> +
-> +FIXTURE_SETUP(lockdown)
-> +{
-> +	int ret;
-> +
-> +	ret = read_lockdown_status(self->status, sizeof(self->status));
-> +	if (ret) {
-> +		if (ret > 0)
-> +			SKIP(return, "%s is not present", LOCKDOWN_PATH);
-> +		if (errno)
-> +			SKIP(return, "cannot read %s: %s", LOCKDOWN_PATH, strerror(errno));
-> +		SKIP(return, "cannot read %s", LOCKDOWN_PATH);
-> +	}
-> +
-> +	/*
-> +	 * This also checks the exact status format: get_active_level()
-> +	 * only recognizes the strings documented in the ABI file.
-> +	 */
-> +	self->level = get_active_level(self->status);
-> +	if (self->level < 0) {
-> +		TH_LOG("unexpected %s content: %s", LOCKDOWN_PATH, self->status);
-> +		ASSERT_GE(self->level, 0);
-> +	}
-> +
-> +	if (geteuid() != 0)
-> +		SKIP(return, "requires root");
-> +	if (status_writable())
-> +		SKIP(return, "cannot open %s for writing: %s",
-> +		     LOCKDOWN_PATH, strerror(errno));
-> +}
-> +
-> +FIXTURE_TEARDOWN(lockdown)
-> +{
-> +}
-> +
-> +TEST_F(lockdown, invalid_write)
-> +{
-> +	char after[128];
-> +
-> +	errno = 0;
-> +	ASSERT_EQ(-1, write_status("invalid-level"));
-> +	ASSERT_EQ(EINVAL, errno);
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_STREQ(self->status, after);
-> +}
-> +
-> +/*
-> + * This test raises the lockdown level and cannot undo it, so it only
-> + * runs when LOCKDOWN_TEST_UPGRADE=1 is set, and it runs before the
-> + * tests that expect an already locked down kernel.
-> + */
-> +TEST_F(lockdown, upgrade)
-> +{
-> +	const char *upgrade;
-> +	int next;
-> +	char after[128];
-> +
-> +	upgrade = getenv("LOCKDOWN_TEST_UPGRADE");
-> +	if (!upgrade || strcmp(upgrade, "1"))
-> +		SKIP(return, "set LOCKDOWN_TEST_UPGRADE=1 to run the destructive test");
-> +	if (self->level == LOCKDOWN_CONFIDENTIALITY)
-> +		SKIP(return, "lockdown is already at the highest level");
-> +
-> +	next = self->level + 1;
-> +	errno = 0;
-> +	ASSERT_EQ(0, write_status(lockdown_level_names[next]));
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_EQ(next, get_active_level(after));
-> +}
-> +
-> +TEST_F(lockdown, same_level_rejected)
-> +{
-> +	char after[128];
-> +
-> +	errno = 0;
-> +	ASSERT_EQ(-1, write_status(lockdown_level_names[self->level]));
-> +	ASSERT_EQ(EPERM, errno);
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_STREQ(self->status, after);
-> +}
-> +
-> +TEST_F(lockdown, no_downgrade)
-> +{
-> +	char after[128];
-> +
-> +	if (self->level == LOCKDOWN_NONE)
-> +		SKIP(return, "lockdown is not locked down, nothing to downgrade");
-> +
-> +	errno = 0;
-> +	ASSERT_EQ(-1, write_status(lockdown_level_names[self->level - 1]));
-> +	ASSERT_EQ(EPERM, errno);
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_STREQ(self->status, after);
-> +}
-> +
-> +TEST_HARNESS_MAIN
+>     F_OFD_SEAL_ADDR      binding or connecting the socket
+>     F_OFD_SEAL_SOCKOPT   changing the options of the socket
 
+This is kind of cool.  I guess you could use it to give something a
+socket that is bound to a particular address / interface without
+allowing the holder to change those settings.
+
+>     F_OFD_SEAL_SEAL      adding more seals
+
+Can you give an example of what this one is for?
+
+>
+> I'd like to know what you think about the whole idea, and also about:
+>
+> - F_ADD_SEALS.  Bit 31 says that it's not about a memfd.  fcntl.h reserve=
+s
+>   that for signed error codes, but it's never returned.  F_GET_SEALS has =
+no
+>   argument, so adding 0 seals is how you read them.  I can also add new
+>   fcntl commands instead.
+
+I think these OFD seals are sufficiently different from memfd (inode)
+seals that it doesn't make sense to try to combine them at all.
+
+>
+> - F_OFD_SEAL_ALL.  A newer kernel can have more seals, so a program that
+>   uses this may break there.  Without it, you'd have to change all progra=
+ms
+>   for each new seal.
+
+Can you give an example of how one could usefully use this?
+
+>
+> - Who can add seals.  That's the user who opened the file, or CAP_SYS_ADM=
+IN
+>   in that user's namespace.
+
+You're getting into the space of fine-grained capabilities, and I
+don't think that using f_cred really works well here.  Users of this
+thing are going to want to have more and less privileged tasks that
+have identical cred.
+
+My brain dump completely solves this problem by making the act of
+*opening* an OFD set the restrictions.  I admit that it doesn't cover
+the socket case.
+
+
+I'll keep contemplating.
