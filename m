@@ -1,109 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452357;
-	b=tInnJ6jahnyNXUjIqv2dZX1+MmbPD/kcSjpOymvqa0UVQkiMoJVz8ea0k2jfeS2Fr1r3
-	 pQ0YMmvnMVG+YN9V+g2HbAAGQm3Mt1zm9eBlSXnZULDezLRTRzWgIg9WjuvWuzTvx0Of6
-	 qX42x/aswkayr3AuzsNH2ifCC0mDF5m3f4gr+uOKT6X9hG8sPv3nPjGHxFUM72Q9WrJm9
-	 QnfRZ31x28jHeahMfyw3HLnZOgg6DdttDTVdn2XiIoqavC4SdeZeMEL44dBgDqq+XW5f6
-	 2yBONYbFgE9kfwy9SArBH0+kgw0x/kcFLFaYIIiysmHMVNbOl/F9+NBHNDIzS/pf1wA==
+	t=1797452456;
+	b=NdJwEUIC0RVsf5ZaZUX3zhSzUCyvUPPxcTQN2r1to9xfXPzim7LbG4BQwLutyaOy3SGj
+	 NsycRUJEw6NntWWRaghuL+3iYN8emFLVQt1gvQLupSUX0IBXCWfCmBATi67BT2TJ73R5G
+	 unzS0QvzVI31O57nTDWt1A+SSbt13Xci+Tr4NrqWM7HVhD6JuKxGK8/+AMD+PkstUfLH4
+	 UV87OkIRCf+xp5fM+zopsXPsIhzQeEA0doDGCwIkL+XiCLt2fxVqH5XgRssDJ0qt1kF/t
+	 +N8LdNCOnuBTf+0CkTWqpk6mAV5T7vnGfV/MF8RMgMaXvwPeWP3wymZokrzZ+wbhEaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452456;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gWtfm3FPvuZGqTFbfQiSKhWKjVXeOsgTYSEcqw5Yw8E=;
-	b=jesGd8D1oHQY2mlSkcQoW9yb32md8jloliViDfCCh2YOGPEr8Hr8ARxF415x/gSd/scn
-	 4yvdou/h//8JnXDedN9bc4khL7f4lJ0zHAx936Es/Qn769I/m21+xSYKDa2aaEvPVMR1Y
-	 Va/To8f1Qw4VBeJ42KxEST4pIWOWLe1I34pivh/Z7H7sFvqVqugay44tSorZKBnBFy+qv
-	 UlrNNTzEH5cbbp2LUw8HDizGrQOulaIymfT17RJqq8lV9QSDFACJlHDvgYjjeNG9kOOj1
-	 P7T8A47rwEGlpMtxjO74SRWSvFMe3bFQgd7oOPLKzy9zbX0H7fl+IUEsXxfSuJMkTaA==
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=qsfKIh6vOhfd1IYwLi7q0/P/qU9lrZdy6EAP0GPK+jk=;
+	b=liuSP5tsvUb2AxBZk4pTB6JZbU7QHthmNfz8uRn+OZ0bwZDN23xNbyHSyD7wts/3KwFE
+	 t2vjvvaQC54qXxYaKloFQTDfOpofQcVeD94+bst/5EP9U/Qxncj6IlEq0XPnN0IKJDJLa
+	 HSo8laOFLNCNH7Ne+dNP9zoEV6S9ApHhY0zljOIORARJjBY0nJUPQzK16+wh5w9+N4kEC
+	 LBltJ/e6uYGt5C4E1W/IocVN4aObXJLBg3hdEGY5+DiXDUFeWljgeikvocelIbQ8CSGM4
+	 aDagN0H3kIdAypQ+/dlsPnOgKOFJfo1dKmbwtHVrCPLPyV4I+O2mJvpzxFuqGIwSTFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bacik.io;
 	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="YeMtd90/";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1cPkkVHr;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=oy1wu20S;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YWV3kWh4;
 	arc=none smtp.remote-ip=202.12.124.143
 Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95661606A69E
-	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 20:19:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95661606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27373606A6B1
+	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 20:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27373606A6B1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YeMtd90/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1cPkkVHr
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=oy1wu20S;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=YWV3kWh4
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 263F31300672
-	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 15:19:15 -0500 (EST)
+	by mailflow.stl.internal (Postfix) with ESMTP id 24F9A1300714
+	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 15:20:51 -0500 (EST)
 Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:19:15 -0500
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:20:51 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797452353; x=1797455953; bh=gW
-	tfm3FPvuZGqTFbfQiSKhWKjVXeOsgTYSEcqw5Yw8E=; b=YeMtd90/vSaDsAS+z+
-	SHGJAy2kWQ9SkYly9xqTrUZ49zHk4XjvairofB6CpgQ+SyZERlK4ha4n2x9TSSuD
-	l5NEi7sBSUT/Eu/Rr/r8eGwBZeX+CAgq9Lyq6uDkqU5SNdh6fKxzv+LjImu6KqYF
-	xcqWu5popHvFTwSTKnU07EqpJ+9mbmGIltEdg9q878Pl+iWgpRk+gyZzv+3SqOUC
-	ZmNWGfxzyfBvjBg2jVIRvyaZXHp3Aqb1FOYFsNsC3fi3hJhL1BdRXWzRpi19v2QB
-	0YTEdWV2YV5WVXAEJVLBq1ZPulZklCZVCogTSPY+0n2JTUhPHey71y2GjVJM09JI
-	ZxGQ==
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797452445;
+	 x=1797456045; bh=qsfKIh6vOhfd1IYwLi7q0/P/qU9lrZdy6EAP0GPK+jk=; b=
+	oy1wu20Sik5dO2YuCojAjifzOU18QxELo2POHUi7RNI+xE8bf+3RwIgDBVe4Wt6K
+	qLMO+TieXA9hDOon430qL2TBRkJfUbHMivZ3MzGyC90Uc9ZNtqharS2tKpmt39Xb
+	+qgAgr0o4SSK5NfuRHyqMlIvheF1wmluop7O2nE10/kvDjaTczlKFM9Drl0GCM1z
+	ZAmbfhEld/+B+bIn4oLG0K8SE8YC1RwJzFC9eIS4rafW6SetqcmGIjoXoFjpTIkE
+	fNbZsq4CR8W4wDc8EEY5aaxfJtx9muugiOp1WfhUiuPnvG4A7TlHrXXjg0gLl8g/
+	vLFP6ej/3RUUjxKp2JTMiw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797452353; x=1797455953; bh=gWtfm3FPvuZGqTFbfQiSKhWKjVXe
-	OsgTYSEcqw5Yw8E=; b=1cPkkVHr6reCRaF/hc7rzzm5El1XMquBN/ZD2avFDh8g
-	54/GndlIV74JoiQ6uXtKTzIGu7zZ4Uibsi+chAn2dyxywMVcvzuuKFWiJx9EEtNK
-	OJ38mGCxoJ1fPkUihzUDZB5ztc/6yeLZjw8+SwU34k5cDhk7EwDSJMP6JM0Do1U+
-	sBE+C6LmSM1UbP6V0kSTRC/Zb2Mvj/ZmxN89ioYTpkME/SkmQCpHM8W75QtJHiKx
-	F8MW6JzxqCrF4XlbptERAgfRMmFXYh0Vkib2zHTn/yFB8kq9NntxU/ovlw7IrSBY
-	WGC0huavDMjvky8KF3VNQNnIOIqPlNtLzGLKE3VVUA==
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797452445; x=
+	1797456045; bh=qsfKIh6vOhfd1IYwLi7q0/P/qU9lrZdy6EAP0GPK+jk=; b=Y
+	WV3kWh4FPtX++b4b+0kadTWDvxx5IlkqN7aPGDOuBqmNFGqkUWaSntFJ7JeeXZO5
+	TxvuwwB8t+zUNO0PuKF1qxaWx5dnvp7EPjRARkbyM6Z8V9Gj5UmS3hjmPcIZMVAr
+	FlAcuxOY3PD/ktpeoPv2RzLKO33R5aOnzTnNsXb/DIiKrC/HEi65bvvl0KbcnNHe
+	opp4v7eIAQhJP5ZMAtplbPqYRDZaVhM3ubM+LEUT9m4sokV+PIrg5hYVqu8xPnid
+	2G03/2IqQbSCD7/4/Eal5W3GV6IzQu4c5FGAAtSY/TKXrh++bHiyOVPcw+TezgLg
+	dQMd4c6l5p4TBlTOdqvWQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452353; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797452445; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==;
 	rt=PGxpbnV4LXNlY3VyaXR5LW1vZHVsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:h15uCM/r9Zuzpir+9hsldAw3LJkcsb/VUlHgu0AARkGfHXO
-	S3CnVU2Km580+ZhsTZeDYfVlxQEMvWNjTBjS/Wr5FBOTZpTcOOld257B2pYZhUyA
-	uTxNNjHFfR2v9Y2Htg8k1+XkL1DwcnBOKE47yd8vKkkznDEcoqfIxpoJLE9o5jCx
-	wpIrOYZKvTJjkFR6dIj2hiXneR6MxEhYyl4+ckC7Wj/SZPWRIBeM8CUE9XXTfITs
-	Umj6lLcaohLjk/bSb5rEzLLMtb1iPgqXbuDei1RDf7KcIz/m6AbZfGBQABBZobHS
-	n+ADTzIRDqp1rLMTUp9QGx0X5zQuza6QidBySHA==;
+	s=fm1:rsa-sha256:alu0uXvENzMH3imJNJImMENEdz6D+EkCycxBznHWwQuZOFO
+	R2CZDfAbTyzCz5xdS0bEfKOkOkHwEzbQCqOtVxBLBgDnVR5YWRMPAFH6ZMckevv1
+	kSG8lqlTYO+xQaRRTa0atdOr9VmSgDh968ivlJtwY4OjwwWm+L2jlIeBSv8sfTFG
+	8v0gKAaRBU4++JKIzUvZg4oBUMfpyenO5HrrHctW++02TICW0u7JTtYn7iyZ/2HK
+	FCJSkABiM2A+8A0HZ1agVe4+qa1w73QYMBJE31dsXI+7hMd4Gh3wMmYX17qmzMay
+	2hQiWRjXgyXb4Hq6WAaIB8oXDemMPXjSBsBKtYA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
+	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:CbZJTVa3jo4rAYGraddL6kXUzSFMtmLHrtZZFNcKAKU=:BKHHfd/vMI9IJ8Ok4WX3U1s7VGduFV9eWPNWstebJ7w=;
-X-ME-Sender: <xms:QfIia0uA0yxkkEtVIoRPkg95AICgi3CWNn4luz2Ff7fHO6IQYnA7Tw>
-    <xme:QfIia8TVA0b5UlltAi2PENjzmhXTDwSo7o7D3XeiOM6W-P0HSs95E-A7TphmulbPT
-    2LIxn06hQ9ApKmyYw_qmFoVAIij2hO0p1GM2VCp09xs5TmGbjHZF0w>
-X-ME-Proxy-Cause: dmFkZTFA0jDOnn1WeQJivc1L+pd+kwzpZL4+N57MWRj0pmG5XtdhU/BuOep6MFHqNNU883
-    Iy4FrrYyj/6tOx+9O2ADh/9gjMgmmRjBm6Dkgg+WFvozL89fbcZBIEl9oBLGTu4IQQdHhL
-    44cbUW7iZxyliZYMeQipFw3KKSsCp84q2BGdHvI7fglIuZ9Xr9+x1zJCKsdttT8wzdyb3z
-    1dozU9ylWcm+OT74cc7qYWfYDCE4cFiGBPx0dY8HCF73l6nXLld//4JXiIJh7MNo98Wl7D
-    Y4ZnfKO3ehm4rm10RRQ9+yaNUr3HtMlNvOzXcUFWgFbLWcE0+xqd7mpQ8z1qieMtt0A4Ug
-    iBYm+ResUyRxy0K5arLs+Ws/1TLX0loEkb/sGm4xLGpewhkaNlpykOv9ypuI/eDl/J6Hxp
-    wbO5feqyX1a7nG2m5Tzx5TZ8Qdtjg01s/sQLUVo4ftelGSyl/iehPWaJtKYYCxA9u+5RrD
-    zW0OAUwwXYlDRffroIQACiLOj5SLNKcpMGxB5Yto5+JUs695Sg+oHpjQtdIiCT7HZAEyDz
-    KBn7FrPcn+D/GLFWUrC4crw2muvb3g31UuyZBEE0sYL2nY1PkVTojU5Bzp23xfCMfiDUTp
-    EHK17/U0vqqjM5Rx8xTIDp57gkFaGACqbI5sFK8W1ThRy2TUn2g/gHlKw1jg
-X-ME-Proxy: <xmx:QfIia2IyaBfy3LWH6EpSfWPVeiTMEKRjJoWnfz9B5cdmQFPJ1nl50A>
-    <xmx:QfIiazE1hhA7_nRd-VF06Zya5t7Jp-TuM9nRJDp6v_jGAE2zMvxE0A>
-    <xmx:QfIia6_bmqW3cKLGW79V6r0lm-LdSX1IjFFd50tJQyfpyWER03jIJA>
-    <xmx:QfIia7J5RP2GeBTHsGftklRRVBvIrXYKvh-S4tcSTOnpoOu3VRaK-A>
-    <xmx:QfIiay4e7-M4z6ewtJYieVx0qyoZVY6BqiXfjyBeOZ28uhH8Vgofn7h_>
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:5DOQvAD89b7fZTj+6vWc9u7R3ahwfLOk/KNvKprzleE=:ONR8Oac7LCicI+tuEaINDk5dOCF0NJHnhxaGDflaDyI=;
+X-ME-Sender: <xms:nfIia_OfxjUblj36Doif7B1i5g74-cxNnxtrkOnzPKVvXZ4anhoUlw>
+    <xme:nfIia0xA2WINjbBq0bL0p4tJ8YMJjCs-NGnNTAuCvrvKGkPSBRa4PLbub3ElfCWAj
+    DUZGV_hCNpdEUieHy5bDxDGLrqVVTMQ46xrK690D9bUhXRCfp9MvW4>
+X-ME-Proxy-Cause: dmFkZTFmjcpAmmsUAR+Rf7YrBOqQf0vd1akUcoA0mE/N/iiTkPwUFeQVRYKsbUPeLZhlRq
+    yv9hjuuiLnQuBsa1LWENH5AL0zuT3QEEDSkkq1W8wybawg2IJDqRuvhZUodc/SnaDrVMO0
+    ggKo5IK47JbZEEHI8zW8rAhATw6HeDYmNCCQSIULGQtieuzXeDhBnD20+2srtja7dJUyTX
+    zJv5njYvsstLFTeqvOhhAiGDwhGt069pJvEwZLkYnM8GJFQkAEr2N46LSfKwR23Ou7RsZ3
+    mlSPli2Y4HqUBxEV+wHdPCwCl6Yar1djkGB1ItRG8emcRcL/aSihvDQCbE3CNWLahQ59If
+    l6QUHn+qemO8+ifEKPbsJXv9G9AZwQGdpB0FJbyM4tndsge+lmtFnnaAn7uZcxrKr+KcBc
+    o/Od2m2cjkGUidiMgP/+Vb80ahO4iAbRf8QIAIP68PAEqWm4a/lrFMcyFygI6EnYxhELMp
+    J9lQwiJfC6tlqinDeS+skdy5koWY+tMjX//+QCOL9r8Rz10TKZ4iwALP6Jo9PaNeIUZ6EY
+    brN9XmiBgRksipRr8+IcUQ0Gz9xjVT11R1ud65R4+NrM7cjZMNJ9sak53MJBvvNdncQvTB
+    nPcsfXo/T20HBbJxdo5f1X9DKAp4p1TtYLGwYduZu+0MWBoEu1sjTsp59q4w
+X-ME-Proxy: <xmx:nfIia2bwIpKagHDrTxfq5rIUx7unfCZubdDJkPkLeanb2uz_iknZbw>
+    <xmx:nfIia0weI83SKXk2KQIXyeKHvQqyy07xOPlmLTo3Exbkna1nLwiroQ>
+    <xmx:nfIia6U07ecWJKyM67GlvHAc6OYSAX8Ru85otPLldCXjT_SUh8rDeg>
+    <xmx:nfIiawbw0u4LeMUP-W0gtPPy0Dc-su5Mpbzj6Ku5DucPpCkHpWVVXA>
+    <xmx:nfIia6dIANa8PEGMjsh_Z5u4BcNGqIaJvPdU0do1alts43La1HNHE-IX>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 37CCFB6006E; Wed, 16 Dec 2026 15:19:13 -0500 (EST)
+	id 8EB39B6006F; Wed, 16 Dec 2026 15:20:45 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
@@ -114,94 +115,113 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AhulrwiLHDMc
-Date: Wed, 16 Dec 2026 15:18:51 -0500
+X-ThreadId: Ag91wvT7BWfZ
+Date: Wed, 16 Dec 2026 15:20:25 -0500
 From: "Josef Bacik" <josef@bacik.io>
-To: "Mimi Zohar" <zohar@linux.ibm.com>,
- "Roberto Sassu" <roberto.sassu@huawei.com>
-Cc: "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>,
- "Eric Snowberg" <eric.snowberg@oracle.com>,
- "Alexander Mikhalitsyn" <alex@amutable.com>, linux-integrity@vger.kernel.org,
- linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <20261215-b4-ima-show-ids-v1-1-ab25149a44c5@bacik.io>
-Subject: [PATCH] ima: don't print the raw value of a kuid_t
+To: "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
+ "Chuck Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ "Andy Lutomirski" <luto@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
+ "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
+ "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
+ "Eric Dumazet" <eric.dumazet@gmail.com>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
+In-Reply-To: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+Subject: [PATCH RFC v2 01/15] cred: add a cookie for the process
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-ima_policy_show() prints the raw values of kuid_t and kgid_t, which only
-happen to be the ids in the initial user namespace.
+F_OFD_ADD_SEALS needs to know if it was the current process that opened a
+file.  f_cred has the credentials that it was opened with, but they don't
+say which process they're from.
 
-Use from_kuid() and from_kgid() instead.  No functional change.
+struct cred already has the keyring of the process, so add a cookie to it
+too.  fork() sets a new one, and threads, execve() and everything that
+changes the credentials keep it.  So open() doesn't have to do anything,
+and struct file doesn't have to grow for this.
+
+struct cred grows from 184 to 192 bytes, but that's what the slab already
+uses for each of them.
 
 Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- security/integrity/ima/ima_policy.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ include/linux/cred.h         | 1 +
+ kernel/cred.c                | 8 ++++++++
+ security/keys/process_keys.c | 1 +
+ 3 files changed, 10 insertions(+)
 
-diff --git a/security/integrity/ima/ima_policy.c b/security/integrity/ima/ima_policy.c
-index 2dc1d93aa768e..46e08a0bca667 100644
---- a/security/integrity/ima/ima_policy.c
-+++ b/security/integrity/ima/ima_policy.c
-@@ -2221,7 +2221,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
+diff --git a/include/linux/cred.h b/include/linux/cred.h
+index 7fb1663a5fc68..a2c01418b0433 100644
+--- a/include/linux/cred.h
++++ b/include/linux/cred.h
+@@ -143,6 +143,7 @@ struct cred {
+ 	struct user_namespace *user_ns; /* user_ns the caps and keyrings are relative to. */
+ 	struct ucounts *ucounts;
+ 	struct group_info *group_info;	/* supplementary groups for euid/fsgid */
++	u64		process_cookie;	/* which process it's for, never reused */
+ 	/* RCU deletion */
+ 	union {
+ 		int non_rcu;			/* Can we skip RCU deletion? */
+diff --git a/kernel/cred.c b/kernel/cred.c
+index 5e10e0bdd11e9..90b676084befc 100644
+--- a/kernel/cred.c
++++ b/kernel/cred.c
+@@ -8,6 +8,7 @@
+ #define pr_fmt(fmt) "CRED: " fmt
  
- 	if (entry->flags & IMA_UID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kuid_val(entry->uid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kuid(&init_user_ns, entry->uid));
- 		if (entry->uid_op == &uid_gt)
- 			seq_printf(m, pt(Opt_uid_gt), tbuf);
- 		else if (entry->uid_op == &uid_lt)
-@@ -2232,7 +2233,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
+ #include <linux/export.h>
++#include <linux/cookie.h>
+ #include <linux/cred.h>
+ #include <linux/slab.h>
+ #include <linux/sched.h>
+@@ -252,6 +253,8 @@ struct cred *prepare_exec_creds(void)
+ 	return new;
+ }
  
- 	if (entry->flags & IMA_EUID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kuid_val(entry->uid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kuid(&init_user_ns, entry->uid));
- 		if (entry->uid_op == &uid_gt)
- 			seq_printf(m, pt(Opt_euid_gt), tbuf);
- 		else if (entry->uid_op == &uid_lt)
-@@ -2243,7 +2245,8 @@ int ima_policy_show(struct seq_file *m, void *v)
++DEFINE_COOKIE(process_cookie);
++
+ /*
+  * Copy credentials for the new process created by fork()
+  *
+@@ -316,6 +319,11 @@ int copy_creds(struct task_struct *p, u64 clone_flags)
  	}
+ #endif
  
- 	if (entry->flags & IMA_GID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kgid_val(entry->gid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kgid(&init_user_ns, entry->gid));
- 		if (entry->gid_op == &gid_gt)
- 			seq_printf(m, pt(Opt_gid_gt), tbuf);
- 		else if (entry->gid_op == &gid_lt)
-@@ -2254,7 +2257,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
++	if (!(clone_flags & CLONE_THREAD)) {
++		guard(preempt)();
++		new->process_cookie = gen_cookie_next(&process_cookie);
++	}
++
+ 	p->cred = p->real_cred = get_cred(new);
+ 	inc_rlimit_ucounts(task_ucounts(p), UCOUNT_RLIMIT_NPROC, 1);
+ 	get_cred_namespaces(p);
+diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
+index c878a5f8d47ca..f4652c6bc8dcf 100644
+--- a/security/keys/process_keys.c
++++ b/security/keys/process_keys.c
+@@ -999,6 +999,7 @@ void key_change_session_keyring(struct callback_head *twork)
+ 	new->ucounts	= old->ucounts;
+ 	new->user_ns	= get_user_ns(old->user_ns);
+ 	new->group_info	= get_group_info(old->group_info);
++	new->process_cookie	= old->process_cookie;
  
- 	if (entry->flags & IMA_EGID) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kgid_val(entry->gid));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kgid(&init_user_ns, entry->gid));
- 		if (entry->gid_op == &gid_gt)
- 			seq_printf(m, pt(Opt_egid_gt), tbuf);
- 		else if (entry->gid_op == &gid_lt)
-@@ -2265,7 +2269,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_FOWNER) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kuid_val(entry->fowner));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kuid(&init_user_ns, entry->fowner));
- 		if (entry->fowner_op == &vfsuid_gt_kuid)
- 			seq_printf(m, pt(Opt_fowner_gt), tbuf);
- 		else if (entry->fowner_op == &vfsuid_lt_kuid)
-@@ -2276,7 +2281,8 @@ int ima_policy_show(struct seq_file *m, void *v)
- 	}
- 
- 	if (entry->flags & IMA_FGROUP) {
--		snprintf(tbuf, sizeof(tbuf), "%d", __kgid_val(entry->fgroup));
-+		snprintf(tbuf, sizeof(tbuf), "%d",
-+			 from_kgid(&init_user_ns, entry->fgroup));
- 		if (entry->fgroup_op == &vfsgid_gt_kgid)
- 			seq_printf(m, pt(Opt_fgroup_gt), tbuf);
- 		else if (entry->fgroup_op == &vfsgid_lt_kgid)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261215-b4-ima-show-ids-75961dd6fcc0
+ 	new->securebits	= old->securebits;
+ 	new->cap_inheritable	= old->cap_inheritable;
+
