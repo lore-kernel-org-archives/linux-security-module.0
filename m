@@ -1,69 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458255;
-	b=ge2UHHcM4YYkp/eh980Oag4eR/ukedbSPSp52cHh2bPUvS+PwoI7k/UeBXlKf6BeDpt3
-	 4yXXCvqLHCrVPwrazxP0D6m4U7tNv9rlv6relNItGRM5v/YQ89b8fKq0ltqzXBM+VQ8uM
-	 KotY7Bea1zcm0r7+FVJeQJKcMhBfPEzLfIL9ztKPuxZaZ54r8S4YzzCJOLcqYpwwY9qBJ
-	 wWASXCWWfTaCT0tQW+nXv2vAUuRY3JG/tVx9RPcrudq8iU8ZOUcdhsGNc5HHNsfbQMMt9
-	 p1ULkKlBTN4eRYHJfKUrAZTov/h1bWAmzkx3x1BqSS2+X2t0FAdNMrYl1sehZVMbu/Q==
+	t=1797458349;
+	b=XjoVizD8LIX3xRxd7TXr9gBUlcdvmiUavbw5I02N1L3FUQQR+xEB0htyatddmhb3cepa
+	 OTw9cufpv+Cxa44q7ynYXAXIqW+d9k4RrQZka+pLD05IIlRKiA6UP4LSBk4e6sweJ8Teb
+	 Vx0gfkp543IWKursvmiAnFoUG6o340DXUerTD737Yp0miB4kW3KZdHwIbxiczQHqlx3Xw
+	 GUe0fZSwK338xJoKOW7b2Hg+QFlN7F9r3mssbiOvD1VSUNz1LOcpuCG75nBF+SObYyYo0
+	 CRmBhA/HqccpbImj99UZorIEX8oZLaNK8/1dacdmpbIrXl0HqQypFyrErIj2VVJCz9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458255;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tTNEeObQXK1JaZGVoSFuCs8h/9BCbz0EvisRMLoNwWA=;
-	b=kHKu62RZL/gyE+VOCmL9n9hDsC5qXHQAV/rmtQKxpRiQDtzLnGIEZcnguuh2XSd6FKio
-	 U4E0/nzmYVMmoSGgX27taPtrfq8Y8TA/sapLTXX5CbHQMOTC9xF7VDJnwdR+xB+/ZAIXF
-	 D94wnTVnfeda6yzKZsAOJ+FCZuNJnfZiJvnUncLoVi5MCBJr7Dzx3o7eMTxwumBf+61KX
-	 jAEC6QpALLtQqdsEStbeTHCjfNzsvVSURt/KBPk7fozUBb1zBm/h4ei7fJDHNiwKXtO1h
-	 kMLnEr1y8/bnY6d7KQWL4TH0Rhrp8VgWAgP54iGlKCE9wAP4sva8SRmzkdSFH6MkPrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458349;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=72DcnCzH/Fxp0DfDk9Sedy5qXFHNp49xAA77fM56b/k=;
+	b=p578PisjPtU6xYzaBVWMRaaoxLIA8rLTLfaH4h/MHgxjHbqzc6JsUtb7ZclqKpnF3+ye
+	 ma0hnZIVbpCGlD0O24bqBUNbotdwRhJmz8hz6vSu3k8DWyARluRHQfH8gzTLuuVWpemZB
+	 rJ7U+F3HnXwYq5bSYcDW+2I5AuX03E7GjeJdAisR6HPPSpRcpm5KfPEcF/UrdnXPlulhM
+	 RE+A27SGFmG0aztBkZ2vL1zwq9OjVtPFUkqcoAEtnxZvP38gXjNXuPtKQi0+U5OTIRncY
+	 lGHmYH9Rt0kICjl2ktvPN+bbUZIy5EnIQSXYBVeQIUU2cbcb12ZtvonzaS3+h+CzWOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfiHqIlY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=Xz9+MHQp;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6591606A339;
-	Wed, 16 Dec 2026 21:57:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7CE606A31D;
+	Wed, 16 Dec 2026 21:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC7CE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfiHqIlY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 246AC1F00936;
-	Wed, 16 Dec 2026 21:57:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797458254;
-	bh=tTNEeObQXK1JaZGVoSFuCs8h/9BCbz0EvisRMLoNwWA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OfiHqIlYL4psNx4C8vUeOb0YUw8vdo1CaZ0LLcbfxEwp86v2r3hH/JBOEAtGu+HJz
-	 2jlxT+W9c4yXoy87uEeAO+3g4B4xJ7OVd4mWeJ5VtMx/kcs3w2eL4KvRNMlz5Jzgfa
-	 ZXcGGmoAcbwyGP6+nOB/rKRkNUfXHnnvMq1zwaunBEWn9v3eXvG0v1smeOxXQ/T+8K
-	 DYc6YGWkmvB5M7u0QpUa/qj+05yNJFr4UbanxDrZ6yLwzlOQ7Wyl53RF0nBeEyIHAL
-	 VaRLpuRYq5JC/4X0xBg0x4lQ2MopIPonpgBplAva542szLlNQ+DFxaOwuwQjfiHwvy
-	 c+MjdGQnwGHlA==
-Message-ID: <sashiko-outbox-274067@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 31/37] KEYS: trusted: Size payloads for larger TPMKey
- policies
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ahmad
- Fatoum" <a.fatoum@pengutronix.de>, "Ard Biesheuvel" <ardb@kernel.org>, "David
- Gstir" <david@sigma-star.at>, "David Howells" <dhowells@redhat.com>, "Dmitry
- Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Biggers" <ebiggers@kernel.org>, "Eric
- Snowberg" <eric.snowberg@oracle.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, "James
- Bottomley" <James.Bottomley@HansenPartnership.com>, "James Morris" <jmorris@namei.org>, "Jason
- A. Donenfeld" <Jason@zx2c4.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Jonathan
- Corbet" <corbet@lwn.net>, "Kees Cook" <kees@kernel.org>, "Mimi Zohar" <zohar@linux.ibm.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Peter
- Huewe" <peterhuewe@gmx.de>, "Randy Dunlap" <rdunlap@infradead.org>, "Roberto
- Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "sigma star Kernel Team" <upstream+dcp@sigma-star.at>, "Sumit
- Garg" <sumit.garg@kernel.org>
-In-Reply-To: <20261216210111.2704474-32-jarkko@kernel.org>
-References: <20261216210111.2704474-1-jarkko@kernel.org>
- <20261216210111.2704474-32-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=Xz9+MHQp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1797458345; bh=cELTwRS+YtOALej1FvlPEi3Jj9/BesJe9/kwRpPG2nc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Xz9+MHQpkqHCIHPedNQgPzxu77wnXaaKGc0X6bs1x37Rhhxh1HbZxyMN8YLrjkmUl
+	 6g4MmIgSKRjlGbeLSjzCmiXULrQ/Q+7MkIzvfzO2CbqWIJgYkN2TcSKBS+YmqJptN/
+	 zhUPzebNs5TXLV4cncZG0I9VEcIMkdoy8kiKsykg10vsPGV2uhSGQuI6JQXPcEthtU
+	 TsN80IpF4L0rB0iMIwIBcCz40vKgW0mjZu+mzqJ2T7c7c3AQh768eU6KigS28OiVhI
+	 KomKwnAF3S/q3KyP04MMaQHP6gsMOz+h4ExsoMvAZI8en28HdbkbGljgZKx+UEcFpB
+	 /PfaKNzW4v5jg==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id 802BB565; Wed, 16 Dec 2026 15:59:05 -0600 (CST)
+Date: Wed, 16 Dec 2026 15:59:05 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Josef Bacik <josef@bacik.io>, Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ima: don't print the raw value of a kuid_t
+Message-ID: <ayMJqQ8tNQvMmQ7x@hallyn.com>
+References: <20261215-b4-ima-show-ids-v1-1-ab25149a44c5@bacik.io>
+ <85375dc867b33a59cc40e5ea8e6b5fc74cc27b28.camel@linux.ibm.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -73,66 +66,28 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:57:32 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <85375dc867b33a59cc40e5ea8e6b5fc74cc27b28.camel@linux.ibm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KEYS: trusted: separate __free() declaration and allocation in
-  datablob_parse()
---
+On Wed, Dec 16, 2026 at 04:49:49PM -0500, Mimi Zohar wrote:
+> Hi Josef,
+> 
+> On Wed, 2026-12-16 at 15:18 -0500, Josef Bacik wrote:
+> > ima_policy_show() prints the raw values of kuid_t and kgid_t, which only
+> > happen to be the ids in the initial user namespace.
+> > 
+> > Use from_kuid() and from_kgid() instead.  No functional change.
+> > 
+> > Signed-off-by: Josef Bacik <josef@bacik.io>
+> 
+> The patch looks fine, but what is the motivation for it? Reading the securityfs
+> IMA policy file requires CAP_SYS_ADMIN in the initial user namespace, so the IDs
+> displayed will be the same as before.
+> 
+> Is there a cover letter, or a link to an LWN article, that explains the reason
+> for the change?
 
-commit dc9df532d57bd80bf8ce29e013e82662fa95c2d3
-Author: Jarkko Sakkinen <jarkko@kernel.org>
-
-KEYS: trusted: Size payloads for larger TPMKey policies
-
-This commit dynamically sizes trusted key payloads to support larger
-TPMKey policies up to 2048 bytes and 24 commands, allocates policy state
-on demand, and shares payload setup between key creation and update.
-
-> diff --git a/security/keys/trusted-keys/trusted_core.c b/security/keys/tr=
-usted-keys/trusted_core.c
-> index 5603718526dbf..2e4c6fc3b1b27 100644
-> --- a/security/keys/trusted-keys/trusted_core.c
-> +++ b/security/keys/trusted-keys/trusted_core.c
-
-[ ... ]
-
-> -static int datablob_parse(char **datablob, struct trusted_key_payload *p)
-> +static int datablob_parse(char **datablob, struct key *key,
-> +			  const struct trusted_key_payload *old,
-> +			  struct trusted_key_payload **payload)
->  {
->  	substring_t args[MAX_OPT_ARGS];
-> -	long keylen;
-> -	int ret =3D -EINVAL;
-> -	int key_cmd;
-> +	struct trusted_key_payload *p __free(kfree_sensitive) =3D NULL;
-> +	unsigned int key_len =3D 0, blob_len =3D 0;
-> +	unsigned int blob_size;
-> +	int key_cmd, ret;
->  	char *c;
-
-[ ... ]
-
-> +	blob_size =3D old ? old->blob_size : max(blob_len, MAX_BLOB_SIZE);
-> +	if (!old) {
-> +		ret =3D key_payload_reserve(key, struct_size(p, blob, blob_size));
-> +		if (ret)
-> +			return ret;
-> +	}
-> +	p =3D kzalloc_flex(*p, blob, blob_size);
->  	if (!p)
-> -		goto err;
-> +		return -ENOMEM;
-
-[Severity: Low]
-This isn't a bug, but the Cleanup API convention is to define and initialize
-__free() variables in a single statement rather than declaring them as NULL
-at the top of the function.  Using struct_size_t(struct trusted_key_payload,
-blob, blob_size) in key_payload_reserve() allows declaring and allocating p
-together at the kzalloc_flex() call, matching data in trusted_set_payload().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216210111.2704=
-474-1-jarkko@kernel.org?part=3D31
+And again, as with 20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io ,
+the from_kuid(&init_user_ns, kuid) is effectively the same as __kuid_val(kuid),
+just with a bit more work.
