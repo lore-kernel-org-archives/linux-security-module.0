@@ -1,99 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452233;
-	b=QIMJnqazU9DzoTCVSd0c/95N8rCdh3uHeGyqMoPzpL/YbEoGjCXEQDltnjcMIWTD1/8Y
-	 xcm44fLvW2cAInSzJrp2Zo7ZsD3+jydsv5Mh/Psy2Zw4aRmrPLZdg73WW48x4Cel8mzP/
-	 kip47cg3BhKbvMxC3uJfSm4fnedZMl5tXuO575MwoLFyqQIQObMMNLW6l6X+uIHKgF/Gx
-	 5FIcLi29CwWlODCBbEOSyt6ARZlGj6HT5UrhqjzAH0e1hERVL74qB6svhtEijE/i8qKDL
-	 /q7o+Y+qsm4JrdeY8bT1d9V+M/xdQGJqkYb6MqL2t8SdAiZ67w8ePxmC5wdwcijocdA==
+	t=1797452348;
+	b=2eHh1XBzG2s/R8C3ZAK/De85JuyatV3f00mHXBHv+BOkV5H+W/FR/K9IPBW6LGNXRiKF
+	 V+Ca36DZ9/N2yfyI7DSXViN1IuD1KgDohwt6pfsS63PrqudZ9er5rSy4p25OoGJ8V4bcz
+	 KCq1lfrgkeTO71Z6+2X967wnr73z1vAHTkbAWIFQRzAZ5ERB0PWloXws58hQbsibKtIxe
+	 x8OL3ZWr0sWJdX/zzOHXNqJtk18NmBIdYK1W+uBUG5V6QkxsxI0giDN94xzv4kGKBty93
+	 dyB9qS9M4A79wb9DmYrK/2oihpyT5orwEIL102SQ2R2w8gTqrkNQx+OW6PsM8Pdkbpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452233;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=TN0mkQbOZgH8wmU2zMG7c8gbfFBWH4oPWaciqGXC4bk=;
-	b=c0O1FMyv05vCs9lq/Lshk1o9WP3FzbWUDBM/B9IYrBpPaNttcS5qOSc6G2hZH7/61121
-	 9mWSQ6lKvGT7RrO34mscFmJiKIuzTQe4AiGu0SQHyWrJTunAN8Phe0fdD0/8yHUq6tLxD
-	 0K+sRjWqZV65YqPHbRNEy9p3QeL05MrXfZknjh3yZtMXppyAlvtzYya5g9RFPPiGKMuVJ
-	 rdVy+cdss4xywWfOLJ+bjPufC6lWwl2R8UYkwCUPV01fMIix8IzqIeW+T/YCDoQ9NzHdG
-	 Nf/WpSGkX2iI2Ysplb/yNrrZv4Yx7IhADccl5ZlAuL+lpIevwpUvhxBUGBZ1wYRpGPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452348;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BoYXRWQIPbNTP/NHEvEGskdErEEkvOZXdC2acfPy2GY=;
+	b=W9dJq1RenvhvimDWPDWp8ZxwUn6ryJUwj4NPxooyfh1RxgoSBdYYOn5KZbttwOzz5k0l
+	 Dk1Iy3IHlClKtiH7mELkWbC5g8+5LJBAVvHX85fNPC7IzFQMJSl4og1Gnp7e7tYIR//ex
+	 /jRM/1ERLPO+pnOM1xGw9v+k1YaSwAJrlahWeA/q1dKURm2J2Py+BzXIuWO8lNLUOvgG1
+	 ftmSPuDu3djeqHZQb+TzJvJgxCIqjy9j1ghaxw7v2nHUhkbWGcuVC3IhZOZCnQgrfvU6Z
+	 99Hmjw5UmPwdZAkt+pQxFin4noy4+FalVBR4vltD1HEo52BSDg8YkT5IoVkxJL2yf4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BtKnpIqW;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ldt6UIWZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pAS49zz2;
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA7160A2607;
-	Wed, 16 Dec 2026 20:17:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA7160A2607
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFE1606A68F
+	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 20:19:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DFE1606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BtKnpIqW
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGG0A51054487;
-	Wed, 16 Dec 2026 20:16:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=TN0mkQ
-	bOZgH8wmU2zMG7c8gbfFBWH4oPWaciqGXC4bk=; b=BtKnpIqWeSCoRnOaWswK65
-	MX07/1ynhuK82IcyOvyLlJ/970VacsMwRaSgoAm5wf3Zft7hplWGm0vT3KouReu4
-	Ebwa+DA6J2u9kzbXGMPdJHjRXYefpKZH9vn7Yv5Z7pHOgRk8rNP4hxBUocZr2fxK
-	y45TH08W2A5k3r9vKdzZ+7T5hjncotBjf5mQpQb/88uYymqmoFUWE6leR0frayC4
-	c0ELalTFLheUSnLl75VVk/b4XYLUw3CF7GupYIKDiap3iKsOpszkEnN+zlzVpPqb
-	lRikxwD/eDugKgtMmxBaj0Yrfn0XKnUzlA2SPj4v7+GJeuR2Dgk4qiAoxhv+v8uQ
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpv874-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 20:16:57 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK8QZG1504620;
-	Wed, 16 Dec 2026 20:16:56 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h7xrd-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 20:16:56 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGKGt5o61997564
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 20:16:55 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5D2B25804E;
-	Wed, 16 Dec 2026 20:16:55 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DAB0A5803F;
-	Wed, 16 Dec 2026 20:16:53 +0000 (GMT)
-Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.106.89])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 20:16:53 +0000 (GMT)
-Message-ID: <e9e7c29f0bf5725adf4522017f05905d84b5947f.camel@linux.ibm.com>
-Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
- is unavailable
-From: Mimi Zohar <zohar@linux.ibm.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, Volker Diels-Grabsch <v@njh.eu>,
-        David Howells <dhowells@redhat.com>, Paul Moore <paul@paul-moore.com>,
-        James Morris <jmorris@namei.org>,
-        "Serge E. Hallyn"	 <serge@hallyn.com>, Dan Williams <djbw@kernel.org>,
-        keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
-        linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-        nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261216193144.GA2008@quark>
-References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
-	 <20261215201803.GC3183571@google.com> <ayGvDIXL4yrTgF5U@kernel.org>
-	 <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
-	 <20261216193144.GA2008@quark>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 16 Dec 2026 15:16:53 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ldt6UIWZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pAS49zz2
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 1C7691300672
+	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 15:19:07 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:19:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797452346; x=1797455946; bh=Bo
+	YXRWQIPbNTP/NHEvEGskdErEEkvOZXdC2acfPy2GY=; b=ldt6UIWZZdG8+WGqc4
+	lN4YKAe9pD1iiytAD2/icuv9fu3NZq69fztanTI32YQEkfkRFNeJi2cmtgv6umht
+	67PHLUFn6gby6y7QxwqW9eUccjt07lW2v0DQXQJoA5mlz6unYaSW1lmEinhka/QP
+	dWMaVL6cpdGJBU8VKUufTUE95W7nNq0YHjOmwvTx4qTUs2ufE/hd0GAYZ7z/ab/w
+	PmvjsAmBnvsZQYCZp4ewl1V0QsscDR7yTNU5CMQbR8nv6BtT2bSGgKRXtbLM8zVr
+	BNmJL44jTdSpS93z72I3Ry5qNXZu90GUV0LNDqq+GYnrySm0fPStznbJV76ux2Im
+	Oa3Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797452346; x=1797455946; bh=BoYXRWQIPbNTP/NHEvEGskdErEEk
+	vOZXdC2acfPy2GY=; b=pAS49zz2yfQ1W5idtjRWSp7D2TRXzn63SVSEhzetHyM4
+	ZmqgrTRljFrBF8WITk5iYNeqM+46khya7jLiQ8c5pUXcioyJa4YnKi0G+Z4yQxG2
+	hDxFxeJj/oDW7cubMD0IC1TWfYW3csDR7PlukMNrI7qm5uWtelaF6JkMlWu+gjWS
+	fSCR+Vm/Aeewv5rYJaryUpgoeB3UvOlHRmzjlc01jd6IY9yHbUkhZ3StKd+R0z9J
+	aD4KhsFr6oCVVTeD78GlHKKCT+gZemiiUZ4eFhswkXtHFUtJNklRLvj6Vxz3CWpK
+	JRshPuN510QFxzrtPz3/b/7MxmanUZOOwgY2pRXDSw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797452346; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LXNlY3VyaXR5LW1vZHVsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:A96JL6utKpjxueUrjZ2PnGsj/sGPiWbsREUkI5j0U7XRgwI
+	LgHSl04Uh6o+UVcY2glACtt52igeOAH0nmK2qy2Ed5wRWUx+8L+jYAM9PuZMX4Ys
+	DSGMHfF2NSRktadvrOHQucHMGqqqxE4dtEgOKu/KIZfJ+MvLRALhVT8vYuKxTO+a
+	LpEfjR1BsVxyoatVDGznygQ67QW1K3EBEp48M6VFZaRG3u48GmPwMWQ0Tfk11Dgu
+	lq1/oJ2ZNPjmhzFVQfzIJsDTlo99PLCMDSkWepLVZHKi/NpwUXqz8S9/tvoEE6d1
+	N2NBpiSpewdjt6pGLTPWqQWbxF6zw3PzGGjO0Xw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:RigGJbEVfA7WY7Mi5l0Ijl66ry8XBy5OkglYVpJhJR8=:garPL5mJmyPYUo0rr55A8tdImxe+yDdHVik7xTZJC2g=;
+X-ME-Sender: <xms:OvIiayevqHits1mBI8M_CkyVTP1VQYVLHOmlK8OOCHQXr-gXujnGSQ>
+    <xme:OvIia3BxshKiTnOnwKiLMXy0xzo6O5Dp5wx6SFp5K0tOgSbzF8IShIe9yp6Rgz5MC
+    VvtZSj4kXmGgVn209fzuRmaTR63hzJEjFgXpg6q_gkgDcOa5DaFZ7M>
+X-ME-Proxy-Cause: dmFkZTEAr0/yUxzrv13sJpaTLX0js8Rb+wL58G+3xzuVmqQH/JjfdcXrEe8fCdt4oGjDhM
+    xuSWtszogdT5Hyq29gCZO9VGpQbebwxgoU/Dxd+KDuAQjfBqIEg5GmVdqjeUTZs9QrUhou
+    d2R9gAssbPqSf4Bq5/3bu+TZimnAzAgsMEnrj8lUNsy9eC2fxSideZpqSCCvhdkFGg/1ow
+    0Hhs6g/N9Nd0SbC5D4gpIUNlRQHqLV+cGk/mhy8tvuk32D+fR0bNnFQwBAGWUnWbeo5pFl
+    X3VK7lVH6JyfFdiHaQbXVt9GhOagHOx19209z5S1QIGAPaVJ/9Oncq1TsStCOIQ65/5wAc
+    VgXfVzyFoteokeAvBLr3ffSPY7JHsUmezGnEv8jfeWKk0GhWUjQjTDVZ5ht01UlAddcU8X
+    nrLHrIoMO6z939H5o1KrcX4qlFxytQSySSZ08c23p9VDp0SOoY8upSi1MVTqnuQGvl7J6g
+    t04hn9pRhUKnMY0AIecdY90+XfL2Hxf2CN8xT39HWwKhUioxmIwVtX20950fD5IcjZdImE
+    kHXLDbWqfvoVCHhgKir6ePycFcEBold32cyI+KtjxCk7V6W0bMgJCQplV5iZL/IpbenZ9I
+    3ZMBEEmuuaFyaVk8/AAQia6VA47aEMSwdSlCTpmsEiRHoI69am70j9iXgeBw
+X-ME-Proxy: <xmx:OvIia4qTy9MkK3xck6Mmzr-5uEDv5wXU_YeyHW4K04RbT2nnG2xmVg>
+    <xmx:OvIia3kncMdfwnlHk9Foy3_nupj6km790e6bpW_iQUX3TPvLVbaMoQ>
+    <xmx:OvIia4zM_FV4MHD55iPteEEtFdQT1467SSKRLALPr3rdFAmYH1ZQHQ>
+    <xmx:OvIia_8g6qyVtMiM7RUGNNzzB8PYYjVzChIJb3Y19M31ISLRo_W3ow>
+    <xmx:OvIia8fdqB3C8vzlh-dqklNBN1lBBotSz4cr69rP9KvOw9qE7n7bziHV>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 0DBCFB6006F; Wed, 16 Dec 2026 15:19:06 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -103,85 +114,93 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: n9P0KsxAnuBah8pXF3TSnqRIAau65FTq
-X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b22f1b9 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VOdsjU0jnwBH3M77D2AA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA3OSBTYWx0ZWRfX7qOUgwvjNY6V
- UYo0x5ue3ir7nGejH2GWYAxKKhPPQUk72+oypBYFPykIAE0MPzAVKwImPcPd4j03kV6hFbCKjUF
- qRLi9baVrb0/FoFmdaJPkfe69+jVyvE=
-X-Proofpoint-ORIG-GUID: n9P0KsxAnuBah8pXF3TSnqRIAau65FTq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA3OSBTYWx0ZWRfX7JXkBcM0+1L4
- GdeftH1IbZt6LI4a5Ok4gLRP9P5HXTZsmB96B3+u8lBm2v4dLx4D6X/CENQhVDnkM5k/B/oz6DZ
- Gc/k8Zvij/Jn4BE2K7L+q0Q36ZkGA7qHa11L3GWZOdcOdtSXH+yc9Io6WPdkY5qmdHSySnQAD+f
- 8OTBZGhb162l0XhuoVaZcjKTGWoeKI2x0y+VUPeEnULiBvmAclh/oW0laJYnJT2hcQ3aBHd8uWQ
- sSpjFvtfaMkXCVKO/iHwPOVgG9Uz9ejSPdSGPSQeZvE+vTv8TIbXjOofS9Yf8sD8WXHd21bu1Xv
- 05LRMUVikw1ubYy6zjkJxgmgpjI8rGGfxjLxJ/ugw3xZ4ZvD8waEBd7fXv8XSyZWv/PIGAY5PX8
- u/VarATghKbqYOG6lQPxou090XkknjhwFBMsBIIXnwXG6RS4MzoQdmvN141WxAo4svhuzotaQso
- ojWT/+c8Yv3zD8LNzCQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
- spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160079
+X-ThreadId: AJGi-k0JECuJ
+Date: Wed, 16 Dec 2026 15:18:45 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Micah Morton" <mortonm@chromium.org>
+Cc: "Paul Moore" <paul@paul-moore.com>,
+ "Alexander Mikhalitsyn" <alex@amutable.com>,
+ linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io>
+Subject: [PATCH] safesetid: don't print the raw value of a kuid_t
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Wed, 2026-12-16 at 11:31 -0800, Eric Biggers wrote:
-> On Wed, Dec 16, 2026 at 11:58:07AM -0500, Mimi Zohar wrote:
-> > With this patch, encrypted-keys can load even when "cbc(aes)" isn't ava=
-ilable at
-> > init time, and cipher allocation happens later when encrypting or decry=
-pting a
-> > key. However, if a system loads encrypted-keys and then enables
-> > kernel.modules_disabled=3D1 before those crypto modules are loaded (and=
- they
-> > aren't built in), wouldn't "cbc(aes)" remain unloaded =E2=80=94 potenti=
-ally breaking
-> > existing setups when an encrypted key is actually used?
->=20
-> kernel.modules_disabled=3D1 is rarely used, and anyone using it is surely
-> quite used to maintaining the list of modules that they explicitly load
-> at boot.  So I would be surprised if this issue is blocking.  I don't
-> recall people raising this with any of the other uses of the traditional
-> crypto API, which is fundamentally based on dynamic loading.  There are
-> many other examples where crypto allocations in initcalls have been
-> removed, and this issue hasn't gotten raised.
->=20
-> If it's truly a real problem though, then this is just yet another
-> example of why directly-linked library functions are better...
->=20
-> Note that the AES-CBC library is available in 7.3 and later.  So we
-> could go ahead and switch encrypted-keys to it on mainline, but with two
-> caveats:
->=20
-> * The change won't be backportable to earlier kernels, as the AES-CBC
->   library has a lot of dependencies.
->=20
-> * The AES-CBC library is currently slower than crypto_skcipher on some
->   platforms, as not all the arch-optimized AES-CBC code has been
->   integrated yet.  (I am working on it; x86 for instance was done in
->   7.4.)  This might be acceptable for encrypted-keys, though.
->=20
-> One option is two commits on mainline: one that adds module softdeps on
-> "aes" and "cbc", and the next which switches to the AES-CBC library (and
-> drops the module softdeps added by the previous commit).
->=20
-> I wrote an experimental patch for the library conversion earlier:
-> https://lore.kernel.org/linux-crypto/20260707053503.209874-20-ebiggers@ke=
-rnel.org/
-> (It may still need some work, and it would need to be resent.)
+The warnings of SafeSetID have the raw values of a kuid_t and a kgid_t,
+which only happen to be the ids in the initial user namespace.
 
-What do you think about a hybrid approach that can be easily backported for=
- now?
-Keep the existing aes_get_sizes() so early loading still happens when avail=
-able,
-without failing init_encrypted() or needing the AES-CBC library backported.
-Going forward, we can switch to the AES-CBC library once it's ready.
+Use from_kuid() and from_kgid() instead.  No functional change.
 
-Mimi
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+ security/safesetid/lsm.c        | 16 ++++++++++------
+ security/safesetid/securityfs.c |  8 ++++----
+ 2 files changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/security/safesetid/lsm.c b/security/safesetid/lsm.c
+index d5fb949050dd8..2e52898ce75cd 100644
+--- a/security/safesetid/lsm.c
++++ b/security/safesetid/lsm.c
+@@ -118,7 +118,7 @@ static int safesetid_security_capable(const struct cred *cred,
+ 		 * set*uid() (e.g. setting up userns uid mappings).
+ 		 */
+ 		pr_warn("Operation requires CAP_SETUID, which is not available to UID %u for operations besides approved set*uid transitions\n",
+-			__kuid_val(cred->uid));
++			from_kuid(&init_user_ns, cred->uid));
+ 		return -EPERM;
+ 	case CAP_SETGID:
+ 		/*
+@@ -132,7 +132,7 @@ static int safesetid_security_capable(const struct cred *cred,
+ 		 * set*gid() (e.g. setting up userns gid mappings).
+ 		 */
+ 		pr_warn("Operation requires CAP_SETGID, which is not available to GID %u for operations besides approved set*gid transitions\n",
+-			__kgid_val(cred->gid));
++			from_kgid(&init_user_ns, cred->gid));
+ 		return -EPERM;
+ 	default:
+ 		/* Error, the only capabilities were checking for is CAP_SETUID/GID */
+@@ -171,12 +171,16 @@ static bool id_permitted_for_cred(const struct cred *old, kid_t new_id, enum set
+ 	if (!permitted) {
+ 		if (new_type == UID) {
+ 			pr_warn("UID transition ((%d,%d,%d) -> %d) blocked\n",
+-				__kuid_val(old->uid), __kuid_val(old->euid),
+-				__kuid_val(old->suid), __kuid_val(new_id.uid));
++				from_kuid(&init_user_ns, old->uid),
++				from_kuid(&init_user_ns, old->euid),
++				from_kuid(&init_user_ns, old->suid),
++				from_kuid(&init_user_ns, new_id.uid));
+ 		} else if (new_type == GID) {
+ 			pr_warn("GID transition ((%d,%d,%d) -> %d) blocked\n",
+-				__kgid_val(old->gid), __kgid_val(old->egid),
+-				__kgid_val(old->sgid), __kgid_val(new_id.gid));
++				from_kgid(&init_user_ns, old->gid),
++				from_kgid(&init_user_ns, old->egid),
++				from_kgid(&init_user_ns, old->sgid),
++				from_kgid(&init_user_ns, new_id.gid));
+ 		} else /* Error, new_type is an invalid type */
+ 			return false;
+ 	}
+diff --git a/security/safesetid/securityfs.c b/security/safesetid/securityfs.c
+index a71e548065a9d..945ace17e5705 100644
+--- a/security/safesetid/securityfs.c
++++ b/security/safesetid/securityfs.c
+@@ -105,12 +105,12 @@ static int verify_ruleset(struct setid_ruleset *pol)
+ 		if (_setid_policy_lookup(pol, rule->dst_id, INVALID_ID) == SIDPOL_DEFAULT) {
+ 			if (pol->type == UID) {
+ 				pr_warn("insecure policy detected: uid %d is constrained but transitively unconstrained through uid %d\n",
+-					__kuid_val(rule->src_id.uid),
+-					__kuid_val(rule->dst_id.uid));
++					from_kuid(&init_user_ns, rule->src_id.uid),
++					from_kuid(&init_user_ns, rule->dst_id.uid));
+ 			} else if (pol->type == GID) {
+ 				pr_warn("insecure policy detected: gid %d is constrained but transitively unconstrained through gid %d\n",
+-					__kgid_val(rule->src_id.gid),
+-					__kgid_val(rule->dst_id.gid));
++					from_kgid(&init_user_ns, rule->src_id.gid),
++					from_kgid(&init_user_ns, rule->dst_id.gid));
+ 			} else { /* pol->type is an invalid type */
+ 				res = -EINVAL;
+ 				return res;
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261215-b4-safesetid-ids-7c2002b82d2b
