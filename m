@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398094;
-	b=Gqtk0wb/3bIAKm04UYpLN6QBEu6rKCb00yIna1nfeOsiSVRTkCo+hiI6bbvAxCnM708F
-	 0vf5zrJZ1mTxEHlVVDQmPu3x76aUshar4yfhTLAVgiikbs9vUSXeO94R7yVxf2tzHnCOn
-	 kxKhpKs12a1W4DSd3xv6gajveIIBa7vGSF/bObthSNoekb5GOhHq6ck8PTUXTUU0Q0God
-	 /xzRWs9T6TJFx4rBnA6/cQtpUNuZ6nNezr/oXkvtVHLuHlNagWkNK57m1ykKH+50OR3Mc
-	 FMfCZPFHCkapatlidcSAMO0frkxXOaL229EaId6mqh40S+tsIzrvVDWmZwmqpKpcpEA==
+	t=1797406818;
+	b=TB44XwDmJc+MZdiiQfkzT+HPU4ib1hLxX7RIyThH9PfMgbirVPBWSzmjhOEV34Lr2DNN
+	 gmwF26HaiS5agv98vG4Znj682jz1eE5qUK0uvgDzEFli8sCehevWXkiC8PbZYcsK8WBJc
+	 TqI0L63TK5wmzAEV3XsU4RcAu0j1Uk9T8RX4YUYDnNApmQ8qtN7VhI5ev7W+401FFe8w0
+	 gB9Pb3eC8vMat+V/SwWzUzQ4dHfmVbCp2swubiORPeO4ru/flxhBTJK4SuOBRql3ASUHQ
+	 w79TGogR04WtzKmnF/7i5QePOXceqJ01GBYkhZxS/SlDkj0z5mtp5pEKq6/fzbcWUmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398094;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7HAV18kHJzMIgKIGnepvQEMYCzOEWRsEDj915TXc10E=;
-	b=fpxyUBmgtSpabPsZ9Ou537285tKoDSAALRXLEv+zl1hI5GOMdzmGournI2HAfE7j7vx6
-	 x3U81RgmuZKrFu7IlBNwBQAGFcMw1bTDflssf0uHApBWiVDh45yA/m42Nax01QsBnuQHe
-	 fA1oc+3z8j3Dk9+VtDeeL+NQOTboNd1sKJ7HjpL/lE1Gc/KJqXK57V3BIUeA+CZ8JJBRN
-	 boOMjblFCEv9Kj1tDJQ6WypiJfLlaArAX+Q5aDqxvY9uuNzQf7JlXrV84N6kKQTL3moEx
-	 Sd2KwvKZYySXw2ldOn4neL4kLhfObwGYxExUmkJ/lWSj2tV8d2qAOF36Nxip55X0GDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406818;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=23yDGn3sB8tEOFJtGtJJIQMjNn/JEGaBxylUnVEMZGo=;
+	b=Hk89hPletnrXN0U1K4Ccd37sDIdO+HKf2pJNzj4EWbtryBm2L8PGvx8iIvdufwOEwqYC
+	 jS12GjPbAFsZASkY7VllbmNrUlxVvfVbh6S0k9DnxS6fVRCEBEkt5oMAeXxLo0ROCf15+
+	 ejtiUHGgnEZZT1v4tNVHmIkJFVQZaaQOzHtiwbf2mXGIR3r5Ax7zuExJwq8TkIhYTMPhX
+	 ZDF7unWDG0xiD+aQuo9SOvw5Bp6gazaOM0aYkwHAZgs09+x2pBheF9YJEcOShAtUDRmSL
+	 X1jEzWcNLVeVEIT+dzwV7QZcv4LCB7Jim6BeYOg+v8eGXNFxQBLwLebxwqBum+mJMxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iurQ9kS5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0hKhOYQa;
+	arc=none smtp.remote-ip=113.46.200.225
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53BA606A31D
-	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 05:14:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F7C606A31D;
+	Wed, 16 Dec 2026 07:40:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F7C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iurQ9kS5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 218C11F00936
-	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 05:14:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797398094;
-	bh=7HAV18kHJzMIgKIGnepvQEMYCzOEWRsEDj915TXc10E=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=iurQ9kS5Yd9pHo9lBdZ9Gm+QzTRWYjVh5CWLR5ZVoqj3vVB/xuaB34qV+hB+qSUgH
-	 pbk6fuP3tmO8iwiHQPeFyFTOlVmXteqWa+zwqikdUdqo/tc56gMgvhUk0Ll1W1IRe2
-	 oE/4hzJSOokbYOx48IEeiLYtturdWzIU11mpqD5wq/tTrE1IdTTM2OjIX/Rntw+/qa
-	 N8K9V2+t20jAkCI9aA7guQVRBxEhznryMoyJ9LqtZYy1d9fCQciOaVzUac7APBHaFQ
-	 g0LAUy+yqQSHK7LPc5TsOYX9hvt3JPNqcg9sUp0oGRHbynYEA3y6XSLyGN9dIWyOfX
-	 nNaUfqnw/wKBA==
-Message-ID: <sashiko-outbox-272145@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] landlock: Index the TSYNC threads to avoid quadratic
- lookups
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261216-landlock-tsync-index-v1-1-951011252e9d@qq.com>
-References: <20261216-landlock-tsync-index-v1-1-951011252e9d@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0hKhOYQa
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=23yDGn3sB8tEOFJtGtJJIQMjNn/JEGaBxylUnVEMZGo=;
+	b=0hKhOYQaO7a6QdWzrjSxcggac2Raqsn1hfQWviCmlsq1K0FbuaUcg4QoVzzpAFBjY0GWs+RGz
+	HUbjVBpaU/pc+rR2APCODPvy0Tu7c+qI417HHWRC4yJzvAiHNLtCAiQU/QGFHR3RG/qjJfYsIbP
+	zrRce1J1FCiUnQE3BHSJ5XM=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jq5Pp1gz6z1K98h;
+	Wed, 16 Dec 2026 15:38:38 +0800 (CST)
+Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
+	by mail.maildlp.com (Postfix) with ESMTPS id 7CC894055B;
+	Wed, 16 Dec 2026 15:40:10 +0800 (CST)
+Received: from [10.67.110.140] (10.67.110.140) by
+ whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 16 Dec 2026 15:40:09 +0800
+Message-ID: <35a60120-7d20-4a0e-a0c5-e5b1cf8fd129@huawei.com>
+Date: Wed, 16 Dec 2026 15:40:07 +0800
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,80 +62,40 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 05:14:53 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 8/8] selftests/lsm: add lockdown securityfs test
+To: Xiu Jianfeng <xiujianfeng@huawei.com>,
+	<nicolas.bouchinet@oss.cyber.gouv.fr>, <paul@paul-moore.com>,
+	<jmorris@namei.org>, <serge@hallyn.com>, <shuah@kernel.org>,
+	<kalevi@kolttonen.fi>, <maguicai@kylinos.cn>
+CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
+	<lujialin4@huawei.com>
+References: <20261207114433.2340643-1-caixinchen1@huawei.com>
+ <20261207114433.2340643-9-caixinchen1@huawei.com>
+ <c6a14184-2e3a-4e83-81aa-04f97ae376f2@huawei.com>
+Content-Language: en-US
+From: Cai Xinchen <caixinchen1@huawei.com>
+In-Reply-To: <c6a14184-2e3a-4e83-81aa-04f97ae376f2@huawei.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ whupemk100010.china.huawei.com (7.152.184.41)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] landlock: open-coded hash_ptr()/roundup_pow_of_two() and missing
-  log2.h
---
+Although securityfs is selected, an ENOENT error may still occur if 
+securityfs
+is not mounted. However, I have observed that the 
+correct_lsm_list_modules test
+return FAIL when open fails. If we no longer consider SKIP and instead 
+directly FAIL,
+then there is no need to consider errno anymore. And this code can be 
+written more
+concisely and clearly.
 
-commit d4bbe2237cf581178f2983c264ba144bb4a304ad
-Author: Zhuangzhuang Wang <3050681779@qq.com>
-
-landlock: Index the TSYNC threads to avoid quadratic lookups
-
-This commit adds an optional open-addressed hash table to struct
-tsync_works so tsync_works_contains_task() avoids quadratic linear scans
-when synchronizing large thread groups.
-
-> diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
-> index cfa73a2a67cad..64a781c71775f 100644
-> --- a/security/landlock/tsync.c
-> +++ b/security/landlock/tsync.c
-> @@ -10,6 +10,7 @@
->  #include <linux/completion.h>
->  #include <linux/cred.h>
->  #include <linux/errno.h>
-> +#include <linux/hash.h>
->  #include <linux/overflow.h>
->  #include <linux/rcupdate.h>
->  #include <linux/sched.h>
-
-[ ... ]
-
-> +static void tsync_works_index_add(const struct task_struct **index,
-> +				  size_t slots,
-> +				  const struct task_struct *task)
-> +{
-> +	size_t i =3D hash_long((unsigned long)task, ilog2(slots)) & (slots - 1);
-> +
-> +	while (index[i])
-> +		i =3D (i + 1) & (slots - 1);
-> +	index[i] =3D task;
-> +}
-> +
-> +/*
-> + * tsync_works_index_grow - builds the index of s with room for @n entri=
-es
-> + *
-> + * Does nothing if the existing index is already large enough.
-> + *
-> + * Return: 0 on success, -ENOMEM on allocation errors.
-> + */
-> +static int tsync_works_index_grow(struct tsync_works *s, size_t n, gfp_t=
- flags)
-> +{
-> +	const struct task_struct **index;
-> +	size_t i, slots =3D TSYNC_INDEX_MIN;
-> +
-> +	if (n < TSYNC_INDEX_MIN || s->index_slots >=3D 2 * n)
-> +		return 0;
-> +	while (slots < 2 * n)
-> +		slots *=3D 2;
-
-[Severity: Low]
-Could tsync_works_index_add() and tsync_works_contains_task() use
-hash_ptr(task, ilog2(slots)) instead?  hash_ptr() avoids the cast and
-already returns a value in [0, slots - 1], so the & (slots - 1) mask is
-redundant.
-
-Similarly, the loop in tsync_works_index_grow() open-codes
-roundup_pow_of_two(2 * n).
-
-Finally, tsync.c calls ilog2() without directly including <linux/log2.h>,
-relying on transitive includes that could break the build later.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-landlock-t=
-sync-index-v1-1-951011252e9d@qq.com?part=3D1
+On 12/16/2026 11:36 AM, Xiu Jianfeng wrote:
+>
+> Since this test requires the kernel to have CONFIG_SECURITY_LOCKDOWN_LSM
+> and CONFIG_SECURITY_LOCKDOWN_LSM_EARLY enabled, and your earlier patch
+> also selects SECURITYFS, /sys/kernel/security/lockdown is guaranteed to
+> exist. So the test doesn't need to handle the ENOENT case, and this
+> function no longer needs to handle errno either. Does that make sense? 
