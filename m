@@ -1,55 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423865;
-	b=YQj3HdEQwXImySp3EyRsVXS4/VOmGTid6O5zG4oIf7b0IJtx0g8+6V0+nVZZMwqsCNzy
-	 PL5mPngkEAGnDrkPw0T3bc/aDx83ESEXOdDqnWIGe9sIg1Ar/FsRfASGBGw2w06FpKVso
-	 gSMBqxT6Idy6V23NNAlSEdkw6u555m5EQ/jQBRo9YNz+sEZICvhXHLXycB10HZVhMh7lC
-	 tdb3NwKj208dnxomDtw57nslnJgSJcwwIw8SNDXKH/9RyLzUlQuaxo5RPnwGcLx+wSwTa
-	 +E4MBpX4ZSB8HbEP/S2YTfxdMchnITe2TtciFoil6FgTKOCtfwSO5n4Hx4V1tfBrfbw==
+	t=1797426818;
+	b=P4aE4RanDTqIvMJBEtmkCKIii1rT1jXp/jeXzFeiT1Bq1ZHWMvypUwVmjAT8iiH7chD2
+	 xgwkBqtGPxzF/3sGt4UVDdLAXVRNMdxufacakDMeBPNZguTPRBGBnmLKEpDRhPSXqdW/f
+	 o9H8oScXUNRCbtZH2Cz0X7V70Q0Yjd8v0Xp//zaUSiLtWvZt8M5PKwNDL0mlNWf1vyngz
+	 54NCuPDznzdzGOsd4vWQXgJWRWt3YO19cKkksxfDVtmBeHxTP0EftSlGawrJhTT1OVHiL
+	 lchH5mRl8traF2ieiPmIEMgtmXsyB5qraL7T1+eqPHAbqmHktyU5nQ0BLaBcKD9vQxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423865;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vbsMC0goiQjssVlISsLHmW32abiSsbSMcAoAT1rcl2c=;
-	b=WSVi7/EBJ7r3qClCH2BV0vc3lMtkgOQZ5M6AGxaJAURrclza0Iuo6Qhkp0g/66QhvRzk
-	 w3Yq4Zlr3ODGRZlKqiTjFGpw5lRoLo9MImrbndBU1ihnJ60RKCrzM9lAjQSWRtVgL+TdU
-	 HH8il2XBhrvb+vn6PpLkscVFJ2brPPBAwDFDvSrjiA7rhStR4VhFuc7djVBJl2GEjAtPN
-	 +bD2RdeavDaNx52O8GdQm52OqWxWFelsZ07c4X2YqX9NbdSMxRR+00uzu6CGdh1xDelwV
-	 Hv60dmJ6KLM8SW+p9/XwIjHDZwzUYM4X11HCQp+oy+oiuKRjQkUNYEfsCFMQufM552g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426818;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
+	b=g2xDhMxyH5+7o8bhG9XDrD3Y3qL2undP9H9oo+4kAj0dqejghfLyBrq85P+tPCRSkjl9
+	 FWP4Dl2eHOwormTLBO1w2Di8UGee89BLAq+2hjs2geIh9GjWu4Ad+hZoS8JR4Ji1O0/Rr
+	 ZgirScYLTPgWUhyVp4n0p3Z8Iz0/6szA+BwdSWi3Ppx/7O9iaiF2Uoz9FheGsTQwWu6Ho
+	 ET/njc0SHiYyM5HA3ue5rE370A4JICoT0Ec87Oqhm1h49zzldn5uKb15IkiyvhBKJf5Mq
+	 S0cDovKh6EykDPtLUSl2kr4DvaCWqXKovJjaca6c0FnjJZtp7vaUtRncy20vDSsaNAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ce8L6iJT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E73C7606A31D
-	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 12:24:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64122606A32D;
+	Wed, 16 Dec 2026 13:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ce8L6iJT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73E321F01566
-	for <linux-security-module@vger.kernel.org>; Wed, 16 Dec 2026 12:24:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FAA1F00936;
+	Wed, 16 Dec 2026 13:13:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423864;
-	bh=vbsMC0goiQjssVlISsLHmW32abiSsbSMcAoAT1rcl2c=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=Ce8L6iJTFErXjbSNgljEAnx0Pr2fXFXoBhb8wLCUB/YsOMAHgcELMx7jScekpgj5J
-	 1rxdIvqNlgokLMcX2l3ClfGUiEWGu/u6lfLs9Ef+hEwnwNRG+0Vl+bVpxdRns67X0Z
-	 JWvxM7taF2ZCvNZEAwUuQIoc+f36EYu0FfPE5jGbB87I8i92mSTmTBRLNT4qCB49U5
-	 683J5txdOqMpF5d1rRh4Pc/iYWrvbhXSkwyphDZSfBzXkd0I6PVI4BNiu8+uUd47S8
-	 KfgPJuMXkMw+DZlehyQxS/axgPGPsyMj5cvZSkClya597Wy07IcdB+nADaAm8gtDkk
-	 KcAlnpP9MIiJw==
-Message-ID: <sashiko-outbox-273011@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 0/9] Extend PKWM to support user-created wrapping
- keys
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261216105019.981823-1-ssrish@linux.ibm.com>
-References: <20261216105019.981823-1-ssrish@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797426817;
+	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HcuZJfotq3W6EGNafS3kXEu4Ztj4OqYkBIOleB6WAoOwMN9e2n39Y1K9fqIrb74w4
+	 Iao0UAYLBY28Z8CA84A5GsbeBCBdHYrsxhjEvfRHrvBNnHBnjM4G9FAw3DyaPPW2b1
+	 Gi/iPUz3/dWqaoVZE+fWKbv5GjS2Gsr9KI0K187/5IxyxhSJkXkQn+qaw4GqMIi7wy
+	 wa2Cj735hzW8SWiVJGiMCvS15NrOq6UHXXaeCE6RfUn5gBH4jo+3bOFXTDwfuFw9uB
+	 Goy8KF/kawnQe2chTb/K7RJZYO1jFCJ8cEwg777WCRAzMUbOoTnVWHmkArDIrbRV6Z
+	 C4WUBfEOxvIPQ==
+Date: Wed, 16 Dec 2026 13:13:25 +0000
+From: Lee Jones <lee@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 06/14] leds: add support for macsmc kbl
+Message-ID: <179681566585.43862.9041056175331497097@kernel.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,18 +91,230 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 12:24:24 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
 
-Sashiko has finished reviewing this 9-patch series:
+Please review, explain or fix the Sashiko review(s).
+If this is a set, this request includes the other patches too.
 
-- Patches 1-6 and 8: no issues found.
-- Patch 7 ("pseries/plpks: add HCALLs for PKWM wrapping key life..."): 7
-  potential issues (2 Medium, 5 Low)
-- Patch 9 ("pseries/plpks: expose PKWM wrapping key management t..."): 3
-  potential issues (2 Medium, 1 Low)
+> Add a LED class driver to control the keyboard backlight.
+>
+> This replaces the keyboard backlight support in applesmc.
+>
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> ---
+>  drivers/leds/Kconfig       | 11 +++++
+>  drivers/leds/Makefile      |  1 +
+>  drivers/leds/leds-macsmc.c | 91 ++++++++++++++++++++++++++++++++++++++
+>  drivers/mfd/macsmc-core.c  | 11 +++++
+>  4 files changed, 114 insertions(+)
+>  create mode 100644 drivers/leds/leds-macsmc.c
+>
+> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
+> index 7ec2c8d78..30cd64d41 100644
+> --- a/drivers/leds/Kconfig
+> +++ b/drivers/leds/Kconfig
+> @@ -729,6 +729,17 @@ config LEDS_ADP5520
+>  	  To compile this driver as a module, choose M here: the module will
+>  	  be called leds-adp5520.
+>
+> +config LEDS_MACSMC
+> +	tristate "Keyboard Backlight support for Intel-Macs"
+> +	depends on LEDS_CLASS
+> +	depends on MACSMC_ACPI
+> +	help
+> +	  This option enables support for the Keyboard backlight in
+> +	  Intel-Macs using macsmc.
+> +
+> +	  To compile this driver as a module, choose M here: the module will
+> +	  be called leds-macsmc.
+> +
+>  config LEDS_MAX5970
+>  	tristate "LED Support for Maxim 5970"
+>  	depends on LEDS_CLASS
+> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
+> index 4d4b08915..1ef8b970d 100644
+> --- a/drivers/leds/Makefile
+> +++ b/drivers/leds/Makefile
+> @@ -63,6 +63,7 @@ obj-$(CONFIG_LEDS_LP8864)		+= leds-lp8864.o
+>  obj-$(CONFIG_LEDS_LT3593)		+= leds-lt3593.o
+>  obj-$(CONFIG_LEDS_LTC3208)		+= leds-ltc3208.o
+>  obj-$(CONFIG_LEDS_LTC3220)		+= leds-ltc3220.o
+> +obj-$(CONFIG_LEDS_MACSMC)		+= leds-macsmc.o
+>  obj-$(CONFIG_LEDS_MAX5970)		+= leds-max5970.o
+>  obj-$(CONFIG_LEDS_MAX77650)		+= leds-max77650.o
+>  obj-$(CONFIG_LEDS_MAX77705)		+= leds-max77705.o
+> diff --git a/drivers/leds/leds-macsmc.c b/drivers/leds/leds-macsmc.c
+> new file mode 100644
+> index 000000000..095653765
+> --- /dev/null
+> +++ b/drivers/leds/leds-macsmc.c
+> @@ -0,0 +1,91 @@
+> +// SPDX-License-Identifier: GPL-2.0 OR MIT
+> +/*
+> + * Apple SMC Keyboard backlight driver
+> + *
+> + * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> + *
+> + * Based on drivers/hwmon/applesmc.c
+> + * Copyright (C) 2007 Nicolas Boichat <nicolas@boichat.ch>
+> + * Copyright (C) 2010 Henrik Rydberg <rydberg@euromail.se>
 
-Detailed reviews have been sent as separate replies to patches 7 and 9.
+Most new drivers have origins in others.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216105019.9818=
-23-1-ssrish@linux.ibm.com
+This is not generally required.
+
+> + */
+> +
+> +#include <linux/leds.h>
+> +#include <linux/mfd/macsmc.h>
+> +#include <linux/platform_device.h>
+> +
+> +struct macsmc_led {
+> +	struct led_classdev cdev;
+> +	struct apple_smc *smc;
+> +	u8 brightness;
+> +};
+
+The LED core already maintains 'cdev->brightness' and uses it as the
+default when 'brightness_get' is not provided.  Can we drop this field
+and macsmc_led_get_brightness() completely?
+
+> +
+> +static enum led_brightness macsmc_led_get_brightness(struct led_classdev *cdev)
+> +{
+> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
+> +
+> +	return drv->brightness;
+> +}
+> +
+> +static int macsmc_led_set_brightness(struct led_classdev *cdev, enum led_brightness value)
+> +{
+> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
+> +	int ret;
+> +
+> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (value & 0xFF));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	drv->brightness = value & 0xFF;
+> +
+> +	return 0;
+> +}
+
+Since 'max_brightness' is 255, 'value' will never exceed 0xFF.  With
+'drv->brightness' removed, this can simply be:
+
+    return apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), value);
+
+> +
+> +static int macsmc_led_probe(struct platform_device *pdev)
+> +{
+> +	struct macsmc_led *drv;
+
+This should be called ddata or led everywhere, depending on what it is.
+
+It looks like it's per-led to me, so 'led' is fine.
+
+> +	drv = devm_kzalloc(&pdev->dev, sizeof(*drv), GFP_KERNEL);
+> +	if (!drv)
+> +		return -ENOMEM;
+> +
+> +	drv->smc = dev_get_drvdata(pdev->dev.parent);
+> +
+> +	drv->cdev.name = "smc::kbd_backlight";
+> +	drv->cdev.max_brightness = 255;
+> +	drv->cdev.brightness_get = macsmc_led_get_brightness;
+> +	drv->cdev.brightness_set_blocking = macsmc_led_set_brightness;
+> +	drv->cdev.dev = &pdev->dev;
+
+devm_led_classdev_register() allocates and sets 'cdev.dev' internally.
+Setting it here will just be overwritten.  Also, could you set
+'LED_CORE_SUSPENDRESUME' in 'cdev.flags' so the LED core handles suspend
+and resume for you, allowing you to drop macsmc_led_resume() and
+'macsmc_led_pm'?
+
+> +
+> +	platform_set_drvdata(pdev, drv);
+
+Ah so 'drv' isn't per-led?  In which case it should be ddata.
+
+> +
+> +	return devm_led_classdev_register(&pdev->dev, &drv->cdev);
+> +}
+> +
+> +static int macsmc_led_resume(struct device *dev)
+> +{
+> +	struct macsmc_led *drv = dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (drv->brightness));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	return 0;
+> +}
+> +
+> +static DEFINE_SIMPLE_DEV_PM_OPS(macsmc_led_pm, NULL, macsmc_led_resume);
+> +
+> +static struct platform_driver macsmc_led_driver = {
+> +	.probe = macsmc_led_probe,
+> +	.driver = {
+> +		.name = "macsmc-led",
+> +		.pm = pm_sleep_ptr(&macsmc_led_pm),
+> +	},
+> +};
+> +module_platform_driver(macsmc_led_driver);
+> +
+> +MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
+> +MODULE_DESCRIPTION("LED keyboard backlight driver for Intel-macs using macsmc");
+> +MODULE_LICENSE("Dual MIT/GPL");
+> +MODULE_ALIAS("platform:macsmc-led");
+> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+> index 6567d2f1f..bc4200f57 100644
+> --- a/drivers/mfd/macsmc-core.c
+> +++ b/drivers/mfd/macsmc-core.c
+
+This does not belong in this patch. Please break it out.
+
+> @@ -33,6 +33,10 @@ static const struct mfd_cell apple_smc_acpi_common[] = {
+>  	MFD_CELL_NAME("macsmc-power"),
+>  };
+>
+> +static const struct mfd_cell apple_smc_acpi_led[] = {
+> +	MFD_CELL_NAME("macsmc-led"),
+> +};
+> +
+>  static const struct mfd_cell apple_smc_acpi_light[] = {
+>  	MFD_CELL_NAME("macsmc-light"),
+>  };
+> @@ -179,6 +183,13 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
+>  			if (ret < 0)
+>  				return ret;
+>  		}
+> +
+> +		if (apple_smc_key_exists(smc, SMC_KEY(LKSB))) {
+> +			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_led,
+> +				ARRAY_SIZE(apple_smc_acpi_led), NULL, 0, NULL);
+
+Please use 'PLATFORM_DEVID_NONE' instead of magic '-1'.
+
+> +			if (ret < 0)
+
+if (ret)
+
+> +				return ret;
+> +		}
+>  	} else
+>  		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
+>  			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
+> -- 
+> 2.55.0
+>
+>
+
+-- 
+Lee Jones
