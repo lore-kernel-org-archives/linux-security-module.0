@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457645;
-	b=x5zX0V8b8aA1J1P/XWk+69nERuz7WKwwAQe6CfAVMTgl5PF61bkj2ybyjkSWLmiHA+aC
-	 jAz1kW6lecRmU7Ar3PhZzZunc7F2BrkuFZQczkPL5zdtBZi1qq7fuzGODD1OcKdFSs7oc
-	 6ZSLcoZWreZt18fTJh+/rmxrZJdDS2bHSIIgYFKKlyAW8Gi0bF+EQ1E6oTpVNEGGtrCX2
-	 V1N8ottf9Mdv0NFhScLDsyirlXHQWBo/nkewE+/p3BzJ+ner/Iab7r3GCjtwtcZOwd6cN
-	 YUMuGoC6J4/M9RSeja5NOfljerczOdOkZNQ81qbNPJXXWsuEAvlOIUEj7VG61vGQ6jQ==
+	t=1797457801;
+	b=B7i7xvEEMYu0brPIEaVt7Al1vIDR81LPwgKyXvvs7GQJ0/lyByro6eX+2Lgt4ERks0TX
+	 T7gDEoyLISJLF2zxmP0s2JInq7cm0UgbNgULsmiqeX0FgVIl5v4R2JoonADdLpDN1Do1S
+	 v3pXSSjB5d8uH7mS/fpwkSHL6peiOiPvGbElyjULWtOALUHYjcTqRh1FqO1NeryYlOjwJ
+	 fFrunKqZXHMls6UolqWcDp2K/cwYakmrIV4YACvRfszIOwmEZHmh41PZq1AiESlvUlc4A
+	 0lMpal/+HoJVMMGmjWhIs/HHWsgEvhoIIacJcbY/FnVLvutBNb9o0ORk8WiEMII737Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457645;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=VCTruqEYLYh3neQ6NV1uwKNZzXC4QPv5TtgbPKRoEbY=;
-	b=gINlCGf5FkTUuOc23YAdmqzk6S+kSBktvgUXotDB/ET+jqyI+jcwVmnIvBiM765zoKoQ
-	 OTYU88RiY8A/VkuRgxGnoiWkQ2g6bTKDu5VVXHtx05w1gV/fr6ghjkS00CCsyWC1YLxX/
-	 caGCbkDRLuAHMmwIq05vy2z2D2GX/G2F0LVb5oZjz6clBrDRcbDZxZ3hy2Zo9YHJ8xXD4
-	 FmJ6Ol5UVsrXaPJ+4BackaKEX6CnoGRhk8B4zSEmuYh3A87HjGg273wIf2kmdTChF5jO6
-	 UhkNdif4vGZVwIcKO+dr86XDF8WdCT+QWVaQdzOJNvJw6Ym0gEqfBIKUqGNzjTj039Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457801;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=G+IHzq8UYuzTASjpVgzDup0ZmBizTysPpgsJSkADDAM=;
+	b=oaOfHWfZUClxBKQ4d/f29eEPRAfRYsYOqqQ3uVgCCLAAlRYw7vVrOZ3cVxr8+zmr101N
+	 mWSrXaN0u2oi70qB4Vire7Bt/93yyMeSK39TAcpAPPbhMeMAmfq+GIT5SQg8cvLqdpV8D
+	 5MtF9CdjOAOKjRkJe941IKbD+Eg+mjpRFElNj8V6Prl6+kX7HmhC2LrK/NPCiRYiKWRhl
+	 oQ2lIVFQMzh/qd33iSmW8FHrXFHZsxIlmutRtnbszR052wyNJZcJzpxg9XBqGNtVZ5BvM
+	 8DxTXlhETjWEAUshS7TQN3m+JKLrPixiXODhN1H0veEPrKU9HUn9g8v5dNYsF0Ku4pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=(null) smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=QhZXKQUN;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SIN27wTw;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FE9606A31D;
-	Wed, 16 Dec 2026 21:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FE9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0DD606A336;
+	Wed, 16 Dec 2026 21:50:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE0DD606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=QhZXKQUN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797457642; bh=CIIs1A/30cdnxkaxuyN7QXhNimW7F4NuX8jHJ9AM3Wc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=QhZXKQUNTC1pdKWrb4zIPkcI28gMdp8FpeIkUS2nPOxceTkZPsDWFpODf0Xaq7jKn
-	 ywjM7pVO2vRpDLXpaZPwv2uYj7PNKQEJeAk2NWVqNP6h78FA2seFj3FgD7pz2Smv8o
-	 zEAkaj6Lmyjx4cporduGVhQTm5XNaFJlssfJBBHaP6BEbHnXe7nB25Hn1lCuj9JsMX
-	 s4zRmTXOGuBYBqer+zNcdG8i4fT6RvCTAwvM6pH29EBmw7GFmTZzcZu/Boj6NsunUr
-	 /Ypuql+ngLWvHTaosxhI7jLQTehh+/dHRmOKjCbuS43MYaim4/I2aXhuB8Y2DJ9krZ
-	 bD6aqaL/doiwA==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id AD5D43FC; Wed, 16 Dec 2026 15:47:22 -0600 (CST)
-Date: Wed, 16 Dec 2026 15:47:22 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Josef Bacik <josef@bacik.io>
-Cc: Micah Morton <mortonm@chromium.org>, Paul Moore <paul@paul-moore.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] safesetid: don't print the raw value of a kuid_t
-Message-ID: <ayMG6nruT+JAv70w@hallyn.com>
-References: <20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io>
- <ayMGEE8umU+y4T4s@hallyn.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SIN27wTw
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGKUSvR3431175;
+	Wed, 16 Dec 2026 21:49:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=G+IHzq
+	8UYuzTASjpVgzDup0ZmBizTysPpgsJSkADDAM=; b=SIN27wTw2YX40ugaHAwNNv
+	YfeXdB6xI/Jg4fH8HP82FMgSNYSkXGkqUJDi/3a7WTwqgT4ZKGREq7eiTVq/onT4
+	NDl8biimoSoW7qqJkrPl9HWi5NeH+meGOdfIXJTW2dn74wG9XxYI/FlfDZszcVVE
+	syb0ljnIcj8ROXoqw7Ve/hArrZrMhR1ZilQbG98yvKPi46kMqp4t7gltXhMoUWfX
+	3fxGtIxNChEUBNju9SAKMjqAocbwn9GnQ2vGzQ3KyvV3Vyg7JgQ9KQF2Ifr/41AT
+	S/fv/ty+5ObKjd7ONKR/l5XBpj41WdRjdmYAUavFDlDGaV9jhKoONaz/6IWmtb1A
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfy731-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 21:49:53 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK8PA6400102;
+	Wed, 16 Dec 2026 21:49:52 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725xkjn-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 21:49:52 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGLmvTc1901220
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 21:48:57 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 75E965805D;
+	Wed, 16 Dec 2026 21:49:51 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6EA3558054;
+	Wed, 16 Dec 2026 21:49:50 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.63.41])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 21:49:50 +0000 (GMT)
+Message-ID: <85375dc867b33a59cc40e5ea8e6b5fc74cc27b28.camel@linux.ibm.com>
+Subject: Re: [PATCH] ima: don't print the raw value of a kuid_t
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Josef Bacik <josef@bacik.io>, Roberto Sassu <roberto.sassu@huawei.com>
+Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+        Eric Snowberg
+	 <eric.snowberg@oracle.com>,
+        Alexander Mikhalitsyn <alex@amutable.com>,
+        linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+In-Reply-To: <20261215-b4-ima-show-ids-v1-1-ab25149a44c5@bacik.io>
+References: <20261215-b4-ima-show-ids-v1-1-ab25149a44c5@bacik.io>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 16:49:49 -0500
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -63,98 +98,56 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayMGEE8umU+y4T4s@hallyn.com>
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: SwAfQUYIWZI43_VOGgGoDs-a3T5W_uwE
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfX4C7EFLB36rNH
+ tuS9rn0rgsgfBePhIAU6w+MhGeOZ+GaNDAsmFdN9UJiBn/dROmQWM4BRuHErf99N/2EUSiB15Js
+ aW/BK2hKJZcObOzQ2cQinZHjSibZnxM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfX8tWC2qhunxB4
+ 8BAc3JXcCnIAKkKmj9S7aAFUYoOY2tAGLt+GDZHz/s5MOH7/V52SVuYZwHJGW/olmuT1o2QN2tH
+ shASg8SRFr68/LrmYnmATsEUFJJfesGGw7x5umOK91hEvHOk7O5i2hB5rpOHfY72SS81CRuUrCo
+ q2Kg4wxhBXavMsV1ZccAHg+ehx4Ak0bZlSCPVjzyoyQCEBG70AUSJ4LOuF8iVKVUIEfKj5pV1jZ
+ zQJIbYn7UefEcFL6morvWP6u5eU0ptBJNpD37lGimjy8+s1pOEPZHU51KRrennpaSaBo0oZ7KIb
+ k7yQQPcrsPb1QZKT3sN0p/EF/KE5LxPoTAQirh3YYTURLQxFtAo9zBK3jvvxhMH6X3AuwNu+fYQ
+ b9GxQwC7yZTbpr47kI+D8Ls4H2ozWxXtl8QTleYMQjuSyy7dARcy3kf7PY/lZtTU7ZnT4XfFk4O
+ AUC9I0J/RhK3ph0ODjA==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b230781 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=gPwQcsSB4MzWNLxFhfkA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: Mj9XTdEioWuPxjGtpQXgHNPEwlQdcJQV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1011 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160085
 
-On Wed, Dec 16, 2026 at 03:43:44PM -0600, Serge E. Hallyn wrote:
-> On Wed, Dec 16, 2026 at 03:18:45PM -0500, Josef Bacik wrote:
-> > The warnings of SafeSetID have the raw values of a kuid_t and a kgid_t,
-> > which only happen to be the ids in the initial user namespace.
-> > 
-> > Use from_kuid() and from_kgid() instead.  No functional change.
-> 
-> Given that these are going to syslog, which presumably is read from
-> init_user_ns, I would think the kuid would be the most useful?
+Hi Josef,
 
-Actually is there an actual change in behavior here?  You are
-always converting to a uid in the init_user_ns, which should always
-be the same as __kuid_val().
+On Wed, 2026-12-16 at 15:18 -0500, Josef Bacik wrote:
+> ima_policy_show() prints the raw values of kuid_t and kgid_t, which only
+> happen to be the ids in the initial user namespace.
+>=20
+> Use from_kuid() and from_kgid() instead.  No functional change.
+>=20
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
-In fact isn't there a patchset which special cases from_kuid(ns, x)
-to skip the map_id_up() and just return kuid_val when
-ns == &init_user_ns?
+The patch looks fine, but what is the motivation for it? Reading the securi=
+tyfs
+IMA policy file requires CAP_SYS_ADMIN in the initial user namespace, so th=
+e IDs
+displayed will be the same as before.
 
-> > Signed-off-by: Josef Bacik <josef@bacik.io>
-> > ---
-> >  security/safesetid/lsm.c        | 16 ++++++++++------
-> >  security/safesetid/securityfs.c |  8 ++++----
-> >  2 files changed, 14 insertions(+), 10 deletions(-)
-> > 
-> > diff --git a/security/safesetid/lsm.c b/security/safesetid/lsm.c
-> > index d5fb949050dd8..2e52898ce75cd 100644
-> > --- a/security/safesetid/lsm.c
-> > +++ b/security/safesetid/lsm.c
-> > @@ -118,7 +118,7 @@ static int safesetid_security_capable(const struct cred *cred,
-> >  		 * set*uid() (e.g. setting up userns uid mappings).
-> >  		 */
-> >  		pr_warn("Operation requires CAP_SETUID, which is not available to UID %u for operations besides approved set*uid transitions\n",
-> > -			__kuid_val(cred->uid));
-> > +			from_kuid(&init_user_ns, cred->uid));
-> >  		return -EPERM;
-> >  	case CAP_SETGID:
-> >  		/*
-> > @@ -132,7 +132,7 @@ static int safesetid_security_capable(const struct cred *cred,
-> >  		 * set*gid() (e.g. setting up userns gid mappings).
-> >  		 */
-> >  		pr_warn("Operation requires CAP_SETGID, which is not available to GID %u for operations besides approved set*gid transitions\n",
-> > -			__kgid_val(cred->gid));
-> > +			from_kgid(&init_user_ns, cred->gid));
-> >  		return -EPERM;
-> >  	default:
-> >  		/* Error, the only capabilities were checking for is CAP_SETUID/GID */
-> > @@ -171,12 +171,16 @@ static bool id_permitted_for_cred(const struct cred *old, kid_t new_id, enum set
-> >  	if (!permitted) {
-> >  		if (new_type == UID) {
-> >  			pr_warn("UID transition ((%d,%d,%d) -> %d) blocked\n",
-> > -				__kuid_val(old->uid), __kuid_val(old->euid),
-> > -				__kuid_val(old->suid), __kuid_val(new_id.uid));
-> > +				from_kuid(&init_user_ns, old->uid),
-> > +				from_kuid(&init_user_ns, old->euid),
-> > +				from_kuid(&init_user_ns, old->suid),
-> > +				from_kuid(&init_user_ns, new_id.uid));
-> >  		} else if (new_type == GID) {
-> >  			pr_warn("GID transition ((%d,%d,%d) -> %d) blocked\n",
-> > -				__kgid_val(old->gid), __kgid_val(old->egid),
-> > -				__kgid_val(old->sgid), __kgid_val(new_id.gid));
-> > +				from_kgid(&init_user_ns, old->gid),
-> > +				from_kgid(&init_user_ns, old->egid),
-> > +				from_kgid(&init_user_ns, old->sgid),
-> > +				from_kgid(&init_user_ns, new_id.gid));
-> >  		} else /* Error, new_type is an invalid type */
-> >  			return false;
-> >  	}
-> > diff --git a/security/safesetid/securityfs.c b/security/safesetid/securityfs.c
-> > index a71e548065a9d..945ace17e5705 100644
-> > --- a/security/safesetid/securityfs.c
-> > +++ b/security/safesetid/securityfs.c
-> > @@ -105,12 +105,12 @@ static int verify_ruleset(struct setid_ruleset *pol)
-> >  		if (_setid_policy_lookup(pol, rule->dst_id, INVALID_ID) == SIDPOL_DEFAULT) {
-> >  			if (pol->type == UID) {
-> >  				pr_warn("insecure policy detected: uid %d is constrained but transitively unconstrained through uid %d\n",
-> > -					__kuid_val(rule->src_id.uid),
-> > -					__kuid_val(rule->dst_id.uid));
-> > +					from_kuid(&init_user_ns, rule->src_id.uid),
-> > +					from_kuid(&init_user_ns, rule->dst_id.uid));
-> >  			} else if (pol->type == GID) {
-> >  				pr_warn("insecure policy detected: gid %d is constrained but transitively unconstrained through gid %d\n",
-> > -					__kgid_val(rule->src_id.gid),
-> > -					__kgid_val(rule->dst_id.gid));
-> > +					from_kgid(&init_user_ns, rule->src_id.gid),
-> > +					from_kgid(&init_user_ns, rule->dst_id.gid));
-> >  			} else { /* pol->type is an invalid type */
-> >  				res = -EINVAL;
-> >  				return res;
-> > ---
-> > base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> > change-id: 20261215-b4-safesetid-ids-7c2002b82d2b
+Is there a cover letter, or a link to an LWN article, that explains the rea=
+son
+for the change?
+
+thanks,
+
+Mimi
