@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536583;
-	b=duvGXbt93AKkfPs/xWqFus3RjcQHeQp0fgNRHcJC5Sq5ULqnskJFUFjeeAV/L4N/qu7U
-	 Oc4oDMmS2EWJ+mOKFJKtBlts3ak0i8DaI/nVpY0418e7dY8R5N56Fg2mbu865AuhLnVg1
-	 FvIpRGr5KAlk5lDIAlUSwMeTWn/uH8lb8ABUv+4gmH0k+IBZdONuOAhRx5Ek6Ds8lbvkX
-	 H5rKjWG1VZHo4jAZfOLM1lD7fkAI2ZjVzCoSlFm80QaoWbHsuuhNDyevRzHYp1WAFT7y4
-	 4qcKYge2TbglJSIGf17t/oJUO7BdEi9YrXd/mvyI8p/bnT4pITxt/fq9HzaZWjj+UlA==
+	t=1797536590;
+	b=SxAtgw9JdVD3zeh2gFFep27Fcv1mBmIJa3bZHNgY3W5nRYvFCvBTzx6jFGnr0Ik2IfWr
+	 eCSmwuMTfzRN28Fh45gD1Y4uVOUMiHyOZAhHBxVtm/i43Tvl+riz5/Ln6KMxrVPBc9/DY
+	 6RdYYWm3IO8YP2N/XNGLC5N6pnm6h9NbJxqQJW7b1WigWEuq/hBrCsG5niJmAg5udzp3r
+	 BDeT23FhjUEXJFphB4JncAVlPsmZhGRPIIPitZu0s33cKIhaD3wMTnubKPoPAjFpl8tHN
+	 KepboEAUFwWDh6t5q28rfE6/t5EZMFQtthzueKwLrTb/7I8vrfVy0sAPuIBTggMjT+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536590;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MJFYhNBY0Omd1J+qdX7CqdU8HBc97fIKCZ/Y5MQ6jsA=;
-	b=phFH8MHPmxpKW98ZdhDVZAWWgrQDd+YREJd8CBfIpPCWxf6NvWL8s+xv57jZ9yAgGEpo
-	 QITxQV852eUc+9pVggXccFEFatYNeOqxMAu12hHu0nsnwncnS2NM/rOb4anlmIOatmju/
-	 Libwx7Vrj2L7ZTzIYOMk9Cj6MOXIqsGNo1Cd+UpQYXc35Zl4z/sG0lr+0hcWJZmDs6lSb
-	 0KhxFHcYLZezE4ncvco7+ds4yr7eHrxM8zVt1Jgf72IXFMfy7fFMqx2rtLF9ssxMQ47T6
-	 x+/GHRhWwyY0LJwLdob81wvXtLWnpHabUBNhsTg8H1GOwcRrN7jHsTC2BdmYJZEJmDw==
+	bh=vGx+rvPvhBd3kkVaC6aIDIA4y9FJYj/N8xcfe8+zyOU=;
+	b=C6iX2DoAvarVrqNZzDxoMwB3GNvSpMrJHynqR+QbkymRLCP3gvpsYAqT50V0CNMnq7Pi
+	 Dk89/NjypnRLDz3WYkUDFJvSgCjVOGpBrbIU+A5U5m/wAksEySjlI9D4bkW0Pv8kBnmqf
+	 C7fZWNXa21y1deypz9hpE6MIupMSzhnmBxHHyJemLnQ8kIUd0hG2IGisoGRHiaKhLPE88
+	 IjL9sG+FNl7l+n2FLe1dhZ1MR1ib664t3mp4/tFffVrbdQkPwVKtofCmj45Hw/pAwvSlG
+	 1aMFpykWfpxRyV83oHGBiX2DFWni50d582E9v+j4+lY0sAtQBh8Drw29DgwyV8z4xAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vo3WoRej;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvIFArtS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB45606A32F
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 19:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E09606A31D
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 19:43:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vo3WoRej
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6087E1F000D9
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 19:43:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvIFArtS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 005BA1F000D9
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 19:43:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797536583;
-	bh=MJFYhNBY0Omd1J+qdX7CqdU8HBc97fIKCZ/Y5MQ6jsA=;
+	s=k20260515; t=1797536590;
+	bh=vGx+rvPvhBd3kkVaC6aIDIA4y9FJYj/N8xcfe8+zyOU=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=Vo3WoRej6YxEQIMjWZtygATUI3udCRLd/+/9vrkgGFJ3eqaen/uMHQMfs7UESVO/n
-	 DjQOifKnumHXHxtG1N9gHQWK/EtMr8sTD+5T5R7+PWBBKI5AK9phr5wa+bnhGuIMFE
-	 Zdin9Ti2atY3W6P8PW3oNK36068XIwsQCmdaeLMYWxgFaiG7RU4Bdbzdat5f8PTq/5
-	 DsPDSnDJz2gcFaF1ruSMgJgCHnfSvNPPAjA92jCv79auz9Wbepp5xyjxCfHJ5Q6XrE
-	 kPkjUsK40zZQ5q9Hu9U5gcV9+17HsD1Dm8putaOHpUcmrh9K6ZG7IMMc3wfs/oDVP3
-	 8ESCZ/NQqciwA==
-Message-ID: <sashiko-outbox-276064@kernel.org>
+	b=fvIFArtSAOFVtlRMnxl5yq3BMxM2OzHWIhqVpyXkfKa5bXzopZQpsbGtAg30fZKnR
+	 /nIIVt/MhyuPh4Bnm7Tyjo9m2Epz3ZBm+MS6qgssAvys7ja8084KL5Jl+BWwdGZhbc
+	 Ud9Ot7agBQ8MQPZca+mkyiuWhiQ1/XmpsYbEymitOBkrjU1l87ekke8GJy+Xn8VyGd
+	 T+AExryOwFTTjYw/ZzIgfCS6ZUnxDIoVFV7FWlOKYm/j00bwhRiZtN96bF49WquZpx
+	 sHz7e4RR3Npr1WDQnjffEo6fJMlloA/9bwI28gzs4bJGKe0WA3+F/Fy8ORnhuCUNIt
+	 TL823ELFh8aKA==
+Message-ID: <sashiko-outbox-276065@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 27/27] selftests/landlock: Use EXPECT for checks that
- later steps do not need
+Subject: Re: [PATCH v3 00/27] landlock: Selftest fixes and cleanups
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261217-selftests-refactor-v3-27-1293e8d64a05@gmail.com>
+In-Reply-To: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
- <20261217-selftests-refactor-v3-27-1293e8d64a05@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -60,185 +58,57 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:43:02 +0000
+Date: Thu, 17 Dec 2026 19:43:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Low] selftests/landlock: test_execute() retains ASSERT_EQ on child
-  errno
-- [Low] selftests/landlock: simple_quiet_rename() retains ASSERT_EQ on
-  saved errno
-- [Low] selftests/landlock: stale ASSERT_* comment above test_open_rel()
-- [Low] selftests/landlock: forked children inherit failed
-  _metadata->exit_code
-- [Low] selftests/landlock: overlayfs copy-up opens converted to
-  EXPECT_EQ
---
+Sashiko has finished reviewing this 27-patch series:
 
-commit 6789dd93f1abafa8f4c11b7d303a5aada6d90ec9
-Author: G=C3=BCnther Noack <gnoack3000@gmail.com>
+- Patches 15, 16, and 20-23: no issues found.
+- Patch 1 ("selftests/landlock: Propagate grandchild failures in..."): 1
+  potential issue (1 Low)
+- Patch 2 ("selftests/landlock: Propagate EXPECT failures from f..."): 3
+  potential issues (3 Low)
+- Patch 3 ("selftests/landlock: Check the thread result in audit..."): 1
+  potential issue (1 Low)
+- Patch 4 ("selftests/landlock: Zero-initialize the buffer in in..."): 1
+  potential issue (1 Low)
+- Patch 5 ("selftests/landlock: Fix the openat() success check i..."): 1
+  potential issue (1 Low)
+- Patch 6 ("selftests/landlock: Fix the reported clock tick rate..."): 1
+  potential issue (1 Low)
+- Patch 7 ("selftests/landlock: Fix the ruleset_fd check in empt..."): 1
+  potential issue (1 Low)
+- Patch 8 ("selftests/landlock: Handle a missing control message..."): 1
+  potential issue (1 Low)
+- Patch 9 ("selftests/landlock: Assert tracefs_extract_field() r..."): 1
+  potential issue (1 Low)
+- Patch 10 ("selftests/landlock: Assert audit initialization in f..."):
+  1 potential issue (1 Low)
+- Patch 11 ("selftests/landlock: Assert helper results that are u..."):
+  3 potential issues (3 Low)
+- Patch 12 ("selftests/landlock: Assert audit_count_records() bef..."):
+  1 potential issue (1 Low)
+- Patch 13 ("selftests/landlock: Fix memory leak in audit_init_fi..."):
+  1 potential issue (1 Low)
+- Patch 14 ("selftests/landlock: Make audit_message large enough..."): 1
+  potential issue (1 Low)
+- Patch 17 ("selftests/landlock: Fix SIGURG handler setup in scop..."):
+  1 potential issue (1 Low)
+- Patch 18 ("selftests/landlock: Fix regex_escape() error handlin..."):
+  2 potential issues (2 Low)
+- Patch 19 ("selftests/landlock: Fix off-by-one in regex_escape()"): 1
+  potential issue (1 Low)
+- Patch 24 ("selftests/landlock: Use ASSERT for syscall failures..."): 4
+  potential issues (1 Medium, 3 Low)
+- Patch 25 ("selftests/landlock: Assert WIFEXITED() before checki..."):
+  1 potential issue (1 Low)
+- Patch 26 ("selftests/landlock: Use EXPECT for closing FDs and s..."):
+  2 potential issues (1 Medium, 1 Low)
+- Patch 27 ("selftests/landlock: Use EXPECT for checks that later..."):
+  5 potential issues (5 Low)
 
-selftests/landlock: Use EXPECT for checks that later steps do not need
-
-This commit converts independent ASSERT_* checks across the Landlock
-selftests to EXPECT_* so that tests continue running after non-fatal
-mismatches, while switching the paired rename and exchange checks in
-test_layering_does_not_break_refer() to ASSERT_EQ.
-
-> diff --git a/tools/testing/selftests/landlock/audit_test.c b/tools/testin=
-g/selftests/landlock/audit_test.c
-> index 392e75ddfa3c7..23ab3a696299a 100644
-> --- a/tools/testing/selftests/landlock/audit_test.c
-> +++ b/tools/testing/selftests/landlock/audit_test.c
-> @@ -315,14 +315,14 @@ TEST_F(audit, log_subdomains_off_fork)
->  	if (child =3D=3D 0) {
->  		ASSERT_EQ(0, landlock_restrict_self(ruleset_fd, 0));
->  		ASSERT_EQ(-1, kill(getppid(), 0));
-> -		ASSERT_EQ(EPERM, errno);
-> +		EXPECT_EQ(EPERM, errno);
->  		_exit(_metadata->exit_code);
->  		return;
->  	}
-> =20
->  	ASSERT_EQ(child, waitpid(child, &status, 0));
->  	ASSERT_EQ(true, WIFEXITED(status));
-> -	ASSERT_EQ(0, WEXITSTATUS(status));
-> +	EXPECT_EQ(0, WEXITSTATUS(status));
-> =20
->  	/* The denial must be logged (baseline). */
->  	EXPECT_EQ(0, matches_log_signal(_metadata, self->audit_fd, getpid(),
-> @@ -348,14 +348,14 @@ TEST_F(audit, log_subdomains_off_fork)
->  	if (child =3D=3D 0) {
->  		ASSERT_EQ(0, landlock_restrict_self(ruleset_fd, 0));
->  		ASSERT_EQ(-1, kill(getppid(), 0));
-> -		ASSERT_EQ(EPERM, errno);
-> +		EXPECT_EQ(EPERM, errno);
->  		_exit(_metadata->exit_code);
->  		return;
->  	}
-> =20
->  	ASSERT_EQ(child, waitpid(child, &status, 0));
->  	ASSERT_EQ(true, WIFEXITED(status));
-> -	ASSERT_EQ(0, WEXITSTATUS(status));
-> +	EXPECT_EQ(0, WEXITSTATUS(status));
-
-[Severity: Low]
-Can the second forked child inherit a failed _metadata->exit_code from the
-parent?
-
-If the first WEXITSTATUS() check or matches_log_signal() fails,
-_metadata->exit_code is already KSFT_FAIL when the second child forks, so
-_exit(_metadata->exit_code) reports a spurious failure even when the second
-child's own checks pass.  The same happens in fs_test.c's test_execute()
-when a preceding test_open() EXPECT_EQ fails in layout1.execute.
-
-Resetting _metadata->exit_code =3D KSFT_PASS in the child immediately after
-fork() avoids carrying parent failures into the child's exit status.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/s=
-elftests/landlock/fs_test.c
-> index 04c260fa6bb27..0f5dd0abc8857 100644
-> --- a/tools/testing/selftests/landlock/fs_test.c
-> +++ b/tools/testing/selftests/landlock/fs_test.c
-
-[ ... ]
-
-> @@ -448,25 +448,25 @@ static int test_open(const char *const path, const =
-int flags)
-> =20
->  TEST_F_FORK(layout1, no_restriction)
->  {
-> -	ASSERT_EQ(0, test_open(dir_s1d1, O_RDONLY));
-> -	ASSERT_EQ(0, test_open(file1_s1d1, O_RDONLY));
-> +	EXPECT_EQ(0, test_open(dir_s1d1, O_RDONLY));
-> +	EXPECT_EQ(0, test_open(file1_s1d1, O_RDONLY));
-
-[Severity: Low]
-The comment above test_open_rel() still says it "enables to use the
-ASSERT_* macros and print the line number pointing to the test caller",
-while all callers of test_open() and test_open_rel() now use EXPECT_EQ.
-Should that comment be updated to mention EXPECT_*?
-
-[ ... ]
-
-> @@ -1953,7 +1953,7 @@ static void test_execute(struct __test_metadata *co=
-nst _metadata, const int err,
->  	}
->  	ASSERT_EQ(child, waitpid(child, &status, 0));
->  	ASSERT_EQ(1, WIFEXITED(status));
-> -	ASSERT_EQ(err ? 2 : 0, WEXITSTATUS(status))
-> +	EXPECT_EQ(err ? 2 : 0, WEXITSTATUS(status))
->  	{
->  		TH_LOG("Unexpected return code for \"%s\"", path);
->  	};
-
-[Severity: Low]
-Should the child's ASSERT_EQ(err, errno) just above this in test_execute()
-also be converted to EXPECT_EQ()?
-
-On an unexpected execve() errno, ASSERT_EQ() calls abort() in the child, so
-WIFEXITED(status) is 0 and the parent aborts before this EXPECT_EQ() or the
-child's _exit(__test_passed(_metadata) ? 2 : 1) failure path can run.
-
-[ ... ]
-
-> @@ -7102,13 +7102,13 @@ TEST_F_FORK(layout2_overlay, same_content_differe=
-nt_file)
->  	 * through the merge point is still allowed.
->  	 */
->  	for_each_path(merge_base_files, path_entry, i) {
-> -		ASSERT_EQ(0, test_open(path_entry, O_RDWR));
-> +		EXPECT_EQ(0, test_open(path_entry, O_RDWR));
->  	}
->  	for_each_path(merge_base_directories, path_entry, i) {
-> -		ASSERT_EQ(0, test_open(path_entry, O_RDONLY | O_DIRECTORY));
-> +		EXPECT_EQ(0, test_open(path_entry, O_RDONLY | O_DIRECTORY));
->  	}
->  	for_each_path(merge_sub_files, path_entry, i) {
-> -		ASSERT_EQ(0, test_open(path_entry, O_RDWR));
-> +		EXPECT_EQ(0, test_open(path_entry, O_RDWR));
->  	}
-
-[Severity: Low]
-As reported by Micka=C3=ABl Sala=C3=BCn on v2 [1], should these first two O=
-_RDWR
-loops stay ASSERT_EQ() with a justifying comment?
-
-Opening lower-only files with O_RDWR through the merge point triggers an
-overlayfs copy-up into the upper layer that later phases depend on (which
-also means test_open() does not always leave no state behind, contrary to
-the commit message).  In test_layering_does_not_break_refer(), the
-justifying comment requested for the ASSERT_EQ() rename/exchange checks is
-also missing.
-
-[ ... ]
-
-> @@ -9742,10 +9742,10 @@ static void simple_quiet_rename(struct __test_met=
-adata *const _metadata,
->  		}
-> =20
->  		if (source_blockers)
-> -			ASSERT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
-> +			EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
->  						    source_blockers, dir_s1d1));
->  		if (dest_blockers)
-> -			ASSERT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
-> +			EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
->  						    dest_blockers, dir_s2d1));
->  	}
-
-[Severity: Low]
-Should the ASSERT_EQ(EACCES, err) and ASSERT_EQ(EXDEV, err) checks just
-above this in simple_quiet_rename() also use EXPECT_EQ()?
-
-Nothing later in the helper depends on the saved renameat() errno, so
-keeping ASSERT_EQ() aborts before the matches_log_fs() and audit record
-count checks can run.
-
-[1] https://lore.kernel.org/r/20261204.eeMug8mohJah@digikod.net
+Detailed reviews have been sent as separate replies to patches 1-14,
+17-19, and 24-27.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-selftests-=
-refactor-v3-0-1293e8d64a05@gmail.com?part=3D27
+refactor-v3-0-1293e8d64a05@gmail.com
