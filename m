@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527522;
-	b=CLdObHyntKaTpv2Rh+Ml6IYyNDYFfJsk4VuzZS+8lPv5IIqx/YekFFXIC526UWpp389b
-	 8o8LHGyCgmPvuvvlUMR4hbORwNTE2//AFTNXQBGKddSBH/x7LmDxrjEIJ+le6NuCWF8Py
-	 /ctiJTwUxqEnmxTQxudIcKEi0sDxT2a4zsA6tMQ3egwfEPfaWMcg3scKoRIOBf4xixtg+
-	 CYoFE+z616vxkfC0G86TorDCT1sj7FVxzX0J3ETMcTjrD6VHPJUdT+hrGYjZQt7dWu0wY
-	 Tu8MeI9FDe9cyIeRcj1BQpxNEle+gRWByzI+DlOVmAJ0utYKVrR6JpJ+SHNKQLhJyrQ==
+	t=1797527525;
+	b=mEnk5fcuxpZ8lH/5xLq7Wy4zH/+vprDcUltOtmpHrmQbVldcpyaN0Qx8JLDbgxSUCf9k
+	 9b7BR57BKdkWSSLdl6Ggwtj0dIMcojE3Y6Yv5/nJU+Ncsi+e/ewcYpali0m9V3gXel1Xx
+	 sabFPUpF+eKVcvyz7Ipg6KYBYVW3qRr2ZBzggEL08gH9onZd/tt7fVRi7ct6RWDmQvCfJ
+	 WtUk/ViPcidO67zjYL3SFwkSMLz+KGxoxssYiYViqQdJmD27hcstgjHEc4NpeACNDV+ox
+	 aG4K8M6Q2Ri4mqGkjNCAlWBBxl2tDnao1U9wzBN9AjlD10YhMojnXUafqaxk8Hx00uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527525;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=QGkzb1dXCppOEz1N5iYboRlJIOmc5VQPc+mEDGnqNM0=;
-	b=OtNWGN53z9INKljjDyod7Enj76RXExDzjJ7g6qkFjYMmU5LcgYagtwRwdZlrLiK2d5U+
-	 bdbZoxWdSRAHryz1y58zJk7sMk1OMQiL6jVd1EJshCAQweXPe+55W6h8oeX+xVzdIj4Gt
-	 y0dSSc82fntm11yH0KsMWlZ0+G9NZLSeCEtyGfg3Y7v/Vko5T9ouAbZYFcCcR+LSz1O+S
-	 yuPgW5iiousAuCvKIeWWgiiqdr+9ZraLKfUYDqtPSdx2IzaK3nfzA2jD0GmKvaBkzS2DH
-	 /e8cVKfsHyJLHEYz1j6ZN/vm0I8xx11jC9xcH7S4lonnFIPB2mu+hZ67+i6UXf2PTEA==
+	bh=oDolBZtCFULh6OywXhcAW3ldxKQuE0RzuAcV1N/ZN54=;
+	b=2F5bFYSddXEGuqG0YRFJzKgkNddqwCiEEgq7IXYNdRR8eJLBh59lF2p8PvN4nivTO+Ep
+	 ybKZ2RG71SdlptsJmv0Z6vX/IV17qEipB2SLd1tZAO9x15SvR9rqQlpxJ+dk1Vx4dY9v+
+	 1dnw/ti05pYQjcm5uAVi/3omOGxGjk4425DejjRATAVRstWnRz9qmHpXJZMGz2s5oNlpy
+	 rgRrPpkATHME9JDnHxWDCN/JPnqcFdwdYHSOwobeKnpaxFRHZbF996CqYNASskta1N3Ji
+	 XV/VbRNCEsKldgCsFCskGhDtuD1/NSxjiXbXiS6wmyYm574r7vuftfp9ucYdcdzx+gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oz+b3v2Q;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4OTmxU2;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D33606B4FF
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 17:12:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D33606B4FF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C3DD606C087
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 17:12:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C3DD606C087
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oz+b3v2Q
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso719803f8f.0
-        for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 09:12:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4OTmxU2
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so10158625e9.3
+        for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 09:12:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527521; x=1798132321; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527524; x=1798132324; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QGkzb1dXCppOEz1N5iYboRlJIOmc5VQPc+mEDGnqNM0=;
-        b=oz+b3v2QGTcvA6/vdIbCIgd6SW/QWX18889A92NhUjNCPS/mLIJECWJB6dgFXT1x9W
-         EBVV4NwTHpcv+jQNWoMjxUtWkWn1ii+bPaxfGEWiH7/3tnkWR5wxC3mB3Wlsz47FawJU
-         D2OM+JDgjOHtmMPXz0ZXRWxXrhQMOms4lEh1Ma5Y4u9zxhhV4V2D/EPRJi3xCryNfxWA
-         DiHUf03y372a/4IgLfw3s3CFg/guz9cmtOC5Yebga8+jCpLW1zxh1gxff7stnbzPyAaz
-         VphPfhktTYM5HbCSKoU1xIJvfLBZgAOWXiOv0Oc5klYF2u6c3TvXtvoq4byi3E+BaL6i
-         Livw==
+        bh=oDolBZtCFULh6OywXhcAW3ldxKQuE0RzuAcV1N/ZN54=;
+        b=g4OTmxU2TkMjzfULfHG95gGcTgtdO81+u1eVXgKe5u7eErjkqzwUU5FOuUI6jW3wou
+         DHoJtlH35aUBBckhFHrEFJL3/jXYppuiwKrihq+Ul+Y2K8vv/Vb4RYSEiOcB8MKoi3bB
+         +g8I0v0ffFOKCxISfuflfQlMjXp73EVpgtvvNi1YTY3Yy9A2+6SVcieZgxIvx6Ix467a
+         ypCRuxyy4PJylq2weKoxRH7teaT0k54bx0a90l6++AabfRTIxGDOGKEg7zhbA9q+dKvm
+         BdRJgkfTU+TFRBlIKnWGEPy4p03Sh6sCDHwP8o79dqcrPYelUwbsCBlW/zJjLCwHOj1E
+         0yoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527521; x=1798132321;
+        d=1e100.net; s=20260707; t=1797527524; x=1798132324;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QGkzb1dXCppOEz1N5iYboRlJIOmc5VQPc+mEDGnqNM0=;
-        b=p4ZeQ/thVBjlMvR69TthG3KPOqVLcCAvgpz8vnOvqS0mp9GNyBQP9HoYLT+3bL+KmC
-         BgWOO2F5TO8+0aRUYVCc4ZLjOtSAT02aEB3Vdvqpl+CMpPBRx44K7ajrHCkRTqWpgEXC
-         x+cTPc7gJ6gBaQUpv5ju/rrL3Btb/iDpMAc3WzMxT5R2MEr0CuL3c8qjCp0hGXrPU2yb
-         VUAOMtFPkrgpLeZR7EbSZ+gXAuFNcTZm4xzZCKemjQMaf5XVykIPP0xED2bAzzPfcBRe
-         2/y+KBCeifV1X4nFXxXUIQGbQWMvzUjS+gZvZZBWCLolV+F95TJuDTcnoN4TTs96kQtS
-         tQKA==
-X-Gm-Message-State: AB4q+uEHSowgGtzF/G6V0HRsNT2ztwZdB6z1lPlwoJn5qhREpuXIQQ3f
-	ipS+pmPH0NDF4LAs7pJpPL1VPJUT5sfVZtrGN76jRF5L9++oSH14JYLl
-X-Gm-Gg: AZFdTZca8yQ4QwXtBfuI5iX4xIVg+0zun7Ue9tb4c3kTr7+jc6X9b+jU5Evocqm5qn8
-	arK4l5Vtj/FB4NeRwPPwTFhGDD39u0sO1f/YGeJun0fGnRxrbV4x6aNcKCubg4voG987pFMmVvS
-	syFgZmoYZeJAJxOWX1bdPH33qIjK+BrLk/Db9BlsVRepDsFfTWwSJn8eAG5fjYM+EFBwb0rpy27
-	aiA35xCu7nXGBucBnxOAQByXTxSwlqHFE0WAAltWNMsFix1oabhN03z4hA/AODp9RcSVxzzIXfj
-	sr01zXFuOF/glxnQsIV02jfAKcC5faV00NspITuj3YEj8FtB0T22C+QcwYHYQxhaWKeeOEQRWHo
-	n40m0/9K4/oWmtM4xF3lYxC7cg73BA2HqxdGoAtR/yQMsujRh5RQ/zCS+9rwP9Ahf93sePfObeN
-	00ESpAaOVtVR9mk8+jdNQSK1ey2J567bPm9YXx42z0VEKtpToJEo+cxP6hp+hWTne1eHURRLwj5
-	7HsAyr4oWsIVoNbRUTs5iixLVHWV3JPHkBhQWFqUilSPoj85t4PcYI5nXIxuo0afx8+uNzRU+h1
-	xBP0R1aBWqqZVTx1OIL4KtubYpj+stuH5xnOF1wQMCp3T9p8CtjVE/x6KQiZPi0WQQRkLdopfkw
-	dc5yNVt2F0dz1ssjpa0Fa
-X-Received: by 2002:a05:600c:3b8f:b0:4bd:93ee:fd9e with SMTP id 5b1f17b1804b1-4bd9e0ce0e6mr40679645e9.21.1797527520508;
-        Thu, 17 Dec 2026 09:12:00 -0800 (PST)
+        bh=oDolBZtCFULh6OywXhcAW3ldxKQuE0RzuAcV1N/ZN54=;
+        b=RbdMTqZInYpENcdPkoMyb3Pg4R8eQ8ev45Z2Zr2lApS2MvLIZyzP5O61aXo9IVamwH
+         t0OwUXaqeADU3+uQQ6Wgb9oLRCQijTPu0i3HvNQaEITsdqnofJI657Sj3IOP5hlrhAxU
+         Gg1ggyJwueh+HErpadMW351Wx2OoLZxTGax9cY/2F557ktabVJRtA2gc0t/wYL8QaDJx
+         eqt6bnHYJwwAQ0VQUNoUft5rRKrBsqm+h4xXmimiezheNRSqhnJ3oRW5nuwfCr0L6gNE
+         zKL0+bwrmHTDaorZX3cF3ob9Q3rcQcPRZfnld3rMIFjB/1J44u3iTwwRiX0KvZZfLaRF
+         xskQ==
+X-Gm-Message-State: AB4q+uHFYNZGQKI2wPz+pP2AayIr+6unJJXUQ7vZOBReU+qVWYxFZf8m
+	N6gP7u/eHFL2quD/xER2mLXL75RU1ecOnhkYcHGli+gvqwvB79iLw2TT
+X-Gm-Gg: AZFdTZeBZvAJzKRYfYbzu0wyL2LUol/sZ2PPLuS0SxoN4cO+Jjc5VqbBK/tS0Qbtppf
+	x3CjY3aLiADlH6AeSfPpqUgf+B3QdzqX8u4Y6zY109bJoP67fFA5dPIL432sP5KAsAN7o04LOk9
+	h7Q5RdzdWkik1ZYtgY+oEAKPv1cQMwmwN4Xb66drGHwWkBcuAEXpFnM29Tbs+MrzsPAW+/nJ0K3
+	dHxprWvkqk2Z5bg4gcwnB6jIpvXxDsibeFlSzZh73Y3hwIV4FSy6HPT3YE+ZX+zRhVOm/X3ex5n
+	9blMBQoRIVV1AKSkOczvut/ey63t0VJZR394lX25KtPBwL8Lqs9gBKF5QasU7vYiYG2zup9YTzS
+	coLs7cdXx0sdgjv+bFOHu71zHAIwNnCncUQ6Yg5ZlTNll/tgU6kATnXFojFAj6PQXG42C71TVwq
+	ZTqdnjsXvBLPO5yeNIIX9aAia3V5vv6TpWlguxgS1FQmIfT4mRnRxmNY9sSzvtVXDog4WMdsfJ8
+	peq/wREGlCueOh55LXJ+RLzzwSXO1/Cq6J6z/iQXwzwjGIC7OI0P/PX60RwH21GaB77vIGnNIru
+	gtNYDsKM/C5Lc1E5fxOQ18A8pecAXx1/aSvUCOSWf71W4cxJBnXklZe7hNYfVoDbSlY1phV4J4k
+	=
+X-Received: by 2002:a05:600c:6748:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bd9e0b4b5emr41442235e9.18.1797527523949;
+        Thu, 17 Dec 2026 09:12:03 -0800 (PST)
 Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3704aaasm4040435e9.1.2026.12.17.09.12.00
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda368faffsm4985775e9.0.2026.12.17.09.12.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:12:00 -0800 (PST)
+        Thu, 17 Dec 2026 09:12:03 -0800 (PST)
 From: =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
-Date: Thu, 17 Dec 2026 18:11:11 +0100
-Subject: [PATCH v3 21/27] selftests/landlock: Use _exit() in the
- named_pipe_ioctl child
+Date: Thu, 17 Dec 2026 18:11:13 +0100
+Subject: [PATCH v3 23/27] selftests/landlock: Fix stale comment in audit.h
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -94,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-selftests-refactor-v3-21-1293e8d64a05@gmail.com>
+Message-Id: <20261217-selftests-refactor-v3-23-1293e8d64a05@gmail.com>
 References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 In-Reply-To: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 To: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
@@ -105,26 +104,38 @@ Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org,
  =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
 X-Mailer: b4 0.15.2
 
-In the named_pipe_ioctl test, use _exit(2) like in other places.
+A 64-bit hexadecimal domain ID has at most 16 digits, not 17.  Size the
+buffer accordingly and drop a redundant domain_id check in
+audit_match_record().
 
 Signed-off-by: Günther Noack <gnoack3000@gmail.com>
 ---
- tools/testing/selftests/landlock/fs_test.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/landlock/audit.h | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/selftests/landlock/fs_test.c
-index a982db01a87f..dee91d942061 100644
---- a/tools/testing/selftests/landlock/fs_test.c
-+++ b/tools/testing/selftests/landlock/fs_test.c
-@@ -4327,7 +4327,7 @@ TEST_F_FORK(layout1, named_pipe_ioctl)
- 	if (child_pid == 0) {
- 		fd = open(path, O_WRONLY);
- 		close(fd);
--		exit(0);
-+		_exit(0);
- 	}
+diff --git a/tools/testing/selftests/landlock/audit.h b/tools/testing/selftests/landlock/audit.h
+index 173dcd1088db..d23bb2ad3a30 100644
+--- a/tools/testing/selftests/landlock/audit.h
++++ b/tools/testing/selftests/landlock/audit.h
+@@ -274,15 +274,14 @@ static int audit_match_record(int audit_fd, const __u16 type,
+ 		*domain_id = 0;
+ 		if (matches[1].rm_so != -1) {
+ 			int match_len = matches[1].rm_eo - matches[1].rm_so;
+-			/* The maximal characters of a 2^64 hexadecimal number is 17. */
+-			char dom_id[18];
++			/* A 64-bit hexadecimal number has at most 16 digits. */
++			char dom_id[17];
  
- 	fd = open(path, O_RDONLY);
+ 			if (match_len > 0 && match_len < sizeof(dom_id)) {
+ 				memcpy(dom_id, msg.data + matches[1].rm_so,
+ 				       match_len);
+ 				dom_id[match_len] = '\0';
+-				if (domain_id)
+-					*domain_id = strtoull(dom_id, NULL, 16);
++				*domain_id = strtoull(dom_id, NULL, 16);
+ 			}
+ 		}
+ 	}
 
 -- 
 2.56.1
