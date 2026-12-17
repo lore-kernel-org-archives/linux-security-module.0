@@ -1,52 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536590;
-	b=SxAtgw9JdVD3zeh2gFFep27Fcv1mBmIJa3bZHNgY3W5nRYvFCvBTzx6jFGnr0Ik2IfWr
-	 eCSmwuMTfzRN28Fh45gD1Y4uVOUMiHyOZAhHBxVtm/i43Tvl+riz5/Ln6KMxrVPBc9/DY
-	 6RdYYWm3IO8YP2N/XNGLC5N6pnm6h9NbJxqQJW7b1WigWEuq/hBrCsG5niJmAg5udzp3r
-	 BDeT23FhjUEXJFphB4JncAVlPsmZhGRPIIPitZu0s33cKIhaD3wMTnubKPoPAjFpl8tHN
-	 KepboEAUFwWDh6t5q28rfE6/t5EZMFQtthzueKwLrTb/7I8vrfVy0sAPuIBTggMjT+w==
+	t=1797538904;
+	b=eQZ17rTNhFCgSx7mIPC83E+3LStRdUfgZnlCy637pXQBx/JNiW42SbHHcdVD3wST3Ey5
+	 SnDlUoZKgdmSfiCbRjMmadydAgo6mdigNNYGQPaAYFurDP4ozFFOyAn6YAacx4DOpo/m0
+	 1TZTIauItKDUlO1ozyvmJdfuCr1Z3yv0Tqnf/bkm+HD2iTr8fQELzmmQnxYs7KqZ572FE
+	 qjyKKVEE/TLgyBUsROJ/fM9YYMjSuMV81kSxyGyBpKcReI5mTonPLXbExIWAuu4TpNTjW
+	 j6pwjqILfICc7Jsrty9FMOoC5jh4Fkrdq24pfNZY306D3dEdclgaADMCAINor9A5I8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536590;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538904;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vGx+rvPvhBd3kkVaC6aIDIA4y9FJYj/N8xcfe8+zyOU=;
-	b=C6iX2DoAvarVrqNZzDxoMwB3GNvSpMrJHynqR+QbkymRLCP3gvpsYAqT50V0CNMnq7Pi
-	 Dk89/NjypnRLDz3WYkUDFJvSgCjVOGpBrbIU+A5U5m/wAksEySjlI9D4bkW0Pv8kBnmqf
-	 C7fZWNXa21y1deypz9hpE6MIupMSzhnmBxHHyJemLnQ8kIUd0hG2IGisoGRHiaKhLPE88
-	 IjL9sG+FNl7l+n2FLe1dhZ1MR1ib664t3mp4/tFffVrbdQkPwVKtofCmj45Hw/pAwvSlG
-	 1aMFpykWfpxRyV83oHGBiX2DFWni50d582E9v+j4+lY0sAtQBh8Drw29DgwyV8z4xAg==
+	bh=/mn5K6ewkMUPYLqDkbVLp/5owWpQ7FfGjVSdv0Myyhs=;
+	b=ARmSD6jaBewaD8NtVJG7UEu+soH1W8c8SMiIAnl94a/n0cB+1tIJWXEUU8HEwpsY7o39
+	 lvDqrbTWU6KNAj2WwXO1l+X6XUJ/1Q2LZBoNRJDZ3rOA8EwE7CjMt58L+/g3lcs5MSSiP
+	 3SLV6A0PcHD7y4vcx+WPzPVY6m5EHK+g4FlWP2bzddwMPpUtlBDBu6VudOFQ9ZYa2kALb
+	 liIIxXejdMFF8MIdzLVMrbxH7AyUp02AUvWxLe15l1Q8p2XeUenpkzvIo0BqzFfln0K/o
+	 yFlZoWXu2m1RY+Ak8ZuoxNAIgN/xyRMZD7D/LF2HqQtLYpvP2alpzXXJVcvy9Tg+o4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvIFArtS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adeS6bvE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E09606A31D
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 19:43:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE12606A31D;
+	Thu, 17 Dec 2026 20:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvIFArtS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 005BA1F000D9
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 19:43:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adeS6bvE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7DB1F000D9;
+	Thu, 17 Dec 2026 20:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797536590;
-	bh=vGx+rvPvhBd3kkVaC6aIDIA4y9FJYj/N8xcfe8+zyOU=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=fvIFArtSAOFVtlRMnxl5yq3BMxM2OzHWIhqVpyXkfKa5bXzopZQpsbGtAg30fZKnR
-	 /nIIVt/MhyuPh4Bnm7Tyjo9m2Epz3ZBm+MS6qgssAvys7ja8084KL5Jl+BWwdGZhbc
-	 Ud9Ot7agBQ8MQPZca+mkyiuWhiQ1/XmpsYbEymitOBkrjU1l87ekke8GJy+Xn8VyGd
-	 T+AExryOwFTTjYw/ZzIgfCS6ZUnxDIoVFV7FWlOKYm/j00bwhRiZtN96bF49WquZpx
-	 sHz7e4RR3Npr1WDQnjffEo6fJMlloA/9bwI28gzs4bJGKe0WA3+F/Fy8ORnhuCUNIt
-	 TL823ELFh8aKA==
-Message-ID: <sashiko-outbox-276065@kernel.org>
+	s=k20260515; t=1797538903;
+	bh=/mn5K6ewkMUPYLqDkbVLp/5owWpQ7FfGjVSdv0Myyhs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=adeS6bvEDRJJ0dlSjXOa/eWrshEhT453lDFBbFOJz60G1fqSBZchrvVqkydyltPFV
+	 2gclB1s7H/ZO1OwKPRDqlB87oLehideKC/GymSdvvbM880YK+C/y697sU4Bbsg7YMk
+	 nryRLSIo1rKh2X9PcDsxjopN6aDdMIVAcTwRTEctd3k5jPvW3p0iNvd9BTsxhJSLbV
+	 GAVD7fd7F4S5rzlMFXFltLKFAu7yJJIyMg2um6AQLMadOY82+jG243i5OTLg38gyy5
+	 DM45i0ZO1D/TOvnjEoDmwulpjA/wDbjeAGLacMW9AS1CtgR96rLTS2LjnweIQrHhEi
+	 SNcrrMtkqS8ig==
+Message-ID: <sashiko-outbox-276161@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 00/27] landlock: Selftest fixes and cleanups
+Subject: Re: [PATCH RFC v2 01/15] cred: add a cookie for the process
 Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
-References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
+To: "Josef Bacik" <josef@bacik.io>, "Christian Brauner" <brauner@kernel.org>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>
+Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>, "Chuck
+ Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>, "Miklos
+ Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>, "Alexander
+ Mikhalitsyn" <alexander@mihalicyn.com>, "Jann Horn" <jannh@google.com>, "Kees
+ Cook" <kees@kernel.org>, "Andy Lutomirski" <luto@kernel.org>,
+ =?utf-8?b?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, =?utf-8?b?R8O8?=
+ =?utf-8?b?bnRoZXIgTm9hY2s=?= <gnoack@google.com>, "Colin Walters" <walters@verbum.org>, "Paul
+ Moore" <paul@paul-moore.com>, "Serge Hallyn" <sergeh@kernel.org>, "David
+ Howells" <dhowells@redhat.com>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens
+ Axboe" <axboe@kernel.dk>, "Eric Dumazet" <eric.dumazet@gmail.com>, "Kuniyuki
+ Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>, "Willem
+ de Bruijn" <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, "Jakub
+ Kicinski" <kuba@kernel.org>, "Simon Horman" <horms@kernel.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Jiri Slaby" <jirislaby@gmail.com>, linux-security-module@vger.kernel.org, keyrings@vger.kernel.org
+In-Reply-To: <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
+References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+ <20261216-b4-ofd-seals-v2-1-96cfcda62dbf@bacik.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -58,57 +74,47 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:43:09 +0000
+Date: Thu, 17 Dec 2026 20:21:40 +0000
 
-Sashiko has finished reviewing this 27-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] cred: copy_creds() mixes guard(preempt)() with goto-based error
+  handling
+--
 
-- Patches 15, 16, and 20-23: no issues found.
-- Patch 1 ("selftests/landlock: Propagate grandchild failures in..."): 1
-  potential issue (1 Low)
-- Patch 2 ("selftests/landlock: Propagate EXPECT failures from f..."): 3
-  potential issues (3 Low)
-- Patch 3 ("selftests/landlock: Check the thread result in audit..."): 1
-  potential issue (1 Low)
-- Patch 4 ("selftests/landlock: Zero-initialize the buffer in in..."): 1
-  potential issue (1 Low)
-- Patch 5 ("selftests/landlock: Fix the openat() success check i..."): 1
-  potential issue (1 Low)
-- Patch 6 ("selftests/landlock: Fix the reported clock tick rate..."): 1
-  potential issue (1 Low)
-- Patch 7 ("selftests/landlock: Fix the ruleset_fd check in empt..."): 1
-  potential issue (1 Low)
-- Patch 8 ("selftests/landlock: Handle a missing control message..."): 1
-  potential issue (1 Low)
-- Patch 9 ("selftests/landlock: Assert tracefs_extract_field() r..."): 1
-  potential issue (1 Low)
-- Patch 10 ("selftests/landlock: Assert audit initialization in f..."):
-  1 potential issue (1 Low)
-- Patch 11 ("selftests/landlock: Assert helper results that are u..."):
-  3 potential issues (3 Low)
-- Patch 12 ("selftests/landlock: Assert audit_count_records() bef..."):
-  1 potential issue (1 Low)
-- Patch 13 ("selftests/landlock: Fix memory leak in audit_init_fi..."):
-  1 potential issue (1 Low)
-- Patch 14 ("selftests/landlock: Make audit_message large enough..."): 1
-  potential issue (1 Low)
-- Patch 17 ("selftests/landlock: Fix SIGURG handler setup in scop..."):
-  1 potential issue (1 Low)
-- Patch 18 ("selftests/landlock: Fix regex_escape() error handlin..."):
-  2 potential issues (2 Low)
-- Patch 19 ("selftests/landlock: Fix off-by-one in regex_escape()"): 1
-  potential issue (1 Low)
-- Patch 24 ("selftests/landlock: Use ASSERT for syscall failures..."): 4
-  potential issues (1 Medium, 3 Low)
-- Patch 25 ("selftests/landlock: Assert WIFEXITED() before checki..."):
-  1 potential issue (1 Low)
-- Patch 26 ("selftests/landlock: Use EXPECT for closing FDs and s..."):
-  2 potential issues (1 Medium, 1 Low)
-- Patch 27 ("selftests/landlock: Use EXPECT for checks that later..."):
-  5 potential issues (5 Low)
+commit 77a282898b14c026058237abd1fca9bc6da96422
+Author: Josef Bacik <josef@bacik.io>
 
-Detailed reviews have been sent as separate replies to patches 1-14,
-17-19, and 24-27.
+cred: add a cookie for the process
+
+This commit adds a per-process process_cookie field to struct cred,
+assigning a fresh cookie in copy_creds() on non-thread forks and
+preserving it across credential changes.
+
+> diff --git a/kernel/cred.c b/kernel/cred.c
+> index 5e10e0bdd11e9..90b676084befc 100644
+> --- a/kernel/cred.c
+> +++ b/kernel/cred.c
+
+[ ... ]
+
+> @@ -316,6 +319,11 @@ int copy_creds(struct task_struct *p, u64 clone_flag=
+s)
+>  	}
+>  #endif
+> =20
+> +	if (!(clone_flags & CLONE_THREAD)) {
+> +		guard(preempt)();
+> +		new->process_cookie =3D gen_cookie_next(&process_cookie);
+> +	}
+
+[Severity: Low]
+This isn't a bug, but copy_creds() still uses goto error_put for error
+handling, so guard(preempt)() mixes scope-based cleanup helpers with goto
+unwinding in the same function.  Using explicit preempt_disable() and
+preempt_enable() around gen_cookie_next() would keep the function
+consistent with its existing cleanup style.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-selftests-=
-refactor-v3-0-1293e8d64a05@gmail.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-ofd-sea=
+ls-v2-0-96cfcda62dbf@bacik.io?part=3D1
