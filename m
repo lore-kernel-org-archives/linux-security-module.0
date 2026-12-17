@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532389;
-	b=U4bJsEsFMacEIrc70wIkCsS5RId87ewjZr0Yf5I3O8O2QXf+w/svoS2otp8X9G0IPENY
-	 /k1f6qeYNsxDP/dPJdtoxJbB6Gv/QaNL8a2qIvxl9xX8YgzIpt04C0LZZeUTwujSQrHaM
-	 AKVS9n/mPXdOAhE05Ay2LHYBxomRuqQT3gb4XevdiMw1kzcbUtTpndTBQBngiBrISyEMG
-	 lvxE1VlwNqd+hrhspioprBZY2ZW93uRiXuYGm/kOb0WFiNg9SA+bns+Z80y1B8jpjr9l2
-	 aZlfEmW4D7NvLedgZsxsYfmUPuW3n7nW+eMaAgLN/W/Uc1TcJ+ySrTPr7HOp6IJOdqQ==
+	t=1797532911;
+	b=WdGtXuTmHs/orhi9tG2bCAgoCDeeb8K4G3jgU3qgGedSn0vgBLBhlZAuigjsoZI8IMe2
+	 O+ZVT5jSUNklHRdXau+51mGElrtx46TGKriwojA5SIk5bxiLUe4mhT+kNhf1yPAi9RDJa
+	 Cln1YQPvBn1hhC2eGSO4KF3rWwlHujnMf1U4ugaVPW79/Ns1thtTe0cx6mCXz0ogmTB/g
+	 +cC2bsBPM5rt7PDwqCKUR3ho9fkivzYCKbKN1wENipid1rSgV6xP0lHpK3/P+4WZgsCIx
+	 Rbwkni6UUNnhAdG+tPnBXehWzXvGkwq8qyTBIohRDDKvq7Wj5Eyc6DL/rIdx6em/eQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532911;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9o+juflVKNFgV4Ui6nq8MUeJFmvg7GtYhvheLk+xnbk=;
-	b=jQjxdd4X1f/e822zOSWPTRfEbeAsgtYWFcXH7sFo1gGxIBFo7We2xS8pfJ1qukmem4EQ
-	 TbiYziI4/GQ8Jb4GM3yg4Q8jQ1KRGVidrwNscW2roJpqdJloW/mZkCenje1p+scgANvbz
-	 uuo2TXJxAZhDH/Il1gttL7DNV7L0iFnyfVgtn+9wUOK+DI9L0QOloJrq/Wx/rWqIausrB
-	 OXlaL7z9mFGyp2syAqOvV6y5OffOdcvo5wCQ1LdUsAFouVMubglglLse9Lcx3Mr+Izr6t
-	 zmmVZ3AW20/GFgRnnCh3Mvlq8hzQU3bHCRnAVATlQzZFJqTNLo33wVRkoHI+6dvIwHA==
+	bh=aExuYjKk57OhKeZJkUd9ENCKvz2Y8kSxuFKsQP3RSI4=;
+	b=WHm6ebzS5G6x68PseQomLVY2Wj5PrxKBC7zCsGU6s3tbogSGxGkqcKqSyV0RvhEmeEN4
+	 rlcRLlt7pxI0ClipVUpSQSPgD3o3AOGYOcKDBG5SCguhj2gK2zuC1hZ9k9CWO2JJ8SjTa
+	 aLM4so19SEsCVjtaLrjwyojGBppC1DQ/L0PsAUFjANToTGQt/4Y15fM/+wfsthWQb88RX
+	 Mi46fqI7woGSmAyLNIRFZpbRufxFfx34xJwrQelCjM30wi+ooqaxRiZFL/FLGEG/EKif2
+	 Cx3JgPHjW8MMB7SyYrdFeLjEeEKtzCYE6Wiw6Bxg/rBGr1584HbyKK7IRVqYNL8kh8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ra9SBeP6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNm9vGU1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2568C606A31D
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 18:33:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98159606A31D
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 18:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ra9SBeP6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB6041F000D9
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 18:33:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNm9vGU1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 585291F000D9
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 18:41:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797532388;
-	bh=9o+juflVKNFgV4Ui6nq8MUeJFmvg7GtYhvheLk+xnbk=;
+	s=k20260515; t=1797532911;
+	bh=aExuYjKk57OhKeZJkUd9ENCKvz2Y8kSxuFKsQP3RSI4=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=Ra9SBeP63E5m5pvULH1GzL95bs+PSS16prnqz0tODAPlWz3mywD/NxpBy+mPrqebn
-	 AI7roZF/Oj1xbdsvyBsI//VkkAa8RY2yQjP2qHGSXPcoLeH10H6ByRN2Z/PXIyOmdZ
-	 gQFnpwrlI1bCOLruVIUlPnX4d8reavXodzFDYFz9C+G5Qp05shDdKI4bbXFV13ZIXA
-	 4lsDG4ciczgqywbIMJf8N5eWri6pICDg9U4247gomatfdeOmEFTEhu38EXFztFBTdD
-	 Qi0BwZDyQNFW8K6fO3Qytb29/BtrTU/RG9d0mb9bcM/uASUcpwULwvUn1lDRfCL+KE
-	 +G9yVdFukia0A==
-Message-ID: <sashiko-outbox-275923@kernel.org>
+	b=XNm9vGU1KaDjLEwyA8FiqZ1Z5lkYO81pWsCji8i/5KiIUrqcgP3zv22H88G56XWDp
+	 Q+bIyR7LPAAkPMwnqBV9ovFoIMeJa8tMxCk9fsg+gDcwMy4NjDvHyX/SVswTXir843
+	 dixIIInInYD7pQZmNm2CuLNvVsyZWkaNHkI0dQtC230jjjqgcVabulcoWI5QdtINYc
+	 QiF1iv4AXp34rSOivl127EZ31d0D+XoAu9WvoQp5yVY6HvznaAvoqtK+D8ABh0BmJ0
+	 +niTbw2+xkgqhGFAD4c0JtH4FHHrzz7GZGNdHzT+U3ZKzv63OElcbKO2Pij/uI9j/f
+	 dxXThCgnk/UtA==
+Message-ID: <sashiko-outbox-275940@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 14/27] selftests/landlock: Make audit_message large
- enough for any exe filter
+Subject: Re: [PATCH v3 17/27] selftests/landlock: Fix SIGURG handler setup
+ in scoped_signal_test
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261217-selftests-refactor-v3-14-1293e8d64a05@gmail.com>
+In-Reply-To: <20261217-selftests-refactor-v3-17-1293e8d64a05@gmail.com>
 References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
- <20261217-selftests-refactor-v3-14-1293e8d64a05@gmail.com>
+ <20261217-selftests-refactor-v3-17-1293e8d64a05@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -60,41 +60,38 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 18:33:08 +0000
+Date: Thu, 17 Dec 2026 18:41:50 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] selftests/landlock: missing Fixes trailer for audit_message
-  overflow fix
+- [Low] selftests/landlock: missing Fixes tag for setup_sigurg_handler()
+  bug fix
 --
 
-commit 4a4e691997fcaa6ff1bfe4d6dced5e2bd73b5edb
+commit ab1b6cd23726bb0709abbff92510dab8909d89c1
 Author: G=C3=BCnther Noack <gnoack3000@gmail.com>
 
-> selftests/landlock: Make audit_message large enough for any exe filter
+> selftests/landlock: Fix SIGURG handler setup in scoped_signal_test
 >
-> audit_filter_exe() copies the filtered executable path after the
-> audit_rule_data header in struct audit_message.  The message buffer was
-> sized as PATH_MAX + 200 bytes with received records in mind, but
-> struct audit_rule_data alone takes 1040 bytes.  That leaves only 3256
-> bytes for the path, while the kernel accepts up to PATH_MAX bytes, so a
-> long path overflows the message.
+> Drop SA_SIGINFO, and rename the function to setup_sigurg_handler()
+> without the parameter.
 >
-> Size the buffer for an audit_rule_data followed by a PATH_MAX string.
-> This only makes the buffer larger, so received records still fit.
->
-> Also check that the request fits in the message and return -E2BIG
-> otherwise, in case exe_len does not match the filter's buffer.
+> * Drop the SA_SIGINFO flag: This flag implies that we use the
+>   three-argument sa_sigaction signal handlers, which is not the case
+>   here. (c.f. sigaction(2))
+> * Remove the "int signal" argument and rename the function:
+>   The function was already specific to SIGURG and this is better
+>   communicated through a different name.
 >
 > Signed-off-by: G=C3=BCnther Noack <gnoack3000@gmail.com>
 
 [Severity: Low]
-This fixes a stack buffer overflow in audit_filter_exe() for long
-executable paths.  Should this include:
+This fixes the SA_SIGINFO flag mismatch in setup_signal_handler()
+introduced when the SIGURG socket test was added.  Should this include:
 
-  Fixes: 6a500b22971c ("selftests/landlock: Add tests for audit flags and d=
-omain IDs")
+  Fixes: f34e9ce5f479 ("selftests/landlock: Test signal created by out-of-b=
+ound message")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-selftests-=
-refactor-v3-0-1293e8d64a05@gmail.com?part=3D14
+refactor-v3-0-1293e8d64a05@gmail.com?part=3D17
