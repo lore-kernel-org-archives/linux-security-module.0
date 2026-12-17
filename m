@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497301;
-	b=2R/+Yxrzp0qUPpBAXg5/xhBl1DvKLYhSTrpCx00irk39BLQWwvKYzLtsSl4i8TQVTVN4
-	 +70hk1xdP+L6/hRNWcuyd6gtQfPWUOYFTWl0i1bL1/9DcQ+GtlWSdJ50HLvKJQanSpYgo
-	 8hMDB4iwYBRvnCMM6qAg6SzrYdPXCoXkYVtDJUE7SQzxGBJxxioUivEixBd7AwJyhWuhD
-	 4Cu9b3Qg8cSLMpT0nIdP/2H3AiX1jnaZTS0ekniTJFoGnYXqq+ME+cFp5dYzMFylqrPGc
-	 5oryWuEa3ZbS4IEftqx8A0EV+YkfE+yEqMHfRT1dlVs8YrBZANahPfUKrjW+GLUUa8A==
+	t=1797497839;
+	b=PPQclDQblHBI9j8nVue2FdMD52F+rJqCS0VaFdN1DeeBEM9pjCTQZ9HF5SVTDHsQwDCs
+	 cReNSWj/9DPN2MX9KZsv28Yp/iOLq96mO+4j2iY8HafQu44UBjxut6JSSXGA4Kj0I7k0a
+	 kLgoypOMm5+1nRVJnebUYsV1hdHobbpRld87T9LF1ttGDCZj1BYQh5KXJJLtVLOeAdAAx
+	 NVTIvUlP3ZK6T68NrgeEloZRIZDLvoPebtUEq3xYEeaNFIR6ZW67WrhYOaXDbahmheZbL
+	 nJrVq/mRFls6y1XDr8BtkP+UcEPdb1erQajCCqMIqkfasUshFtIMTjgbrNlZ40/gQpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497301;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lcdRRBthmetOaiiMNfKlICz9nLpCbZWfUO4+B4N0bVU=;
-	b=n1meEAxWBrRyhQTufMkjpLKejW41KFULYyt2dC/8XnTOlwH8zWYAEOdK9zlzmVPQgVU5
-	 5SGsLTNQyZBakgHp2MXoIMHLfAIjjaRbNJbqkP7HxziSNdGcEUUU+DDFHWAhk+OeJi5d7
-	 7h7UzDaJTWsBtqZaNKG1iEvrSKh3vrX7c4m4TgfjJMNPpG3EXS7l983mZYKkzfnpiP356
-	 XAUV0Bs2F6vw895+V+4lZSZ/pbWNy8Jz5emq/+Xf6Xq2EzhCnDaQ7tid4WN1GUlFX277l
-	 Vq7tYZkXW4HtQ8+cIEpW8Md3VxDdUHe60xyuVaj+WficatElu5JciyuwOl+7Gz23+tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497839;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=ijSsCyPslQ/cK0ahTOEmlwEgYyYY2LWpL0jYi5RMCDU=;
+	b=i68W4Q7IjVvHr7bpYkWqbMjSijObVCgDl66pcGZ7R2zV6/3FVtVvy9CnaYt30RJX/+8v
+	 OztH9s77tode/SO7dc/494rjPblmOBQt8x+YYrcXl7enc44SSzYIZS+x2kusMU0c3/Qd8
+	 b/oTobEk5nsaqj+/oypyf7rWocoQtYEUCmSHiPX8MQP8UQhKP2C+jcHWnORIWYhf2iPYm
+	 zIKcWhVvEwIkD7yPJjqkZCMl7B5KBZtBYH8d93kXs4FktMfw9LeU5AZYQ5a9uXK4qGte7
+	 LiBDqSaZBTni3YuKfulMLu4B1CBCUyf5v04iEd5zOy4TqJNEjM+qcahBqAJIv6laDjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYzrno75;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LvGnXQvM;
+	arc=none smtp.remote-ip=95.215.58.158
+Received: from mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E1B69606A681;
-	Thu, 17 Dec 2026 08:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45E6606A681
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 08:57:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C45E6606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYzrno75
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BFA7A1F01564;
-	Thu, 17 Dec 2026 08:48:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497300;
-	bh=lcdRRBthmetOaiiMNfKlICz9nLpCbZWfUO4+B4N0bVU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UYzrno75/SBQ1OOD5am4Yoay5D17j0SePC5JBX/S08mbDTI2G3CgqFYNK18qtyKnZ
-	 heC99/Ct59wxnqE0fF/G/xf1GrFQULiKJAbVIr7TO9MzOl4u62ZF9WQ4cpQA6o8AyJ
-	 9ykO53YXvCYGXlWQRndceo1LTabDR1zt1hljVYkHsaoo7ej2ObgFSzR4iNYC/feWcU
-	 w4fG8KHAzSWl/pKt1/pPDFerPR/ZrSpcxmtublzQ9+Yt6241/7X1Ev+VswWJJbnCTe
-	 1DBaT2Lwjo76URUkBkdsUdwJ8KS7vP/pDZZScakGh7QCapy9m3p19u4HJn95264E/2
-	 LENIb3fCruQ8Q==
-Date: Thu, 17 Dec 2026 10:48:16 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
-	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
-	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
-	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
-	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
-	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
-	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
-	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
-	serge@hallyn.com, skhan@linuxfoundation.org,
-	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
-Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayOh0N0rA4LCcEUx@kernel.org>
-References: <20261217000802.3450604-38-jarkko@kernel.org>
- <20261217074342.237968-1-jarkko@kernel.org>
- <ayOS3wBg816YgUDh@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LvGnXQvM
+X-Envelope-To: linux-security-module@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=hwzAILLGPTuZAPrFZRu3yrD9nI9dkrbgBGO18qJd+js=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797497835; v=1; x=1798102635;
+ b=LvGnXQvMm7DnP8rnA58Y1H/0pCQMDzQtN2bJoeuHiRr6aXrg0iLYojIXUJEw7JyrgYVUczDV
+ WWoJVTXNSuTneXzpoDqchmuWe2zITeBmWwbX80ftzfhMGcWO1i82xgHAFosTxQ1i5knqngmuHKb
+ RcSYwxNLz+7GatJPsoXfexVE=
+X-Envelope-To: linux-security-module@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0e78a68d6332c051;
+	Thu, 17 Dec 2026 08:57:15 +0000
+X-Mizu-Trace-ID: 0e78a68d6332c051
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Thu, 17 Dec 2026 03:57:10 -0500
+Subject: [PATCH] lsm: skip the vm_enough_memory hooks outside
+ OVERCOMMIT_NEVER
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -71,55 +60,94 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayOS3wBg816YgUDh@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAOWjI2sC/x3MywqDMBBG4VeRWTvgBDHSVyldePmNAyYpiUqL+
+ O4NXX6Lcy7KSIpMj+qihFOzxlAgdUXTOgQH1rmYTGM6MWJ5wbDzlj2fnhHi4Vb28DF9eWxkRD8
+ bK11LpX8nLPr5v5+v+/4B1Um+AGsAAAA=
+To: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+ "Serge E. Hallyn" <serge@hallyn.com>
+Cc: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ linux-security-module@vger.kernel.org, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
-> > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > 
-> > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
-> > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
-> > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
-> > 
-> > Use tpm2sh from Bash to build the policies and load the keys. Skip the
-> > tests if tpm2sh 1.4.6 or newer is unavailable.
-> > 
-> > For modular trusted keys, also test recovery after reloading trusted.ko
-> > and rebinding the TPM driver. Run these tests before dm-crypt pins
-> > trusted.ko and look up the default TPM again after a rebind.
-> > 
-> > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> This makes so much more sense.
+security_vm_enough_memory_mm() runs the vm_enough_memory hook of every
+LSM, which commoncap, SELinux and Landlock use to check CAP_SYS_ADMIN,
+and passes the result to __vm_enough_memory().  The result only decides
+whether the caller may use the admin reserve, which only
+vm.overcommit_memory=2 (OVERCOMMIT_NEVER) keeps.
 
-Additional test [1].
+The default heuristic mode and OVERCOMMIT_ALWAYS still run the
+capability checks, and shmem charges NORESERVE files such as memfds one
+page at a time, so allocating 4 GiB of a memfd runs them a million
+times.  This takes about a tenth of a memfd fallocate().
 
-serial_lookup()
-{
-       local key blob result
+Run the hooks only with OVERCOMMIT_NEVER.  For the other modes, withhold
+the reserve in case the mode changes to OVERCOMMIT_NEVER meanwhile.  BPF
+LSM programs cannot attach to this hook and the checks are not audited,
+so the cap_capable tracepoint no longer firing for them is the only
+visible change.
 
-       key=$(add sealed "$seal")
-       blob=$(keyctl pipe "$key")
-       unlink "$key"
-       blob=$(with_policy "$blob" "$policy")
-       key=$(load_policy "serial-$$-$RANDOM" "$blob")
-       ring_contains "$key"
+Allocating 4 GiB of a memfd with fallocate(), or with
+MADV_POPULATE_WRITE on a mapping of it followed by process exit, on a
+32 vCPU VM with the capability and SELinux LSMs and
+vm.overcommit_memory=0, median of the per-boot medians of 10 runs over
+3 boots of each kernel, range of the per-boot medians in parentheses:
 
-       keyctl setperm "$key" 0x0a000000
-       result=$(keyctl pipe "$key")
-       [[ $result == *"$policy"* ]]
-       if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
-          [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
-               echo 'Expected the other session to be denied access'
-               return 1
-       fi
-       unlink "$key"
-}
+  step                before (ms)             after (ms)             change
+  fallocate()          895.1 (885.5-900.0)     798.4 (786.6-814.0)   -10.8%
+  populate and exit   2881.8 (2853.6-2973.6)  2687.2 (2660.5-2743.4)  -6.8%
 
-[1] https://lore.kernel.org/linux-nvme/ayOeFw4YZpWJYdBr@kernel.org/
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+ security/security.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Br, Jarkko
+diff --git a/security/security.c b/security/security.c
+index c50f833d55a6a..20d83458a6619 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -30,6 +30,7 @@
+ #include <linux/overflow.h>
+ #include <linux/perf_event.h>
+ #include <linux/fs.h>
++#include <linux/mman.h>
+ #include <net/flow.h>
+ #include <net/sock.h>
+ 
+@@ -741,7 +742,8 @@ int security_settime64(const struct timespec64 *ts, const struct timezone *tz)
+  * Check permissions for allocating a new virtual mapping.  If all LSMs return
+  * a positive value, __vm_enough_memory() will be called with cap_sys_admin
+  * set. If at least one LSM returns 0 or negative, __vm_enough_memory() will be
+- * called with cap_sys_admin cleared.
++ * called with cap_sys_admin cleared.  The LSMs are only consulted with
++ * OVERCOMMIT_NEVER, the only mode that uses cap_sys_admin.
+  *
+  * Return: Returns 0 if permission is granted by the LSM infrastructure to the
+  *         caller.
+@@ -752,6 +754,14 @@ int security_vm_enough_memory_mm(struct mm_struct *mm, long pages)
+ 	int cap_sys_admin = 1;
+ 	int rc;
+ 
++	/*
++	 * This runs for every page charged to a NORESERVE shmem file.  Withhold
++	 * the admin reserve in case the mode changes to OVERCOMMIT_NEVER
++	 * meanwhile.
++	 */
++	if (READ_ONCE(sysctl_overcommit_memory) != OVERCOMMIT_NEVER)
++		return __vm_enough_memory(mm, pages, 0);
++
+ 	/*
+ 	 * The module will respond with 0 if it thinks the __vm_enough_memory()
+ 	 * call should be made with the cap_sys_admin set. If all of the modules
+
+---
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+change-id: 20261217-feat-lsm-vm-enough-memory-b01be8d27164
+
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
