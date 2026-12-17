@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527525;
-	b=mEnk5fcuxpZ8lH/5xLq7Wy4zH/+vprDcUltOtmpHrmQbVldcpyaN0Qx8JLDbgxSUCf9k
-	 9b7BR57BKdkWSSLdl6Ggwtj0dIMcojE3Y6Yv5/nJU+Ncsi+e/ewcYpali0m9V3gXel1Xx
-	 sabFPUpF+eKVcvyz7Ipg6KYBYVW3qRr2ZBzggEL08gH9onZd/tt7fVRi7ct6RWDmQvCfJ
-	 WtUk/ViPcidO67zjYL3SFwkSMLz+KGxoxssYiYViqQdJmD27hcstgjHEc4NpeACNDV+ox
-	 aG4K8M6Q2Ri4mqGkjNCAlWBBxl2tDnao1U9wzBN9AjlD10YhMojnXUafqaxk8Hx00uw==
+	t=1797527524;
+	b=pToAO2Q7gq+K98WukePldYwcc0ZePRyNbdBWyiPJTG8nph0PZnOuBk9Zi9u5uMrn7Q29
+	 L1OUx6sIinHaan1UY5kIBtKmChh3fNJThtHt3Y0McORteDJYQ31L/BvNIdZfaT4Ws2l4U
+	 gm1Z99ZqVGOYQcuANDjJ72DApb3k4x/1BTnFoajaQrf7OxypyQIVHD70GN5eKQKY/U1t0
+	 Hl0iJZWJ0cz39Hj6GktlRuPO4nkndGvhw/tZOGzxNEM39MFctkhkZViRhImUi3xKWUw2x
+	 BgPu7121Nkv+Q/0OgtftRG9I8+aaBpUCCR3sRLgycGx1/KmvMb7FiFm54C2N1yvETUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527524;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=oDolBZtCFULh6OywXhcAW3ldxKQuE0RzuAcV1N/ZN54=;
-	b=2F5bFYSddXEGuqG0YRFJzKgkNddqwCiEEgq7IXYNdRR8eJLBh59lF2p8PvN4nivTO+Ep
-	 ybKZ2RG71SdlptsJmv0Z6vX/IV17qEipB2SLd1tZAO9x15SvR9rqQlpxJ+dk1Vx4dY9v+
-	 1dnw/ti05pYQjcm5uAVi/3omOGxGjk4425DejjRATAVRstWnRz9qmHpXJZMGz2s5oNlpy
-	 rgRrPpkATHME9JDnHxWDCN/JPnqcFdwdYHSOwobeKnpaxFRHZbF996CqYNASskta1N3Ji
-	 XV/VbRNCEsKldgCsFCskGhDtuD1/NSxjiXbXiS6wmyYm574r7vuftfp9ucYdcdzx+gA==
+	bh=Wd7bMT6fk7WCyq1GRjPWLX79/EihhMWsCAoRUfswi7Y=;
+	b=kKtHzvOHnTJ+TtNU8ngzkey2YCHYOE5r7wzac33uPHAGgrugXp2xn0Ib8ffqrNBCBOUM
+	 CAUEt2RnqFvJzx7L5a+4KSnQ2Ij3hcgYUPwurin3z7WnR6rARJ40uTwJxz7KyjQTUvLlV
+	 0d/VdPGS41AfssA+dygPMMnHGCe0TMHVU9s2ZH+HXWdEOGvmbFt741WO+7ngfRueF/kqZ
+	 0dLtRKWQ0f7kNgXk4g5dZuHgO4HBBrS0VH5J6Cpklp/U/tYzANZJdd/LFJcWi/aLAX/iK
+	 tdCmgYz89TjBJVVe35NcFbtlwi5ayqW5PVbVlY1bU2VN+Hj1eNfeCIt3tYaVBuveARw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4OTmxU2;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o4lnRUL1;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C3DD606C087
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 17:12:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C3DD606C087
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C1460A261F
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 17:12:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C1460A261F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4OTmxU2
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so10158625e9.3
-        for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 09:12:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o4lnRUL1
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so8868245e9.2
+        for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 09:12:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527524; x=1798132324; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527522; x=1798132322; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oDolBZtCFULh6OywXhcAW3ldxKQuE0RzuAcV1N/ZN54=;
-        b=g4OTmxU2TkMjzfULfHG95gGcTgtdO81+u1eVXgKe5u7eErjkqzwUU5FOuUI6jW3wou
-         DHoJtlH35aUBBckhFHrEFJL3/jXYppuiwKrihq+Ul+Y2K8vv/Vb4RYSEiOcB8MKoi3bB
-         +g8I0v0ffFOKCxISfuflfQlMjXp73EVpgtvvNi1YTY3Yy9A2+6SVcieZgxIvx6Ix467a
-         ypCRuxyy4PJylq2weKoxRH7teaT0k54bx0a90l6++AabfRTIxGDOGKEg7zhbA9q+dKvm
-         BdRJgkfTU+TFRBlIKnWGEPy4p03Sh6sCDHwP8o79dqcrPYelUwbsCBlW/zJjLCwHOj1E
-         0yoA==
+        bh=Wd7bMT6fk7WCyq1GRjPWLX79/EihhMWsCAoRUfswi7Y=;
+        b=o4lnRUL1WvFQ/DvhmX8wjuCJ/0U7vsw4Uil2ocAm/p81AdJIPt7VZW5ItC2Z7nML6D
+         tbmM1B8dnfMjA/9cc96/+QfQzE4Fxbf93pbbIX7Poe7JxfiJPQlE1e1xDNLODnhDklry
+         A7R0AdYuf3p83eotF4grQ5La6w+4FovbtELaPLvs00T1QmWGnt8XzXousZQ75TXAoLcy
+         d+2fS9ASAFG+kol/ATKZ49HkfwFpzZfuf4CTJuwlij0NUBPOg/wr4oX5ueaE9OhxC+nC
+         qC8LNBmOQbNnlOj/hOnGV8q/zIje2sA6C89eICP4nhWOt68Ni4U7QpX+v2aXA3SBffEa
+         YjkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527524; x=1798132324;
+        d=1e100.net; s=20260707; t=1797527522; x=1798132322;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oDolBZtCFULh6OywXhcAW3ldxKQuE0RzuAcV1N/ZN54=;
-        b=RbdMTqZInYpENcdPkoMyb3Pg4R8eQ8ev45Z2Zr2lApS2MvLIZyzP5O61aXo9IVamwH
-         t0OwUXaqeADU3+uQQ6Wgb9oLRCQijTPu0i3HvNQaEITsdqnofJI657Sj3IOP5hlrhAxU
-         Gg1ggyJwueh+HErpadMW351Wx2OoLZxTGax9cY/2F557ktabVJRtA2gc0t/wYL8QaDJx
-         eqt6bnHYJwwAQ0VQUNoUft5rRKrBsqm+h4xXmimiezheNRSqhnJ3oRW5nuwfCr0L6gNE
-         zKL0+bwrmHTDaorZX3cF3ob9Q3rcQcPRZfnld3rMIFjB/1J44u3iTwwRiX0KvZZfLaRF
-         xskQ==
-X-Gm-Message-State: AB4q+uHFYNZGQKI2wPz+pP2AayIr+6unJJXUQ7vZOBReU+qVWYxFZf8m
-	N6gP7u/eHFL2quD/xER2mLXL75RU1ecOnhkYcHGli+gvqwvB79iLw2TT
-X-Gm-Gg: AZFdTZeBZvAJzKRYfYbzu0wyL2LUol/sZ2PPLuS0SxoN4cO+Jjc5VqbBK/tS0Qbtppf
-	x3CjY3aLiADlH6AeSfPpqUgf+B3QdzqX8u4Y6zY109bJoP67fFA5dPIL432sP5KAsAN7o04LOk9
-	h7Q5RdzdWkik1ZYtgY+oEAKPv1cQMwmwN4Xb66drGHwWkBcuAEXpFnM29Tbs+MrzsPAW+/nJ0K3
-	dHxprWvkqk2Z5bg4gcwnB6jIpvXxDsibeFlSzZh73Y3hwIV4FSy6HPT3YE+ZX+zRhVOm/X3ex5n
-	9blMBQoRIVV1AKSkOczvut/ey63t0VJZR394lX25KtPBwL8Lqs9gBKF5QasU7vYiYG2zup9YTzS
-	coLs7cdXx0sdgjv+bFOHu71zHAIwNnCncUQ6Yg5ZlTNll/tgU6kATnXFojFAj6PQXG42C71TVwq
-	ZTqdnjsXvBLPO5yeNIIX9aAia3V5vv6TpWlguxgS1FQmIfT4mRnRxmNY9sSzvtVXDog4WMdsfJ8
-	peq/wREGlCueOh55LXJ+RLzzwSXO1/Cq6J6z/iQXwzwjGIC7OI0P/PX60RwH21GaB77vIGnNIru
-	gtNYDsKM/C5Lc1E5fxOQ18A8pecAXx1/aSvUCOSWf71W4cxJBnXklZe7hNYfVoDbSlY1phV4J4k
-	=
-X-Received: by 2002:a05:600c:6748:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bd9e0b4b5emr41442235e9.18.1797527523949;
-        Thu, 17 Dec 2026 09:12:03 -0800 (PST)
+        bh=Wd7bMT6fk7WCyq1GRjPWLX79/EihhMWsCAoRUfswi7Y=;
+        b=jI+0qfao8gwsa3ToQelwnyTOs4sBkBuZtGuSJNrHL9GwmoxlaRIb2svjuXGthV6t8l
+         49859aipTScya9j2S8nmfwfQYmKDEmIvd4ZwvAa3joqRpZWKdLT9rwXsc3A7Web/n4L4
+         rTUVU9rIrc6B8ulRHbKgnRSZJEnmsO9K41Er2P2cQtLt+GqTssW4AdiHKOFc+kxHXh/d
+         mcnLS3RVwJahyOMkGbN9WgqoW1GlwTWckrip2+5GXrqSM3IcHpt6YZ8iO6bqd+7Xa3WI
+         h+5hJ8bDGWTlGcDG8SnpYTAVxLzD/zww4qxkc4I0yMbBE0cB6x9KNITUPAlOuwG8oe2t
+         WrAQ==
+X-Gm-Message-State: AB4q+uEXl7AMfMtQO6py7oiVwGQt2brUBuaM7xt+HIZVy4yFj0Cp7p/i
+	HilHW8PI3Aq3VKcjvdVzTh7SDzSrCyBf977HPCz5o1ACUUDmUCfE9VEk
+X-Gm-Gg: AZFdTZemdS4Ux4ZbWMS9+ZafNcdf5zXBMKI1NUVL/z3M1YU7haC6O3ayQXrfa9RZ/CT
+	6Zy7l0Tm5mDk1qCgG1PbBDRju1yMLs4/+fcYEJqZ/Q5a00USZgPhq3/aQhlypvfnBSFpke6RelM
+	bzc7GqHjQce8W1L49MAz/jBefAlt+JRaCoqm1icjxti/ImrheLxzApUp5IWwo7pJV1MDJOkefP3
+	QqalAN1hFsmCRynNOVLFCKmdH3150QwdlZKEqpwk4B+BZenxq24c6Mgt0qan7k/D1awNjwFPmmZ
+	oQI5W3oXiJnyWp1+Q0KvCS6xY/94Am6hNQ26moG+B8Wl1H1oTWF8yyzM5uQcoH02cQ6K0AifP1b
+	xFFa7j3k5D5C0VyTLza7qFmLK/WZnVdmef5GduXUsVKkGGaQ5vCbFj4A2ry7TmWlBYIsgANpCL3
+	ybbpT72/uF1NxQ8NaZ1M9C4+pIRRdkWQIwygsJccm6HRigBFNkDJi9lDm7vNbh3km/kNsp5rx5F
+	opCPT+Fn18OdXXWkoluyhCkv6gWhiQeakeID7aeM6bd0BAiKJ6awNkgKvAKhoLa9twSYWOlOUwA
+	NnG627O7j6ijM6euWrESHSh+v078+D2GwepZ8iJZJG3Q/5rZZoAEYfTqQTp9Uc8h+tFt4vd3MyR
+	+yzzhQq8JsNpwqLtKE9Ldrw==
+X-Received: by 2002:a05:600c:354c:b0:4a8:cb23:f71b with SMTP id 5b1f17b1804b1-4bd9e0baca7mr48531675e9.18.1797527522159;
+        Thu, 17 Dec 2026 09:12:02 -0800 (PST)
 Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda368faffsm4985775e9.0.2026.12.17.09.12.03
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd92e49c51sm145159425e9.6.2026.12.17.09.12.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:12:03 -0800 (PST)
+        Thu, 17 Dec 2026 09:12:01 -0800 (PST)
 From: =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
-Date: Thu, 17 Dec 2026 18:11:13 +0100
-Subject: [PATCH v3 23/27] selftests/landlock: Fix stale comment in audit.h
+Date: Thu, 17 Dec 2026 18:11:12 +0100
+Subject: [PATCH v3 22/27] selftests/landlock: Fix messages and comments in
+ helper programs
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -93,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261217-selftests-refactor-v3-23-1293e8d64a05@gmail.com>
+Message-Id: <20261217-selftests-refactor-v3-22-1293e8d64a05@gmail.com>
 References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 In-Reply-To: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
 To: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
@@ -104,38 +105,114 @@ Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org,
  =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
 X-Mailer: b4 0.15.2
 
-A 64-bit hexadecimal domain ID has at most 16 digits, not 17.  Size the
-buffer accordingly and drop a redundant domain_id check in
-audit_match_record().
+* sandbox-and-launch: Describe the actual argument order.
+* sandbox-and-launch, wait-pipe, wait-pipe-sandbox: Report failed
+  read(2) calls as read failures, not write failures.
+* wait-pipe-sandbox: Terminate error messages with a newline, and fix
+  comments naming "." instead of the opened "/".
 
 Signed-off-by: Günther Noack <gnoack3000@gmail.com>
 ---
- tools/testing/selftests/landlock/audit.h | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ tools/testing/selftests/landlock/sandbox-and-launch.c |  6 +++---
+ tools/testing/selftests/landlock/wait-pipe-sandbox.c  | 16 ++++++++--------
+ tools/testing/selftests/landlock/wait-pipe.c          |  2 +-
+ 3 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/tools/testing/selftests/landlock/audit.h b/tools/testing/selftests/landlock/audit.h
-index 173dcd1088db..d23bb2ad3a30 100644
---- a/tools/testing/selftests/landlock/audit.h
-+++ b/tools/testing/selftests/landlock/audit.h
-@@ -274,15 +274,14 @@ static int audit_match_record(int audit_fd, const __u16 type,
- 		*domain_id = 0;
- 		if (matches[1].rm_so != -1) {
- 			int match_len = matches[1].rm_eo - matches[1].rm_so;
--			/* The maximal characters of a 2^64 hexadecimal number is 17. */
--			char dom_id[18];
-+			/* A 64-bit hexadecimal number has at most 16 digits. */
-+			char dom_id[17];
+diff --git a/tools/testing/selftests/landlock/sandbox-and-launch.c b/tools/testing/selftests/landlock/sandbox-and-launch.c
+index 3e32e1a51ac5..8b33ddadc63e 100644
+--- a/tools/testing/selftests/landlock/sandbox-and-launch.c
++++ b/tools/testing/selftests/landlock/sandbox-and-launch.c
+@@ -25,8 +25,8 @@ int main(int argc, char *argv[])
+ 	char buf;
  
- 			if (match_len > 0 && match_len < sizeof(dom_id)) {
- 				memcpy(dom_id, msg.data + matches[1].rm_so,
- 				       match_len);
- 				dom_id[match_len] = '\0';
--				if (domain_id)
--					*domain_id = strtoull(dom_id, NULL, 16);
-+				*domain_id = strtoull(dom_id, NULL, 16);
- 			}
- 		}
+ 	/*
+-	 * The first argument must be the file descriptor number of a pipe.
+-	 * The second argument must be the program to execute.
++	 * The first argument must be the program to execute.  The second and
++	 * third arguments must be the file descriptor numbers of two pipes.
+ 	 */
+ 	if (argc != 4) {
+ 		fprintf(stderr, "Wrong number of arguments (not three)\n");
+@@ -67,7 +67,7 @@ int main(int argc, char *argv[])
+ 
+ 	/* Waits for the parent to try to umount. */
+ 	if (read(pipe_parent, &buf, 1) != 1) {
+-		perror("Failed to write to the third argument");
++		perror("Failed to read from the third argument");
+ 		return 1;
  	}
+ 
+diff --git a/tools/testing/selftests/landlock/wait-pipe-sandbox.c b/tools/testing/selftests/landlock/wait-pipe-sandbox.c
+index 87dbc9164430..dbc0c2747e9f 100644
+--- a/tools/testing/selftests/landlock/wait-pipe-sandbox.c
++++ b/tools/testing/selftests/landlock/wait-pipe-sandbox.c
+@@ -31,7 +31,7 @@ static int sync_with(int pipe_child, int pipe_parent)
+ 
+ 	/* Waits for the parent do its test. */
+ 	if (read(pipe_parent, &buf, 1) != 1) {
+-		perror("Failed to write to the second argument");
++		perror("Failed to read from the second argument");
+ 		return 1;
+ 	}
+ 
+@@ -65,7 +65,7 @@ int main(int argc, char *argv[])
+ 
+ 	/* Tries to send a signal, denied by layer1. */
+ 	if (!kill(getppid(), 0)) {
+-		fprintf(stderr, "Successfully sent a signal to the parent");
++		fprintf(stderr, "Successfully sent a signal to the parent\n");
+ 		return 1;
+ 	}
+ 
+@@ -88,13 +88,13 @@ int main(int argc, char *argv[])
+ 
+ 	/* Tries to send a signal, denied by layer1. */
+ 	if (!kill(getppid(), 0)) {
+-		fprintf(stderr, "Successfully sent a signal to the parent");
++		fprintf(stderr, "Successfully sent a signal to the parent\n");
+ 		return 1;
+ 	}
+ 
+-	/* Tries to open ., denied by layer2. */
++	/* Tries to open /, denied by layer2. */
+ 	if (open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC) >= 0) {
+-		fprintf(stderr, "Successfully opened /");
++		fprintf(stderr, "Successfully opened /\n");
+ 		return 1;
+ 	}
+ 
+@@ -115,15 +115,15 @@ int main(int argc, char *argv[])
+ 	}
+ 	close(ruleset_fd);
+ 
+-	/* Tries to open ., denied by layer2. */
++	/* Tries to open /, denied by layer2. */
+ 	if (open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC) >= 0) {
+-		fprintf(stderr, "Successfully opened /");
++		fprintf(stderr, "Successfully opened /\n");
+ 		return 1;
+ 	}
+ 
+ 	/* Tries to send a signal, denied by layer3. */
+ 	if (!kill(getppid(), 0)) {
+-		fprintf(stderr, "Successfully sent a signal to the parent");
++		fprintf(stderr, "Successfully sent a signal to the parent\n");
+ 		return 1;
+ 	}
+ 
+diff --git a/tools/testing/selftests/landlock/wait-pipe.c b/tools/testing/selftests/landlock/wait-pipe.c
+index 0dbcd260a0fa..3cfa4dce5f35 100644
+--- a/tools/testing/selftests/landlock/wait-pipe.c
++++ b/tools/testing/selftests/landlock/wait-pipe.c
+@@ -34,7 +34,7 @@ int main(int argc, char *argv[])
+ 
+ 	/* Waits for the parent do its test. */
+ 	if (read(pipe_parent, &buf, 1) != 1) {
+-		perror("Failed to write to the second argument");
++		perror("Failed to read from the second argument");
+ 		return 1;
+ 	}
+ 
 
 -- 
 2.56.1
