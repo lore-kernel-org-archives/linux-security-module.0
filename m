@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.25.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522047;
-	b=fGTBaXhIYB27q2q7nTsR3HvBCaynIFk49a6Af8NaaOwM9hpVIunXD5mgp83BuuBDc3q/
-	 iG5TjVx3T6u2GhQqkWMytQEgwX7PqAG3ctW5A+GzvvhMSWYKAmivQnxmCG5B8gEnVoDFN
-	 DBxAV0ebPx8TDWu3+FOabggtYsl+22+2ll2evhgAAwWZfIscWMRJbLqbgk57/uxDIBoTY
-	 y/2h8EM7jRxszFjjHVnWSazTOMCCGJcxs/2qBT+Ttmw1yznEDsztln3EJc4ni+Cs77jqY
-	 c9j4z8v0XalQ6hFoCdjvPNgUniz9Sz87DW9QJ3+LYJOz8G3yhlgXKwE3ftLL/24PFRQ==
+	t=1797522577;
+	b=qNZzVrX/hcvjteViT/wVEUY/FxR2E2y6WLId0oeTCKcG6anDoVkhS+IWhfoLy01KWsZi
+	 0YZXIq1sfrF4tq6g8tCcGJGLIKPs8/msMjrao2w0JlPwJ14FESI+UkeDS+lIKQcrYmq7G
+	 40UXKW6SWXAb9pF3NXxnUzBJZbTZEXiYpY/FjqCqlP8zUNHf2mQxm3VtA+DCVEHfKrhev
+	 rpkcEFQOrVocVpTHbJ5ilA/eBDZ5VDAzOoUmvbq9Sep24vukkWCEC3sccZlt5PaOvMLdd
+	 7TG+mc6KKi3WkN9XETbaR8ybunS2bFsr7xSZhyAVJKHHJXkSNqwzXpeRAELRMdShdQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522047;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=99WslRveIVyufnL9YkwdA1u1d6PlkAcAYgorH56/+Y0=;
-	b=mlMcucK0yhAMcPwDLz6152yedOS4tkyXcvPxo/qqNqleHNuzele1REiwSeDHEwFn5s6q
-	 N4Wt+saYSQ9XT7XRgu0/T2uMkh8ttgidXRlFMMLHfPTajyFgEswNSqKbiXmbm7X31LRfL
-	 KHisEoGgMGlEpkrGH729nTp6elhyOsUQgzJFCgD2ngrRQ8ymFYjhbVKTXTfoYhmOBPGq7
-	 0D6oHHnRmVhX3cwzlfNAip4yV7iHfBPQOLvQPUw00VfYtVsdRhpMOA1cQceoYfjgw19bD
-	 +htkxyoev/vLp0slDZW+mSD177X8Pboix5Et/6lP+DXSiKWeX+S3pWlnP0AbLRnd5Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522577;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=rWSfOJQ01IymoUnc2PhczTtknVM/0cTSKs8Uk0sdhQI=;
+	b=0KN+d6e2NKPoCO8B0De9bJijfEgCyAJG+SNGlC6GIR/7zRos0VlKdy25vUwDvnb8nffW
+	 osYnlbpf062RcWOHE0AZMiB3IM6yAslLgoCfUDNCQo823ivANlrfsty8Zu3pQ8qW3eWYz
+	 WntQmeMSStO9/x6ct0KJb9PYK+9S0Xmpgm1ZgFIVsF6DNge0WBmqS8iWoiB5EVr4B4zW0
+	 NrMZkc5nlogExmAm2F/aeAyGzWNYpmjIG2KN7KMcfQrC3IqTAKEvrYlf0K8ZA3ZAkeFPL
+	 eP2b0QtYlGew5YB54H8dIKbbLdOGixeig7BW3Gr8srY4yQS4PLdTUw8Dy6hqWjkmaRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xud+MXXM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=AEKgvjU6;
+	arc=none smtp.remote-ip=185.125.25.11
+Received: from smtp-190b.mail.infomaniak.ch (smtp-190b.mail.infomaniak.ch [185.125.25.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AF6606A31D
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 15:40:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D9A606A323
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 15:49:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5D9A606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xud+MXXM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A2A1F000D9
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 15:40:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797522046;
-	bh=99WslRveIVyufnL9YkwdA1u1d6PlkAcAYgorH56/+Y0=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=Xud+MXXMQ1zHw73UxNfk+35DHjLmOJRfyGUmB+NGomrTidsj+FA7mcZN52mAl2VnO
-	 frVLFtAw1d+cm7A3xWPf4abYpn0R13G+9UeoxZMWYsqtCsHq4FMqutsz/QjkzI8qlK
-	 qy+9jtWJwNx34dgd+cd4nui5rAe8E6VxIL1rKKSu9YpuRDf0E4lVUBSIMDoTPkKU+V
-	 qcw+D3kAZ5a9lIn4aZ+xVtYlEVboqGMb8wqXl7FuslKchkibCll3m9vfsOEXcDMlQB
-	 pJ0tA8oFH3zPTkozSFS34oRZvziuvUUSy1cM/Wg9XjtS6QHOxcqfvg0m3kVtSFJIlA
-	 50YB9zHA9ZmOw==
-Message-ID: <sashiko-outbox-275583@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ima: don't print the raw value of a kuid_t
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261217-b4-ima-show-ids-v2-1-815be5f27d3d@bacik.io>
-References: <20261217-b4-ima-show-ids-v2-1-815be5f27d3d@bacik.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=AEKgvjU6
+Received: from smtp-4-0000.mail.infomaniak.ch (smtp-4-0000.mail.infomaniak.ch [10.7.10.107])
+	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jqwFf5Gtqz248N;
+	Thu, 17 Dec 2026 16:49:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1797522566;
+	bh=rWSfOJQ01IymoUnc2PhczTtknVM/0cTSKs8Uk0sdhQI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=AEKgvjU6fR+W7xM/9SYcOm+O1e/+wajKE5TFJKXe/ebHoimaErykc788DMM3lJBQI
+	 bhkeiaAv0341Ko765OPhMmvzOTff7hNu8LhfM+yHaY2Z9t2CeKEqc+gdXJAf9+UFTk
+	 +d6fiWLJ65DNkakWNWkDkj8N5HCXcVt9aLsfMOyo=
+Received: from unknown by smtp-4-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jqwFd0sKrzWQH;
+	Thu, 17 Dec 2026 16:49:25 +0100 (CET)
+Date: Thu, 17 Dec 2026 16:49:20 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>
+Cc: =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH] landlock: Document that FD_CLOEXEC is set on new rulesets
+Message-ID: <20261217.kahs7chook9S@digikod.net>
+References: <20261217-landlock-cloexec-docs-v1-1-42ede0cb3e32@gmail.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,26 +64,49 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 15:40:46 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217-landlock-cloexec-docs-v1-1-42ede0cb3e32@gmail.com>
+X-Infomaniak-Routing: alpha
 
-> ima_policy_show() prints the raw values of kuid_t and kgid_t, which only
-> happen to be the ids in the initial user namespace.  Use from_kuid() and
-> from_kgid() instead.  We have these helpers so that we don't have to audit
-> all the users when we change something about these types.
->=20
-> And this prepares such a change.  With isolated user namespaces a contain=
-er
-> gets all the uids and gids for itself, and doesn't need a range of the
-> host's.  kuid_t and kgid_t get 64 bits for that, and the upper half says
-> which user namespace the id is from.  So the raw values don't fit in a %d
-> anymore.
->=20
-> No functional change.
->=20
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+On Thu, Dec 17, 2026 at 11:11:12AM +0100, Günther Noack wrote:
+> Various users already rely on this (e.g., the Go standard library in
+> the upcoming Go 1.28), but the documentation forgot to mention it.
+> 
+> Signed-off-by: Günther Noack <gnoack3000@gmail.com>
 
-Sashiko has reviewed this patch and found no issues.
+Thanks, applied.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-b4-ima-sho=
-w-ids-v2-1-815be5f27d3d@bacik.io?part=3D1
+> ---
+>  security/landlock/syscalls.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/security/landlock/syscalls.c b/security/landlock/syscalls.c
+> index 29e9d5d7399d..2c164defbd31 100644
+> --- a/security/landlock/syscalls.c
+> +++ b/security/landlock/syscalls.c
+> @@ -212,8 +212,11 @@ const int landlock_abi_version = 12;
+>   *
+>   * Return: The ruleset file descriptor on success, the Landlock ABI version if
+>   * %LANDLOCK_CREATE_RULESET_VERSION is set, the errata value if
+> - * %LANDLOCK_CREATE_RULESET_ERRATA is set, or -errno on failure.  Possible
+> - * returned errors are:
+> + * %LANDLOCK_CREATE_RULESET_ERRATA is set, or -errno on failure.
+> + *
+> + * For the returned ruleset, the ``FD_CLOEXEC`` flag is set.
+> + *
+> + * Possible returned errors are:
+>   *
+>   * - %EOPNOTSUPP: Landlock is supported by the kernel but disabled at boot time;
+>   * - %EINVAL: unknown @flags, access, scope, or permission, or too small @size;
+> 
+> ---
+> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+> change-id: 20261217-landlock-cloexec-docs-34b9baa13fc4
+> 
+> Best regards,
+> --  
+> Günther Noack <gnoack3000@gmail.com>
+> 
+> 
