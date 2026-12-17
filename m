@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530194;
-	b=xHuQjLtsL8PicmpMdSRiqARPwGvQNOH3iA9Vm29DhfvV/DThyKoo8ZThqCApG1L4YVvE
-	 7yrMEKcGmeXMcyDSjD9nDqAxhCt9AxDyLmKna1JJrtMFgBKqM5f8OQQLVUmhd0s590d+b
-	 tzJNf86eDuzptgLdtUV9yLcR4zT2p0zAvz+RTLAmafarYeubdnIGy7LXwHGSNCZssRAEG
-	 p9owILCPh4lVmOmrmqQpQRbqicWIrY7s57VTAKfD1B/4P8bTJKqJFpanorJmYawArLizI
-	 801rt8vt+PxFsC1vpqhm5usG5trIDTtiAvROHNyhnOPucur0JGvZa0RuUiO5bFnpFIw==
+	t=1797530631;
+	b=afDJ5lmsWIh30GDgrZmDsRhYgiSbAR5VnMyMazppSUrNKyt+7D7Jo9VktOb9Djn65Te8
+	 HCrJME4jg463vWgxSpZrG0z6w6ND+IygdAOhmqFOHf3OQzmUm/lsinVYNz5tCXgB2IAPA
+	 Ol+OyedB+SReEEt829hBFNfYulFlMeE6GMP0UQkJ+sps24KwSjfhkQGe6/+IAjhEsS0f5
+	 lTPpdMyosKrOyrqu2SrJxquz4OaI0k1zX3hXVZdGezzFj3D4kWdvqdPyzoP2EQOI/Zo4m
+	 9+kHCbsWiWitUDgHn05dk7i6p7Fy7OhWakWQQlxDykASYg5qXySN8rqRdzbLNhAJ84Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530631;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pk99ZpkcXwZYLiVGDuR+FR73eB2HvPOlE/o81nTvylc=;
-	b=OZbRwEP62/jvWYdl33/mVOygRjStG47MFT94Zby4v+LmAEssVGkbJL2MpPXji5Mw4Tzl
-	 5DsQ9LD1qzo7NrCW10EI5JYpQupLrkMExzKaHIMdPgvrbinN4PVLxnz8R7NQKu1PeofV4
-	 cE52mDg6QUbXkf+LxxEc0IBfJ3+RFD3TrhJDNAyUV1kEtIoYHfw36BGrRD5IZ2wt/Q5NA
-	 yG2aSNd+MeYOEhaeRxBaph2STHNqT9uV0h5Rgq96s9jisM1eoqRlEd2JtmHyW9am0d6GY
-	 P422/3KhP9oeEZiz7xUVfDhCUVT/w/jxVW79BixbuCFHG3Y1MGwzbXVSYCPsBqXUwwQ==
+	bh=r5b9eC414IiZMA59oNIR9OJPYhPkM41GqD47GHKpKHc=;
+	b=IEjgegmhNYhDcnwSdaevo7gt0WUAR4hJsZvf62dWPyTpTvO3XTnkx2veKECio5tKGLHs
+	 zMtR7BEiQkh8IEj1h6qxpvcMvaRT1Byy0Ptvf+liS9AUW4p5cUWxSmv8PnvY/hG3RpkL4
+	 AqLuw7YGGKrZyh0Ml9vj3P6Ng4S34E5wna/ixBhm55jLwn15JOfCczjuZ9G9iiGJfLJ/f
+	 u6rbmzlUycBqA1rmDlEJU/e8cRUoxP+LOj6JnOW01nXUkMftWd7ZyaSoTcIWpO1wbuP+P
+	 wKIwCNp7zu9aPFhmH9jBdtZz4H9COUICjz/aMTo7piuieHxrLO9ekEsPvZIx9eouNXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xr3IYl/2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WF8GszCn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E2E606A31D
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 17:56:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43FC60A260D
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 18:03:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xr3IYl/2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D89131F000D9
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 17:56:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WF8GszCn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54A9F1F000DD
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 18:03:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530193;
-	bh=pk99ZpkcXwZYLiVGDuR+FR73eB2HvPOlE/o81nTvylc=;
+	s=k20260515; t=1797530631;
+	bh=r5b9eC414IiZMA59oNIR9OJPYhPkM41GqD47GHKpKHc=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=Xr3IYl/2VOrzJBWD3V34xu2sKbFehAhrn5rhOvQSbw7A3jhMhv0KnoNtB4+uqlwTe
-	 DESnERq2IWJTIOLUYquLYo8O4bKavM056W9HrqfqCS9cE+3IPJvDMexgsrh0b9mXLZ
-	 Puha2ado1/NfNGQ8dQrgfMP6CplYckbJsNue0+LQ1f9rj7JfDb+3xH7YdzSyUCPFOf
-	 jM9bPLM5v7hb9mkvazJfmjOSQl5BtKkccd+w4rk02F+NbVYh6DmfCcRSL3F45EQmWR
-	 HW501Ysk3vOtqA0C3DjmOmYLPZwtZLUaOEiU4nINexf5zRhwRun4w24yaPXFsUDvm+
-	 W3Q8EjCxg16kw==
-Message-ID: <sashiko-outbox-275843@kernel.org>
+	b=WF8GszCne2gPk7knKnt6bcuKHbhBuaMi1emJUhr7kLZHmDfyg4R6rfYzWYXfPoK0Q
+	 b6Kgq/NYJTNOdyIrMdaM+MQ2e6VFjBfJwGJS/OAuf7ljDn/tH8YXMbmOC7U6qGj9T2
+	 xHBvwkDXfyHdk2ylg/iVgULX5717LUzgYIhibdyDvqSAbZKBJE6TRxKN2jLw1IjP48
+	 ub2b8PaSl5PAsyQNU/wuqQQUiIZS5oEw+EA3Mh2oKr9roI/0btqDbxpMD0kTSnrwdT
+	 hp2J/YtkrRWtIv8maGypLMGEgneOSjr5/JyyzfzZMDEt0BtuNfx1Z3N5lnCJCpstc/
+	 51+Ju5WVHBUbQ==
+Message-ID: <sashiko-outbox-275854@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 09/27] selftests/landlock: Assert
- tracefs_extract_field() results that are used
+Subject: Re: [PATCH v3 10/27] selftests/landlock: Assert audit
+ initialization in fixture setups
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261217-selftests-refactor-v3-9-1293e8d64a05@gmail.com>
+In-Reply-To: <20261217-selftests-refactor-v3-10-1293e8d64a05@gmail.com>
 References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
- <20261217-selftests-refactor-v3-9-1293e8d64a05@gmail.com>
+ <20261217-selftests-refactor-v3-10-1293e8d64a05@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -60,35 +60,40 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:56:33 +0000
+Date: Thu, 17 Dec 2026 18:03:50 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] selftests/landlock: missing Fixes trailers for uninitialized
-  read bug fix
+- [Low] selftests/landlock: commit message overstates negative audit_fd
+  impact
 --
 
-commit e0dd3b55d31fd9bac5cd06c70020ba79b58b25f6
+commit ca11042a8ba0e2b11201502bb97ce11bfadb57a5
 Author: G=C3=BCnther Noack <gnoack3000@gmail.com>
 
-> selftests/landlock: Assert tracefs_extract_field() results that are used
->
-> Several trace tests check tracefs_extract_field() with EXPECT_EQ() and
-> then compare the extracted field.  If the extraction fails, the field
-> buffer is left uninitialized and the following comparison reads it.
->
-> Use ASSERT_EQ() for these calls, as the other trace tests already do.
->
-> Signed-off-by: G=C3=BCnther Noack <gnoack3000@gmail.com>
+selftests/landlock: Assert audit initialization in fixture setups
+
+This commit replaces EXPECT_LE() and EXPECT_EQ() checks on audit
+initialization in Landlock test fixture setups with ASSERT_LE() and
+ASSERT_EQ().
+
+> The audit fixtures check the result of audit_init_with_exe_filter() and
+> audit_init() with EXPECT_LE() and continue with a negative audit FD
+> when the initialization fails, e.g. when auditd holds the audit socket.
+> Every following audit check then fails with a less useful message.
 
 [Severity: Low]
-This fixes uninitialized buffer reads when tracefs_extract_field() fails
-in trace_test.c.  Should this include:
+Is this accurate for the fixtures calling audit_init_with_exe_filter()?
 
-  Fixes: 2651712a15a0 ("selftests/landlock: Add trace event test infrastruc=
-ture and tests")
-  Fixes: 15dd86021b57 ("landlock: Enforce namespace use restrictions")
+In kselftest_harness.h, a failed EXPECT_LE() in FIXTURE_SETUP() sets
+_metadata->exit_code to KSFT_FAIL, and __TEST_F_IMPL() exits early
+before running the TEST_F() body.
+
+None of the 11 fixtures calling audit_init_with_exe_filter() make
+further audit calls in FIXTURE_SETUP(), so only
+FIXTURE_SETUP(audit_exec) actually continued into subsequent audit
+calls with a negative audit_fd.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-selftests-=
-refactor-v3-0-1293e8d64a05@gmail.com?part=3D9
+refactor-v3-0-1293e8d64a05@gmail.com?part=3D10
