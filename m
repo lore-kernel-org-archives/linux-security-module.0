@@ -1,60 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517253;
-	b=kn7KF+q033F6jAkXxB41ExYsTIv4+lmzDBUkCRpMXje4W+wqfSlqmQEG3ve8Qv3AdKqt
-	 bfp9i3y9Ny/by3j5dMvXoFGr8NkgyWL+mbSH/xqKZZpS1WnG7Vb9DPdDSbuhTYenGDL5V
-	 Xzp85Qz3ANLe6TpEt/D3ROsszs4ZGBDei0M/UCavWPCQzxLZnXqedtlRFQegmbY2O6JAC
-	 Qhl5GNcb7pvEYtkmTZflPMOzi4qMJL4PTwdKprQNJzDGb0YuVRa/kkrUDRURfg0trC4Uc
-	 dD21AgyB80ZGMCMjXqnmRrPJkHtQbxDr+fP0Ak5IciUyDJNGn4ZdU5mhKbmxTdQti0w==
+	t=1797521268;
+	b=JspWRTBFK8+IQ33Utw9Ofm0QHjiziYt0QPiIMLFVrml8G+2Oot+BMXCE3R1U7gUQ1crj
+	 dKX/Tmu42U9Znj9MctvZh4S9fpXy2MZ/+eQnMZEU+BRLXg7BVesyhXU/Tjf3f0LE6WWXG
+	 shGyJrfJPWcKRkfZRWOolopaQJpTRXsltIgJCiR6LYiNx++zEfl0+t9dKuNJx+5gwwkfQ
+	 8PIef/k0baExjEcIZBu+0jdvNQ7GMpyUs7RsCmgTfht0raXrll3mGPvC3BocBEqqJy/4X
+	 z7hhkiXzAPZqyZB4FffLjcJoZl2YIZU7ClC0gzN8I961mOVp5Vo5acoAM8jElk6RO/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517253;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=60Xd68XyiTwofTmwe52AEBQb+c7SQ3wn/LKSqIC+Rx8=;
-	b=W0PR6TNF4kIjh5xVV+/ct3jLaGr4fDGTP0ukyUg6sGuWVHZOxLK7pLDSOw8RuAgms7B1
-	 6cLzjrXYz8vCKDN3Q7mmfHTrKVIy/kGP8xmqEZ9kGg8DZ8mTdK4+zFhiVJW01nhyJoyGK
-	 0j6NvREMatqUSte8AQaUIiFwTzSgTOk1vmzxsX10V1Bam7xzOQ2cz277SIXQeW/G4KL5C
-	 BSBEnIILgVxKyuwwnueMl+JUy4whzz1gB3Q1QD6icku8jpp4m3aPHqCgEbywMdYMkWocJ
-	 /M40EIBO+1dnaOwN/gqZx9BYPq9joVGPTCsJH+xD9PIWzGaSbLLVCzOO0M2UGWxg+ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521268;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=flgrzObLD/61CezWHdax5/ZwAdBBjbLEqFNXu0cI+EQ=;
+	b=lPYkv4U8Uoi92uBkkggXttkk036nXUDCsazYaZ/eHLJkG4qcxtOq27CB3J1BizqxOMHb
+	 JyzokHtcEmP+nBFWp33jT57FXyoMexQkLABBeDxXJAiX7jlnhC1bgvWw6GDyXbf3wRnSu
+	 i5w4SN7rVmOXDNxLhUAJyRlC6G6VWRnwiDR8HH6TcB9Py+v6KP1pYLXLrQbMCrtMX7fwQ
+	 9A3U7s03lfD/ZufXivOyyn7YNslvPpHEdhTO6FvD3E6K6QJoaAB8/c7tSzzDo5Du0bezo
+	 004cnh8kR7R9e88AoLLlsbhkac8QI8lJ5F5Oys64b4VYe0+FbGbKY6cVTLwzNtfxevg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=(null) smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b="YIi7hBx/";
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=cNTt94hI;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PPJMMQnK;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47838606A31D;
-	Thu, 17 Dec 2026 14:20:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47838606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D26B606A329
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 15:27:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D26B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=YIi7hBx/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797517249; bh=KvmSZOHXO7eV8UPL1BXvpZkD7yxS4ZvUz7xzviIUiP0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=YIi7hBx/71bESBX6Tpm5AlBkciycR7eX3oSMQbbtqrX5s2lIIXMTEPswMqh8TtKpZ
-	 LytrAKoVFQYb2/xK0al1MLf3bVNNQL9GIPfu8yP5lCRmLfqtCjcU3aD2Ha3fuAARcq
-	 jDeFdYX3Hdc2gekIT6x2PcfJzEy6pHqYe8tlOqlhdtAHkE697o6ID3QAwzWUeL2Z6c
-	 gs/mBxvUd5zgKLEzdQkIqOwWQ7u/EwutbhCeNbN5jQYq/Qo88YppRJttkMTXWeEIUe
-	 ptjtV0aCG5qgb+YP2OGzryfNDWQMv3Ce2e6aUIo60UTf4lBJmxkRD+dUBLbQozEg0B
-	 /9iKTRfoPmV4w==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id 0C826623; Thu, 17 Dec 2026 08:20:48 -0600 (CST)
-Date: Thu, 17 Dec 2026 08:20:48 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	linux-security-module@vger.kernel.org, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] lsm: skip the vm_enough_memory hooks outside
- OVERCOMMIT_NEVER
-Message-ID: <ayPvwEzBZzxFbqTt@hallyn.com>
-References: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=cNTt94hI;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PPJMMQnK
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 85740130048B
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 10:27:47 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:27:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797521266;
+	 x=1797524866; bh=flgrzObLD/61CezWHdax5/ZwAdBBjbLEqFNXu0cI+EQ=; b=
+	cNTt94hIIBg6lnC+/rsIfjqBhvQSG1xXNng7+ydeRYDDc61HuTlFMJnmXuq3WyV7
+	BRP8uUFKuxyfTkkcIu7AOhSSqAdjBToaiwfNJ1F21K9aaLuq0/xw4QteA/v+0Kg7
+	pahv+BAGiBpCmVI1T/Jfj2Ktna1g3uu9kGli+H3LAQA0jvq00Tsd9ZFteBLXqyVI
+	izGXw+siBbIf9OG21DgKL4piCd8L9U60M8j3z+bV5tgPgNKhALXsz64nrcBUNEA+
+	jEI0J8XhLVQogex2x44vmFPPOXfQd5iH4E46D0JeDV8+Y36amB70KYubVovuyf80
+	Zfa5380kcezF6YwtlmjrjQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521266; x=
+	1797524866; bh=flgrzObLD/61CezWHdax5/ZwAdBBjbLEqFNXu0cI+EQ=; b=P
+	PJMMQnK9+PySL5d9KiNf+/r1NbO57Tyn8r+YEW0Ym+Fu/tbfcEDhbHYJ9puevDL+
+	pvKE4m7Fp/jfO1DYML5uX0+Ln26UbRDkf6y01gIrBrymA4Se0RDGTvlj1zBYKE1S
+	7t9Ekfyb7EoFeENq7Jl4f8zFpKDH0VYB7oANCAD27RacUtEpFrGsLYlbCY4ZaDNJ
+	L8jH/fgixFR3R/sDG95Df1xVX/5CcnoQX0wUyFpT8jfYJNON1Lzhmq04tOGtVC7q
+	dlvkOPpPPd6cxlnG6JTCEIYtJzIJFN8U1Rn0ePb2bFALWUadxLSC4Vtsp4hy8L/W
+	VGYKrYDGjaqvax/MModQw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797521266; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LXNlY3VyaXR5LW1vZHVsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:iK/8u7fUK80+JWh3i5PungXD3ZiFX+lhl8IIrul+qef5SKj
+	TGGHw9b80+iDdJXQVqC2T9JAZ4nP4OXwqQEPph7ktZ+2W3tsr46PHxLtT2bt8fld
+	S2U5LSw29aOJ4CW3YL8L3vkRGVz6KJYzey01RT9BK3Sm/nkkNu5pbBtihZeKmSda
+	ae6Ykio5hl8l7PAa1Az+78zv4/ldL2PM3E0VpcMHpZfWB3/2A5DWboSJP/Q+FVaH
+	Tb3rHoUufxE8Ua4xnKP7Eaj/lbHJ0kJfIyX4Gg5K90bnlKO32aiWBs8HBRGPP1ny
+	Ds0lFSWpcjka3C15r340UB9aQKzmgb2QGPPeZCw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:MtlzCJp1e8fPLsoZ5zgQ9n2wmmFn/50M4/6HuZRz+JI=:V1U/u2cbQgzSLQa+XAACeC2oYoxry1l0I0JUE5+cxug=;
+X-ME-Sender: <xms:cv8ja4UjlnpFc9jKGnjrhhCBi7CHpNa5PDIvlp4k5K8DeHiU2zYO8Q>
+    <xme:cv8ja3ZxAQZaN1WIeuMG2vrNpk7km3Fz7C-FHCbT4B0Tu3mJLT7NPicBJQuh7T3JJ
+    RkjQYm-Z8Bz1ykdqw9rbtTQf7ou-OK9Me9FnHvfl4lbpuqqAE3RAR3Z>
+X-ME-Proxy-Cause: dmFkZTEHN+GvA0nKCfkwpv4fllDAikR+eGmQHJHZw6sSWldYr3I8WN6dlAbcUX+z16A8W0
+    N0oYVGWNb52tmfKXkzu7QDSBrsb4LcvRUqjs8goRnpqtHM+rRpbp/RRW1GEYR+abmHJd4K
+    kYBmvxuPF9B2l35LI1XSCRLI02lv7AvCe+G+hytD48M7+uN+jCJToa26vgAokkzdMqq469
+    /DVobjYa3AA52UYOtWYxb6tfQP36ybxrEEGsiNyPHujtSkdDMMG1kt34gJ0qVMLlDN/Vf8
+    liAY1GLN488aDw0VhGAWAF/1uYADCQqq1/rvl/opaJfFbIyYTplC/UX7eMu8cHv7Mhr1Ht
+    5mGWZpB1bsGOpSFHYk1brF3DvDUNfiTadhZCUh0Oxu1+0+QFnJe7I1NtyTzWDm9NgDUuaL
+    xn6tvmsUcDIi0bFq2SHjvGkIfp4fxjro1pvoulLsWTCdy30wn4ZP/DQKjjWLdxgvbSzH2i
+    9FLj5jlyEpWuKoJR1CAPypSEdEVmTnWMdI6QDvHee1dk+AN9/YhaVmCmzpNsYQbBvy84V1
+    71y5nU7Nmla3+o75wotQteec2M2o2hHn2evYafoaB8XTTEvS+u2VTxExZvEMufb4S2BgqE
+    J9rSzDo15dL5xsLQKHAsP7S8KEtmzjqmt+W8B4VZ0jaXPxYPObktAY1Xpl1g
+X-ME-Proxy: <xmx:cv8jaw1y6gcXgltlzGyvRZ5UwSxkctp11FmBGAUxTnudGF2hWk11vw>
+    <xmx:cv8ja2Bcdvq3cRFHf5WdqrtfPzk7k4svijsm9YU8rGvAVB-dNPWxrw>
+    <xmx:cv8ja34L7HGQdpWKw5PV86LrGSNJ8FED4RivyHDOSlkTlFMzIaoGcw>
+    <xmx:cv8ja_Icym6MEslIXSVqBpmG64T56GG2BmszssYCwzUj6oF2zbFJRg>
+    <xmx:cv8ja5YI4RnnVt2W1qyQIwlFgjdxaNNaoUELEXBjfZSmsr6Me23uIImj>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id DDAEAB6006E; Thu, 17 Dec 2026 10:27:45 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -64,88 +115,47 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
+X-ThreadId: AJGi-k0JECuJ
+Date: Thu, 17 Dec 2026 10:27:25 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: "Micah Morton" <mortonm@chromium.org>, "Paul Moore" <paul@paul-moore.com>,
+ "Alexander Mikhalitsyn" <alex@amutable.com>,
+ linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <1797520657.2b5adf290519e3b8@bacik.io>
+In-Reply-To: <ayMG6nruT+JAv70w@hallyn.com>
+References: <20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io>
+ <ayMGEE8umU+y4T4s@hallyn.com> <ayMG6nruT+JAv70w@hallyn.com>
+Subject: Re: [PATCH] safesetid: don't print the raw value of a kuid_t
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 03:57:10AM -0500, Qiliang Yuan wrote:
-> security_vm_enough_memory_mm() runs the vm_enough_memory hook of every
-> LSM, which commoncap, SELinux and Landlock use to check CAP_SYS_ADMIN,
-> and passes the result to __vm_enough_memory().  The result only decides
-> whether the caller may use the admin reserve, which only
-> vm.overcommit_memory=2 (OVERCOMMIT_NEVER) keeps.
-> 
-> The default heuristic mode and OVERCOMMIT_ALWAYS still run the
-> capability checks, and shmem charges NORESERVE files such as memfds one
-> page at a time, so allocating 4 GiB of a memfd runs them a million
-> times.  This takes about a tenth of a memfd fallocate().
-> 
-> Run the hooks only with OVERCOMMIT_NEVER.  For the other modes, withhold
-> the reserve in case the mode changes to OVERCOMMIT_NEVER meanwhile.  BPF
-> LSM programs cannot attach to this hook and the checks are not audited,
-> so the cap_capable tracepoint no longer firing for them is the only
-> visible change.
-> 
-> Allocating 4 GiB of a memfd with fallocate(), or with
-> MADV_POPULATE_WRITE on a mapping of it followed by process exit, on a
-> 32 vCPU VM with the capability and SELinux LSMs and
-> vm.overcommit_memory=0, median of the per-boot medians of 10 runs over
-> 3 boots of each kernel, range of the per-boot medians in parentheses:
-> 
->   step                before (ms)             after (ms)             change
->   fallocate()          895.1 (885.5-900.0)     798.4 (786.6-814.0)   -10.8%
->   populate and exit   2881.8 (2853.6-2973.6)  2687.2 (2660.5-2743.4)  -6.8%
-> 
-> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+On Wed, Dec 16, 2026 at 03:47:22PM -0600, Serge E. Hallyn wrote:
+> Actually is there an actual change in behavior here?  You are
+> always converting to a uid in the init_user_ns, which should always
+> be the same as __kuid_val().
 
-Acked-by: Serge Hallyn <serge@hallyn.com>
+No, it's the same today.  I should have said what it's for.
 
-> ---
->  security/security.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
-> 
-> diff --git a/security/security.c b/security/security.c
-> index c50f833d55a6a..20d83458a6619 100644
-> --- a/security/security.c
-> +++ b/security/security.c
-> @@ -30,6 +30,7 @@
->  #include <linux/overflow.h>
->  #include <linux/perf_event.h>
->  #include <linux/fs.h>
-> +#include <linux/mman.h>
->  #include <net/flow.h>
->  #include <net/sock.h>
->  
-> @@ -741,7 +742,8 @@ int security_settime64(const struct timespec64 *ts, const struct timezone *tz)
->   * Check permissions for allocating a new virtual mapping.  If all LSMs return
->   * a positive value, __vm_enough_memory() will be called with cap_sys_admin
->   * set. If at least one LSM returns 0 or negative, __vm_enough_memory() will be
-> - * called with cap_sys_admin cleared.
-> + * called with cap_sys_admin cleared.  The LSMs are only consulted with
-> + * OVERCOMMIT_NEVER, the only mode that uses cap_sys_admin.
->   *
->   * Return: Returns 0 if permission is granted by the LSM infrastructure to the
->   *         caller.
-> @@ -752,6 +754,14 @@ int security_vm_enough_memory_mm(struct mm_struct *mm, long pages)
->  	int cap_sys_admin = 1;
->  	int rc;
->  
-> +	/*
-> +	 * This runs for every page charged to a NORESERVE shmem file.  Withhold
-> +	 * the admin reserve in case the mode changes to OVERCOMMIT_NEVER
-> +	 * meanwhile.
-> +	 */
-> +	if (READ_ONCE(sysctl_overcommit_memory) != OVERCOMMIT_NEVER)
-> +		return __vm_enough_memory(mm, pages, 0);
-> +
->  	/*
->  	 * The module will respond with 0 if it thinks the __vm_enough_memory()
->  	 * call should be made with the cap_sys_admin set. If all of the modules
-> 
-> ---
-> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-> change-id: 20261217-feat-lsm-vm-enough-memory-b01be8d27164
-> 
-> Best regards,
-> -- 
-> Qiliang Yuan <qiliang.yuan@linux.dev>
+We have these helpers so that we don't have to audit all the users when we
+change something about kuid_t.  And this prepares such a change: with isolated
+user namespaces a container gets all the uids for itself, and doesn't need a
+range of the host's.  kuid_t gets 64 bits for that, and the upper half says
+which user namespace the uid is from.  So __kuid_val() doesn't fit in a %u
+anymore, but from_kuid() still gives you the uid in the init_user_ns, if there
+is one.
+
+> In fact isn't there a patchset which special cases from_kuid(ns, x)
+> to skip the map_id_up() and just return kuid_val when
+> ns == &init_user_ns?
+
+Yeah, [1].  With 64 bits that one needs a check of the upper half, but that's
+only in from_kuid(), and not in everybody who prints a uid.
+
+I can send a v2 with the reason in the commit message, if you want.
+
+[1] https://lore.kernel.org/all/20261205095025.185272-1-liqiang01@kylinos.cn/
+
+Thanks,
+
+Josef
