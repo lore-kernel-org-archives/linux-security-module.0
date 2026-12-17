@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497839;
-	b=PPQclDQblHBI9j8nVue2FdMD52F+rJqCS0VaFdN1DeeBEM9pjCTQZ9HF5SVTDHsQwDCs
-	 cReNSWj/9DPN2MX9KZsv28Yp/iOLq96mO+4j2iY8HafQu44UBjxut6JSSXGA4Kj0I7k0a
-	 kLgoypOMm5+1nRVJnebUYsV1hdHobbpRld87T9LF1ttGDCZj1BYQh5KXJJLtVLOeAdAAx
-	 NVTIvUlP3ZK6T68NrgeEloZRIZDLvoPebtUEq3xYEeaNFIR6ZW67WrhYOaXDbahmheZbL
-	 nJrVq/mRFls6y1XDr8BtkP+UcEPdb1erQajCCqMIqkfasUshFtIMTjgbrNlZ40/gQpQ==
+	t=1797498383;
+	b=owBnrZ3xuDRKdU+iiplNDPGhNjLzQakIj3QaV8cMyu96FrQV3OIPmixjWxOdQuqI+XRv
+	 v1I0zNiiT3GA4APCCH2Jdlm+RD97m/65HupcIBjQaLhB8ova3Uud6Lib8vvpg6kdYvSmj
+	 mqha4kE5QiTNOuG1tsNq/vqjUp6uW4/IR/Dye87dLV+xdUPC+9RaiOirKpePtXRSVp/af
+	 yVKl8iIMl2u1L36+OdIplRCjLQx62jyDPaNNwszXbPMjFkRUYJIlrLFGURA2yrVZKpBp9
+	 kiciGzSw4X43OgnqXWo2pJED3XVpW+wZw2SK9Ti1n0f3hWou46s9a4HwBiPjiJhWN3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497839;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=ijSsCyPslQ/cK0ahTOEmlwEgYyYY2LWpL0jYi5RMCDU=;
-	b=i68W4Q7IjVvHr7bpYkWqbMjSijObVCgDl66pcGZ7R2zV6/3FVtVvy9CnaYt30RJX/+8v
-	 OztH9s77tode/SO7dc/494rjPblmOBQt8x+YYrcXl7enc44SSzYIZS+x2kusMU0c3/Qd8
-	 b/oTobEk5nsaqj+/oypyf7rWocoQtYEUCmSHiPX8MQP8UQhKP2C+jcHWnORIWYhf2iPYm
-	 zIKcWhVvEwIkD7yPJjqkZCMl7B5KBZtBYH8d93kXs4FktMfw9LeU5AZYQ5a9uXK4qGte7
-	 LiBDqSaZBTni3YuKfulMLu4B1CBCUyf5v04iEd5zOy4TqJNEjM+qcahBqAJIv6laDjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498383;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=EZr7kBbZemteb4FwAxUKYah2Msf+Hf2cvfRUBfadX64=;
+	b=0u4qK9/LiY/MMb4zz+pdIpJwxHBQx92Vw7Lhj4OZlChImtVKeGT0PwWXa+hspRzAFnzS
+	 pk10t7TCkLcovt4W9sWiI3gSqrzts2M7DlwQyi0eF+ecFUmVPH/4JCJpB+d5PgXlfG4Qm
+	 9SKviJ9+Ux0zrIU1D4AAZMouLdbE0YXQYMWM2EF6W/MVmc7I0S7OmTT9PCvnFgikKgu3t
+	 nRniKFCnv8LaAF7hC0RRbXJQg0E7c2LXGQcxBq9OIq9sFbUJrt+3cMMqPjRxFFIhgJ586
+	 HpE08MhM/DKwHq55727EEpzKJhEGXQmxRBmercx7X/keR8wbh0zF+HckR2A+xkC6Upg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LvGnXQvM;
-	arc=none smtp.remote-ip=95.215.58.158
-Received: from mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yuDrhWGI;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45E6606A681
-	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 08:57:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C45E6606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2668606A31D
+	for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 09:06:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2668606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LvGnXQvM
-X-Envelope-To: linux-security-module@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hwzAILLGPTuZAPrFZRu3yrD9nI9dkrbgBGO18qJd+js=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797497835; v=1; x=1798102635;
- b=LvGnXQvMm7DnP8rnA58Y1H/0pCQMDzQtN2bJoeuHiRr6aXrg0iLYojIXUJEw7JyrgYVUczDV
- WWoJVTXNSuTneXzpoDqchmuWe2zITeBmWwbX80ftzfhMGcWO1i82xgHAFosTxQ1i5knqngmuHKb
- RcSYwxNLz+7GatJPsoXfexVE=
-X-Envelope-To: linux-security-module@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0e78a68d6332c051;
-	Thu, 17 Dec 2026 08:57:15 +0000
-X-Mizu-Trace-ID: 0e78a68d6332c051
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Thu, 17 Dec 2026 03:57:10 -0500
-Subject: [PATCH] lsm: skip the vm_enough_memory hooks outside
- OVERCOMMIT_NEVER
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yuDrhWGI
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so4371105e9.2
+        for <linux-security-module@vger.kernel.org>; Thu, 17 Dec 2026 01:06:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797498381; x=1798103181; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EZr7kBbZemteb4FwAxUKYah2Msf+Hf2cvfRUBfadX64=;
+        b=yuDrhWGI+Nn3W48TuHpm4zKQPO4ZctTsNsCkM0z8N77CEjhg3eWNOcU78EznWXPZ6g
+         zDeDFcKZo9Xe1Re7cNOd6KYzmejDKVxJU4KlQnjhxDR0w6GSv7VFPYqef3tslCDwAKcd
+         zLmRQ13RXZ1xmYupzXN0fVd7HsIxz6QyuYQAS+VQNCwqs6Kecq2DTNhtd+MKD60XyRyl
+         +NwxNhJaPNifChITPeWEYvrkAyjd85LFg+oayBBN606hXan2LtVHAbXprMoWu0XgbUam
+         X+eVkKD+/VKtDLgsKbBUsOQRtsv3ry2+wuYJpb/PNitF7ZW9/cY8xx3wNblFimD1tEuR
+         Azbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797498381; x=1798103181;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=EZr7kBbZemteb4FwAxUKYah2Msf+Hf2cvfRUBfadX64=;
+        b=1eALOwM7T3fqjhT/SJ/vgiFd/cPWaFHsFhKA+anOekJFZZ92HuycDdPQ9IyP8/aiG5
+         1KmyNRJ0vTPpx/xHQETyJGFM02yJq7nED8HbwRcrJw8oC1ArXCgHGlNd+zbTeZmeE+YU
+         AIZe3K0U7Dh19aWK0mZWe5rBGSE4pErReTYSPFDZbqW34EYEuIaIGLTt1gw+QdgsjoXN
+         hEeAbofw3fZPTG6Cj1XdHzOIg+VrNUP4rHZs8vMasts+ogQ4OA+NKNE1cPDk5o5mY4p9
+         hCnh8wLQoFz5Fxz+9sOFEW7ObsvuxdjoDtsI41ucP6PmNRMDnjG/otK9o6eVjFVI+6HD
+         5+wg==
+X-Forwarded-Encrypted: i=1; AL+hErEHjt/5Z/oV//K/N36a0y37XgnCQ6kRPXR+OcjTomVWFOIVnms9nJRkHAUZjGuGTnzIaXh39FPCQhdnnx6GNSC8jNTNpMc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBIXcc8TXaFOHviQZOi0x0qIVDL3b/RzNMh4hYqTp13ir/J9Ts
+	LM1EUnjH4G+ZOxmAK8ekcCyy97WEzNQNpNzPnUvrCHXH5m5VMQCRPJsj
+X-Gm-Gg: AZFdTZfx3qKv3iG24gWn1tR+XV8ZNKNc4DL2d3m88J0+RFYFxRUgcmefXOWY1y//XzN
+	8vayI4/PDUigRmyZGZxBQO8xX+KHrnALJFGdlhf+D9ZYmNA8vJiUVG3xtk9SDso1BJAxPb4clN1
+	mXdOClbFOYbLwGRFJd5ZNiGjIC3CkeIhpWY7rNGue9HvdO0l3yqEKxrbTnFlxSvNgso6UjkmYmG
+	BZKPAx9919U7jSxBNGs+6UOuGfoXrwOstOQrvz5sgrW5zNotomVhfkXCXh0y37n2XTxCgtjMoOR
+	bJ+xf3q8FCbGq8Sc41EWMVas1Cqd/gjZ41lckyGhKmvGzhXJwKXkYjUPpsrkXu6Qbq5uFAa9MNr
+	G08BQmQcyOUKyBJFR62aDJUQrd4LMaOPlZA2rNFvwtiaFwnRVxXyQr7Pvgj9dJQPwC9JU7QsRuY
+	AljgtdEVjs+3N6PhrA1MVrLR7yTSxdbLmJMBUARp9YU+pIGUP+cyy3wot5C6ADu1tdWlkxhvthB
+	7V2F+H4FQP68c2WNmFUBpYtVf9AW/UXAI8omAI2Vw84KPBvKhaBEWmyyNgZFXTfOEquS91GR7Vb
+	hFI5scDw2S4OUO+wumHvkosrqtB//aFsNvRkEm8sLpPvOKSpUfQKDMZgAnc/BSwfnI5gU1Ggl68
+	=
+X-Received: by 2002:a05:600c:4f51:b0:4bc:1ec2:10a5 with SMTP id 5b1f17b1804b1-4bd9e0da912mr21194305e9.27.1797498380091;
+        Thu, 17 Dec 2026 01:06:20 -0800 (PST)
+Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd999d621csm37776835e9.2.2026.12.17.01.06.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:06:19 -0800 (PST)
+Date: Thu, 17 Dec 2026 10:06:17 +0100
+From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
+To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
+Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Tingmao Wang <m@maowtm.org>,
+	landlock@lists.linux.dev, linux-doc@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: Re: [PATCH] landlock: Recommend the Rust and Go userspace libraries
+Message-ID: <20261217.cafd1ca0d8db@gnoack.org>
+References: <20261216194442.413875-1-mic@digikod.net>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -60,94 +102,167 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-feat-lsm-vm-enough-memory-v1-1-8374dda97f3c@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAOWjI2sC/x3MywqDMBBG4VeRWTvgBDHSVyldePmNAyYpiUqL+
- O4NXX6Lcy7KSIpMj+qihFOzxlAgdUXTOgQH1rmYTGM6MWJ5wbDzlj2fnhHi4Vb28DF9eWxkRD8
- bK11LpX8nLPr5v5+v+/4B1Um+AGsAAAA=
-To: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
- "Serge E. Hallyn" <serge@hallyn.com>
-Cc: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
- linux-security-module@vger.kernel.org, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261216194442.413875-1-mic@digikod.net>
 
-security_vm_enough_memory_mm() runs the vm_enough_memory hook of every
-LSM, which commoncap, SELinux and Landlock use to check CAP_SYS_ADMIN,
-and passes the result to __vm_enough_memory().  The result only decides
-whether the caller may use the admin reserve, which only
-vm.overcommit_memory=2 (OVERCOMMIT_NEVER) keeps.
+On Wed, Dec 16, 2026 at 08:44:36PM +0100, Mickaël Salaün wrote:
+> A survey of open-source Go projects using Landlock found increasing use
+> of direct system calls [1]. Recommend the maintained Rust and Go
+> libraries up front so readers can reuse tested ABI compatibility
+> handling rather than implement it themselves.
+> 
+> Move the best-effort rationale to the compatibility section so it
+> applies equally to readers using a library or the system calls. Explain
+> when to use strict enforcement without changing the C example.
+> 
+> Title the page "Sandboxing guide" to distinguish it from the security
+> design page, and retain the old anchor for existing links.
+> 
+> Link: https://blog.gnoack.org/post/go-landlock-stats-2026 [1]
+> Cc: Günther Noack <gnoack@google.com>
+> Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> ---
+>  Documentation/userspace-api/landlock.rst | 39 ++++++++++++++++--------
+>  1 file changed, 26 insertions(+), 13 deletions(-)
+> 
+> diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+> index 6931bb64c43c..6fd474575da2 100644
+> --- a/Documentation/userspace-api/landlock.rst
+> +++ b/Documentation/userspace-api/landlock.rst
+> @@ -3,9 +3,11 @@
+>  .. Copyright © 2019-2020 ANSSI
+>  .. Copyright © 2021-2022 Microsoft Corporation
+>  
+> -=====================================
+> -Landlock: unprivileged access control
+> -=====================================
+> +.. _landlock-unprivileged-access-control:
+> +
+> +==========================
+> +Landlock: Sandboxing guide
+> +==========================
+>  
+>  :Author: Mickaël Salaün
+>  :Date: December 2026
+> @@ -26,6 +28,19 @@ Developers can also easily check for Landlock support with a
+>  If Landlock is not currently supported, we need to
+>  :ref:`configure the kernel appropriately <kernel_support>`.
+>  
+> +Landlock libraries
+> +==================
+> +
+> +When using Landlock from Rust or Go, we strongly recommend the `Landlock
+> +crate <https://crates.io/crates/landlock>`_ or the `Go Landlock package
+> +<https://pkg.go.dev/github.com/landlock-lsm/go-landlock/landlock>`_ rather
+> +than calling the system calls directly.  The Landlock team maintains these
+> +libraries and tests them across kernel versions.  They simplify sandbox setup
+> +and help it work across kernels that support different Landlock features.
+> +
+> +See the library documentation for examples.  For guidance on handling
+> +differences between kernel versions, see `Backward and forward compatibility`_.
+> +
+>  Landlock rules
+>  ==============
+>  
+> @@ -101,13 +116,8 @@ to be explicit about the denied-by-default access rights.
+>              LANDLOCK_PERMISSION_CAPABILITY_USE,
+>      };
+>  
+> -Because we may not know which kernel version an application will be executed
+> -on, it is safer to follow a best-effort security approach.  Indeed, we
+> -should try to protect users as much as possible whatever the kernel they are
+> -using.
+> -
+>  To be compatible with older Linux versions, we detect the available Landlock ABI
+> -version, and only use the available subset of access rights:
+> +version and filter out unsupported ruleset features:
+>  
+>  .. code-block:: c
+>  
+> @@ -738,12 +748,15 @@ handled access rights explicit enables the kernel and user space to have a clear
+>  contract with each other.  This is required to make sure sandboxing will not
+>  get stricter with a system update, which could break applications.
+>  
+> +Because we may not know which kernel version an application will be executed
+> +on, it is safer to follow a best-effort security approach.  Indeed, we
+> +should try to protect users as much as possible whatever the kernel they are
+> +using.  Use strict enforcement only when specific restrictions must be in place
+> +before proceeding.
+> +
+>  Developers can subscribe to the `Landlock mailing list
+>  <https://subspace.kernel.org/lists.linux.dev.html>`_ to knowingly update and
+> -test their applications with the latest available features.  In the interest of
+> -users, and because they may use different kernel versions, it is strongly
+> -encouraged to follow a best-effort security approach by checking the Landlock
+> -ABI version at runtime and only enforcing the supported features.
+> +test their applications with the latest available features.
+>  
+>  .. _landlock_abi_versions:
+>  
+> 
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> prerequisite-patch-id: d2d03f753f07b39bd6004c072bb7d4c0a1b3df66
+> prerequisite-patch-id: e42e8100c4c24e7bef66829d060a9fe06692fa08
+> -- 
+> 2.56.1
+> 
 
-The default heuristic mode and OVERCOMMIT_ALWAYS still run the
-capability checks, and shmem charges NORESERVE files such as memfds one
-page at a time, so allocating 4 GiB of a memfd runs them a million
-times.  This takes about a tenth of a memfd fallocate().
+Thank you Mickaël for the documentation update!
 
-Run the hooks only with OVERCOMMIT_NEVER.  For the other modes, withhold
-the reserve in case the mode changes to OVERCOMMIT_NEVER meanwhile.  BPF
-LSM programs cannot attach to this hook and the checks are not audited,
-so the cap_capable tracepoint no longer firing for them is the only
-visible change.
+Reviewed-by: Günther Noack <gnoack3000@gmail.com>
 
-Allocating 4 GiB of a memfd with fallocate(), or with
-MADV_POPULATE_WRITE on a mapping of it followed by process exit, on a
-32 vCPU VM with the capability and SELinux LSMs and
-vm.overcommit_memory=0, median of the per-boot medians of 10 runs over
-3 boots of each kernel, range of the per-boot medians in parentheses:
+I wholeheartedly support this!
 
-  step                before (ms)             after (ms)             change
-  fallocate()          895.1 (885.5-900.0)     798.4 (786.6-814.0)   -10.8%
-  populate and exit   2881.8 (2853.6-2973.6)  2687.2 (2660.5-2743.4)  -6.8%
+<aside>
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- security/security.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Regarding the motivation:
 
-diff --git a/security/security.c b/security/security.c
-index c50f833d55a6a..20d83458a6619 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -30,6 +30,7 @@
- #include <linux/overflow.h>
- #include <linux/perf_event.h>
- #include <linux/fs.h>
-+#include <linux/mman.h>
- #include <net/flow.h>
- #include <net/sock.h>
- 
-@@ -741,7 +742,8 @@ int security_settime64(const struct timespec64 *ts, const struct timezone *tz)
-  * Check permissions for allocating a new virtual mapping.  If all LSMs return
-  * a positive value, __vm_enough_memory() will be called with cap_sys_admin
-  * set. If at least one LSM returns 0 or negative, __vm_enough_memory() will be
-- * called with cap_sys_admin cleared.
-+ * called with cap_sys_admin cleared.  The LSMs are only consulted with
-+ * OVERCOMMIT_NEVER, the only mode that uses cap_sys_admin.
-  *
-  * Return: Returns 0 if permission is granted by the LSM infrastructure to the
-  *         caller.
-@@ -752,6 +754,14 @@ int security_vm_enough_memory_mm(struct mm_struct *mm, long pages)
- 	int cap_sys_admin = 1;
- 	int rc;
- 
-+	/*
-+	 * This runs for every page charged to a NORESERVE shmem file.  Withhold
-+	 * the admin reserve in case the mode changes to OVERCOMMIT_NEVER
-+	 * meanwhile.
-+	 */
-+	if (READ_ONCE(sysctl_overcommit_memory) != OVERCOMMIT_NEVER)
-+		return __vm_enough_memory(mm, pages, 0);
-+
- 	/*
- 	 * The module will respond with 0 if it thinks the __vm_enough_memory()
- 	 * call should be made with the cap_sys_admin set. If all of the modules
+For reference, the background to this change is that we observed that
+the number of people using raw syscalls has gone up dramatically,
+quite clearly due to vibe coding.  I've done this analysis for the Go
+library, which shows the numbers quite impressively:
 
----
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-change-id: 20261217-feat-lsm-vm-enough-memory-b01be8d27164
+Measuring the number of Landlock users in the Go language on Github,
+as a proxy, broken down by users of the official Go-Landlock library,
+the competing Hashicorp-Go-Landlock library, and raw syscalls:
 
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+             official    | hashicorp  |  raw
+             go-landlock | library    |  syscalls
+---------------------------------------------------
+2025-12-30 |          40 |         14 |         6 |
+2026-12-16 |         231 |         16 |       367 |
 
+TL;DR: Multiple new Landlock users every day (even though I'm only
+looking at Go and only at Github), and pace still speeding up.  **Out
+of three new projects, two use raw syscalls!!**
+
+Pretty graphs are at
+https://blog.gnoack.org/download/go-landlock-stats.html
+
+(Remark on the side, it is likely a fallacy to discount these projects
+as irrelevant throw-away projects; filtering by "many Github stars" as
+a proxy on this dashboard, there is still a substantial number of
+projects in the "raw syscall" style.)
+
+While it is in principle legitimate to use raw syscalls, it is also
+error prone due to reasons like
+
+* Concurrency model not mapping 1:1 to OS threads (in Go)
+  and Landlock not supporting TSYNC up until recently.
+* AI agents using Landlock at *old* ABI versions because models do it
+  from memory sometimes without looking up documentation.  (Resulting
+  in less protection than they could use)
+* AI agents overindex on the Linux version that they happen to run on,
+  while the Go-Landlock library is tested against the full matrix of
+  kernel versions and handles the backwards compatibility aspect if
+  users ask for it.
+
+</aside>
+
+I am hoping that with this change, this trend is mitigated a bit, once
+upcoming AI models ingest the new kernel documentation.  We will see
+in the following months...
+
+–Günther
