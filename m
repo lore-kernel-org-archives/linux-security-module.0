@@ -1,87 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.93.131.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595051;
-	b=mdJQ+xDBmNrPPg4W6HaIDDdhdRJyWeBNAj/OJ4HfhNH4dK5ni7Ea9en/O032f0f2caqW
-	 eW4VKmfOJrZwrT0/WQ4ZgwhJixhIKkhTEHA/2ucRCCIFjU3f//oX5F3SwSq/op+Kr6Fob
-	 Y1mdiYvoK55ICJL994UrNXuAPoxQvS2FK8MOPOirNvthcGsnRiYfECorjioMpfljNoWvP
-	 CfCJGhK+itZXT001+fW64ViHGxBuzAmNV3lTy9/tX+HMIk6KgOY4LRDx5lbG2ez2328fC
-	 vaLbZ7eF7p/luLpzMpqRBe8/ss7X1B69XzySOh6XaO1x0pAy2wFTlvaMZWPHMj00UMA==
+	t=1797595206;
+	b=n+EMo801FKVuZ09uNIEHf6GcUC9YlEVVc9c2dKjagRe3yvP7ZukyE3jhgrDtVH/sEX7b
+	 GPgvedF6wh9nBIWsQCD2o3e0n0yHuGxQIbW81cr6LdUkXVRmIvLafBVJHix0yoQZrwLRd
+	 KCnlVo1dgYBWqtFnB+9ahHLLYZil2ruv8/iRGqhrnYe9emLnigMk2x5swiTmFnnO6IQBE
+	 IaWIwA4nKIPIfBwSbsVCRDZzBxk1OjEZNke3zZvGlIruG2x3DA4bH2KFSQ9/qu8SUfcui
+	 1UBmeLbnxqcbz3C7KvM0oHCH03HUjqSpSYysE92+N7PHO/ImlolgH6QtUOZ4orqPm/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595051;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ZNoerZ7EIl4FL0gqnTV/ykbtb6n6fucFRm9RKDaaOBs=;
-	b=FEfi0h9E2hYk6CK7HmHsaQBiRvmjWQ5wYb+qF2BK3xZxtDJzxKRCia6kk9fJI3qn6aif
-	 J3S9AUJgqRVX7PuYDeLi4c1c4Gc6XW3qOVYv5ugZXecBg4eDbelT4HnWapT3ftH4qXwJw
-	 sarn9GCH1foqVX7Ovs7KB+uS3/3MNp+Z2znXNaL6gq6FAc6SJRipA+lRjmleHot/wmL36
-	 I0+DsibJ1Q0l8nJq2KS38vRV2qqUFBznIvfk5j6jJbV0Za9RdQQkUitk6rjTpWn4wl1M1
-	 05CaZ7wJgjsAZSPCyiIVldUDhqha4rXHQTEb14cQas9G/twxht76UOj3Nof/Yil6jAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595206;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tWX16Owr0o3D+xB2XEyyUKHxJ90332fQtzPxUSxgCKg=;
+	b=n/JDfVOTlbpFpNXFbw0C36+4IDuVrYbLMBz4oRdG0+rxX2Q7wBhDDmPeVV0vQha55qfT
+	 jxMnNXphep/BItH8Jh4nsustWikG1icrbfQ6C7NojwJxSL5sdrCyjKJtlIQ48MgYt3Fr9
+	 DT3+ZUvW4YEtyjry5X9GMPlk84ficJ0EDJmE4dm7i1nHWxvaXFjUQlLpC71Ei1MEqcizM
+	 EsUVZyfTg2ODpS+ZtnSdX8oUXb3gIuCgJi1eMMdA+Xu0We+dGlcgYRc3QpGyjZLU0UroQ
+	 om4FEI7F2emLQvSox/HFW6Z37XppehanYjR4i500PgI3Z+B3c/tVcVL32LkbqZXLlMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=earth.li;
-	spf=pass smtp.mailfrom=earth.li;
-	dkim=pass header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=QQzglBAX;
-	arc=none smtp.remote-ip=93.93.131.124
-Received: from the.earth.li (the.earth.li [93.93.131.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=armoriq.io;
+	spf=pass smtp.mailfrom=armoriq.io;
+	dkim=pass header.d=armoriq-io.20260707.gappssmtp.com header.i=@armoriq-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Q9PcCSDo;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C996606A32D;
-	Fri, 18 Dec 2026 11:57:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C996606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=earth.li
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=earth.li
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E5E606A336
+	for <linux-security-module@vger.kernel.org>; Fri, 18 Dec 2026 12:00:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E5E606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=armoriq.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=armoriq.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=QQzglBAX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=earth.li;
-	s=the; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:
-	Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=ZNoerZ7EIl4FL0gqnTV/ykbtb6n6fucFRm9RKDaaOBs=; b=QQzglBAXY1faj8rgGMJcXKXEQj
-	QP8NO6YODpm7sNCZBnCJBNDF/pv4E3ZYbxDqHVFyVE6VXSJl8SeseztH2dc9FwW0Um/rm6rGfzXzj
-	RgUvTZilc0f2+6fbv+cdfLcwhpU7FcV1v6b2W46HrSf8i2cc46BJNwcXXV1OUHcoMwZYiAxNXp3He
-	qUz+QkWGIyImS0BTpY3310UWEbAs9pzdxcK31h145W9sAi0N+DRls4IgcXxj0TRx2yR8GQk6ZFr/W
-	KNFEGZraDMiL3uBkGkkGBSApai2ORd1YFlMmddjKimLOOTDhHlBxZFZLRfq1xuacZkbAgNUT6nnNi
-	UqODC1Rg==;
-Received: from noodles by the.earth.li with local (Exim 4.98.2)
-	(envelope-from <noodles@earth.li>)
-	id 1xeWaU-0000000CQ5Q-3YxF;
-	Fri, 18 Dec 2026 11:57:26 +0000
-Date: Fri, 18 Dec 2026 11:57:26 +0000
-From: Jonathan McDowell <noodles@earth.li>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
+	dkim=pass (2048-bit key) header.d=armoriq-io.20260707.gappssmtp.com header.i=@armoriq-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Q9PcCSDo
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38692f62b22so3398376eec.0
+        for <linux-security-module@vger.kernel.org>; Fri, 18 Dec 2026 04:00:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=armoriq-io.20260707.gappssmtp.com; s=20260707; t=1797595204; x=1798200004; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tWX16Owr0o3D+xB2XEyyUKHxJ90332fQtzPxUSxgCKg=;
+        b=Q9PcCSDojfnKd8UNsZD/9VK2sksA7u/Ap8VT39BWQawaQjE/nRcSBF6USKyMaitRQc
+         f9ihlUmhc+KLG5ilLxZWt4eBixwWmvfmNNFyN2COU7objhB4+s3A7fAGhThQ7/caeeIG
+         jLNn70X71zfW+fzxmaRpuISHyt8aNaaLb/Fz6DhBdeoO1EsxAvwRHV8qXO8iXsrStzg4
+         LpOI1jNExaS17+vZqYc1cOZ2VZF4ShzGxVdh+3mrHhdcbbTgUq+nMy86wSO81ZRj8RKl
+         1+tb4p/l0diDEiJFo5Ato7PR0qmahOl0kzi+YYXIVLy4yf2nNO04mpCjc7vtYwCyz8vR
+         YmNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797595204; x=1798200004;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tWX16Owr0o3D+xB2XEyyUKHxJ90332fQtzPxUSxgCKg=;
+        b=kPRJgZyRdrI+vKr/yHXWg3HB8e6lPRXcg3k+cDnFI5ZuJqLMoGh/0JMqo9Otm7JRIT
+         oVch6Dw3fl9hJk30arIKwKfSsbGP0Qytwt9ow8z7bz5mlHh64UxPGNyBuF4RWYtNtf8G
+         KVFfG6g1O/Ymc/sbqlQsVwtqbdXx05/SJC3KYzssx22itMCedHzJBoaOf7sWzdJCDMrl
+         lF/ML6BmNZYGtHNU+wi0UF/pUf9K9Vkom3RxbuYKbb2m29tu7iQCQdEs2bsVGarDhg+D
+         KiStcfJHyHieepc+94rnQFHtMcYr+4jY2GMn7/SK5JCTQsebgFQ6G+9ev3NYDz6PG205
+         2DLw==
+X-Forwarded-Encrypted: i=1; AL+hErGdO5kfauaqsS7Z2XTGOkYuuxgpjYzA14+cWbPiFXzzDrBABfZhS9xxUiAZtOK1f3kbeaeqLb0b1xH7HeUmfS9lbGOhQRw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQgjvf82Ez3Zq+3uTbU7/he+PgQcxE8+8nx2o9WQfw7jv5i6DI
+	zlkqTxVH6AVYwTj1zkEwIMTd+x7hZjfLE2LdBz5VG4TNnI3eVn3yNIIPHnnMQTBkNyal
+X-Gm-Gg: AZFdTZcmc2IXc7uUWuUgmzqUj/+snmJRGHIvQw/Tgyljmj31CSVfAagAD8LOn+StB4R
+	Ih+2N3Ngntd+y948lyU3VkDYUJbOV+cqojr7vTExX398WBtwAcuhOVGint39U7o530L+Ozbb17S
+	DQpmU4KSjFWPBfGdUSSROR0Bv7oRLFlOp5NZCSbRfTOhXPbfaQmdY9Ryey5O5iE9zTkL5AwUTjd
+	EjTl26SBEkzoal7ilGxOf8by1w4ZK4VfXuVhxvgVKKz6/vZTw1kVeJkNkzrfJz5n24aoHxmeFwO
+	3n3J/DNGytSc5MyzWsv39CPjRJSNxREUa+/oi/YATm/RvySt7tOsJ/WD8lg7iE4tFgE3Ob7/WhG
+	KYuar866t/R/oRKBtAQqYmG/GW3+NHuVKNmMIyrcmiX+JgZBIJ8Kwqv0ba1cbjrAMCYtm66iGq9
+	XhtSYak4ojbW1yHsWJOS/xpwsWnFuD3y/SFzZVisp8NInlaEpg0AC0XzCSEQPrD/sFJDcxgZ2Y4
+	NsQ8Tlh/DGMUldUp7BoDTFXni2iJ01TBhEosyXhPtjCFX1JNVi56KNvq6YvLZVC0xc3Nrfbo5op
+	mnSNssmVD7tPEhrfd7uYfjBw9vPF1E/9bDUoYlIP97yiuyeMok7nZRfBIp5aWURys5HkaEjT7M5
+	7NbUr1yt4N5DWKNGmlw5EjVMMfJejTPgVW7noCdzJVdFN/i0hSqIII7tf/kqePIhg8qciO3O2+K
+	NqK/20yLWxvRBglo6meDEfyJTdh7DLyETu0T4sg/99TdR4e2jGDGR/4yH1
+X-Received: by 2002:a05:7300:7fac:b0:38a:43eb:5cfd with SMTP id 5a478bee46e88-38a72598f19mr7432405eec.10.1797595203971;
+        Fri, 18 Dec 2026 04:00:03 -0800 (PST)
+Received: from localhost.localdomain ([2409:40f4:404a:aad2:c1ea:adf2:e4c7:32ea])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm26496707eec.2.2026.12.18.03.59.52
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 04:00:03 -0800 (PST)
+From: "HARIHARA SUDHAN. R" <harisudhan@armoriq.io>
+To: bpf@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org
+Cc: "HARIHARA SUDHAN. R" <harisudhan@armoriq.io>,
+	"Liam R. Howlett" <liam@infradead.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Ben Segall <bsegall@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Morris <jmorris@namei.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Kees Cook <kees@kernel.org>,
+	Ketan Bhardwaj <ketan@armoriq.io>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v5 17/38] tcg: Move algorithm identifiers to linux/tcg.h
-Message-ID: <ayUfpiqQm16wyVbC@earth.li>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-18-jarkko@kernel.org>
+	Steven Rostedt <rostedt@goodmis.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Vlastimil Babka <vbabka@kernel.org>
+Subject: [RFC PATCH v5 0/6] security: introduce Kernel Assurance Plane
+Date: Fri, 18 Dec 2026 17:29:41 +0530
+Message-ID: <20261218115947.11385-1-harisudhan@armoriq.io>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -91,412 +125,124 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-18-jarkko@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 01:50:45AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> The TCG Algorithm Registry assigns identifiers used by both TPM commands
-> and measured boot. Users of these identifiers should not have to include
-> the TPM command definitions.
-> 
-> Move the assigned values to a standalone header and use the TCG_ALG_
-> prefix from Table 2 of the registry. Keep the TPM-specific error value
-> and PCR bank limit in <linux/tpm_command.h>.
-> 
-> Link: https://www.trustedcomputinggroup.org/resources/documents/tcg-algorithm-registry
-> Link: https://lore.kernel.org/r/20261211203945.GL2497031@ziepe.ca
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Kernel Assurance Plane (KAP) adds an objective-scoped authority context as a
+kernel object. An Intent Lineage Group (igroup) is that object: an externally
+managed authority whose lifetime is tied to an objective rather than to a
+process, a thread group or a sandbox, that a trusted controller can update or
+revoke in place while unmodified worker tasks keep running.
 
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
+v1 [1] was the design document. v2 added the implementation and moved the
+control plane under securityfs. v3 [2] reworked the design document to answer
+the v2 review, and v4 [3] folded in the v3 review. This version fixes what the
+automated review of v4 found. The design, the model and the commit messages
+are unchanged from v4, and all three fixes are in 3/6.
 
-> ---
->  MAINTAINERS                               |  1 +
->  drivers/char/tpm/tpm-sysfs.c              | 24 ++++++++---------
->  drivers/char/tpm/tpm1-cmd.c               |  2 +-
->  drivers/char/tpm/tpm2-cmd.c               | 18 ++++++-------
->  drivers/char/tpm/tpm2-sessions.c          | 32 +++++++++++------------
->  include/linux/tcg.h                       | 21 +++++++++++++++
->  include/linux/tpm_command.h               | 22 +++-------------
->  security/integrity/ima/ima_crypto.c       |  4 +--
->  security/keys/trusted-keys/trusted_tpm2.c |  4 +--
->  9 files changed, 67 insertions(+), 61 deletions(-)
->  create mode 100644 include/linux/tcg.h
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 8eaabe2747c5..acd228dcfb60 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -28941,6 +28941,7 @@ Q:	https://patchwork.kernel.org/project/linux-integrity/list/
->  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
->  F:	Documentation/devicetree/bindings/tpm/
->  F:	drivers/char/tpm/
-> +F:	include/linux/tcg.h
->  F:	include/linux/tpm*.h
->  F:	include/uapi/linux/vtpm_proxy.h
->  F:	tools/testing/selftests/tpm2/
-> diff --git a/drivers/char/tpm/tpm-sysfs.c b/drivers/char/tpm/tpm-sysfs.c
-> index 533b0ae63541..4917b3390869 100644
-> --- a/drivers/char/tpm/tpm-sysfs.c
-> +++ b/drivers/char/tpm/tpm-sysfs.c
-> @@ -476,11 +476,11 @@ static ssize_t pcr_value_show(struct device *dev,
->   * pcr-<hash>, so it must not clash with any other names already
->   * in the sysfs directory.
->   */
-> -PCR_ATTR_BUILD(TPM_ALG_SHA1, sha1);
-> -PCR_ATTR_BUILD(TPM_ALG_SHA256, sha256);
-> -PCR_ATTR_BUILD(TPM_ALG_SHA384, sha384);
-> -PCR_ATTR_BUILD(TPM_ALG_SHA512, sha512);
-> -PCR_ATTR_BUILD(TPM_ALG_SM3_256, sm3);
-> +PCR_ATTR_BUILD(TCG_ALG_SHA1, sha1);
-> +PCR_ATTR_BUILD(TCG_ALG_SHA256, sha256);
-> +PCR_ATTR_BUILD(TCG_ALG_SHA384, sha384);
-> +PCR_ATTR_BUILD(TCG_ALG_SHA512, sha512);
-> +PCR_ATTR_BUILD(TCG_ALG_SM3_256, sm3);
->  
->  
->  void tpm_sysfs_add_device(struct tpm_chip *chip)
-> @@ -500,19 +500,19 @@ void tpm_sysfs_add_device(struct tpm_chip *chip)
->  	/* add one group for each bank hash */
->  	for (i = 0; i < chip->nr_allocated_banks; i++) {
->  		switch (chip->allocated_banks[i].alg_id) {
-> -		case TPM_ALG_SHA1:
-> +		case TCG_ALG_SHA1:
->  			chip->groups[chip->groups_cnt++] = &pcr_group_sha1;
->  			break;
-> -		case TPM_ALG_SHA256:
-> +		case TCG_ALG_SHA256:
->  			chip->groups[chip->groups_cnt++] = &pcr_group_sha256;
->  			break;
-> -		case TPM_ALG_SHA384:
-> +		case TCG_ALG_SHA384:
->  			chip->groups[chip->groups_cnt++] = &pcr_group_sha384;
->  			break;
-> -		case TPM_ALG_SHA512:
-> +		case TCG_ALG_SHA512:
->  			chip->groups[chip->groups_cnt++] = &pcr_group_sha512;
->  			break;
-> -		case TPM_ALG_SM3_256:
-> +		case TCG_ALG_SM3_256:
->  			chip->groups[chip->groups_cnt++] = &pcr_group_sm3;
->  			break;
->  		default:
-> @@ -530,9 +530,7 @@ void tpm_sysfs_add_device(struct tpm_chip *chip)
->  	}
->  
->  	/*
-> -	 * This will only trigger if someone has added an additional
-> -	 * hash to the tpm_algorithms enum without incrementing
-> -	 * TPM_MAX_HASHES.
-> +	 * Adding a new PCR hash algorithm here requires updating TPM_MAX_HASHES.
->  	 */
->  	WARN_ON(chip->groups_cnt > TPM_MAX_HASHES + 1);
->  }
-> diff --git a/drivers/char/tpm/tpm1-cmd.c b/drivers/char/tpm/tpm1-cmd.c
-> index 1f4e42db0cfa..7633c13e4933 100644
-> --- a/drivers/char/tpm/tpm1-cmd.c
-> +++ b/drivers/char/tpm/tpm1-cmd.c
-> @@ -740,7 +740,7 @@ int tpm1_pm_suspend(struct tpm_chip *chip, u32 tpm_suspend_pcr)
->   */
->  int tpm1_get_pcr_allocation(struct tpm_chip *chip)
->  {
-> -	chip->allocated_banks[0].alg_id = TPM_ALG_SHA1;
-> +	chip->allocated_banks[0].alg_id = TCG_ALG_SHA1;
->  	chip->allocated_banks[0].digest_size = hash_digest_size[HASH_ALGO_SHA1];
->  	chip->allocated_banks[0].crypto_id = HASH_ALGO_SHA1;
->  	chip->nr_allocated_banks = 1;
-> diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
-> index 0a5830b26177..f044a8115559 100644
-> --- a/drivers/char/tpm/tpm2-cmd.c
-> +++ b/drivers/char/tpm/tpm2-cmd.c
-> @@ -25,11 +25,11 @@ module_param(disable_pcr_integrity, bool, 0444);
->  MODULE_PARM_DESC(disable_pcr_integrity, "Disable integrity protection of TPM2_PCR_Extend");
->  
->  static const struct tpm2_hash tpm2_hash_map[] = {
-> -	{HASH_ALGO_SHA1, TPM_ALG_SHA1},
-> -	{HASH_ALGO_SHA256, TPM_ALG_SHA256},
-> -	{HASH_ALGO_SHA384, TPM_ALG_SHA384},
-> -	{HASH_ALGO_SHA512, TPM_ALG_SHA512},
-> -	{HASH_ALGO_SM3_256, TPM_ALG_SM3_256},
-> +	{HASH_ALGO_SHA1, TCG_ALG_SHA1},
-> +	{HASH_ALGO_SHA256, TCG_ALG_SHA256},
-> +	{HASH_ALGO_SHA384, TCG_ALG_SHA384},
-> +	{HASH_ALGO_SHA512, TCG_ALG_SHA512},
-> +	{HASH_ALGO_SM3_256, TCG_ALG_SM3_256},
->  };
->  
->  int tpm2_find_hash_alg(unsigned int crypto_id)
-> @@ -679,13 +679,13 @@ static int name_size(const u8 *name)
->  	u16 hash_alg = get_unaligned_be16(name);
->  
->  	switch (hash_alg) {
-> -	case TPM_ALG_SHA1:
-> +	case TCG_ALG_SHA1:
->  		return SHA1_DIGEST_SIZE + 2;
-> -	case TPM_ALG_SHA256:
-> +	case TCG_ALG_SHA256:
->  		return SHA256_DIGEST_SIZE + 2;
-> -	case TPM_ALG_SHA384:
-> +	case TCG_ALG_SHA384:
->  		return SHA384_DIGEST_SIZE + 2;
-> -	case TPM_ALG_SHA512:
-> +	case TCG_ALG_SHA512:
->  		return SHA512_DIGEST_SIZE + 2;
->  	default:
->  		pr_warn("tpm: unsupported name algorithm: 0x%04x\n", hash_alg);
-> diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-> index dd2d2c89612f..06cc6d1bba25 100644
-> --- a/drivers/char/tpm/tpm2-sessions.c
-> +++ b/drivers/char/tpm/tpm2-sessions.c
-> @@ -878,13 +878,13 @@ int tpm2_start_auth_session(struct tpm_chip *chip)
->  
->  	/* symmetric encryption parameters */
->  	/* symmetric algorithm */
-> -	tpm_buf_append_u16(buf, TPM_ALG_AES);
-> +	tpm_buf_append_u16(buf, TCG_ALG_AES);
->  	/* bits for symmetric algorithm */
->  	tpm_buf_append_u16(buf, AES_KEY_BITS);
->  	/* symmetric algorithm mode (must be CFB) */
-> -	tpm_buf_append_u16(buf, TPM_ALG_CFB);
-> +	tpm_buf_append_u16(buf, TCG_ALG_CFB);
->  	/* hash algorithm for session */
-> -	tpm_buf_append_u16(buf, TPM_ALG_SHA256);
-> +	tpm_buf_append_u16(buf, TCG_ALG_SHA256);
->  
->  	rc = tpm_ret_to_err(tpm_transmit_cmd(chip, 0, "TPM2_StartAuthSession"));
->  	if (!rc)
-> @@ -967,7 +967,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
->  	/*
->  	 * Now we have the public area, compute the name of the object.
->  	 */
-> -	put_unaligned_be16(TPM_ALG_SHA256, resp_name);
-> +	put_unaligned_be16(TCG_ALG_SHA256, resp_name);
->  	sha256(&buf->data[offset_t], len, resp_name + 2);
->  
->  	/* validate the public key */
-> @@ -975,14 +975,14 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
->  		goto err;
->  
->  	/* key type (must be what we asked for) */
-> -	if (val != TPM_ALG_ECC)
-> +	if (val != TCG_ALG_ECC)
->  		goto err_inval;
->  
->  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
->  		goto err;
->  
->  	/* name algorithm */
-> -	if (val != TPM_ALG_SHA256)
-> +	if (val != TCG_ALG_SHA256)
->  		goto err_inval;
->  
->  	if (!tpm_buf_read_u32(buf, &offset_t, &val32))
-> @@ -1001,7 +1001,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
->  	/* symmetric key parameters */
->  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
->  		goto err;
-> -	if (val != TPM_ALG_AES)
-> +	if (val != TCG_ALG_AES)
->  		goto err_inval;
->  
->  	/* symmetric key length */
-> @@ -1013,13 +1013,13 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
->  	/* symmetric encryption scheme */
->  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
->  		goto err;
-> -	if (val != TPM_ALG_CFB)
-> +	if (val != TCG_ALG_CFB)
->  		goto err_inval;
->  
->  	/* signing scheme */
->  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
->  		goto err;
-> -	if (val != TPM_ALG_NULL)
-> +	if (val != TCG_ALG_NULL)
->  		goto err_inval;
->  
->  	/* ECC Curve */
-> @@ -1031,7 +1031,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
->  	/* KDF Scheme */
->  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
->  		goto err;
-> -	if (val != TPM_ALG_NULL)
-> +	if (val != TCG_ALG_NULL)
->  		goto err_inval;
->  
->  	/* extract public key (x and y points) */
-> @@ -1172,10 +1172,10 @@ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
->  	 */
->  
->  	/* key type */
-> -	tpm_buf_append_u16(template, TPM_ALG_ECC);
-> +	tpm_buf_append_u16(template, TCG_ALG_ECC);
->  
->  	/* name algorithm */
-> -	tpm_buf_append_u16(template, TPM_ALG_SHA256);
-> +	tpm_buf_append_u16(template, TCG_ALG_SHA256);
->  
->  	/* object properties */
->  	tpm_buf_append_u32(template, TPM2_OA_NULL_KEY);
-> @@ -1186,22 +1186,22 @@ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
->  	/* BEGIN parameters: key specific; for ECC*/
->  
->  	/* symmetric algorithm */
-> -	tpm_buf_append_u16(template, TPM_ALG_AES);
-> +	tpm_buf_append_u16(template, TCG_ALG_AES);
->  
->  	/* bits for symmetric algorithm */
->  	tpm_buf_append_u16(template, AES_KEY_BITS);
->  
->  	/* algorithm mode (must be CFB) */
-> -	tpm_buf_append_u16(template, TPM_ALG_CFB);
-> +	tpm_buf_append_u16(template, TCG_ALG_CFB);
->  
->  	/* scheme (NULL means any scheme) */
-> -	tpm_buf_append_u16(template, TPM_ALG_NULL);
-> +	tpm_buf_append_u16(template, TCG_ALG_NULL);
->  
->  	/* ECC Curve ID */
->  	tpm_buf_append_u16(template, TPM2_ECC_NIST_P256);
->  
->  	/* KDF Scheme */
-> -	tpm_buf_append_u16(template, TPM_ALG_NULL);
-> +	tpm_buf_append_u16(template, TCG_ALG_NULL);
->  
->  	/* unique: key specific; for ECC it is two zero size points */
->  	tpm_buf_append_u16(template, 0);
-> diff --git a/include/linux/tcg.h b/include/linux/tcg.h
-> new file mode 100644
-> index 000000000000..e85ec46d9aa3
-> --- /dev/null
-> +++ b/include/linux/tcg.h
-> @@ -0,0 +1,21 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +/* Copyright (C) 2026 Opinsys Oy */
-> +
-> +#ifndef _LINUX_TCG_H
-> +#define _LINUX_TCG_H
-> +
-> +/* TCG Algorithm Registry, version 2.0, Table 2: TCG_ALG_ID */
+Changes since v4:
 
-Nit: Is it perhaps worth expanding TCG to "Trusted Computing Group 
-(TCG)" here, to help those who aren't as familiar with it?
+* Do not let an exec deny be slipped by unlinking the target first. v4
+  stripped the " (deleted)" suffix that d_path adds to an unlinked file, but
+  only for file predicates. Exec and execmem targets kept the suffix, so
+  executing an unlinked binary through its file descriptor missed an
+  exact-path deny under a broader allow. Strip the suffix for exec and
+  execmem too, still matching an exact path or a trailing-star glob rather
+  than a directory prefix.
+* Do not let a short IPv6 connect() skip the decision. v4 required addrlen
+  to cover the whole struct sockaddr_in6, but the kernel accepts the 24-byte
+  RFC 2133 form, so a connect() with an addrlen of 24 to 27 reached the
+  protocol without a KAP decision. Require only the bytes the target render
+  reads: up to sin_addr for IPv4 and up to sin6_addr for IPv6.
+* Make kap_blob_sizes static. It is only used in kap_lsm.c (W=1 warning).
 
-> +enum tcg_algorithm {
-> +	TCG_ALG_SHA1		= 0x0004,
-> +	TCG_ALG_AES		= 0x0006,
-> +	TCG_ALG_KEYEDHASH	= 0x0008,
-> +	TCG_ALG_SHA256		= 0x000B,
-> +	TCG_ALG_SHA384		= 0x000C,
-> +	TCG_ALG_SHA512		= 0x000D,
-> +	TCG_ALG_NULL		= 0x0010,
-> +	TCG_ALG_SM3_256		= 0x0012,
-> +	TCG_ALG_ECC		= 0x0023,
-> +	TCG_ALG_CFB		= 0x0043,
-> +};
-> +
-> +#endif /* _LINUX_TCG_H */
-> diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
-> index ccdea1ef43bc..ba6fc24d16df 100644
-> --- a/include/linux/tpm_command.h
-> +++ b/include/linux/tpm_command.h
-> @@ -1,8 +1,10 @@
->  /* SPDX-License-Identifier: GPL-2.0 */
-> +
->  #ifndef __LINUX_TPM_COMMAND_H__
->  #define __LINUX_TPM_COMMAND_H__
->  
->  #include <crypto/sha2.h>
-> +#include <linux/tcg.h>
->  
->  /*
->   * == TPM 1 Family Chips ==
-> @@ -454,20 +456,7 @@ struct tpm2_context {
->   */
->  #define TPM2_MAX_PCR_BANKS	8
->  
-> -/* If you add a new hash to this, increment TPM_MAX_HASHES below */
-> -enum tpm_algorithms {
-> -	TPM_ALG_ERROR		= 0x0000,
-> -	TPM_ALG_SHA1		= 0x0004,
-> -	TPM_ALG_AES		= 0x0006,
-> -	TPM_ALG_KEYEDHASH	= 0x0008,
-> -	TPM_ALG_SHA256		= 0x000B,
-> -	TPM_ALG_SHA384		= 0x000C,
-> -	TPM_ALG_SHA512		= 0x000D,
-> -	TPM_ALG_NULL		= 0x0010,
-> -	TPM_ALG_SM3_256		= 0x0012,
-> -	TPM_ALG_ECC		= 0x0023,
-> -	TPM_ALG_CFB		= 0x0043,
-> -};
-> +#define TPM_ALG_ERROR		0x0000
->  
->  /*
->   * The locality (0 - 4) for a TPM, as defined in section 3.2 of the
-> @@ -492,10 +481,7 @@ struct tpm_bank_info {
->  	u16 crypto_id;
->  };
->  
-> -/*
-> - * Maximum number of hashing algorithms a TPM can have.  This is
-> - * basically a count of every hash in tpm_algorithms above
-> - */
-> +/* Number of hash algorithms supported by the TPM PCR bank code. */
->  #define TPM_MAX_HASHES		5
->  
->  struct tpm_digest {
-> diff --git a/security/integrity/ima/ima_crypto.c b/security/integrity/ima/ima_crypto.c
-> index 0d72b48249ee..bd8d40a9d711 100644
-> --- a/security/integrity/ima/ima_crypto.c
-> +++ b/security/integrity/ima/ima_crypto.c
-> @@ -342,7 +342,7 @@ int ima_calc_field_array_hash(struct ima_field_data *field_data,
->  	if (rc)
->  		return rc;
->  
-> -	entry->digests[ima_sha1_idx].alg_id = TPM_ALG_SHA1;
-> +	entry->digests[ima_sha1_idx].alg_id = TCG_ALG_SHA1;
->  
->  	for (i = 0; i < NR_BANKS(ima_tpm_chip) + ima_extra_slots; i++) {
->  		if (i == ima_sha1_idx)
-> @@ -466,7 +466,7 @@ static int ima_calc_boot_aggregate_tfm(char *digest, u16 alg_id,
->  	 * in a typical PCR allocation. Registers 8-9 are only included in
->  	 * non-SHA1 boot_aggregate digests to avoid ambiguity.
->  	 */
-> -	if (alg_id != TPM_ALG_SHA1) {
-> +	if (alg_id != TCG_ALG_SHA1) {
->  		for (i = TPM_PCR8; i < TPM_PCR10; i++) {
->  			ima_pcrread(i, &d);
->  			rc = crypto_shash_update(shash, d.digest,
-> diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-> index 3d7a23a7584e..7974b99f9cf2 100644
-> --- a/security/keys/trusted-keys/trusted_tpm2.c
-> +++ b/security/keys/trusted-keys/trusted_tpm2.c
-> @@ -263,7 +263,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
->  
->  	/* public */
->  	tpm_buf_append_u16(buf, 5 * sizeof(u16) + sizeof(u32) + private->policydigest_len);
-> -	tpm_buf_append_u16(buf, TPM_ALG_KEYEDHASH);
-> +	tpm_buf_append_u16(buf, TCG_ALG_KEYEDHASH);
->  	tpm_buf_append_u16(buf, hash);
->  
->  	/* key properties */
-> @@ -277,7 +277,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
->  	tpm_buf_append(buf, private->policydigest, private->policydigest_len);
->  
->  	/* public parameters */
-> -	tpm_buf_append_u16(buf, TPM_ALG_NULL);
-> +	tpm_buf_append_u16(buf, TCG_ALG_NULL);
->  	tpm_buf_append_u16(buf, 0);
->  
->  	/* outside info */
-> -- 
-> 2.47.3
-> 
-> 
+Findings in the v4 review that v4 had already fixed, or that did not
+reproduce, were left alone. The ones deferred are listed under known gaps.
 
-J.
+The mm CI bot reported a build failure on v4: an implicit declaration of
+swap_entry_synchronous() in mm/shmem.c, a file this series does not touch.
+This version stays on Linux 7.3-rc7, where each patch builds.
 
+The prototype runs as the guest kernel of Kata microVMs (Linux 6.18) and of
+Docker Sandboxes (Linux 7.0). In a Kata guest under nested virtualization,
+running the same binary unbound and then bound, enforcement adds 154 ns to a
+read and 787 ns to an open, while the unhooked getpid control does not move. On
+Docker Sandboxes, allow, deny and revoke were exercised on a real agent.
+
+Known gaps, where feedback is welcome:
+
+* Whether KAP should keep its own mediation or compose with Landlock and
+  existing hooks is open and is question 1; the current series is the
+  self-contained form.
+* The authority wire form is a strict subset of JSON and is experimental.
+* Decisions are serialized by one spinlock, and those that resolve a path
+  allocate a PATH_MAX buffer before taking it. Both are prototype choices.
+* igroups cannot be removed yet, and kap.procs keeps the pids written to it
+  after those tasks exit. A task's binding lives in its task blob and is
+  released with it.
+* A thread created while its process is being bound can miss the binding.
+  cgroups closes the same race with cgroup_threadgroup_rwsem; KAP does not yet.
+* Control writes need CAP_SYS_ADMIN. CAP_MAC_ADMIN may be the better fit.
+* unshare and setns call KAP directly because they have no LSM hook in this
+  base (question 5 in the document).
+* Deferred from the v4 review, each needing a design choice: memfd mappings
+  are recognised by path name rather than by inode; file-backed PROT_EXEC
+  mappings are checked at open but not again as execmem; ftruncate() is not
+  mediated; PTRACE_TRACEME is checked against the tracee's own authority; and
+  /proc/thread-self and /proc/self/task/<tid> are not normalised the way
+  /proc/self is.
+* There are no selftests in this series yet. Each patch was built in turn
+  with KAP enabled, and the series was also built with KAP disabled, and with
+  KAP enabled but networking and io_uring, or namespaces, disabled. It was
+  boot tested in QEMU with lock debugging (PROVE_LOCKING and
+  DEBUG_ATOMIC_SLEEP): the control plane, file, exec and IPv6 connect()
+  decisions, epoch revocation of a running task and kap.default. The two new
+  checks, exec of an unlinked binary through its descriptor and a 24-byte
+  IPv6 connect() to a denied address, fail on v4 and pass on this version.
+* The LSM ID is provisional and is for the LSM maintainers to confirm.
+
+[1] https://lore.kernel.org/linux-security-module/20261021165748.19304-1-ketan@armoriq.io/
+[2] https://lore.kernel.org/linux-security-module/20261110202246.274-1-harisudhan@armoriq.io/
+[3] https://lore.kernel.org/linux-security-module/20261123114308.8103-1-harisudhan@armoriq.io/
+
+
+HARIHARA SUDHAN. R (6):
+  docs: security: Describe the Kernel Assurance Plane design
+  security: kap: add the LSM ID and internal headers
+  security: add the Kernel Assurance Plane LSM
+  security: kap: add the securityfs control plane
+  kernel: add KAP checks for unshare and setns
+  MAINTAINERS: add an entry for the Kernel Assurance Plane
+
+ Documentation/ABI/testing/securityfs-kap |  111 +++
+ Documentation/security/index.rst         |    1 +
+ Documentation/security/kap.rst           |  341 ++++++++
+ MAINTAINERS                              |   10 +
+ include/linux/kap.h                      |   16 +
+ include/linux/lsm_count.h                |    9 +-
+ include/uapi/linux/lsm.h                 |    1 +
+ kernel/fork.c                            |    4 +
+ kernel/nsproxy.c                         |    5 +
+ security/Kconfig                         |    1 +
+ security/Makefile                        |    1 +
+ security/kap/Kconfig                     |   14 +
+ security/kap/Makefile                    |    2 +
+ security/kap/igroup.c                    | 1001 ++++++++++++++++++++++
+ security/kap/kap.h                       |  160 ++++
+ security/kap/kap_lsm.c                   |  908 ++++++++++++++++++++
+ security/kap/kapfs.c                     |  530 ++++++++++++
+ 17 files changed, 3114 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/ABI/testing/securityfs-kap
+ create mode 100644 Documentation/security/kap.rst
+ create mode 100644 include/linux/kap.h
+ create mode 100644 security/kap/Kconfig
+ create mode 100644 security/kap/Makefile
+ create mode 100644 security/kap/igroup.c
+ create mode 100644 security/kap/kap.h
+ create mode 100644 security/kap/kap_lsm.c
+ create mode 100644 security/kap/kapfs.c
+
+
+base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
 -- 
-May you live in interesting times.
+2.43.0
+
