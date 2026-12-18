@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583059;
-	b=TyUpezR+HfGIcKjoJnkUPflSk+kvpDWxvyIQuTUKxAC1U+I6i5nuvFHPcUEwUxUzegMr
-	 Ly74/WmR7dgc+/8fMfbx8UQ0ha/Hmvq6B8LaNa4hD75H/FH4oa5RHtaO2Yj8q44LFPeSr
-	 9Gy3IAsvZF1EdusRO+DUtSCGxbgj0EhXcdXgipiEuSNEqBC9kkMj83EfmTFARgEos64Rr
-	 Gcfqm/DjzXDUJTzdmxK6sJKZUydBNDuaI+/RiHWZ0PvvpdtRMVVeYsg83kR93+PMk+0vP
-	 JzhhYXmT7YihTZLR7DibMLC/L6mtnAvG6L/hpgTPuPleof28dscBlUHOk1DXtzzjnDQ==
+	t=1797583423;
+	b=hZzaLjkEGX3AKN+TLP5WgYQk0WBG2yK/mIC7ngtwGleR57txXOPAoTjQx4aGBTMvErkm
+	 QlTd1iwwNIQQUKxaH0SpTSJKTPfdA27YsEa94/7hMk4kmLQxL1jpl7kTYagmbRF1t1pvF
+	 Qyq4v3tk3rswDy2wDGnxGp5zZcUNUDake+Mki5I2UWKwzvrIcmaCCsrJW1rgVNcQBVS25
+	 SlyP9gcuOdAYdmtww7xMJvCMqUqZkTg+2541cv8Snc1YGAvFJiDnqvyTaFdfI9piiWzb1
+	 VyRvomVfqp7cpemlfwmju6iUkzzbcHqLDcl6czqWK8JG1LB+QWchLgjpK6B2gqT0xTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583059;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=GKA4a680JmhBglhQBIvLawaJM9SUpY8TzmY28915FJA=;
-	b=o7eLWQ0jA4gFec2pJbGtxM4GZoJLmF2oFWgbi4sJO1WkR2OPwISqkfJ+F1K1T1UzNowU
-	 58yfvYbt8NL01+KKsNHplDzem+jePNBWpGAmuvW3reH1Nb6vO31bHEGATRB7bTS8XCcu8
-	 RtzO9Nwwi0LgeE6VJm8vM+cYav2iDL+DnHdNR9t8W0Ij4HaNHmSlUzxdZJYH5ff53DRuz
-	 gQpCi9zJGy6dU16QmSujYlzKPhzD3nDZID0Z8ULaIqOOYnmZZEWPZmvFQDBzGZwEqGLWl
-	 z9Cd7spanU958Zh1OJ647bWAW/YKlK8KwNNjHvYS+zk6RQGQgT7hLtWFRrKAdhfUaIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583423;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bDLdlwd3NrmSomVEvk9+qpvJVmBNM2tXpc0/X06P68g=;
+	b=HqzBkTHWccFVOQ0rHwhqKs+jDNtjZihOg/uPRT2ReOa26nEKwhN6QVjGpc+TIUXD3pEi
+	 U+hkjMxPQpLofK7TkavDiJp8C14Jx8aP1WAq/wvkvKsK9TDXOC4LSd0ACKEw5L+EnWgS3
+	 ExYVSrVR85yVrLwhNYS0aPb5fIjT2+sQ22TQPOzOb/CSFnpGrik0K0Hdz71CEtbe+JYlr
+	 pCiVzVFcqAXG8/xXK0GeZQNJZo84Cu9TdwjssaXvOAghN2LbqL8rLpEVLv/KvpnJyAsXR
+	 3QU+GRewzujCnFT5Q7FQ6LtWI+UK+C+tklngS088g3Mv40lbm90x0lCVyhpt1ky2Cnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+CpYRvl;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NrRHrt9/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C9F606A32E
-	for <linux-security-module@vger.kernel.org>; Fri, 18 Dec 2026 08:37:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C9F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51340606A32D
+	for <linux-security-module@vger.kernel.org>; Fri, 18 Dec 2026 08:43:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+CpYRvl
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so2603205e9.1
-        for <linux-security-module@vger.kernel.org>; Fri, 18 Dec 2026 00:37:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797583057; x=1798187857; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GKA4a680JmhBglhQBIvLawaJM9SUpY8TzmY28915FJA=;
-        b=s+CpYRvlk6ld09N2xCoDeU5yFNSR3yvuXzinGLq68UjZ+2EgEu5rcDXPms9nzoH2p4
-         lXmo/pXTfChnY+gEJgiy9n/NBh2pbXMZcG/USo6dXC6Tp/BRzr8zBD7JNtJ5yiUZ8tWO
-         mvR5H7rKQ8RRG2EYAkqYi7J73k8oS3MzqVWh7IPevK2WCz9Rvfocxd6y/lf14ILI3hgF
-         yv6odR4OtswhQJPhd5IfA00HqWqTNLz3Qg5z022jpdY/MNOecggTSESwUsqx2jcY6LPW
-         bDEr43V2IJ8YRCOS0ctjOqpPpb0xI2SWasEnBNsKdX+Y6f20SefvjGseAXSx6T8BUX6W
-         1gVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797583057; x=1798187857;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=GKA4a680JmhBglhQBIvLawaJM9SUpY8TzmY28915FJA=;
-        b=DVdapdFSGFvYxi9TrglUBmv3moae0K+tCuy8z2cjrzaOyCi9BVsRseu/BoEdVyIqFM
-         Yy0UfjB6RPUwgZgwsReTQIFZzFLVfatXDxplQjyj9U5fPEPbqPXkQhhW2a6nFzDj/Q0x
-         n18TeQJSLI7bc3s3MyF0mF1McMbt9iAIvVeske94eOe0k8maDwDR0YWwejBCgy5WTkQt
-         xi8wEeSw572JDKi8bQloCWxx4eRKbCRNNET/1UuwjeTbUktrJ8KIKZAzSgY+uSXrzuXw
-         pI6wwPlD7MrEk7o9MmCC/VeApfYtEad0PaeO25ozCKnvzTlQFg4GHD/5CslVjFf2VtDh
-         amtQ==
-X-Gm-Message-State: AB4q+uE4f3Gyw2LMCU4XH5PmxjgEa62hsV1DnQmkWbd8g6XOKv1w0Q/0
-	oleNwDZ7d871J6ro6t4LxkQnlQoRL/NGDMVE4Y/xO1MWOLv9edJz5m+wkuZdZA==
-X-Gm-Gg: AZFdTZf70Zyo4VKsZ9j6LATRjnsvLvq43Hokofe2UJij0qT43onJVMFaEKLK9U3laf7
-	CjMkz6uSHhUJZEvvvhGgdEJEY+N0aeFtL+CHKkk317TtDTv2YqYR+kgI20uy1MV3SMh4Tgr4qXb
-	rcCj5YWWhdUyiW6VqJvntzPTrzPX3AEme/RiM8uSViA+t+P3keo0WYQ4N8hy9Mwdn+C4zS0omMo
-	+3MwYLQZDmHS0/LJYd/kuusB9GdE6/p0xeKVBOvDetGnSYEwJ03fyMYy9U7BSQ4KcokpSG7TxwR
-	1xqpGgPF/0gyEa6SSQQJtoImfd1nLdHhC06qmcp5MksoSwNEDyWek1YiIEkua8pw6niStc3MLtp
-	fiO8Ml/P7vCkogkz/85tLrvwoUhoSCkveWcH9dWGLnOVRXtd/O5JqzjXNu3B3TqmaxXtaEigEIf
-	qv3Rk9fRCpR6wjzwOPY6o8HpQ2QwO5dUDCHV8aINWjVyWMYjxfBt+8UW+zoF0ul5sAgiqBGEE0z
-	yjcFv7wfpeBPdsQKCsz8gN062R1SlIx40yUiQbpitsTmqwf4dk8SJrKn6g0S8E93nwaXzUHb26C
-	tpJb2HoGOcTm0sgInR0jFX6TVKL01zwYqE3/sqUF2gGn4iIn5h7u8l9YyedBrZSd3DoqUgQqhVA
-	=
-X-Received: by 2002:a05:600c:8283:b0:4bd:8348:62c1 with SMTP id 5b1f17b1804b1-4bd9e12966amr71506175e9.15.1797583056744;
-        Fri, 18 Dec 2026 00:37:36 -0800 (PST)
-Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfe1070sm329636405e9.15.2026.12.18.00.37.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:37:36 -0800 (PST)
-Date: Fri, 18 Dec 2026 09:37:31 +0100
-From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
-To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 00/27] landlock: Selftest fixes and cleanups
-Message-ID: <20261218.f0698999ef34@gnoack.org>
-References: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NrRHrt9/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D87AF1F000DA
+	for <linux-security-module@vger.kernel.org>; Fri, 18 Dec 2026 08:43:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797583422;
+	bh=bDLdlwd3NrmSomVEvk9+qpvJVmBNM2tXpc0/X06P68g=;
+	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
+	b=NrRHrt9/YDx+ZQJgybsk7oNFQBOlULcNfeD/kjJDI3WSPPgC4lV98X3RQm0Lpg6bK
+	 AIKrF0hib3QCWV71FTa6eKJbJG/tbctoXlvSmvCbC9vJcWTYGcvkLAPPOoe3isQ2qY
+	 s4wOHvdELaEksM6Uucwfi6OqBGBG6N4hyKuYe+h44c6Ac8IHiiiaLQmcYJXrh4VTG1
+	 FrDErgKsY5qxB/NSFq6rzIbRjswNFtsLa/2Y44GybiL74fueKHQ9AA76TqP0TFPHa+
+	 serurAJB1912aY31afTW8B+hRvobY5yjaEqnG6CLyS/gZZqt2qgPtmB10k7qIUw46j
+	 YD/uESaZt6FWQ==
+Message-ID: <sashiko-outbox-277020@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] landlock: Simplify layer mask initialization
+Reply-To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org
+In-Reply-To: <20261218083537.632613-1-cui.tao@linux.dev>
+References: <20261218083537.632613-1-cui.tao@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -98,20 +58,67 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217-selftests-refactor-v3-0-1293e8d64a05@gmail.com>
+Date: Fri, 18 Dec 2026 08:43:41 +0000
 
-On Thu, Dec 17, 2026 at 06:10:50PM +0100, Günther Noack wrote:
-> A collection of Landlock Selftest fixes
-> =======================================
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] landlock: test_init_layer_masks_zero_request() skipped without
+  LANDLOCK_LOG
+--
 
-Apologies, please ignore this patch set for now.
+commit ee895cb84bca1c6642ccb87eb0f25b779c170d14
+Author: Tao Cui <cuitao@kylinos.cn>
 
-I missed the feedback from December 4th and that some of these commits
-are already in mic/next -- will send a v4 that takes that into
-account.
+landlock: Simplify layer mask initialization
 
-Thanks,
-–Günther
+This commit drops the early return for empty access requests in
+landlock_init_layer_masks() so the existing loops always clear the layer
+masks, and adds a KUnit test for empty requests.
+
+> diff --git a/security/landlock/domain.c b/security/landlock/domain.c
+> index 71756c68d08e7..4c0a0defb8fb3 100644
+> --- a/security/landlock/domain.c
+> +++ b/security/landlock/domain.c
+
+[ ... ]
+
+> @@ -665,6 +661,38 @@ optional_access_t landlock_get_quiet_optional_access=
+es(
+> =20
+>  #ifdef CONFIG_SECURITY_LANDLOCK_KUNIT_TEST
+> =20
+> +static void test_init_layer_masks_zero_request(struct kunit *const test)
+> +{
+
+[ ... ]
+
+> +	for (i =3D 0; i < ARRAY_SIZE(masks.layers); i++) {
+> +		const access_mask_t access =3D masks.layers[i].access;
+> +		const bool quiet =3D masks.layers[i].quiet;
+> +
+> +		KUNIT_EXPECT_EQ_MSG(test, 0, access, "layer %zu", i);
+> +		KUNIT_EXPECT_FALSE_MSG(test, quiet, "layer %zu", i);
+> +	}
+> +}
+
+[Severity: Low]
+Should test_init_layer_masks_zero_request() also run when
+CONFIG_SECURITY_LANDLOCK_LOG is disabled?
+
+This test and the landlock_domain test_cases[] registration sit inside the
+#ifdef CONFIG_SECURITY_LANDLOCK_LOG block, and the loop reads
+masks.layers[i].quiet unconditionally even though that field only exists
+when logging is enabled.
+
+CONFIG_SECURITY_LANDLOCK_KUNIT_TEST does not depend on
+CONFIG_SECURITY_LANDLOCK_LOG, so builds with CONFIG_AUDIT=3Dn and
+CONFIG_TRACEPOINTS=3Dn silently omit the test and leave the non-logging path
+of landlock_init_layer_masks() untested.
+
+Guarding the quiet check with #ifdef CONFIG_SECURITY_LANDLOCK_LOG and moving
+the non-log tests and kunit_test_suite() registration outside that block
+would cover both configurations.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218083537.6326=
+13-1-cui.tao@linux.dev?part=3D1
