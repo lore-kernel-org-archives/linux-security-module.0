@@ -1,54 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797554246;
-	b=ls5ALlJ6sQX9l3uoSsd73t4hQO3Qv9vJ5w/XGK18qdE6BG+ydO4RoVT7fQe78oJPjiX2
-	 4Xa88UJ3/vErJpDGz0FXtkFsqHQ2a5QbRzPRVzugWq/4knnQ/IDwB1bq0Gl79DNSCn0A1
-	 9+U+MzKo8bfGV1U9yMUyt1+b/NbzlcWjnb/5AZy13Zr1fbl5m8oVmntcEpwv8AihU2oXE
-	 7g3IWRBF+Ip/i0PUZMc9d+SulKuTAA9bZzVzPKcXz2ZaEWnJr+OkQLy593Ka8listbP//
-	 Wkvw06zxAsa8AuDjd/XFq6rc/lifbVde3djrcPcxuBPpBgybZCn/0p8xwSgyiZalSHg==
+	t=1797555462;
+	b=dMG3Q5y4O5bel1wnz3D4wxMZmZiDE649DbKCgA6ReIACEy7z9SsEqtwbZL/lH6NS/0D6
+	 84r042sFbCpFFgdiB/wEUYImx0kG+O4S0RwP6s0C3pxMM3ss36vTJLny9nTNA78YfyID8
+	 iODQVOEQx7ptYpCeLTzN/zBUTID7VSmEAt74dC8qbBjBJF0FQQOMDO/wvWrcXUg52e5/n
+	 DqxYimv3Ad5FzZqlstyR5B1l5TbZHVRo6WywJYXCY6ekZRToYloro83YrN7gvL3p3TfNZ
+	 kVtHz12BwBGoY037orWFkoQkHU3ZbJ10sjfpqtXcVd/Azb/IG4eUdZXi8f3ytLjUukA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797554246;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jB04PdRwOhHmFyXoAF/Y96uIDsH653SnauCmJ4m7f2I=;
-	b=ONMLMKQIJmrmIS2Mf46aRNZprBSS84Iimm0s8vm9g4U8WeF3Xcm3tBVYV9UeFCpOnvPr
-	 cJUu5oAZLxJe2SEj8Q5qFABGQbMd0MffVSMSG5KICO6rrGr/JyOm5LoDZVKLM7Dem/DOj
-	 dD5epNQTIuKzOTyXHSLyhe9JmfAajnPtqWQoUo2HomVUgDnt//sN2+mHVGCXiogHtqYg0
-	 mphV2Z05fPw0bmpRsT1QloMdWVml1C0OUr2aKAfkYdbsaWcBFd6JfZIa3fK/bm659AoXq
-	 4dlphJDKwClpv1pYNlNWfoLZXd/ZTj+3/fXC9uweUcJV4xSQRyO7Xzsu11zOz+IRaNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797555462;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RBg/jD5MZCW6odOAz+fxM1mkHgfdqxsWpwtNjIGto50=;
+	b=GJsv0MrCQjOLC0H5xmrOioMysTGyVrDLDdJKU/Yx7hxumXYwbVoxFl0fMrAK/jmDKuFb
+	 jWfi3TK30U/l3sEwjhRIBIPyrsk1QN9QlqhNWC1EU2wXOzqN+bGfcwcvcV37uV2CTTSnB
+	 VLuG0nRH1UUoCQnGs/c4zyPShqUeu92vgbh3aLjjDAWOcCvBXyXwbgWjkPRwFkAll4t/0
+	 Aze4OMxPaMbZiZl08UHoxgMfi/eEr3iZtrZV0Qmmsxc+dbL1iseY95rPoMs+x8gbsxZ8D
+	 rFj1xcElgmlNAyi8t0Xm/cd16DuEzvPwVVCz96jL0LsBu3nz+Mjr0cle558yLiebqkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2415xZR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMj8Of1y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E355606A31D
-	for <linux-security-module@vger.kernel.org>; Fri, 18 Dec 2026 00:37:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7BB7B606A31D;
+	Fri, 18 Dec 2026 00:57:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2415xZR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 167151F000D9
-	for <linux-security-module@vger.kernel.org>; Fri, 18 Dec 2026 00:37:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMj8Of1y
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 83BA01F000D9;
+	Fri, 18 Dec 2026 00:57:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797554246;
-	bh=jB04PdRwOhHmFyXoAF/Y96uIDsH653SnauCmJ4m7f2I=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=R2415xZRSMUxUGv8IRAItXXdtDXTnVAEuHgUHNU95U7OxExQFysASEADgu3CdNGcq
-	 Zb25jUdYb/Bi5/pszosYR7sKLkkj4NyKpf9UK0enGXK3MeS/nYObiNpGk36MxRBim5
-	 zZzNpZJdEsDljUTpi69bWLGXcJv5GQUaqR6+ABWrg3lYoq1FX/bjz0ypWXjH9dD+sv
-	 RnXy1eKIvUu+O2WS2/39wGEB1xbogy51WGAByKC4GaVl25QTyJAtaOhRjealWNs9P9
-	 wlJ9vcEdLrbvY+YaCxOa2gcX6zrD4U+GWr+0asMqKCXBj8WBGfTfVinFeDWBMqfeE1
-	 XvwkplE230m9w==
-Message-ID: <sashiko-outbox-276491@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1797555462;
+	bh=RBg/jD5MZCW6odOAz+fxM1mkHgfdqxsWpwtNjIGto50=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PMj8Of1yxrcWmDM6MEncXw0MkAf9xLyuEl2TonhCjp/styQXfPNJbF/lPNDBaU6BR
+	 WdggFpovrYThtkYDkRirMflDCTMV/C0DgdTMPfr2/pTtPYlhxmje7LwqdJy/asVKys
+	 w5NN02ZVyju01lPrUYEGJGRE9jK45YKYx+NBdtIIC7xVbs3LS+qhYf6HU6B49i55et
+	 VD5APTzNeh7aaLbfDch7Aw0E1PKDUjdjSlhl/hMvfziK2Tl4TIWffMctA0gSv6Zsa9
+	 lau9n/TgYxe1v2VErF66zWCxilvxRmO4CAJ+5oI0Uy0Qz24AMeR8jYD5e8rAE3OJ6+
+	 E0yh/aBjMyX3g==
+Date: Fri, 18 Dec 2026 02:57:38 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
 Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261217235106.2732079-1-jarkko@kernel.org>
+Message-ID: <aySFAiD6byH5-1Zs@kernel.org>
 References: <20261217235106.2732079-1-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,26 +78,16 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 00:37:25 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217235106.2732079-1-jarkko@kernel.org>
 
-Sashiko has finished reviewing this 38-patch series:
+On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
+> ...
 
-- Patches 1-7, 9-12, 14-18, 20-25, 27-31, and 33-37: no issues found.
-- Patch 8 ("tpm: Reuse a per-chip command buffer"): 1 potential issue (1
-  Low)
-- Patch 13 ("KEYS: trusted: Allow TPM2 blobauth up to the largest..."):
-  1 potential issue (1 Medium)
-- Patch 26 ("tpm2-sessions: Select the bus protection hierarchy a..."):
-  3 potential issues (1 High, 2 Medium)
-- Patch 32 ("KEYS: trusted: Size payloads for larger TPMKey policies"):
-  1 potential issue (1 Low)
-- Patch 38 ("selftests: trusted-keys: Exercise TPMKey policies an..."):
-  10 potential issues (10 Low)
-- Patch 19: skipped (not reviewed).
+Mind the few minor Sashiko issues, I think this is the first version I
+can fully stand behind.
 
-Detailed reviews have been sent as separate replies to patches 8, 13,
-26, 32, and 38.
+And it also pushes forward lockdown-hibernate progress.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217235106.2732=
-079-1-jarkko@kernel.org
+Br, Jarkko
