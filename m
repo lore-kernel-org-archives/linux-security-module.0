@@ -1,74 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797555462;
-	b=dMG3Q5y4O5bel1wnz3D4wxMZmZiDE649DbKCgA6ReIACEy7z9SsEqtwbZL/lH6NS/0D6
-	 84r042sFbCpFFgdiB/wEUYImx0kG+O4S0RwP6s0C3pxMM3ss36vTJLny9nTNA78YfyID8
-	 iODQVOEQx7ptYpCeLTzN/zBUTID7VSmEAt74dC8qbBjBJF0FQQOMDO/wvWrcXUg52e5/n
-	 DqxYimv3Ad5FzZqlstyR5B1l5TbZHVRo6WywJYXCY6ekZRToYloro83YrN7gvL3p3TfNZ
-	 kVtHz12BwBGoY037orWFkoQkHU3ZbJ10sjfpqtXcVd/Azb/IG4eUdZXi8f3ytLjUukA==
+	t=1797558704;
+	b=aKwQqNYeiqmWIbKVCedqb21s2Q5BpAB4oWU5HY/pzYthvjyv1tNW6lkpWg2mxBx6XctQ
+	 8qIttscSlEjoZJ6Y77mhJpV2SUMPjOaY7D9OKAYCxeMd2592oxkwcqSr8/PYyxB19FGzw
+	 L/ZAbbnnlT1BPfLFfnG4jlQ8cHZVDRB3aQbXbQGyRlDqt+70WvEVuXyRpdVvScptVKuGB
+	 dK9AlWdyYtajRZMHxfFVPJsKbuIaoGGcaurcEcuW+mPGsD/lv/zc9GJXmLWBMitclbS/G
+	 Xys11/GM07IY43S+MYfncXv+4JNScoxGoo2YviiHnJ47Bbre8cvcHv3jVquliT51voQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797555462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558704;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RBg/jD5MZCW6odOAz+fxM1mkHgfdqxsWpwtNjIGto50=;
-	b=GJsv0MrCQjOLC0H5xmrOioMysTGyVrDLDdJKU/Yx7hxumXYwbVoxFl0fMrAK/jmDKuFb
-	 jWfi3TK30U/l3sEwjhRIBIPyrsk1QN9QlqhNWC1EU2wXOzqN+bGfcwcvcV37uV2CTTSnB
-	 VLuG0nRH1UUoCQnGs/c4zyPShqUeu92vgbh3aLjjDAWOcCvBXyXwbgWjkPRwFkAll4t/0
-	 Aze4OMxPaMbZiZl08UHoxgMfi/eEr3iZtrZV0Qmmsxc+dbL1iseY95rPoMs+x8gbsxZ8D
-	 rFj1xcElgmlNAyi8t0Xm/cd16DuEzvPwVVCz96jL0LsBu3nz+Mjr0cle558yLiebqkw==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aFD91psdHxF0ajdenyePsWSumBKcPIxfQc1JLBkuI+k=;
+	b=notSTqEqRCR2Kp3cnZLiaTQGM818wiD7a7b+X/mTaUZWvlY7Ofwcr/Cm8UhmJWPteGjx
+	 /KmYYNEj4iDozqbpeCkjHObsEyoElUntXfcUDB7ObY6FiiVJIT/HTuJ9cAlFO89GexnYN
+	 B1vBQV7EZeASf4skGSy1O6hCpNIOOiqCACQzb5R0mubI1Uzn9h9TrSoUulINyWilQge1H
+	 er4RcLdR987TmcuKqukbjPWfVxCM/vNYleyQwGyJIaeHY8/usETnkatZq6ZTr1h4oKSOw
+	 V9xvRvkmKYct2Q/HSdnaUGHrT/c212Z8t7TveVf979//mS6YX/R2Bqh3Y1RGq/5l2Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMj8Of1y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRZWDElx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7BB7B606A31D;
-	Fri, 18 Dec 2026 00:57:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC39606A31D;
+	Fri, 18 Dec 2026 01:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMj8Of1y
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 83BA01F000D9;
-	Fri, 18 Dec 2026 00:57:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRZWDElx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF86A1F000D9;
+	Fri, 18 Dec 2026 01:51:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797555462;
-	bh=RBg/jD5MZCW6odOAz+fxM1mkHgfdqxsWpwtNjIGto50=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PMj8Of1yxrcWmDM6MEncXw0MkAf9xLyuEl2TonhCjp/styQXfPNJbF/lPNDBaU6BR
-	 WdggFpovrYThtkYDkRirMflDCTMV/C0DgdTMPfr2/pTtPYlhxmje7LwqdJy/asVKys
-	 w5NN02ZVyju01lPrUYEGJGRE9jK45YKYx+NBdtIIC7xVbs3LS+qhYf6HU6B49i55et
-	 VD5APTzNeh7aaLbfDch7Aw0E1PKDUjdjSlhl/hMvfziK2Tl4TIWffMctA0gSv6Zsa9
-	 lau9n/TgYxe1v2VErF66zWCxilvxRmO4CAJ+5oI0Uy0Qz24AMeR8jYD5e8rAE3OJ6+
-	 E0yh/aBjMyX3g==
-Date: Fri, 18 Dec 2026 02:57:38 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <aySFAiD6byH5-1Zs@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
+	s=k20260515; t=1797558704;
+	bh=aFD91psdHxF0ajdenyePsWSumBKcPIxfQc1JLBkuI+k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=CRZWDElxYKfS/ib30ZPGiDg+F0093V/AxW/twU5RnqLM918dAJ01TRiDT9ALttA6A
+	 OFVPxRppC466qB76sDlinFf04v3yqA4eFJ4EgKJvqQB0ciuXxMa7LIxDRypdcOQD3V
+	 hRR77hP29hLkjfZ5uGuxbZXT6vWOBM+r2Aiw7vD1/mDFEeMh8e1HnQk6LgaxPPCwO2
+	 hEGTq+l4spm2rfVxZ0mn3GMYFnTsI46TYy2u+tM2egzH9zw2OOsqDQTHMlRsIcLOPM
+	 phcm6PkUqY+KJJtCSmRKkWu/IEYzPm7d2dS2g4B9QxAGRnxkYouiEvx2yQqzmtTt3A
+	 WC/Q0hfyXzcGQ==
+Date: Thu, 17 Dec 2026 17:51:43 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Linkui Xiao <xiaolinkui@126.com>
+Cc: Paul Moore <paul@paul-moore.com>, netdev@vger.kernel.org, "David S .
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, James Morris
+ <jmorris@namei.org>, linux-security-module@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Linkui Xiao <xiaolinkui@kylinos.cn>
+Subject: Re: [PATCH net] netlabel: fix a race in
+ netlbl_unlhsh_condremove_iface()
+Message-ID: <20261217175143.0156c38a@kernel.org>
+In-Reply-To: <20261127092325.3563681-1-xiaolinkui@126.com>
+References: <20261127092325.3563681-1-xiaolinkui@126.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -78,16 +62,10 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-1-jarkko@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
-> ...
+On Fri, 27 Nov 2026 17:23:24 +0800 Linkui Xiao wrote:
+> Subject: [PATCH net] netlabel: fix a race in netlbl_unlhsh_condremove_iface()
 
-Mind the few minor Sashiko issues, I think this is the first version I
-can fully stand behind.
-
-And it also pushes forward lockdown-hibernate progress.
-
-Br, Jarkko
+Applied both patches from this thread, thanks!
