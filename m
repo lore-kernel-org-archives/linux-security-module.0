@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621725;
-	b=Yvd92FMRR+OGLlSeiY0J6yJUNZMb+ssXhzbGa1AiIHHSEbvdTN7+6BSWoq5ouGO4Zp+O
-	 Vtn1c9gS24ma50dfpDJMvSLlMIpi1R0qwoc85tdYoCneKC8np3D2M2GP1CEoKyxJDu/Eh
-	 jUgzyFWd3+Y24pUIpMEGebUqM/c3wxds5rAK4GG8fiGireIhK2EZPEqZyIzYDfX2NkCmr
-	 MlP/IVjr6I7+HVVjgAncxL5IowCVWZjrJ6MN7bbpOrvSnEedycruNGBp9D+YlU9nFKJPj
-	 pkkC888OQsByE/EUb950njDRDI673ZVVuRQtwha7dvJiDzmEszAEzFWBvZHLIIQDmLw==
+	t=1797621974;
+	b=0FotbDsWy/k0iaUMFAoO7c62LXBCdnfn9/cTZNEqp/IgcjNXgfw9n8IcuBdV78BuFHqH
+	 k3vnBS7Ie56i1AXHJXwaUOIKLKxZuFZaLJNG3MkUc1g5Xmpwqgc3BqZc59YclOSHc23wg
+	 tesy+6nQzqNIH0d3+ct6gwgzW5rVDtaCj2zp2JdDR/y9QFv4W2NE08S8u3pqXHQHO8ZbS
+	 4zQ2ekaQqAZw9CA5wDjXv3O2HFSga4KAPDy6EI4VBkZ3n4rukjv7pTHZRF5uXI15TPnJk
+	 8HQaej7GpCvYLC2T52jjsTp2o6cX/AmoTg0ORMUZX+e9ZS4DV574cfMJIcTAoxJIsig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621974;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dHF5NPFMxeW5b1+E5f3wW8DrbQljcLrChzRUbiGe6Uk=;
-	b=l8MHRwMSqrIyr++rSyTOghZYV1cccq+J9BjJM7lIGTC1LEIiOptJ1W+WV/NuTFeigIxG
-	 K/ThunO8MJLluV32nO5T7LEBtAR+HfTFFql7PSRronlwuk+EPZXgUtRojlCbRQRt6kx+h
-	 i/r+q4640UpKG2dhHWfCXtykYnIdosli8dGD6PNf/+uuLxqQBUoB7cPBvlTyNUSCqws+U
-	 ye7n8zLaHWcvdZxam0Er63baT/ky/MuAC+Mj7wC2L9C3pbs2XnPWCzoYzrh18ExforJAM
-	 az9mFy0FXKzuNtB3Q8qMNngcuHe1nWlaveLjnDZ3qUAKtTG9NfurgmrZJbURiPvWnEw==
+	bh=PLgEhxsfdoVrlGu2FUtMpz7u0GNt3cf1C/xsooB1+VQ=;
+	b=sd4xafP6xNgk4t12LDIakOsPF0KQZdt02LBGCrdXYtIOrDPooB7Wl2wcbFsm8VXfleCA
+	 zATFJIoSn3X3RKDdr030Kh83ORVJEIOTUsf853nSdZMwb02TaFPtSz6RAh2EEj8RxZp0C
+	 YCIFzSix8svXSOZ5F4KbKbr+Rw4Ojkq3qQ3qTIpZXMM7zWMXjCMWkvMhQ6Uudx/UaNXKA
+	 W95kwfMXnXYRSKqtJMi2innFBufwN77rc0nhfisI6j73PUp7xjpSvjC+HTgY38RCVEnWC
+	 BxkARBLS6EgJAGUNUBLo+1Z4UGK0Iko5p/Lsr0+oYh1zUgUbCbD+k/d1rB6qn9dX9DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mw98fHgY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNkFtMcT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C52D606D067;
-	Fri, 18 Dec 2026 19:22:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF098606A33D;
+	Fri, 18 Dec 2026 19:26:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mw98fHgY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39AE11F000D9;
-	Fri, 18 Dec 2026 19:22:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNkFtMcT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870F61F000D9;
+	Fri, 18 Dec 2026 19:26:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621725;
-	bh=dHF5NPFMxeW5b1+E5f3wW8DrbQljcLrChzRUbiGe6Uk=;
+	s=k20260515; t=1797621973;
+	bh=PLgEhxsfdoVrlGu2FUtMpz7u0GNt3cf1C/xsooB1+VQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mw98fHgYLYq8BfrCNWWNdtmEVRb/1ZXUnASTb/6mPkugdulcQlKuhTwVF2JauV9Kw
-	 6UKW3BN4e21Bu6hcE1I/DoQtByTLbLqqASmzzCse/xcKxF/j18yGyJtyqSjwBvfmzm
-	 vT+cCCBJofrCfzy0YkpXxn+Zn31JubPovaVeeCsap7ZKjNo+Bv1qWL3TyoXcfuUXKG
-	 um1Gprnml7OUrW1LIJc2ufeDrdOd44nZNsnaOut7njcQ6o6XhWs2gu/FQPeoCSj7u6
-	 rBytLeN5qhZy4KhRo/0/SBvVPry7lpRIycNjrwOClceUaeSdVRsGnGYNmpMy674E9A
-	 P68T9z4XXDzPw==
-Date: Fri, 18 Dec 2026 11:22:05 -0800
+	b=KNkFtMcTMAn00HroP0Pcaz1pOmlzFpcdlrL7tN55NWQ0BMRNrd/u1tW3oDsdP4keN
+	 eIjEz+kNXyBP5he+9WpFQ5t52qfHI9XYWIxWmMxDEY4qHUo53/gtG0zLoF3enqDfky
+	 mRySBpYbkLvotvhFwJviu279VRdyOmkKmmqPJC5r6whEvacC+l3jJFpWlWt0ZF2O9e
+	 /2VTFt8Sn00Fmx4ZuuucSnsSWcSq4Afdy6OA8JT7GhI1RX+WaEAe6Ys2qt+xWDiBGK
+	 xPC3KJkioIDLZ/t4+1VIFK6eY1AJhRK+Fuo5TA8WdajpiWCEFVxVDcj9sZ5hotrzKH
+	 jtFFtYlKQJY1w==
+Date: Fri, 18 Dec 2026 11:26:13 -0800
 From: Kees Cook <kees@kernel.org>
-To: Henry Martin <bsdhenrymartin@gmail.com>
-Cc: paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
-	john.johansen@canonical.com, linux-security-module@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] yama: fix use-after-free read of a dead PR_SET_PTRACER
- tracer
-Message-ID: <1797489534.86b7c5fa888e8daa@kernel.org>
-References: <20261123165357.4092273-1-bsdhenrymartin@gmail.com>
+To: Guicai Ma <maguicai@kylinos.cn>
+Cc: Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	Paul Moore <paul@paul-moore.com>
+Subject: Re: [PATCH 0/2] selftests/yama: add ptrace_scope and PR_SET_PTRACER
+ tests
+Message-ID: <1797489534.f02b99e428f2d620@kernel.org>
+References: <20261125125944.1768182-1-maguicai@kylinos.cn>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -60,15 +60,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261123165357.4092273-1-bsdhenrymartin@gmail.com>
+In-Reply-To: <20261125125944.1768182-1-maguicai@kylinos.cn>
 
-On Tue, Nov 24, 2026 at 12:53:57AM +0800, Henry Martin wrote:
-> Keep the tracer's struct pid alive for the lifetime of the relation and
-> resolve it with pid_task() under RCU at access-check time.
+On Wed, Nov 25, 2026 at 07:59:42AM -0500, Guicai Ma wrote:
+> Yama has no selftest coverage.
 
-Thanks for fixing this! JunYoung Lee sent a fix for the same bug a
-few days earlier[1]. It works the same way, but drops the task pointer
-entirely, so I'm going to take that one.
+Oh nice, thank you! And thanks for testing both of the fixes. These pass
+here on v7.4-rc7, with and without JunYoung's fix[1], so I'm going to take
+them along with it.
+
+One more case that would be nice to have: with that fix, a tracer keeps
+its exception if it calls execve() from a thread that isn't its leader.
 
 -Kees
 
