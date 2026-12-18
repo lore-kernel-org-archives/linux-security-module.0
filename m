@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596848;
-	b=krstkLoVucZp9xFLsWvPTyBXQsiJrj6RrZfnLt1SNn+BxfZo5Km7t9AjkApGOHCxWUfV
-	 avHVlG+GDvgl8JHwVuDVwrs1l3N2sjBqzZR0BYfRlkhqNiuQLZhN3zFXnUA/iEO7QP6bx
-	 h/ahID2nxY2xD56VFZqzvSpU8Tey0/Kjl+sDky24nTxzpZYG2JIbN7AU4f3c1rl3ocUid
-	 2bARKeKUCN41SPeRnfejezBJ5dSSEwaK6RT+6sciXBBZncV/OGn47V2IBb2nXgwmpS24h
-	 JY89yXi+PYhe6dNYgtTOjZxA1ev/5KncngFtl7Rx9hkIPLrqACHqXjvc+WvTjDCJhnA==
+	t=1797599913;
+	b=yVv5Z4/ZRPwvScPSkLQFY0xLbJqrFno7gxw59voz4oeAE6S60cDMuTS6wPTxbShq/ibj
+	 hxKXAD0b4d9xeN/EIoVKjiSie67Pd3ybOASMh9PkPLA1NaL+uWchZxbqTBy55IHXYWoK3
+	 Yg6HEBjjeewqrW3RvsAsf9BYS2nNCWqZlPW7yju2B2onaLtPx2kccnZNXcJhQD2Ptqq5N
+	 B/C02Uq4Y6P0U5V8kxbJnyECxJRRKvnL0ybpShOf+bylr3Zd7aFdEEVcftRkXFu+Nc3tx
+	 QPJAPgltWDcDlXmkwNgLMUpfgzspwywFf5fE8+MXXTcAg6meTxr8NJp7Pil72tzVTMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599913;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3UAULKG7GKep2HqgRg2EdVUReHUuVNXjUbBmuQcYb4I=;
-	b=vu2r6jqoLngxfq10NsKoSZw4Bp5oIRvCZ/A+hakjNoOgLibm1YxR+yr/n4j30f14WEU4
-	 78v+o2eohEZTCxt+WDBiEapdfoinkgeK+qautz/cD8K0HtIMf4CD2WjJc2F6jghO6Nn3q
-	 B8HlGUcOsFOkpKaON+BYaha4X00/xb3inubDr9+xL6dSIVBLlxz5f26XClRN/nNk1sGUp
-	 IECtcOn0tA8pMx0YTmsnjWV299UHCG/N9iGf8hls6qDKZsPM4Uu3PoAnoyfokI/MhRGLr
-	 +MEhysoucLCun1PGV2iomBJthg2BY20pTlKIeKeJAIIna2JBE1AS+vBVOK4y9i1Wi0g==
+	bh=XqpH9mFi/cLA8jP/VK05knx7YS89XY/xEkXNQa2JKhc=;
+	b=KJeuGYARYLwHllS5g0DPmIiTFe9yI4EaH0PFIvReuYBzO9HgfRNRpH2nMp3ghgRXZ3Bc
+	 kWMjhRI1IwHd1gpcjWiS7tuao+BCBjUUR9hkPC4YDIGoJP+EiWjXnTjNnjhYpJyfc/ccJ
+	 Pwkg87icAW/fnMBQlEfVABjIqBizeONsrtIq8tQG5DuaRr4kPbMcfQAqKwFzUxTqnzavQ
+	 TxtWWmZtm6nh5Mnp/nHEgGKb0bDy7RgkZb+T1Uj1jDsiVXrXS2UH5uD3xa65ofj1ZGPJW
+	 irhIxboCJcjCPZCa41HBiqLqgHxTr4pzKPRUd3vzzIbSwViGXqYc3OdYmupM1RYZZOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZRrqpLH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LgeLtTWx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 64BC4606A687;
-	Fri, 18 Dec 2026 12:27:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B2ED5606A32E;
+	Fri, 18 Dec 2026 13:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZRrqpLH
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4BD291F000D9;
-	Fri, 18 Dec 2026 12:27:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LgeLtTWx
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 973931F000DD;
+	Fri, 18 Dec 2026 13:18:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596848;
-	bh=3UAULKG7GKep2HqgRg2EdVUReHUuVNXjUbBmuQcYb4I=;
+	s=k20260515; t=1797599913;
+	bh=XqpH9mFi/cLA8jP/VK05knx7YS89XY/xEkXNQa2JKhc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LZRrqpLHV/cVHVEbGWhfOMceS+m+VIfly+5w25rHbFjJoZudBIJ+sRZDc199yqdiX
-	 3hRF6wjOwjwZtfRjfRrpZIaVyBcU77VzQZ49r713IFUU2Cw9Cu9wC7NDmBdLSByc76
-	 fzuixYVPDzy/E1OsP+f73YFhUvu4Aim/3dBBa/cdvJKsauY8sStTWSFjxMVZ9RKM2u
-	 YrmFEt82OpvWjp02PblWfSuJGv/4rP++B4+xpbHwrqtvpogntsCRaBSF9glT+TxPwQ
-	 aqk6qcUrIGoVPJAtdn/fC7YaOUU4rPRs4yiqi/iFYwyz+RCQhF5Ou26m7cBBoh7E4p
-	 coK/7mFhLgihQ==
-Date: Fri, 18 Dec 2026 14:27:24 +0200
+	b=LgeLtTWx4DUd7fSHDysNdbVT9dMQwdnWCfiJzBI0voViR1dMxPAMQViUV35a7d7j+
+	 3Xz3pBQwnU2dv+K70Ko96GcbeNY9ddh/7ZIyo7Rc+Hb1fFSMMDScXEs+Gf+xY+MYv0
+	 5vySCgXU/JGXq27pyPM/1Ctx1ey4ONA+J9N7Y/bXznytAWinEienCTFA4Mfv9DNFJW
+	 LvlXMQbhDxMSlkJHupthRpydfOlLHtyfepfri4o+l6s0ygRj7JsZsAAvvnRnKkd1SB
+	 hF5rd+Y2LuZFXfPyH+yIOjT7+K2rG45jVveBBgfUbtjBft11YZWjBuTUNKoKTzMMKD
+	 R2Fn6UqkUAgaA==
+Date: Fri, 18 Dec 2026 15:18:29 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Jonathan McDowell <noodles@earth.li>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	linux-security-module@vger.kernel.org,
 	Ahmad Fatoum <a.fatoum@pengutronix.de>,
 	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
@@ -67,12 +66,13 @@ Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v5 17/38] tcg: Move algorithm identifiers to linux/tcg.h
-Message-ID: <ayUmrOG8M8u_FLwf@kernel.org>
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
+	Chris Fenner <cfenn@google.com>
+Subject: Re: [PATCH v5 26/38] tpm2-sessions: Select the bus protection
+ hierarchy and hash at boot
+Message-ID: <ayUypXtKmjeZ1C4k@kernel.org>
 References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-18-jarkko@kernel.org>
- <ayUfpiqQm16wyVbC@earth.li>
+ <20261217235106.2732079-27-jarkko@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -84,38 +84,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayUfpiqQm16wyVbC@earth.li>
+In-Reply-To: <20261217235106.2732079-27-jarkko@kernel.org>
 
-On Fri, Dec 18, 2026 at 11:57:26AM +0000, Jonathan McDowell wrote:
-> On Fri, Dec 18, 2026 at 01:50:45AM +0200, Jarkko Sakkinen wrote:
-> > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > 
-> > The TCG Algorithm Registry assigns identifiers used by both TPM commands
-> > and measured boot. Users of these identifiers should not have to include
-> > the TPM command definitions.
-> > 
-> > Move the assigned values to a standalone header and use the TCG_ALG_
-> > prefix from Table 2 of the registry. Keep the TPM-specific error value
-> > and PCR bank limit in <linux/tpm_command.h>.
-> > 
-> > Link: https://www.trustedcomputinggroup.org/resources/documents/tcg-algorithm-registry
-> > Link: https://lore.kernel.org/r/20261211203945.GL2497031@ziepe.ca
-> > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+On Fri, Dec 18, 2026 at 01:50:54AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 > 
-> Reviewed-by: Jonathan McDowell <noodles@meta.com>
+> Bus protection always uses a SHA-256 primary in the NULL hierarchy.
+> Make it opt-in and select the salting primary and HMAC hash at boot:
+> 
+>   tpm.integrity_hierarchy=owner tpm.integrity_hash=sha384
+> 
+> Default to off and SHA-256. Check the returned public area against the
+> requested template and require the same Name on recovery. Export the
+> Name as integrity_name and retain null_name for the NULL hierarchy.
+> Keep H-2 storage parents independent of these settings.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Thank you. I hoped the review guide would make this in parts more
-approachable, and I'm glad that it seems to work.
+This aligns pretty well I claimed that I'd do with this (only now
+checked back) feature [1]. Any possible functional user space for fixing
+up the integrity part was just somewhat lacking so it took time...
 
-Mimi, Roberto, I also started my first patchwork trial [1] with
-this patch set version:
+Note that the low amount of total complexity increase (800-900 lines
+on top of mainline) was non-destructive and corrective approach i.e.,
+also all the work done then was also or the benefit of this feature
+overall.
 
-	https://patchwork.kernel.org/project/keyrings/list/?series=1247312
-
-I could not find this from linux-integrity for some reason (I need
-to recheck later).
-
-Not going to heavily use it until I figure how to use it for favor
-but let's see how it works for the time being.
+[1 https://lore.kernel.org/linux-integrity/aJ8iNLwlf4PAC0h1@kernel.org/
 
 Br, Jarkko
