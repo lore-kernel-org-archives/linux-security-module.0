@@ -1,75 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610633;
-	b=ade4vj8yoh9+tSb8BGAJlH/ioN51d3W2qYiFIg9Qm8X0NizZPWvUQgrB3vsItZsdcqtt
-	 OFnekTl64VZQ4JQlU/kDjucnm0xNpgF2PJ7GLiU325hta0MiG7eSznHMxdxWtIG4KLXNq
-	 zRn2ACwpVsDpFTVM1+wWXyVR5maPHZJfpvNVLSSaNVx02isBeJtsbseFDOJ+6s5WCAe0/
-	 3MeHN1JzO4gymbEnQPIrQVUS4P9cvOulViHOGKOEmhkPDFb3otMl12YhZB8u+RJJ/AjJW
-	 TYRoMJdGFVb+ccU4WjJxuu8qH0J8P9OLqe5M2ZjHKpV3WdcvqKQFswDlIjmfzY3esIA==
+	t=1797612027;
+	b=vp3w4zAkV0efPJZkx6QRWioFdZcR8I7KhVg3ybaUsFufhnwjWUYz9E0fC7hyGlpwvlJE
+	 4A028hn8fsShjYzKX/rVFoFg/QE24JNsmntldEZmbbFYe5vg6j5QD8Rrh14M9LcHwvD3Y
+	 suWBseNs4dJ5q+eFTqTs34UshPP7cMZTrMmmr55WTKwR1PKanKUrFkDHTBPSk0PYqXFNn
+	 E1DW9BoagI2UYjhE4p8CfvfSNUWWvrVanrakl47H4KcRCFTMGdut+n/35Ta9bHVDKBOvX
+	 QGWCxf7Ik05j2pVH8mz1S/K83Lo0uXf50k5IUHaXYfQlu9otD6tNFzVFzvka5LmfWgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610633;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wjn/6p8JCoMrmgNmg1XScTclFLxy9usOjyZPpHQrcdY=;
-	b=x2QzzidqOmiHnoKAVUXcsQxJyThxUZJZT9rW5rNuCXFFqK6SyFtBRDtiDozR+y9iynEY
-	 D3F300UlJiwxyUGw7b7Cqx7guTRPg/VKPWC+MrVGl5OjXGINIgCpknrHmIYRuOOJ+aFJV
-	 2IX2emfw8rUaCCgVwUitHIOq06IkrIbU4mARO/AXiNegbqY4YU+EGIP1F8gLFLiirsO/9
-	 ikagKxEECx5Twd1n4BHFFNxG8UWELwDDi3NJznhgjNMLDtz4aDG9RgqQ3gGHK8gyEfOkM
-	 TAAjEDny5f6NGCCBV7hr+SGbo454fYmNNhD1FvOFhI2eZGXCBDC31o6D6+99/r7SxiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612027;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=khYokMiuvfHGtYqrMNQy+nMUFKZ8kJs37E+/rfXpfao=;
+	b=p2TxXwGdYqhJKd/2Pleqi+U76KvH6Vif9RFWdvIQ+RPLrDrc3fNgibab3feszX/BGl4z
+	 ApRJ/BZID1WY3ieBVmZqwB1rQ5TQ0xz24HnciZTeXi40q9+/iP7VZFPZ6Oz7hiGeMOBFC
+	 kfF12tlsF66GIlKHysMn7OJZUpQawnO/jAjHLcfSL3Rk4iu3ze9J4qvQeoyGJMhCHqShJ
+	 IXI/jdBsuFB+NpcLu4j4MTDtiFaBHzEWSQ9H5q6IJku5ZAMT3QnyErXC3grmwjoPKvaF2
+	 d8+NYevt68PwaeqK8F8Z8EN+cTn85s+h35LY+SnGghFtcCgjxUwc4XxzLa7aOfXjFIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqfwc9nz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mAm4F+Iy;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 882F3606A33C;
-	Fri, 18 Dec 2026 16:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34ABA606A332;
+	Fri, 18 Dec 2026 16:40:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34ABA606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqfwc9nz
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9BCDF1F000DE;
-	Fri, 18 Dec 2026 16:17:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610633;
-	bh=Wjn/6p8JCoMrmgNmg1XScTclFLxy9usOjyZPpHQrcdY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Uqfwc9nz2EQWXiAMMt/s4g/H/paTmjPbvtR922HBGzaC1Ytl9PUWiqpeMRNbM+5df
-	 JnXfU/Zpk53nYrRCpMCqfCs7OCkUmOWcFedO08wpZuTJp50Nq2PK2K9yg+OtAFz8Tu
-	 K7IjEdFFNy2R6o1Ov+CJxGlXRgD+fCm3dBLlyPBxxUDuHX7S6Q85rz48Y5WUro4a6N
-	 K8LtKH1BbvxFlJoa+ZQheaDCdd6JRxGUcU00l0PGBBx0Ax67FzOM/Gn1qMEEb6aNvC
-	 8G8dzdjLz2hINZlnJPXjXEQPCDT4wcDY9Hazy0p8UFskIdN/c4DUWptadAk0VA7NlD
-	 2n/l5VLLbxt8A==
-Date: Fri, 18 Dec 2026 18:17:09 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Colin Walters <walters@verbum.org>,
-	Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
-	David Howells <dhowells@redhat.com>, Jens Axboe <axboe@kernel.dk>,
-	Eric Dumazet <eric.dumazet@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
-	netdev@vger.kernel.org, io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jiri Slaby <jirislaby@kernel.org>
-Subject: Re: [PATCH RFC v3 00/15] fs: add seals to open files
-Message-ID: <ayVcharBrDg9I2RI@kernel.org>
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mAm4F+Iy
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG0Nal1871030;
+	Fri, 18 Dec 2026 16:39:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=khYokM
+	iuvfHGtYqrMNQy+nMUFKZ8kJs37E+/rfXpfao=; b=mAm4F+IyBvAY0FxTXkAM8O
+	L9U87g36TWq3uNmAsbnSR/J+MHlx839hhh8TPWmHxgn1ePUocPtMC/0IBQRbWP9s
+	9jEZU3y9enL7gM2VspPvdQqfdqANCKjdLsl0BIOfClsntUWiFg9Pkx3esQ9lrLpV
+	ja3sHu5zJN+M7r30vLVW17nQszXk3woyuqJqA432AnSHwcf1BvxaKYPJ0xpTa7lX
+	yD+BIlCzbRvKx5BPA0T1jx51dJKPjPp18FD4nXOfYHzxJjJGQcsl6Btz7muKsBxP
+	hpJBH8N9AtIG6dRziact4Pm5PQYGtCXYbb2gTtU78BufyrO0uIM7Uq3iLbmyexAw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jmy6uaapy-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 16:39:57 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG4K2W3163874;
+	Fri, 18 Dec 2026 16:39:56 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmdxqwqhn-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 16:39:56 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BIGduqe32244066
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 16:39:56 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7DA5D58057;
+	Fri, 18 Dec 2026 16:39:56 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9D7A358061;
+	Fri, 18 Dec 2026 16:39:55 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.21.75])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 16:39:55 +0000 (GMT)
+Message-ID: <e352df6abfc0ef76efbde483ce9812e24ee45884.camel@linux.ibm.com>
+Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
+ is unavailable
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Volker Diels-Grabsch <v@njh.eu>, David Howells <dhowells@redhat.com>,
+        Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+        "Serge E. Hallyn"	 <serge@hallyn.com>,
+        Eric Biggers <ebiggers@kernel.org>, Dan Williams	 <djbw@kernel.org>,
+        keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+        linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+        nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 18 Dec 2026 11:39:55 -0500
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -79,56 +100,78 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2NSBTYWx0ZWRfX6WJ3bZ8hk1r8
+ 9yYCLOgqurn07QlQJRFOrhcMJeIgO54y1gB94VxOnEq6fEpDwd48nxibfyVjeENcg3+skIfocxg
+ hiz7YCDvgm8paPpCYp1MJX/szHvuoqjfNzhGrCyzzAeWCMgf/TnKOrXy6hAeI2ulWF72sSGFOds
+ m/nIFKvF+G4S+nQky/eveD62st4F1PdA2w5jAFbuu2t1NVd9Mg2Sy1toqdx6Nbf0LyGiw1PKTyj
+ 4ugfnUjqqS3WKuk+187WHkzgaRykDpowappPX7TOEjmaaudwqIb3phFWOb9+LJtw62xUPkGB4s6
+ oTSd41Zo/bSVxaGnxjaIempB3Yevf7sj/6BglYDRU3y58vwY4mzSeX5f+7y3sEJS3CNtuROCWdC
+ 9GMKlCvIxeB57J5TsVLSVm1t+SpcCDg+DbkvuIJgAKn/n/wGpVJERyXJS4+oGoP9pJSAFyixd8e
+ gEA+4SysFDCxS1+Ml1w==
+X-Proofpoint-ORIG-GUID: XMwBg-IOj8JZaAaccIxQxsD1sd2DRNiS
+X-Authority-Analysis: v=2.4 cv=WsG+otfv c=1 sm=1 tr=0 ts=6b2561dd cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=1HLmHlC_-Ogz-hKzbSAA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: XMwBg-IOj8JZaAaccIxQxsD1sd2DRNiS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2NSBTYWx0ZWRfXxUmQYv3foZC7
+ c8hJ0omBjzs+UgjyGDMYFevQXObeQTV3Q6zRCep+SAc8u83GwEqGHp0iIzeF16pebc9eUjBNP21
+ jabCnES0mSkz71VV2XwrhUuQFPmrQ88=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 adultscore=0 spamscore=0 priorityscore=1501 suspectscore=0
+ bulkscore=0 impostorscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180065
 
-On Fri, Dec 18, 2026 at 03:09:36PM +0000, Josef Bacik wrote:
-> Hello,
-> 
-> If you pass an fd to another task, it can do a lot more with it than you
-> might want.  It can open the file again through /proc/self/fd with a
-> different mode, do any ioctl, fchmod() it, connect a socket to something
-> else, or leave a directory with "..".  There's no way to tell it "this is a
-> handle, use it, but don't change what it is".
-> 
-> I want this for cells [1], which get their files from whoever creates them,
-> but I think it's useful for everybody who passes fds to something that they
-> don't trust.  So this adds seals to struct file, a bit like those of a
-> memfd.  Each of them takes something away from everybody who has the file,
-> and nobody can remove it:
-> 
->     F_OFD_SEAL_REOPEN    opening it again through /proc or an empty path
->     F_OFD_SEAL_FLAGS     changing its flags, except for O_NONBLOCK
->     F_OFD_SEAL_META      changing its mode, owner, xattrs and so on
->     F_OFD_SEAL_IOCTL     all ioctls, except for a few that don't hurt
->     F_OFD_SEAL_BENEATH   leaving the directory
->     F_OFD_SEAL_ADDR      binding or connecting the socket
->     F_OFD_SEAL_SOCKOPT   changing the options of the socket
+On Tue, 2026-12-15 at 20:41 +0100, Volker Diels-Grabsch wrote:
+[ ... ]
 
-I'll try this under a feature flag in my Landstrip sandbox project.
-Generally, I like the idea.
+> @@ -80,22 +82,6 @@ module_param(user_decrypted_data, bool, 0);
+>  MODULE_PARM_DESC(user_decrypted_data,
+>  =09"Allow instantiation of encrypted keys using provided decrypted data"=
+);
+> =20
+> -static int aes_get_sizes(void)
+> -{
+> -=09struct crypto_skcipher *tfm;
+> -
+> -=09tfm =3D crypto_alloc_skcipher(blkcipher_alg, 0, CRYPTO_ALG_ASYNC);
+> -=09if (IS_ERR(tfm)) {
+> -=09=09pr_err("encrypted_key: failed to alloc_cipher (%ld)\n",
+> -=09=09       PTR_ERR(tfm));
+> -=09=09return PTR_ERR(tfm);
+> -=09}
+> -=09ivsize =3D crypto_skcipher_ivsize(tfm);
+> -=09blksize =3D crypto_skcipher_blocksize(tfm);
+> -=09crypto_free_skcipher(tfm);
+> -=09return 0;
+> -}
 
-One thing I noticed, which has turned handy with larger patch sets: in
-order to quickly stablize them is to make most out of Sashiko issues,
-and maintain "an errata test" throughout the process.
+Based on the discussion with Eric, although breakage is unlikely, we can ge=
+t the
+same result by setting ivsize and blksize on failure without breaking exist=
+ing
+systems that rely on loading the module early. Going forward, we can switch=
+ to
+the AES-CBC library once it's ready.
 
-It does not have to be anything too complicate, see validate.sh:
+Something like (untested):
+        tfm =3D crypto_alloc_skcipher(blkcipher_alg, 0, CRYPTO_ALG_ASYNC);
+        if (IS_ERR(tfm)) {
+-               pr_err("encrypted_key: failed to alloc_cipher (%ld)\n",
+-                      PTR_ERR(tfm));
+-               return PTR_ERR(tfm);
++               ivsize =3D AES_BLOCK_SIZE;
++               blksize =3D AES_BLOCK_SIZE;
++               return 0;
+        }
 
-	https://lore.kernel.org/keyrings/20261217235106.2732079-39-jarkko@kernel.org
+thanks,
 
-It would be also nice, especially if doable with bash, to check up
-things from it in the future versions, and it would be easier to 
-notify if a review comment is unaddressed.
-
-Just an opinion/idea but something like this might make sense both with
-this and also Cells.
-
-Landstrip has a concept of shields:
-
-	https://github.com/landstrip/landstrip/README.md
-
-What I'll do is to add an experimental "cells" shield for Linux, and
-see how all this behaves.
-
-Br, Jarkko
+Mimi
