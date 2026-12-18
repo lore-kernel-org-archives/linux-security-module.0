@@ -1,97 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797617471;
-	b=EKxFdywfSsd00Ts+ekVmae2EQFB8qSsO56S0UqvLnf4hMnlWOalCjiVUxWmM/uc7sTsI
-	 7Ha3k8S77sM+2K7yc8zgO1aEU+xzp+DZRmO+zxI/aQlWpZE5Bpk7QFnfuVRrL3WVJfulm
-	 EMwOfQ70UDMZuN+ewP5d2DmtwJMKZkRnZexlketA78C64Y/MjfUnidS7lt/cTV7UOBpOY
-	 wkdo6Pe5Y+SZiNompMFREEtAuIOSA5ui5U5LkHIX6lnTVECAIL3k09fEbLfukrK3/7alj
-	 qlMWfGiNZc1S7DYQlIkzMbFXJwr63KlkSQ60B1/Ct6KFheYChAre1ibC8Ni7Bb46/tw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617471;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-	b=TPbCii1MiSYAe/0LzGhnBkw6zihcu5RPCo3S5S52w8046OTvELqXdAd1fpTB+Ftr6SyH
-	 vU/BPXx8rj+OFDQpPmT+Z/YRM1gviKXrzf/slS7Ejh9EAp6P3vYNQHg3eAot858MyFPWh
-	 w0i7ie0Jldl0Bf9vcaa7f5asddkWTw++2N33RCGffNiOd+KNxPy7xsZPA6xKET7wzul4X
-	 t25QkF3BvbXGdsXOf3x5g1yORYSFV6vqSEwW1f9NSOKRjal4/Twq2LoeJWEmu0Yt2FpJa
-	 XzXS7iWuntVePd5vwgeom8NPVZNE1Vkb/uw3ntHWNaSvMl2fnaoCa3SQvN2VmGlZFmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.160.73.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797620278;
+	b=2wciOI8s9Hg9+ZH+5laRQkXBq+7PZau2ynBMp0F56Dwj9b4V0efoOCjLBoBRL8XY6Ipu
+	 7wlHzf3/vByHL7KuWgJNfJ3X8c5ZDe0TirNz5HvL4l9nUc6/12gaGo2KBm3Vgak+7wN80
+	 jV09hsE4kfQLjJO3bj6wCbYNd5FhUsVXZxXlgSGNEOmny7LwfPfCDDVpyiVTCiEnJFvwD
+	 nuBlJZLPjYo5kTRq2r9vVes9EDdXZ7zkcj41Zx5qYHXFLehIaH2KiVKmCJDi/b517RP3c
+	 Y+fPJSytG91F1o0+8vej2GTCNHIa54IVZjSzkC5VBxw0Ik00IPn/WYvtlxGYv04Y6DA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620278;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
+	b=eqeUo4rpEOeH+9Tw65uj23x9tQ6cuZfDVyocXrF3a+c4wSClnHnymVpgcLDDnjMWAFio
+	 PtOvT7y6GsQHtWWnQPFEcQuR2SmBxMshNA++jN/0TPWq3fBONy9dubKpPiWpcnPH9YVrm
+	 ZqpFlBqz3AtWEiv5xIrDuMT7BVyYKF2D5/SEB8o9w891vhUuwcYFzqtsOh8eGLt3EiJjz
+	 C+lzJwUxZrUqbmmMIDXsjMzqiSXMhyyfTF043npt5PQT2o3txB+d35I3Rvsz6opqqNQDY
+	 r+qXJZBSCBvk2ikX0ClWx/DFgO4Zg0SQKN3ANghge5y7uGKAfYXZKf5H2s8Juh60Dow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=narfation.org;
+	spf=pass smtp.mailfrom=narfation.org;
+	dkim=pass header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7;
+	arc=none smtp.remote-ip=213.160.73.56
+Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A723F606A336
-	for <linux-security-module@vger.kernel.org>; Fri, 18 Dec 2026 18:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A723F606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c3a2476ee5so1627326e87.1
-        for <linux-security-module@vger.kernel.org>; Fri, 18 Dec 2026 10:11:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797617464; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FVxbUZ55r9iySObChtlFNSJG1vxwoIuj6/D+qRXsLM3M/BAK199uGYe6C+cDtP4k38
-         nr96UfjrXUEjGMouwXKPhVVS8op9Uv7jX9V6e5g6DPcrosqcmmQICTNp54FdxultuJZw
-         /6ZK2JevUCZdPb+kXfCom6ylN0gjLZCOlpdhdAYb9vRILJz86ORTkxEjym9Hbt/cp6Bu
-         JnCF2g4fw81Uy7AbULdnBD5haLIryG4Sv6Rlq9CGWPCVymNqL24uj85g9XetFaS/Cwu9
-         P8zszgz0LuOe6JfG8gcMfbBQErgjCWxyNBjNjlOKT4+vD+2CfkKUC1CHNl6YUTqRCHC2
-         bcKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-        fh=m/ymb1vTCdF6wMX6vcetOkVp7oj1YE2qCqxMX1NNvjk=;
-        b=RcMAOF5eU4/CY6iTsn7Rkyd7pJsl99PJxVl6Cse7ykwazzXPG/CrcNg3aFkXhETjuc
-         Yiwux8JwYj4CpdwEb1tuLGo4EAgynj+tKFPEp+7Or80pCGHORdoytjBMx1zXCC7OE0N3
-         o0MLcc8ZgdZva93hMUt+HQU57jzukXqGBnaKhg4Tju1RRsQePQc/fQ0nh+/k85BptXYV
-         rK01QvXWirQkAyKw/U/wAHI2fz9brIynmDnzE8QbxhYRaS0u83ITSSPho/LTY073H6Dz
-         S5QaCCD3GeI1WMc4VB6O+Y30bmBC/DOp9aGZq4mVqu9ZvsXkHfbvT4IlJyQjM3jQJe+i
-         vYfQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797617464; x=1798222264; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-        b=a54mOCL40CMb7juMpuxsH0jbf+p7rnuE0D/bqJIfo/WfCHmAoH9SHyqopPaTtJVfrJ
-         /MoVS+R25O4ZKX0tRF01Q84Xd5Lr486mQB260MOjsybZ/k2SBAyAc2DoOzyFxLSaVdTw
-         QWYFpSMF/K9tAJOIp+GvYoI5P2TZmmrqAmRsCnUPyg7BGwFyVQOH3+tjMBvNoeed0eg8
-         +kyj1vrt7wZuaPw6yRTH6kR9lM9C+j+Jqdk9Hsdpactloi8ZxtNRsLUl4QphgoSUzgJK
-         BmYXnRT+LxYPuXr2/WmI+ShYvlXqjaqoOmdOgJIlg3Rug8QoVe3vDucyNaOZves5R2oB
-         UnNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617464; x=1798222264;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-        b=JAneEUgJrQAQeBGAztt+1KWCyJskIAkazbi5n2TVXffKue5Gr7CrSw4vaPG4h2AhQK
-         JARSXdiuyI64KUzwMdaCD3ziRV2g4KBjAJjoSqICVWMm8l0nBUDvkAy+gbYgvcBXhYFT
-         azT8nVPjbPWEW9+RPSq5RZac3ofeLPX5xY4mj/sxHRXXj8h/RQDSX6COuk+r51FYWBM1
-         cJOZ7yErStMmdMt4fmC+A3WgLKbhveYNjsrYvRWm8Sv9AenKaLGinK3FTuzO98Z+ghkO
-         rAb7CM/pmyE1XML07ZWk5cCE2pwqofTckGSO+xhqASAIxef+WzFb/YSyak1F/Qz6BSnk
-         W0yA==
-X-Forwarded-Encrypted: i=1; AL+hErEeXvWll9rvqd0Bkb23mU8ml72GvaOXDyMrUI87H5uI7W+vaIm+JzSMXVf5AufV3UifFzrFBEccUB41IWcvFvSrCFF75zg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqUqcgQO2Q4bkFp6PUhEdktQ1oZze2yHGDREwmdOJYw7DOfqEx
-	trGdL8zbV3T8JYcptY8cZddYxOkBcBlQbXSAwLQLM3EfmzbJZiKgmMD/2bYEfWrDBZk/iCoSe+n
-	sI56fm/5fDM8dK5m1YlPAiiuN0ONeqeX63x0YgtPu
-X-Gm-Gg: AZFdTZdAC/x/6YIHqZH8uMsws0oVbf2mPgAqMGs07XvMP6qOzwGk9EpIwQ5NHDMWpQm
-	Nei3vcBwgy+cLGixjv4OgDCELBJr6938kzZa+HhB9wMYIL+eF3K7nor6vJmVLB9Kz1JYDlNz7r8
-	NJ6I5CDsSNDJHsNRicjE6k1vj8NOfu24EbfeNNmpXRxf3NJ9+oT7AnnK0zaM+6Q1EGSRVyGuNG8
-	88xBjsUmXVZi6HtpID6ev/Qb8wvRWCedhociLFEIRi3nlyFA2moR39q/pxbjOkT1qsFabKMRGHi
-	GcI3J6DRK4LvKReNkZGK3jn32M02u0cAQfCUs7k3SFpWQjlgkzGmuO1Yq7tGyDsTLsJ767zPY2/
-	tg0SEB0yUdTbVzbWB7mlwOZ2Qj/yVszFXGrQxf7rvoStifOWU33AQpyL8
-X-Received: by 2002:a05:6512:65dc:20b0:5c3:b41c:dbdc with SMTP id
- 2adb3069b0e04-5c55aef5cd6mr1405640e87.17.1797617463787; Fri, 18 Dec 2026
- 10:11:03 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC266606A32E;
+	Fri, 18 Dec 2026 18:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC266606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=narfation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=narfation.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7
+Received: by dvalin.narfation.org (Postfix) id 234AB200C5;
+	Fri, 18 Dec 2026 18:57:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
+	s=20121; t=1797620268;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
+	b=RXHRquV7bhR+GQ7GUao4UdXSvapJsKDvBQwy56oGnB/lA5Sg9eRITSDucGNWXyuW5bunMm
+	sE5IzGSFSa8BQuk4ZZjcj3TsD5hZVvbFQYZh10JCmA+fuzV0z0K6/+XeD2MAKoQ1HyfubA
+	YnI6vaJqcG+3kkyQMbxe6OOh2nXuJeM=
+From: Sven Eckelmann <sven@narfation.org>
+To: netdev@vger.kernel.org, Fernando Fernandez Mancera <fmancera@suse.de>
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org,
+ Fernando Fernandez Mancera <fmancera@suse.de>, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton <andy.moreton@amd.com>,
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>,
+ Alexandra Winter <wintera@linux.ibm.com>,
+ Aswin Karuvally <aswin@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
+ Jamal Hadi Salim <jhs@mojatatu.com>,
+ Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+ Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
+ Dust Li <dust.li@linux.alibaba.com>,
+ Sidraya Jayagond <sidraya@linux.ibm.com>,
+ Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
+ Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>,
+ Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ Julian Braha <julianbraha@gmail.com>,
+ Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>,
+ Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>,
+ Martin KaFai Lau <martin.lau@kernel.org>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>,
+ Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, linux-arm-kernel@lists.infradead.org,
+ linux-net-drivers@amd.com, linux-stm32@st-md-mailman.stormreply.com,
+ linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
+ linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org,
+ target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org,
+ b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ mptcp@lists.linux.dev, lvs-devel@vger.kernel.org, rds-devel@oss.oracle.com,
+ linux-sctp@vger.kernel.org, tipc-discussion@lists.sourceforge.net,
+ ipsec@lists.linux.dev, linux-security-module@vger.kernel.org
+Subject:
+ Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple the
+ IPv4 stack
+Date: Fri, 18 Dec 2026 19:57:34 +0100
+Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+References:
+ <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -101,114 +143,89 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org>
-In-Reply-To: <1797613639.94342a57146408d7@kernel.org>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Fri, 18 Dec 2026 10:10:51 -0800
-X-Gm-Features: Aa3M54phYbgC_XV8kvwHnpgMdhO1iN39LHQ1Wjmxa7nRzzptm7g2pBqcb4QKuaE
-Message-ID: <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Kees Cook <kees@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; boundary="nextPart13802127.O9o76ZdvQC";
+ micalg="pgp-sha512"; protocol="application/pgp-signature"
 
-On Fri, Dec 18, 2026 at 9:26=E2=80=AFAM Kees Cook <kees@kernel.org> wrote:
->
-> On Fri, Dec 18, 2026 at 08:16:21AM -0800, Andy Lutomirski wrote:
-> > It's useful because people want to run entire host systems with nnp
-> > set but still run non-nnp containers on them.  That needs an escape
-> > hatch.
->
-> I'd really like to do this without an escape hatch. What I like most
-> about NNP is that it's easy to reason about for mere mortals: once it's
-> set, neither the task nor anything it ever starts can gain privileges by
-> exec. Nobody has to know about user namespaces or LSMs to understand
-> that. It's also what we've documented since v3.5 ("cannot be unset"), and
-> others build on it. systemd.exec(5) calls it "the simplest and most
-> effective way to ensure that a process and its children can never elevate
-> privileges again". With CLONE_CLEAR_NNP, all of that gets an "unless",
-> and I really don't like it.
->
+--nextPart13802127.O9o76ZdvQC
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Sven Eckelmann <sven@narfation.org>
+Date: Fri, 18 Dec 2026 19:57:34 +0100
+Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+MIME-Version: 1.0
 
-I do have mixed feelings about it.  OTOH, loosening the rule a bit
-might help with adoption, which is a good thing.
+On Sunday, 13 December 2026 15:24:06 CET Fernando Fernandez Mancera wrote:
+> Historically the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+[...]
+> diff --git a/net/batman-adv/Kconfig b/net/batman-adv/Kconfig
+> index 58c408b7a7d9..5c66122c137c 100644
+> --- a/net/batman-adv/Kconfig
+> +++ b/net/batman-adv/Kconfig
+> @@ -33,7 +33,7 @@ config BATMAN_ADV_BATMAN_V
+>  
+>  config BATMAN_ADV_BLA
+>         bool "Bridge Loop Avoidance"
+> -       depends on BATMAN_ADV && INET
+> +       depends on BATMAN_ADV && INET && IPV4
+>         select CRC16
+>         select NET_CRC32C
+>         default y
+> @@ -46,7 +46,7 @@ config BATMAN_ADV_BLA
+>  
+>  config BATMAN_ADV_DAT
+>         bool "Distributed ARP Table"
+> -       depends on BATMAN_ADV && INET
+> +       depends on BATMAN_ADV && INET && IPV4
+>         default y
+>         help
+>           This option enables DAT (Distributed ARP Table), a DHT based
+> @@ -56,7 +56,7 @@ config BATMAN_ADV_DAT
+>  
+>  config BATMAN_ADV_MCAST
+>         bool "Multicast optimisation"
+> -       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y)
+> +       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y) && IPV4
+>         default y
+>         help
+>           This option enables the multicast optimisation which aims to
 
-> So CLONE_CLEAR_NNP isn't even enough here. Docker and Kubernetes don't
-> use user namespaces unless they're asked to, and "docker exec" would need
-> a way to clear NNP in setns(), too.
 
-True.
+For the batman-adv part:
 
-But giving Docker and Kubernetes an escape hatch where the whole host
-*except the container manager* has NNP set seems even worse than my
-patches...
+Acked-by: Sven Eckelmann <sven@narfation.org>
 
-Would it really kill Docker and Kubernetes to get with the program and
-start using userns?  Could we find a different solution?
+---
+Regards,
+	Sven
+--nextPart13802127.O9o76ZdvQC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
 
->
-> What's left is rootless containers, since the user's session has NNP. But
-> setuid programs only matter there if more than one UID is mapped, and
-> newuidmap can't do that with NNP, because it gains its own privileges by
-> exec. So the session has to ask a service for the UIDs anyway, such as
-> systemd-nsresourced,
+-----BEGIN PGP SIGNATURE-----
 
-True.
+iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCayWCHgAKCRBND3cr0xT1
+y0bZAQDwNmZzQ0qYDyqd+BnfX4S2BopY2ueX81qkQ78+6PiCRAEAkyw3deU2nIeR
+EgnXtpflhFaps1ck+zvx+PxaBeIiBwI=
+=vfnj
+-----END PGP SIGNATURE-----
 
-> and a service can start the container, too. In the
-> test, a small socket-activated one did that: it takes the UID from
-> SO_PEERCRED, creates the user namespace, and starts the container in it.
+--nextPart13802127.O9o76ZdvQC--
 
-But that requires a sort of outrageous refactoring of the whole
-architecture.  I think it's entirely reasonable for a container
-manager to delegate the uid mapping to a service.  I think it's not
-especially reasonable to delegate the actual creation of the container
-to a service.
 
-I wonder if there's a middle ground.  Some ideas:
 
-1. Have nnp-light, which is like nnp except with an escape hatch like
-in my patches.  (And maybe this doesn't even need LSM hooks.)
-
-2. Add CAP_CLEAR_NNP_USERNS or something like that, and require that
-anyone who wants this feature propagate it to their process that
-starts the container.  I don't really like this.
-
-3. Have an actual nice daemon-based escape hatch.  I'm not quite sure
-how to structure it, but I can imagine a daemon (with nnp clear)
-issuing a token that can be redeemed within the same userns to,
-depending on token type, either clear nnp or to create a userns with
-nnp cleared.
-
-But I'm still not convinced that my patch, with the smack issue fixed,
-is actually a problem.
-
->
-> If it turns out that we must have the flag, then Smack is
-> still missing.  It also refuses to change labels on exec with NNP
-> (smack_bprm_creds_for_exec()), but only AppArmor and SELinux have the new
-> hook. With your patches, a task labeled "Sandbox" that runs a program
-> with SMACK64EXEC "Service" gets -EPERM with NNP, but runs as "Service"
-> after CLONE_CLEAR_NNP.
-
-Indeed, good catch.
