@@ -1,62 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.184.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797713899;
-	b=e2nQqv49HtezVDRwlY9r0GXaZJ1jIuc0/M++OAUzY7RMLjHHf73MDVrLfdUr7+gcJA9b
-	 dGthrEHVY3iNAhcm5XtBwrRH9Z0+h3AdvHrBCaIIO7S2K1lzz8XP2oaBtOI/qnAkC4A56
-	 tsmBFlgkOTpf9wtuGw9m5NtZjqS8sL6KG7/oU898tpF1CrLrKZQvhoKenGlYw2VaKpBPs
-	 GEgFi5y9PnR0nGa0WlIKtHjFojK8KtLnlpCdmN1XefhB082W2UoLcsz0/dWvEtlr+g5tb
-	 Aw2HzArFIQWf30cpxrTkIXaUKfMYK6NLznze7driHqEAiVA5N2jhCfIrIJ2/dnpUf6w==
+	t=1797715649;
+	b=pxZgHEumSSv6IOam3tcnBmTBSpkakykKbtbu/Z2Y6sWjjmSaHfNy5TJV7+RaN0TJuy+F
+	 3d7xTsLP/lTwbuiQMIDxfJRxDtdlV0OROEthOkIkEKp0O3bFj43Aaka2P5Kj8UHTYvNpc
+	 yocHFNR2p2VUeT7aZCVd/XZqxboEGYOV2T2hz55oy0Vbew+dhF9l6XvlsBPqalEtflrKN
+	 5cexQbzfLhZacC2JHj4FuAyMnlNdMISsWNjDDrTcIwtNX8D7lHB0yAo+wtOu7Rjxzp7VO
+	 hKXI8rVew2RVRTCxjznjeb/tFKfqG3sDOm5ZgD64dzQodKghnDjdPvkeqN/tMKcQUeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797713899;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=MQdGBVwF/35acPU8zpOXtPFgt4sgBbITs/MOGuIzmOQ=;
-	b=DA4lLLTvC0gf7UUO6MtfzYhfrRUIljYxQ8T8d2pvZd2qN/70EVwZC4Vz0qJHKNQ4F5dT
-	 W65ChW12OQvNq+D+G4NAtdbQPd3cTWRj8b8ZaRUKJ0CfvANGbAHk+qhwrRdhJ2HJHzU/G
-	 sQ7sQJHNA2ArAGuqzPqmQalyXKwTRIMhyOQYOj1iR1ZV2A2QhdWmcYFKZUF2XSMcKKyxv
-	 lbn0kcqm71VYrVxCe9sZlT0iwLIan+h40pRvlbCPuK1Y49gyKcnxjlcImxWsP51PjIgb3
-	 0cSJpc8QK6EghrInqJWvtIB32bPgYDUllC7QWFib9NUUMqAvGnUCFGfrbuQeX0an6pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797715649;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=RzixDBy9SylG5RSU5HZg0TTfOyTdBy2/7oAOBbVYiXE=;
+	b=nKeItNaZdXcEOLTjyGDLqJU+kGcgLXfx3AU5SXjHRyi5OhlR+OM/SN3ZGx39KiwmI9pv
+	 RlgMe8/SYLxb9+ABVYCDKDu5pzF685+jGU5Z4y7VjiomdT0fuGJlGeQuc61fbIOQ4l6T8
+	 lp8WHwflwvIrA2ArZiFGm44nPZ4SST8XDfKHitzIAbVUPQ2T+HLqsKQU1RJ3eAs57/R6v
+	 tP3EO3gIarNB5agala+LnUEOwgiLelSVm8OwpaReOFgj9KPOOMF/gqXO5OZxRTnWMRZ1m
+	 nvBK8u8gSAFFTkx9KWGV2pQWchdmxbr8S7JLb2LvXBwHnt7Ueqq2qyzA9drTdzeEZPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=q1up7koN;
-	arc=none smtp.remote-ip=45.157.188.13
-Received: from smtp-bc0d.mail.infomaniak.ch (smtp-bc0d.mail.infomaniak.ch [45.157.188.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=schaufler-ca.com;
+	spf=pass smtp.mailfrom=schaufler-ca.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="BdpPb/kJ";
+	arc=none smtp.remote-ip=66.163.184.50
+Received: from sonic317-39.consmr.mail.ne1.yahoo.com (sonic317-39.consmr.mail.ne1.yahoo.com [66.163.184.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C1F606A332
-	for <linux-security-module@vger.kernel.org>; Sat, 19 Dec 2026 20:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57C1F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA86606A337
+	for <linux-security-module@vger.kernel.org>; Sat, 19 Dec 2026 21:27:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECA86606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=q1up7koN
-Received: from smtp-4-0000.mail.infomaniak.ch (smtp-4-0000.mail.infomaniak.ch [10.7.10.107])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jsH0x6Z7Wz3L5j;
-	Sat, 19 Dec 2026 21:58:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1797713889;
-	bh=MQdGBVwF/35acPU8zpOXtPFgt4sgBbITs/MOGuIzmOQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=q1up7koNeIiBJzKRFonHiYdfs597sdUppGCLcbB2IUVI2yvewdhA1bCs9iaI+yPXp
-	 M4ZFpOlLjjfZdzypdQNKs+UrxlM6PGKdccb8gmXRSuRjvzGgIdZpxUKQQiTCLyIqRG
-	 v3HrllUUe8PfX8uBQMje9qbPztYcNv4x9rOQSKGs=
-Received: from unknown by smtp-4-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jsH0w3Pkrz9py;
-	Sat, 19 Dec 2026 21:58:08 +0100 (CET)
-Date: Sat, 19 Dec 2026 21:58:03 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: Christian Brauner <brauner@kernel.org>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack3000@gmail.com>
-Cc: linux-security-module@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>, stable@vger.kernel.org, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Lee Seong Hyeon <ihopenre@gmail.com>, 
-	Oleg Nesterov <oleg@redhat.com>, Jann Horn <jannh@google.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/4] landlock: serialize TSYNC without exec_update_lock
-Message-ID: <20261219.eehevae7tieT@digikod.net>
-References: <20261208-work-landlock-tsync-v3-0-1ae3f5699eff@kernel.org>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=BdpPb/kJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797715647; bh=RzixDBy9SylG5RSU5HZg0TTfOyTdBy2/7oAOBbVYiXE=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=BdpPb/kJioMAxkF++iQiiOR6HBG3smWMOwAmgl24cRSdTgn1pGReqf+D11fnFyq50Z6nx2mHkt5
+ +hSwzUtJEwknU4YVDgnW9JXJO2MK1x+NoPeAI8dc4kkl0UG8gp7fS1mrcR6lhrFsMJf3gFWWiCYeP
+ WiqcI4lXQedBiFTVdcf1lUh1caDt9OmyezNTZlMrPOVzSyUkR0rpu9sQj8Ku4HssTu1d3IuXsvA7A
+ IauGSHXoWLJIdt5QN9k9A22Kx0Do4+ZHQW3hZ5Jl8ple5aM2nbASJswg0oGDnJYWRv+6tIDIR+0b5
+ 6RWpt6rnn1TCT/Ijc4V6FcSzggqJeZVAVvAA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797715647; bh=AZsAhaOPg0aoMJ7rzU7rVVjgLxRGv3n1s//XvS76saX=;
+ h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=O3uoJxaoE5k0+gRo1ynl+PWrW7d
+ oACYY/NVBKwLuQqvBRBmIWhsc2X/FDsEvSQcAEy6RkrE3XH8jNeoMbF9WEo1msa3UfJxiaw7v5FOS
+ oB23UjuKnM3xbGcUb5DVea6RHbJeiY7sxEnce9jAgYd5FLj/7ceCknQKwLQH2ipsDD6jlmQk5nLKe
+ x/j4DJ/p87AyXU2Oc5vmLEyurFuSNjpfme9HFkC0+f7Y78dMoNm9uzZjeEvXgUzXiGEgx+ERpEAG3
+ foFc8VdGBiVxnnCAO8ne+3yKuU4uj3PTiUo3moHqGimRBXUdOUdefxbRyH4Lu/DOfh6aMXi9uJGTw
+ +3Us6CA==
+X-YMail-OSG: QVjNN0AVM1niDt92.V_klTWebaILEOHeIQsM76GC5a_z.xikM1GRHVP0eE04bnH
+ 1RvFGDJCdz4BHO_4t8wR1JLme9jYY3U_g76Uw9bbpBdYoycpHH1dqpJJTJ77ZmdxlzaurPFyRt.C
+ 7MbIzHsMpxBWTSTmpZ6M6TP7j0StEig9vseP6QzY442Jmx1ROkK_Xw1FgK8dMgHN16kkOGNwEeVQ
+ NEMJayz6gDZAn6T1jC8jmxSKxe4VdCvP.oVy36p4KswqRbtjcGWVwYYDauYniw1gMFRIPfB1nd3e
+ 5CD9cww1mR03El14uO.w.oU7NyJU_jKocHw3c_10gvgK472NTF4yYIZ2sSBG7Ne2SVO4HHY5wMPd
+ kip9jFDtWPXq_3eQZvqHH33csEbACWM.N5bKyTGWx7sa6pGaoJKVcuxWbMafgXVDH.cRW3TINgUc
+ aGs9Uwev.tTb385Dto3V6U6uQ4CO4sAo9NZcLptxlEHZURdBoK0oYi7mTmwgH6dEUJXQYWhpUOhS
+ 3QQNjJPHvTuxB2VfxRzHpXr1Wmbidp.KG.pHTcVwnWyPUrX_OM3SzkSXkMArEND1aoZ_H6fn8fke
+ 9MaSkYXXtKvp5Ow3SRxyOAC5vcU2gT23lVMBqBdSEmgHxjvwwcpOkaGFGUg3wEVWwQ3tvqrSPdnR
+ bXWs6rT.maNOV4k3dgrSbCwRteneghoz9XJ4N8efugFlF9kITLyRBimsGI8BDJxFzfQ_jbnsrIK4
+ PzybaLrB_oMS2yK_ldMw0waEuBjKnhfi2mNa86srfqXe2e2Jyq8g9BiLIEKhpwUipf8AxL_JMmOC
+ bK6fEnVRXzkr8jyk.REfX.RgBFJ58fA9Ut0YnTbH1AgZk1QhcKHUBBIyB2l4GlF4v4Rv_vUqepOJ
+ BnePQ9AkSDy56LKZ4T48Rw1NfYJzoFRf4qNG2rneuodWvy6blm28X0TrmkG.SqcDwi_6uNU._n7U
+ vNgWI6EOh2vUH0zp4K2gDixtR.lfcJnYfyNrv65WTbBnaoRmzNUpH5uSNpKk6io3dxHjTr46RgTG
+ nFH3mTI_imwdj41wa6_G5nBOKsn4EkCZGabYxEmZYSNDRg0VtEkQXXrOKRkGy5LsdcO15QzfO6FI
+ wqzFCZ6s3_2MPfIWZSe_mxuBWZ6nu1T59RWj6KnLdkwBPI4l_8Py3QWKcc95HWL5KMsXddTtDEkd
+ MezHFAJxKz0NxTCh3HLT1FqM2v0iBsCU3MwT7yCs6UCBWHxj56l02odPJWWb.GEfcO22tpe9oXTu
+ 0c9GTiabMrSkUKGyiNq9CCmOUEJP2pWekToxgxW7.3.IvHWwIXLICVTz2YNvpUF_yzSwwWXs2O2e
+ DEwcD_rzIguIFykKJ_5A_tOBnWOSgjBOsJYLsd6wVsua3s3R11Xeilz3wannMowX7_5CnRmv5gRW
+ rlUWoarrzm6PcGbB4vKW1Dz7wFYOB3C6dR9GKTq.aTo1w_.K55jvw6QjKhVTJNHXB8_qjkfO25tw
+ 2t0OXTNYTcI.7f1nAFr5umnnP9M4RHFg9FuzbqWSOVACqd93.vyU09EYTcEmboIcQDsO1KDYmpuL
+ r_7e48dr4PFHpxytH4lSRWkouxs3._xAyjHtKCjzTEi596UFIbHMWE2ObMDxPvaWTyu0dEn0z0IO
+ MFJ5j_wvS8EQQVFW06Qc1RPWb4T7KGhAT2XaqH5uk3k4cosFKFjgCTnQ1IzkUK.Owsxdocsn_d_N
+ eW6KKptsoWaZnvhkUXRMK1bYFpIHZbWKLYzgBE0jbVtU4.8CH1xkTrVE_ofazHOYAExDNMVT71AJ
+ g_AVFcbcoESopbfTscPUlzinBvS8OBXmUDBdLsLYLTYkQJrdhFggWrpT_l7qTdhXGjWbJDOAbboW
+ rnqGArCwV1byAWXFjW7Ra9IR3pn7YmZUGRvTeitIAJ3uhXpXzUttXu264V43dQpjWp8CX1LDgtDG
+ WhvYiI1Xdo3b3bwmQEGeMiJb1bKYjOKQ4OFvVEsUjIBpgPOM4ozSJwLwVZmCxXfnALLTm4RsEawT
+ U.2gHTgCbJ_3Rr8qLnFd.pHCXrU4vcgXGrcPUQCW1P_eddEf0h63N6PGHMFL_RNKiOIPXX8.RQGF
+ rrcp43BlmV89EOh_VwNFCL58Z2FRMKoGc4_2qSf2y6fnDPzCmdvFGsh2cUV9m_NUWepnhGkUM_oc
+ wyWOJni8z07xD1ZSWI0EKnLBDuOEj7uSYbc1Xi3o0h1R8WVi7di8YjKxdehVZgezmbBEOAV7ZZ3w
+ elfXzYcTjGSNPuWrswn_un6Ow8NqALFvhSRRaPrl.PUfMl1ls7CK9x2C_pnDvR7pC_Ct0aWR69gw
+ QSUcB
+X-Sonic-MF: <casey@schaufler-ca.com>
+X-Sonic-ID: 414d051b-1716-48ed-876e-fa7b2c0dc918
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.ne1.yahoo.com with HTTP; Sat, 19 Dec 2026 21:27:27 +0000
+Received: by hermes--production-gq1-7c58b65db6-pzsvd (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 6d921a3a65475ed030a158ac6fe7630d;
+          Sat, 19 Dec 2026 21:27:26 +0000 (UTC)
+Message-ID: <a197c998-9486-409d-a98e-9ad443fa47e0@schaufler-ca.com>
+Date: Sat, 19 Dec 2026 13:27:23 -0800
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -66,120 +98,135 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+To: Andy Lutomirski <luto@amacapital.net>, Kees Cook <kees@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>, Andy Lutomirski
+ <luto@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com,
+ "Hallgrimur H. Gunnarsson" <halg@google.com>,
+ Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
+ <mic@digikod.net>, Jonathan Calmels <jcalmels@3xx0.net>,
+ Jann Horn <jannh@google.com>, =?UTF-8?Q?G=C3=BCnther_Noack?=
+ <gnoack@google.com>, Singh KP <kpsingh@kernel.org>,
+ Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+ LSM List <linux-security-module@vger.kernel.org>,
+ Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+ keyrings@vger.kernel.org, "open list:DOCUMENTATION"
+ <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org,
+ LKML <linux-kernel@vger.kernel.org>, Casey Schaufler <casey@schaufler-ca.com>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+ <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+ <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
+ <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+ <1797613639.94342a57146408d7@kernel.org>
+ <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+ <1797617882.e1a12170592c97ac@kernel.org>
+ <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+Content-Language: en-US
+From: Casey Schaufler <casey@schaufler-ca.com>
+In-Reply-To: <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261208-work-landlock-tsync-v3-0-1ae3f5699eff@kernel.org>
-X-Infomaniak-Routing: alpha
+X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-Looks good to me, thanks Christian!  It's been in linux-next since last
-week (I just noticed this email was still in my draft, forgot to send
-it).
+On 12/19/2026 10:46 AM, Andy Lutomirski wrote:
+> On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
+>> I think you're right about the hooks. NNP needs them because an LSM policy
+>> may rely on it, but nobody can rely on a new flag that's documented to
+>> go away with the next user namespace.
+>>
+>> I'd want two things from it:
+>>
+>> - A name and a prctl() of its own, so that nobody takes it for NNP by
+>>   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+>>   would keep reporting only NNP.
+>> - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
+>>   and io_uring.
+> I think this latter one may almost completely defeat the purpose.
+>
+> I thought about all this yesterday and overnight, and here's a sort of
+> philosophical answer in the form of a counterfactual scenario:
+>
+> Suppose we we back in time (or had enormous staffing or, um, enormous
+> LLM resources) and we designed a spiritually Linux-like system from
+> scratch.  And we wanted to get the security model right, remembering
+> all the lessons from the last few decades.  I bet we would settle on
+> something where exec (or spawn) just starts a process and does nothing
+> that that a process couldn't do itself.  The evolution of a task's
+> permissions would be strictly downwards except to the extent that
+> another service actually hands it a capability.
 
-I noticed these patches are also in your kernel-7.5.misc branch (also in
-linux-next), please remove these patches, they will be part of my PR.
+The strictly downward privilege model, while obvious, fails in many ways.
+In practice you end up with a system where dropping privilege does not
+happen, because there might be an unexpected case where privilege is required.
+It's not that we haven't tried that model, it's that someone always comes
+up with a situation where they need an exception. Passing file descriptors,
+setuid, setgid and file capabilities are all mechanisms that are there because
+someone needed it badly enough that violating "policy" was more comfortable
+than the alternative.
 
-Regards,
- Mickaël
+> IOW the result would look like L4 or Fuscia or even Windows :)
+>
+> And any task would be able to ptrace its children or seccomp them or
+> run them with full syscall interception freely with no interaction
+> with the system's security policy at all.  (Okay, if we went back in
+> time, the debugging API would not even slightly resemble ptrace.)
 
-On Tue, Dec 08, 2026 at 01:04:26PM +0100, Christian Brauner wrote:
-> Landlock's TSYNC holds exec_update_lock for writing until every sibling
-> thread ran its task work. That can take forever and in the meantime
-> every reader of exec_update_lock blocks. The current implementation
-> is suboptimal and so is the other proposal as Linus pointed out.
-> 
-> So here's another option. The loser doesn't have to spin. TWA_SIGNAL
-> wakes TASK_INTERRUPTIBLE sleepers and signal_pending() reports
-> TIF_NOTIFY_SIGNAL. So the loser can sleep interruptibly and get kicked
-> out once to run the winner's task work and then go back to sleep until
-> the winner is done. That's no different from an execve() that gets
-> interrupted in prepare_bprm_creds().
-> 
-> The whole serialization mechanism doesn't need to be visible outside of
-> Landlock. The TSYNC operations in flight are tracked in a small
-> hashtable keyed by the signal_struct. The entry lives on the caller's
-> stack so there's nothing to allocate.
-> 
-> I started with the hashed waitqueue Linus suggested. It works but
-> thread groups that share a bucket walk each other's losers on every
-> wakeup. So the losers queue up on the operation itself and when it ends
-> the first one is handed the rest of the queue.
-> 
-> I looked at cred_guard_mutex as well. It works but ptrace_attach() takes
-> it. So strace -p and friends would wait for a TSYNC that may never
-> finish and a debugger that stopped one sibling before attaching to the
-> caller deadlocks. And seccomp takes it killably for its own TSYNC so a
-> sibling doing that would never run Landlock's task work. So no.
-> 
-> While looking at this I noticed that the siblings wait for the commit in
-> TASK_UNINTERRUPTIBLE. That trips the hung task detector as soon as a
-> sibling sits in vfork() for long enough. An interrupted caller that has
-> to wait for siblings that already dequeued their task work does the
-> same. I'm fixing both while at it. There's also a selftest with a
-> sibling in vfork().
-> 
-> So I've tested this with lockdep and KASAN kernels against
-> (1) mainline
-> (2) the other proposal
-> (3) a cred_guard_mutex variant
-> 
->                                 |    base     |    v3    | cred_guard_mutex |  This Series    |
-> --------------------------------|-------------|----------|------------------|-----------------|
->  root's /proc/<pid>/stat,       |             |          |                  |                 |
->  pidfd_getfd, process_vm_readv  | block 4.5 s | <=0.3 ms | <=0.3 ms         | <=0.3 ms        |
->  during a 5 s TSYNC             |             |          |                  |                 |
-> --------------------------------|-------------|----------|------------------|-----------------|
->  TSYNC while kcmp+userfaultfd   | spins, 2.7  | 0.1 ms   | 0.1 ms           | 0.1 ms          |
->  holds the lock 3 s             | s CPU       |          |                  |                 |
-> --------------------------------|-------------|----------|------------------|-----------------|
->  realtime loser, default fair   | ~950 ms     |          |                  |                 |
->  server                         | spin per    | same     | sleeps           | sleeps          |
->                                 | round       |          |                  |                 |
-> --------------------------------|-------------|----------|------------------|-----------------|
->  realtime loser, fair server    | livelock    | livelock | completes        | completes       |
->  off                            |             |          |                  |                 |
-> --------------------------------|-------------|----------|------------------|-----------------|
->  hung-task reports              | yes         | yes      | yes              | none            |
-> --------------------------------|-------------|----------|------------------|-----------------|
->  debugger stopped a sibling,    | ok          | ok       | deadlock         | ok              |
->  then attaches to the caller    |             |          |                  |                 |
-> --------------------------------|-------------|----------|------------------|-----------------|
->  sibling already in seccomp     | ok          | ok       | deadlock 5/5     | ok              |
->  TSYNC                          |             |          |                  |                 |
-> --------------------------------|-------------|----------|------------------|-----------------|
->  5000 threads, 64 concurrent    | 42-45 s     | 46 s     | -                | 2.4 s           |
->  callers                        |             |          |                  |                 |
-> 
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> ---
-> Changes in v3:
-> - Let the siblings wait in TASK_IDLE instead of killably and drop the
->   commit decision word (Mickaël).
-> - Initialize the bucket locks at boot so they share one lockdep class.
-> - Pick up Lee's Tested-by for patches 2-4 (patch 1 changed).
-> - Link to v2: https://patch.msgid.link/20261207-work-landlock-tsync-v2-0-c81abb696388@kernel.org
-> 
-> Changes in v2:
-> - Abort the whole operation when a sibling gets killed unless the
->   calling thread already decided to commit.
-> - Queue losers on the operation itself instead of a hashed waitqueue.
-> - Close unused pipe ends in the selftest and handle vfork() failure.
-> - Link to v1: https://patch.msgid.link/20261206-hasst-kalium-vergolden-0c5b7efcf7bd@brauner
-> 
-> ---
-> Christian Brauner (4):
->       landlock: use TASK_IDLE in the TSYNC task work
->       landlock: wait for the TSYNC siblings in TASK_IDLE
->       landlock: serialize TSYNC without exec_update_lock
->       selftests/landlock: add a TSYNC test with a sibling in vfork()
-> 
->  security/landlock/setup.c                     |   2 +
->  security/landlock/tsync.c                     | 152 ++++++++++++++++++++++++--
->  security/landlock/tsync.h                     |   3 +
->  tools/testing/selftests/landlock/tsync_test.c | 110 +++++++++++++++++++
->  4 files changed, 259 insertions(+), 8 deletions(-)
-> ---
-> base-commit: 5dff0c81e94cd72d52bdfbb6044462c1be10f8d0
-> change-id: 20261206-work-landlock-tsync-d2f45db3e76a
-> 
-> 
+Not trumpeting the virtues of ptrace, but any debug API that can't deal
+with the debugger having different privilege than the debuggee is
+pretty pointless. Pandering to the developer is one of the biggest
+reasons we have so many questionable interfaces with security implications.
+
+>
+> And the system would have /dev/kvm or something like it, and it could
+> run a whole little bubble that runs actual Linux, because we brought
+> all of Linux and Github etc through our time machine, and doing this
+> is useful.  And, inside the bubble, no_new_privs starts out as zero
+> (because that's how Linux works), and ptrace has all of its warts,
+> etc.
+
+Not to introduce reality very heavily in the discussion, but the machines
+you will have to implement your system on have to run in 640K of ram.
+The modern features you're depending on are not going to fit.
+
+> And it would be really useful to run non-VM containers, even
+> containers that work *exactly* like today's Linux, because, again,
+> there are terabytes of useful software that want this.  And the outer
+> system is enlightened and even formally proven correctly implemented,
+> so completely unprivileged outer tasks can run a little bubble inside.
+> (Unless their parent turned this off via seccomp or whatever.)
+
+Containers would have to be a kernel construct. I'm not saying that
+would be bad, but the argument is above my pay grade.
+
+> And here we have a choice to make.  In the outer system, we would have
+> a fully strict rule that there is no such thing as privilege elevation
+> on exec.  (It wouldn't be controllable -- this hypothetical outer
+> system would simply not *have* file caps or setuid bits or even LSM
+> labels that are consulted on exec for any purpose than asking for
+> permission to read/exec the file in the first place.)  But: to the
+> extent that the outer kernel views the inner tasks as tasks at all,
+> and to the extent that the outer kernel implements exec for the inner
+> tasks, what does the kernel do when an inner task calls exec on a
+> setuid root program?
+>
+> I think the correct answer is that the outer kernel should honor that
+> setuid root within the scope of the little bubble it's in.  And that's
+> what my patches try to do.  Modulo the obnoxious LSM interaction,
+> since we don't actually live in greenfield paradise.
+
+I'm not going to disparage your patches. I do believe that your
+view of historical Linux (via UNIX) security is missing quite a bit,
+and that you may not see quite how intricately interwoven the various
+pieces are. While some of the LSM interactions are obviously obnoxious,
+many of the filesystem, memory management and networking are much more
+subtle and equally so.
+
+>
+> --Andy
