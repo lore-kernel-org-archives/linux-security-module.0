@@ -1,94 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.184.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.157.188.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715649;
-	b=pxZgHEumSSv6IOam3tcnBmTBSpkakykKbtbu/Z2Y6sWjjmSaHfNy5TJV7+RaN0TJuy+F
-	 3d7xTsLP/lTwbuiQMIDxfJRxDtdlV0OROEthOkIkEKp0O3bFj43Aaka2P5Kj8UHTYvNpc
-	 yocHFNR2p2VUeT7aZCVd/XZqxboEGYOV2T2hz55oy0Vbew+dhF9l6XvlsBPqalEtflrKN
-	 5cexQbzfLhZacC2JHj4FuAyMnlNdMISsWNjDDrTcIwtNX8D7lHB0yAo+wtOu7Rjxzp7VO
-	 hKXI8rVew2RVRTCxjznjeb/tFKfqG3sDOm5ZgD64dzQodKghnDjdPvkeqN/tMKcQUeQ==
+	t=1797717602;
+	b=QPbRr9c9cLchLR7LhhYZ5UDRFTc/hhs8zf7NG6VJEtpNTnZRnL3ku9IVC3RZwTStFeR5
+	 sWI2DNn5u91ElgJMAdPqzAG19VsoDEkoxoDegLZ/ouc3QcxKsbWk0cqTEHbo0NHvy2Ee4
+	 LhL152sYTiL6iv7/a7ZspPStQkGnceDloV2OA/MnxALmArn+8cdol4B5uXiE1wKj2FaQs
+	 7IaxG0cOp6okhSKpFcGl/Zlu2dBrS3sAK33IaXiq3bQEN4FDba96Zeljn67KEVs9prhbO
+	 xK5sgIh9BCMJgZrUAW9M1U/nhvCgg8cBCUVaiFmKstejJEXZYQNKZYh15vmC6wxnR4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715649;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=RzixDBy9SylG5RSU5HZg0TTfOyTdBy2/7oAOBbVYiXE=;
-	b=nKeItNaZdXcEOLTjyGDLqJU+kGcgLXfx3AU5SXjHRyi5OhlR+OM/SN3ZGx39KiwmI9pv
-	 RlgMe8/SYLxb9+ABVYCDKDu5pzF685+jGU5Z4y7VjiomdT0fuGJlGeQuc61fbIOQ4l6T8
-	 lp8WHwflwvIrA2ArZiFGm44nPZ4SST8XDfKHitzIAbVUPQ2T+HLqsKQU1RJ3eAs57/R6v
-	 tP3EO3gIarNB5agala+LnUEOwgiLelSVm8OwpaReOFgj9KPOOMF/gqXO5OZxRTnWMRZ1m
-	 nvBK8u8gSAFFTkx9KWGV2pQWchdmxbr8S7JLb2LvXBwHnt7Ueqq2qyzA9drTdzeEZPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797717602;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Infomaniak-Routing;
+	bh=wZQi9m1hU5sC6+v1VE2IUqHJlEZjUx0QTKJnfRjqZqs=;
+	b=aRB/FenrhPfLQhgtEnJCJvA5Otgxcxt+rft10exvzhQtgF3rlLlrFRJY6NXpb6ibz/w4
+	 0dpN+JRE9GBlXRidX7TzWZeWxK8BJBP3weVzhE1B7eUtjHs3yPb972VbBspnzMR3bi92/
+	 Jrx2ldYcMW7j2G4j8K5sj2+TKlAZxUygokwRcRyOmnkPUOYTh1dwGTNYHPAIYQ9SI97vj
+	 YGY9Xg8Fa99WcbEDh28/QZPK6MjR3Mx2eVJxrsRaUXGT1TD61BEspiyja4UqSHQ8UjPNo
+	 bkXBZSy60YU1LRrZw7ZFUOYtQqiU+jgTfLwzXd50NmwmPu/JIB6aHW2d8ZpGJQ341hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schaufler-ca.com;
-	spf=pass smtp.mailfrom=schaufler-ca.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="BdpPb/kJ";
-	arc=none smtp.remote-ip=66.163.184.50
-Received: from sonic317-39.consmr.mail.ne1.yahoo.com (sonic317-39.consmr.mail.ne1.yahoo.com [66.163.184.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b="Dr/mzw4s";
+	arc=none smtp.remote-ip=45.157.188.15
+Received: from smtp-bc0f.mail.infomaniak.ch (smtp-bc0f.mail.infomaniak.ch [45.157.188.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA86606A337
-	for <linux-security-module@vger.kernel.org>; Sat, 19 Dec 2026 21:27:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECA86606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82546606A338
+	for <linux-security-module@vger.kernel.org>; Sat, 19 Dec 2026 22:00:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82546606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=BdpPb/kJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797715647; bh=RzixDBy9SylG5RSU5HZg0TTfOyTdBy2/7oAOBbVYiXE=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=BdpPb/kJioMAxkF++iQiiOR6HBG3smWMOwAmgl24cRSdTgn1pGReqf+D11fnFyq50Z6nx2mHkt5
- +hSwzUtJEwknU4YVDgnW9JXJO2MK1x+NoPeAI8dc4kkl0UG8gp7fS1mrcR6lhrFsMJf3gFWWiCYeP
- WiqcI4lXQedBiFTVdcf1lUh1caDt9OmyezNTZlMrPOVzSyUkR0rpu9sQj8Ku4HssTu1d3IuXsvA7A
- IauGSHXoWLJIdt5QN9k9A22Kx0Do4+ZHQW3hZ5Jl8ple5aM2nbASJswg0oGDnJYWRv+6tIDIR+0b5
- 6RWpt6rnn1TCT/Ijc4V6FcSzggqJeZVAVvAA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797715647; bh=AZsAhaOPg0aoMJ7rzU7rVVjgLxRGv3n1s//XvS76saX=;
- h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=O3uoJxaoE5k0+gRo1ynl+PWrW7d
- oACYY/NVBKwLuQqvBRBmIWhsc2X/FDsEvSQcAEy6RkrE3XH8jNeoMbF9WEo1msa3UfJxiaw7v5FOS
- oB23UjuKnM3xbGcUb5DVea6RHbJeiY7sxEnce9jAgYd5FLj/7ceCknQKwLQH2ipsDD6jlmQk5nLKe
- x/j4DJ/p87AyXU2Oc5vmLEyurFuSNjpfme9HFkC0+f7Y78dMoNm9uzZjeEvXgUzXiGEgx+ERpEAG3
- foFc8VdGBiVxnnCAO8ne+3yKuU4uj3PTiUo3moHqGimRBXUdOUdefxbRyH4Lu/DOfh6aMXi9uJGTw
- +3Us6CA==
-X-YMail-OSG: QVjNN0AVM1niDt92.V_klTWebaILEOHeIQsM76GC5a_z.xikM1GRHVP0eE04bnH
- 1RvFGDJCdz4BHO_4t8wR1JLme9jYY3U_g76Uw9bbpBdYoycpHH1dqpJJTJ77ZmdxlzaurPFyRt.C
- 7MbIzHsMpxBWTSTmpZ6M6TP7j0StEig9vseP6QzY442Jmx1ROkK_Xw1FgK8dMgHN16kkOGNwEeVQ
- NEMJayz6gDZAn6T1jC8jmxSKxe4VdCvP.oVy36p4KswqRbtjcGWVwYYDauYniw1gMFRIPfB1nd3e
- 5CD9cww1mR03El14uO.w.oU7NyJU_jKocHw3c_10gvgK472NTF4yYIZ2sSBG7Ne2SVO4HHY5wMPd
- kip9jFDtWPXq_3eQZvqHH33csEbACWM.N5bKyTGWx7sa6pGaoJKVcuxWbMafgXVDH.cRW3TINgUc
- aGs9Uwev.tTb385Dto3V6U6uQ4CO4sAo9NZcLptxlEHZURdBoK0oYi7mTmwgH6dEUJXQYWhpUOhS
- 3QQNjJPHvTuxB2VfxRzHpXr1Wmbidp.KG.pHTcVwnWyPUrX_OM3SzkSXkMArEND1aoZ_H6fn8fke
- 9MaSkYXXtKvp5Ow3SRxyOAC5vcU2gT23lVMBqBdSEmgHxjvwwcpOkaGFGUg3wEVWwQ3tvqrSPdnR
- bXWs6rT.maNOV4k3dgrSbCwRteneghoz9XJ4N8efugFlF9kITLyRBimsGI8BDJxFzfQ_jbnsrIK4
- PzybaLrB_oMS2yK_ldMw0waEuBjKnhfi2mNa86srfqXe2e2Jyq8g9BiLIEKhpwUipf8AxL_JMmOC
- bK6fEnVRXzkr8jyk.REfX.RgBFJ58fA9Ut0YnTbH1AgZk1QhcKHUBBIyB2l4GlF4v4Rv_vUqepOJ
- BnePQ9AkSDy56LKZ4T48Rw1NfYJzoFRf4qNG2rneuodWvy6blm28X0TrmkG.SqcDwi_6uNU._n7U
- vNgWI6EOh2vUH0zp4K2gDixtR.lfcJnYfyNrv65WTbBnaoRmzNUpH5uSNpKk6io3dxHjTr46RgTG
- nFH3mTI_imwdj41wa6_G5nBOKsn4EkCZGabYxEmZYSNDRg0VtEkQXXrOKRkGy5LsdcO15QzfO6FI
- wqzFCZ6s3_2MPfIWZSe_mxuBWZ6nu1T59RWj6KnLdkwBPI4l_8Py3QWKcc95HWL5KMsXddTtDEkd
- MezHFAJxKz0NxTCh3HLT1FqM2v0iBsCU3MwT7yCs6UCBWHxj56l02odPJWWb.GEfcO22tpe9oXTu
- 0c9GTiabMrSkUKGyiNq9CCmOUEJP2pWekToxgxW7.3.IvHWwIXLICVTz2YNvpUF_yzSwwWXs2O2e
- DEwcD_rzIguIFykKJ_5A_tOBnWOSgjBOsJYLsd6wVsua3s3R11Xeilz3wannMowX7_5CnRmv5gRW
- rlUWoarrzm6PcGbB4vKW1Dz7wFYOB3C6dR9GKTq.aTo1w_.K55jvw6QjKhVTJNHXB8_qjkfO25tw
- 2t0OXTNYTcI.7f1nAFr5umnnP9M4RHFg9FuzbqWSOVACqd93.vyU09EYTcEmboIcQDsO1KDYmpuL
- r_7e48dr4PFHpxytH4lSRWkouxs3._xAyjHtKCjzTEi596UFIbHMWE2ObMDxPvaWTyu0dEn0z0IO
- MFJ5j_wvS8EQQVFW06Qc1RPWb4T7KGhAT2XaqH5uk3k4cosFKFjgCTnQ1IzkUK.Owsxdocsn_d_N
- eW6KKptsoWaZnvhkUXRMK1bYFpIHZbWKLYzgBE0jbVtU4.8CH1xkTrVE_ofazHOYAExDNMVT71AJ
- g_AVFcbcoESopbfTscPUlzinBvS8OBXmUDBdLsLYLTYkQJrdhFggWrpT_l7qTdhXGjWbJDOAbboW
- rnqGArCwV1byAWXFjW7Ra9IR3pn7YmZUGRvTeitIAJ3uhXpXzUttXu264V43dQpjWp8CX1LDgtDG
- WhvYiI1Xdo3b3bwmQEGeMiJb1bKYjOKQ4OFvVEsUjIBpgPOM4ozSJwLwVZmCxXfnALLTm4RsEawT
- U.2gHTgCbJ_3Rr8qLnFd.pHCXrU4vcgXGrcPUQCW1P_eddEf0h63N6PGHMFL_RNKiOIPXX8.RQGF
- rrcp43BlmV89EOh_VwNFCL58Z2FRMKoGc4_2qSf2y6fnDPzCmdvFGsh2cUV9m_NUWepnhGkUM_oc
- wyWOJni8z07xD1ZSWI0EKnLBDuOEj7uSYbc1Xi3o0h1R8WVi7di8YjKxdehVZgezmbBEOAV7ZZ3w
- elfXzYcTjGSNPuWrswn_un6Ow8NqALFvhSRRaPrl.PUfMl1ls7CK9x2C_pnDvR7pC_Ct0aWR69gw
- QSUcB
-X-Sonic-MF: <casey@schaufler-ca.com>
-X-Sonic-ID: 414d051b-1716-48ed-876e-fa7b2c0dc918
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.ne1.yahoo.com with HTTP; Sat, 19 Dec 2026 21:27:27 +0000
-Received: by hermes--production-gq1-7c58b65db6-pzsvd (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 6d921a3a65475ed030a158ac6fe7630d;
-          Sat, 19 Dec 2026 21:27:26 +0000 (UTC)
-Message-ID: <a197c998-9486-409d-a98e-9ad443fa47e0@schaufler-ca.com>
-Date: Sat, 19 Dec 2026 13:27:23 -0800
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=Dr/mzw4s
+Received: from smtp-4-0000.mail.infomaniak.ch (smtp-4-0000.mail.infomaniak.ch [10.7.10.107])
+	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jsJNB4Rz2zDsy;
+	Sat, 19 Dec 2026 22:59:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1797717594;
+	bh=wZQi9m1hU5sC6+v1VE2IUqHJlEZjUx0QTKJnfRjqZqs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Dr/mzw4sIZuiap6o2mfDd95xtNEIN9+fnVlK4YssEncrebJXG3HtOUc9j452FvBOX
+	 1WObvpzezZCqr5ma6168BQH2avM4ykMdemNr0oqnRcfj6q2Ule1RrXXfr8MKa/PrZq
+	 ROwfBCgesV1vHpZNE5PpeLolzIzteZJnlMKY1YEY=
+Received: from unknown by smtp-4-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jsJN92nhGzcJG;
+	Sat, 19 Dec 2026 22:59:53 +0100 (CET)
+From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
+	Tingmao Wang <m@maowtm.org>,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [GIT PULL] Landlock updates for v7.5-rc1
+Date: Sat, 19 Dec 2026 22:59:50 +0100
+Message-ID: <20261219215950.957777-1-mic@digikod.net>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -98,135 +66,115 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Andy Lutomirski <luto@amacapital.net>, Kees Cook <kees@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, Andy Lutomirski
- <luto@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com,
- "Hallgrimur H. Gunnarsson" <halg@google.com>,
- Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
- <mic@digikod.net>, Jonathan Calmels <jcalmels@3xx0.net>,
- Jann Horn <jannh@google.com>, =?UTF-8?Q?G=C3=BCnther_Noack?=
- <gnoack@google.com>, Singh KP <kpsingh@kernel.org>,
- Linux FS Devel <linux-fsdevel@vger.kernel.org>,
- LSM List <linux-security-module@vger.kernel.org>,
- Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
- keyrings@vger.kernel.org, "open list:DOCUMENTATION"
- <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org,
- LKML <linux-kernel@vger.kernel.org>, Casey Schaufler <casey@schaufler-ca.com>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
- <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
- <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org>
- <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
- <1797617882.e1a12170592c97ac@kernel.org>
- <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
-Content-Language: en-US
-From: Casey Schaufler <casey@schaufler-ca.com>
-In-Reply-To: <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27227 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+X-Infomaniak-Routing: alpha
 
-On 12/19/2026 10:46 AM, Andy Lutomirski wrote:
-> On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
->> I think you're right about the hooks. NNP needs them because an LSM policy
->> may rely on it, but nobody can rely on a new flag that's documented to
->> go away with the next user namespace.
->>
->> I'd want two things from it:
->>
->> - A name and a prctl() of its own, so that nobody takes it for NNP by
->>   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
->>   would keep reporting only NNP.
->> - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
->>   and io_uring.
-> I think this latter one may almost completely defeat the purpose.
->
-> I thought about all this yesterday and overnight, and here's a sort of
-> philosophical answer in the form of a counterfactual scenario:
->
-> Suppose we we back in time (or had enormous staffing or, um, enormous
-> LLM resources) and we designed a spiritually Linux-like system from
-> scratch.  And we wanted to get the security model right, remembering
-> all the lessons from the last few decades.  I bet we would settle on
-> something where exec (or spawn) just starts a process and does nothing
-> that that a process couldn't do itself.  The evolution of a task's
-> permissions would be strictly downwards except to the extent that
-> another service actually hands it a capability.
+Hi,
 
-The strictly downward privilege model, while obvious, fails in many ways.
-In practice you end up with a system where dropping privilege does not
-happen, because there might be an unexpected case where privilege is required.
-It's not that we haven't tried that model, it's that someone always comes
-up with a situation where they need an exception. Passing file descriptors,
-setuid, setgid and file capabilities are all mechanisms that are there because
-someone needed it badly enough that violating "policy" was more comfortable
-than the alternative.
+This fixes Landlock thread synchronization and updates the selftests
+and documentation:
 
-> IOW the result would look like L4 or Fuscia or even Windows :)
->
-> And any task would be able to ptrace its children or seccomp them or
-> run them with full syscall interception freely with no interaction
-> with the system's security policy at all.  (Okay, if we went back in
-> time, the debugging API would not even slightly resemble ptrace.)
+ - serialize thread synchronization (TSYNC) without holding
+   exec_update_lock across waits, so unrelated operations such as
+   procfs reads can proceed. Let concurrent callers sleep instead of
+   spinning and avoid spurious hung-task warnings;
 
-Not trumpeting the virtues of ptrace, but any debug API that can't deal
-with the debugger having different privilege than the debuggee is
-pretty pointless. Pandering to the developer is one of the biggest
-reasons we have so many questionable interfaces with security implications.
+ - clean up the selftests by catching missed failures, fixing resource
+   leaks, and using fatal assertions where later checks depend on
+   success;
 
->
-> And the system would have /dev/kvm or something like it, and it could
-> run a whole little bubble that runs actual Linux, because we brought
-> all of Linux and Github etc through our time machine, and doing this
-> is useful.  And, inside the bubble, no_new_privs starts out as zero
-> (because that's how Linux works), and ptrace has all of its warts,
-> etc.
+ - document Landlock's threat model to distinguish policy bypasses
+   from deliberate limits, and explain what authority sandbox authors
+   can delegate by sharing an io_uring ring.
 
-Not to introduce reality very heavily in the discussion, but the machines
-you will have to implement your system on have to run in 640K of ram.
-The modern features you're depending on are not going to fit.
+Please pull these changes for v7.5-rc1 .  These commits merge cleanly
+with your master branch, and kernel changes have been tested in the
+latest linux-next releases.
 
-> And it would be really useful to run non-VM containers, even
-> containers that work *exactly* like today's Linux, because, again,
-> there are terabytes of useful software that want this.  And the outer
-> system is enlightened and even formally proven correctly implemented,
-> so completely unprivileged outer tasks can run a little bubble inside.
-> (Unless their parent turned this off via seccomp or whatever.)
+Test coverage for security/landlock is 91.9% of 2945 lines according to
+LLVM 23, and it was 91.8% of 2894 lines before this PR.
 
-Containers would have to be a kernel construct. I'm not saying that
-would be bad, but the argument is above my pay grade.
+Regards,
+ Mickaël
 
-> And here we have a choice to make.  In the outer system, we would have
-> a fully strict rule that there is no such thing as privilege elevation
-> on exec.  (It wouldn't be controllable -- this hypothetical outer
-> system would simply not *have* file caps or setuid bits or even LSM
-> labels that are consulted on exec for any purpose than asking for
-> permission to read/exec the file in the first place.)  But: to the
-> extent that the outer kernel views the inner tasks as tasks at all,
-> and to the extent that the outer kernel implements exec for the inner
-> tasks, what does the kernel do when an inner task calls exec on a
-> setuid root program?
->
-> I think the correct answer is that the outer kernel should honor that
-> setuid root within the scope of the little bubble it's in.  And that's
-> what my patches try to do.  Modulo the obnoxious LSM interaction,
-> since we don't actually live in greenfield paradise.
+--
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
 
-I'm not going to disparage your patches. I do believe that your
-view of historical Linux (via UNIX) security is missing quite a bit,
-and that you may not see quite how intricately interwoven the various
-pieces are. While some of the LSM interactions are obviously obnoxious,
-many of the filesystem, memory management and networking are much more
-subtle and equally so.
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
 
->
-> --Andy
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/mic/linux.git tags/landlock-7.5-rc1
+
+for you to fetch changes up to 72f1b2f6248c1dad29624e0eee904310fce09adf:
+
+  landlock: Document that FD_CLOEXEC is set on new rulesets (2026-12-17 16:43:43 +0100)
+
+----------------------------------------------------------------
+Landlock updates for v7.5-rc1
+
+----------------------------------------------------------------
+Christian Brauner (4):
+      landlock: Use TASK_IDLE in the TSYNC task work
+      landlock: Wait for the TSYNC siblings in TASK_IDLE
+      landlock: Serialize TSYNC without exec_update_lock
+      selftests/landlock: Add a TSYNC test with a sibling in vfork()
+
+Günther Noack (21):
+      selftests/landlock: Propagate grandchild failures in unix_scoping
+      selftests/landlock: Check the thread result in audit.thread
+      selftests/landlock: Zero-initialize the buffer in inconsistent_attr
+      selftests/landlock: Fix the openat() success check in fs_bench
+      selftests/landlock: Fix the reported clock tick rate in fs_bench
+      selftests/landlock: Fix the ruleset_fd check in empty_or_same_ruleset
+      selftests/landlock: Handle a missing control message in recv_fd()
+      selftests/landlock: Assert tracefs_extract_field() results that are used
+      selftests/landlock: Assert audit initialization in fixture setups
+      selftests/landlock: Fix memory leak in audit_init_filter_exe()
+      selftests/landlock: Make audit_message large enough for any exe filter
+      selftests/landlock: Close leaked file descriptors
+      selftests/landlock: Check errno for combined VERSION and ERRATA flags
+      selftests/landlock: Fix SIGURG handler setup in scoped_signal_test
+      selftests/landlock: Fix regex_escape() error handling in matches_log_fs_extra()
+      selftests/landlock: Fix off-by-one in regex_escape()
+      selftests/landlock: Use a signed result in matches_log_fs_extra()
+      selftests/landlock: Use _exit() in the named_pipe_ioctl child
+      selftests/landlock: Fix messages and comments in helper programs
+      selftests/landlock: Size the audit domain ID buffer for 16 hex digits
+      landlock: Document that FD_CLOEXEC is set on new rulesets
+
+Mickaël Salaün (4):
+      landlock: Clarify namespace and capability permission boundaries
+      landlock: Document the risks of sharing io_uring rings
+      landlock: Document the access-control threat model
+      landlock: Recommend the Rust and Go userspace libraries
+
+Tingmao Wang (1):
+      landlock: Document missing errno cases
+
+ Documentation/security/landlock.rst                | 104 +++++++++++++-
+ Documentation/userspace-api/landlock.rst           | 159 +++++++++++++--------
+ include/uapi/linux/landlock.h                      |  12 +-
+ security/landlock/setup.c                          |   2 +
+ security/landlock/syscalls.c                       |  22 ++-
+ security/landlock/tsync.c                          | 152 ++++++++++++++++++--
+ security/landlock/tsync.h                          |   3 +
+ tools/testing/selftests/landlock/audit.h           |  20 ++-
+ tools/testing/selftests/landlock/audit_test.c      |  14 +-
+ tools/testing/selftests/landlock/base_test.c       |   8 +-
+ tools/testing/selftests/landlock/cap_test.c        |   2 +-
+ tools/testing/selftests/landlock/common.h          |  24 ++--
+ tools/testing/selftests/landlock/fs_bench.c        |   5 +-
+ tools/testing/selftests/landlock/fs_test.c         |  25 ++--
+ tools/testing/selftests/landlock/net_test.c        |   2 +-
+ tools/testing/selftests/landlock/ns_test.c         |   4 +-
+ tools/testing/selftests/landlock/ptrace_test.c     |   6 +-
+ .../selftests/landlock/sandbox-and-launch.c        |   6 +-
+ .../selftests/landlock/scoped_abstract_unix_test.c |  17 ++-
+ .../selftests/landlock/scoped_signal_test.c        |  14 +-
+ tools/testing/selftests/landlock/trace_test.c      |  22 +--
+ tools/testing/selftests/landlock/tsync_test.c      | 110 ++++++++++++++
+ .../testing/selftests/landlock/wait-pipe-sandbox.c |  16 +--
+ tools/testing/selftests/landlock/wait-pipe.c       |   2 +-
+ 24 files changed, 597 insertions(+), 154 deletions(-)
