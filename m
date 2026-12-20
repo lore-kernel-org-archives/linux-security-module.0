@@ -1,54 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797735661;
-	b=xda8WomKsJV9ElltAPMIymim0sF4yWw6CMMlWll6+2MwdArfG8j68wa10LuZ/4IBHRc7
-	 PLiSBYxYTqmOKVcvA2D9VxtNPLzbM34TP+h+lXmBlxRud6DqtPUmnHLbLtt07TbraktQY
-	 /4z3SVFe1y9d15plcVKFoN9altBgfH44cptWJZt1LQ09hZ+xxZ2nD1ts8B5EDBJvw/dPW
-	 3OttcNtXa8KIuKqRzckNM5DZiRC5oeho+qZCYVOzIDGQ73d0nl1HH15zbBGvWQzp1H4TC
-	 QzXBEdw2OtMr2DEZGBna5mizVEwpqJIcRxzshaxCev4EzDDl0NnrauNuw7J4k1SmoeA==
+	t=1797736434;
+	b=Hd4iN7q8P6OFk9YVMFUW5c+J76uoDOq9LVSOJbL/Ji69nwtzoqNtAFlx0NTffMPHKXYN
+	 yOAqo6QurQjUkJvhkUmHcUH7Sqahq9/yWnKTLohxSLjXyu0/k/d47ktOCc0TB+aTrPkZ/
+	 wZZsjL7YkNhKNuq1n3Y7rG8fqvEDaW5wRMA3bo6iA3QYh3nyxEFfXGwOLGy2wz+H5BDHy
+	 1HtL01n3EhdQn4yMsrCVrJXb2jpvfG3hY34dKtZkjj+PvMEyWphvTuFgkOCgtHqAPKrdO
+	 qF0UczvXzPN9fwhD+D3aX3pG/591hh6XXsicxa8u5rXBjKE4wT/f7MTJpqZglAOCdIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797735661;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DPV67Ch63gzEikNSNFIUAl9eVCre6LwaGlYL+Y9kgUo=;
-	b=s/n1L+P8XhVVRvbGIwBUKtwevpymu85YeSyNA/GtuU7t9suO97g+JbtHw6u0xGM5OqMA
-	 trpoJhM71+4Gde8sBWVetNq/C6KDJ6wgJfFsmxNcuYbiUrLqL56hN2MNKsc/YNDI5E9r+
-	 aqtGomDpDxols4uDpvwPdZGJLZfmfAA6SqYDMjaGsWqG3dXhycAJrUOxUn3ibIGrh2HiV
-	 u0epyXDl/RlU90s6qJ8pLtXASePEY6q0c5r7mZiYxwCO7E7A2g7AbRcRWlLKrNSjoyH68
-	 n6s/j/HdhJZ9c5OoyB66qw4S/2Y2NCUTPkyTqWOel+jRv4QO3GLXAkb2qNUqmijsHIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797736434;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Un0stfPYpd0orDOw4zNXvrYrX8jVEn3YudMPh8FQFJw=;
+	b=ZD+zy2iikvMCVuvO6bg0ZXZntxwbbPVNHlTexV6Kq7ufdOHdY0YDUMLxxDxStT3HxCTF
+	 3fL8/kPe+KQ+CME3yj7cUBNx9jNLCmGb9aiQWJYKMU5HUAIEj2fsTjXRhhfabKKWb9wTl
+	 g+tQDTa6oesNaqckmBT/hBEiRI6SJP/IDnMjGq+Hi5bYi71JfmpF/rRJwNDHuC8vPvQQ2
+	 m7OJh/TYh1LK7kzWQEpFkSfdxkfVv2diVajAlBj85WrU91rf33IO1h/IjJwXkYbq+r1BE
+	 zK+CpkDSfgI4Gss+JhSdL4smiZ4oCszpsyboHB6DsxcsgSnnPVAUu/Es4atz+MxDIYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L30GQ9fT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nmbc7l2x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6778F606A31A
-	for <linux-security-module@vger.kernel.org>; Sun, 20 Dec 2026 03:01:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 506C5606A31A;
+	Sun, 20 Dec 2026 03:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L30GQ9fT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3627E1F000D9
-	for <linux-security-module@vger.kernel.org>; Sun, 20 Dec 2026 03:01:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nmbc7l2x
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 66BD21F000D9;
+	Sun, 20 Dec 2026 03:13:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797735661;
-	bh=DPV67Ch63gzEikNSNFIUAl9eVCre6LwaGlYL+Y9kgUo=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=L30GQ9fTI5f+1/3dFDVTu7wk22qnEwWz1mKYyzCJVPII9uZ+rnS5UyucNFS/rNIJm
-	 y8PgnZjE23Ama0bybOldzgj6eK9VaCGW+Xc4A1k4JwbY71zhU5X+K7/JzK3wZO1xO+
-	 CzHcY/gFyKqTXkKBfBJ8hpFJP8RkDf/5rhQBaBru+xfyx1fLar6py0vGX/ASiGNGFK
-	 hrdWLSGA23F7B/zZMPaH9VjCgVVe/IE9xijOeSABf8pIXBPRq4KsVGuvrGrWiZ/TIL
-	 5VK8vLIXrAqsT0h0ECjrPCGlHbRRZYdnt3Ljxjn0wzQvStpvFSqQ6yi96Mip8nFflw
-	 VqL7ZB7oynJGw==
-Message-ID: <sashiko-outbox-280065@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1797736433;
+	bh=Un0stfPYpd0orDOw4zNXvrYrX8jVEn3YudMPh8FQFJw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Nmbc7l2x/2lwq+x5ycqk4SguPe+xESglkUL8mzzsXrBgQ+UtVJOhWyyCw0hCLbh0H
+	 gUFV0wB4S2cxZ6AODlA5c/zYVxY/9ZSd1CswBhvZFSEUyCnUO4/76H2aeMZIJnelc0
+	 TTldrdqvb0N3ZJC/oejHd0q61j5vWBMH85a2FipKbCNOg6hXkemZCXcOx7iWqkrHSO
+	 e24EA21yszJyi+yrbMyOwp+xpdsakAFF/5GQTMSWIEqcA160aeAq/sRz5KZvm8FzCN
+	 OyLlPeqblrOYEqw9tGdD9wxMDS/mhzxv1YEgRkCA6btjX1gxlpwSgWkAFSH9v8hOJP
+	 lgGfmi4p2qSNQ==
+Date: Sun, 20 Dec 2026 05:13:50 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-security-module@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Kees Cook <kees@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Stefan Berger <stefanb@linux.vnet.ibm.com>
 Subject: Re: [PATCH v2 00/25] tpm: Refurbish tpm_transmit_cmd()
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261220023749.2382873-1-jarkko@kernel.org>
+Message-ID: <aydH7m7mDJB3tE1J@kernel.org>
 References: <20261220023749.2382873-1-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,20 +80,26 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 03:01:00 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220023749.2382873-1-jarkko@kernel.org>
 
-Sashiko has finished reviewing this 25-patch series:
+On Sun, Dec 20, 2026 at 04:37:23AM +0200, Jarkko Sakkinen wrote:
+> ...
 
-- Patches 1-13, 15, and 17-24: no issues found.
-- Patch 14 ("tpm2-sessions: Resolve handle names before building..."): 1
-  potential issue (1 Low)
-- Patch 16 ("tpm2-sessions: Drop TPM2_NAME_SIZE"): 1 potential issue (1
-  Low)
-- Patch 25: skipped (not reviewed).
+I'll address all the remaining Sashiko issues quickly.
 
-Detailed reviews have been sent as separate replies to patches 14 and
-16.
+1. Should tpm2_read_public() be declared inside the CONFIG_TCG_TPM2_HMAC
+   block with a matching static inline stub?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220023749.2382=
-873-1-jarkko@kernel.org
+Yes.
+
+2. Is the commit message in "tpm2-sessions: Drop TPM2_NAME_SIZE"
+   accurate about updating struct tpm2_auth?
+
+No.
+
+This version is good to go.
+
+Br, Jarkko
+
