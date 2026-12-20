@@ -1,68 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797735293;
-	b=5onRx3TQgqSCM1ZNEw7mL/mJQOksYwIMKB5oq+hG+hGNksr/XlnbJkAHS9feKSZ8afwA
-	 v/tzOfVhRQzIbGsXCfrJ2D9FMGk+ZxWduGaBUvibNHS0di0E3f8LW7fFIAl4mZKqzW/xU
-	 phDXX3Dp2/Jdp1KYWC3i4338kNd2K1Cch6/F8YTtVrobFbbL4Iicg1abnYnhu32dhZBxy
-	 rcffYZcvqPCRRyWNcjmS/9sBvE8q4KuurQPDGSO0EFYihxkGDsXJKr/c8fTsvRrtNfNmy
-	 UpEJmqLGz57lLqd6PXDAK+QkXu9bKc8zRGKHQieBsOqtG0OCAgvJQaKyIYroLHyo2Ow==
+	t=1797735661;
+	b=xda8WomKsJV9ElltAPMIymim0sF4yWw6CMMlWll6+2MwdArfG8j68wa10LuZ/4IBHRc7
+	 PLiSBYxYTqmOKVcvA2D9VxtNPLzbM34TP+h+lXmBlxRud6DqtPUmnHLbLtt07TbraktQY
+	 /4z3SVFe1y9d15plcVKFoN9altBgfH44cptWJZt1LQ09hZ+xxZ2nD1ts8B5EDBJvw/dPW
+	 3OttcNtXa8KIuKqRzckNM5DZiRC5oeho+qZCYVOzIDGQ73d0nl1HH15zbBGvWQzp1H4TC
+	 QzXBEdw2OtMr2DEZGBna5mizVEwpqJIcRxzshaxCev4EzDDl0NnrauNuw7J4k1SmoeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797735293;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797735661;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Q33wi1Lc7D7YIb8HID0tK82ZP71EAajd3h+SJX9LbfI=;
-	b=G1AMrDj4aFQ4gJzrMxZkIr8Hti4osNjMZyTcmgymdJJ3HEqMEM5BSGkpbUDsORxRKuU8
-	 tSDwahgLO94ov7bNg987MP2xIilQpJR2V4/CpNNPd0XTSP/4XvrZgfeoI/wd2gQxaX7qQ
-	 CglUb4e0pE6PhTAgn8HQ5BZI87/NoHYmEnERGM+CqiFSCznpIKbzDUE91B55Tb8qryUEn
-	 qWSqC5hO9Q1VGr+wqscFdeCT8jS4/uqIZTTsLZYJ7Bfiz/6+lHGZxLPjPQtkc8xmMC+kn
-	 tZrbkTXwnlEsSIG62fzPmhZSJznPKJJS2tJbbrJw6IpX8nDsLHSsE0maSvmb5fNyDzg==
+	bh=DPV67Ch63gzEikNSNFIUAl9eVCre6LwaGlYL+Y9kgUo=;
+	b=s/n1L+P8XhVVRvbGIwBUKtwevpymu85YeSyNA/GtuU7t9suO97g+JbtHw6u0xGM5OqMA
+	 trpoJhM71+4Gde8sBWVetNq/C6KDJ6wgJfFsmxNcuYbiUrLqL56hN2MNKsc/YNDI5E9r+
+	 aqtGomDpDxols4uDpvwPdZGJLZfmfAA6SqYDMjaGsWqG3dXhycAJrUOxUn3ibIGrh2HiV
+	 u0epyXDl/RlU90s6qJ8pLtXASePEY6q0c5r7mZiYxwCO7E7A2g7AbRcRWlLKrNSjoyH68
+	 n6s/j/HdhJZ9c5OoyB66qw4S/2Y2NCUTPkyTqWOel+jRv4QO3GLXAkb2qNUqmijsHIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUNtPdaT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L30GQ9fT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75E0606A31A;
-	Sun, 20 Dec 2026 02:54:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6778F606A31A
+	for <linux-security-module@vger.kernel.org>; Sun, 20 Dec 2026 03:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUNtPdaT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F7611F000D9;
-	Sun, 20 Dec 2026 02:54:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L30GQ9fT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3627E1F000D9
+	for <linux-security-module@vger.kernel.org>; Sun, 20 Dec 2026 03:01:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797735293;
-	bh=Q33wi1Lc7D7YIb8HID0tK82ZP71EAajd3h+SJX9LbfI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mUNtPdaTQU5WwlbnAScda/LX6UZX2XV4a9Q2qwS0A5rUQhU//m70eLbqito2Lwkjz
-	 +demKkoeMIieGxJDTPfN3smpac675otjwntORhaLdVYzpbgRMcKBZT4VKrAAZcm5lE
-	 fbGS9PT0ADnWPBF+YJoUPCoMUhCqaglUv/D8BFhpYwGZTN6OyTAyX/KzJLD7gzTEw0
-	 M/uM+PiJx3nI3PXQrYt0KsCLtLgtQx21eaZ1rGpQJZTiG+6Xx0HKJ8pKYQML7sd22h
-	 JBkGvWoGu5zbCUU27u/O4ULK+bgLFekdXKzl20Oq4VAwkm7KiRZtJUvfqWBDFUI7U+
-	 tXTYTdKpR+i/Q==
-Message-ID: <sashiko-outbox-280057@kernel.org>
+	s=k20260515; t=1797735661;
+	bh=DPV67Ch63gzEikNSNFIUAl9eVCre6LwaGlYL+Y9kgUo=;
+	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
+	b=L30GQ9fTI5f+1/3dFDVTu7wk22qnEwWz1mKYyzCJVPII9uZ+rnS5UyucNFS/rNIJm
+	 y8PgnZjE23Ama0bybOldzgj6eK9VaCGW+Xc4A1k4JwbY71zhU5X+K7/JzK3wZO1xO+
+	 CzHcY/gFyKqTXkKBfBJ8hpFJP8RkDf/5rhQBaBru+xfyx1fLar6py0vGX/ASiGNGFK
+	 hrdWLSGA23F7B/zZMPaH9VjCgVVe/IE9xijOeSABf8pIXBPRq4KsVGuvrGrWiZ/TIL
+	 5VK8vLIXrAqsT0h0ECjrPCGlHbRRZYdnt3Ljxjn0wzQvStpvFSqQ6yi96Mip8nFflw
+	 VqL7ZB7oynJGw==
+Message-ID: <sashiko-outbox-280065@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 14/25] tpm2-sessions: Resolve handle names before
- building commands
+Subject: Re: [PATCH v2 00/25] tpm: Refurbish tpm_transmit_cmd()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ard
- Biesheuvel" <ardb@kernel.org>, =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1Mg?=
- =?utf-8?b?R1JPVVAp?= <chleroy@kernel.org>, "David Howells" <dhowells@redhat.com>, "Dmitry
- Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Biggers" <ebiggers@kernel.org>, "Eric
- Snowberg" <eric.snowberg@oracle.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, "James
- Bottomley" <James.Bottomley@HansenPartnership.com>, "James Morris" <jmorris@namei.org>, "Jasob
- Gunthorpe" <jason.gunthorpe@obsidianresearch.com>, "Jason A. Donenfeld" <Jason@zx2c4.com>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Kees Cook" <kees@kernel.org>, "Madhavan
- Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman" <mpe@ellerman.id.au>, "Mimi
- Zohar" <zohar@linux.ibm.com>, "Nicholas Piggin" <npiggin@gmail.com>, "Paul
- Moore" <paul@paul-moore.com>, =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, "Roberto
- Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shrikanth
- Hegde" <sshegde@linux.ibm.com>, "Stefan Berger" <stefanb@linux.vnet.ibm.com>, "Jarkko
- Sakkinen" <jarkko.sakkinen@opinsys.fi>
-In-Reply-To: <20261220023749.2382873-15-jarkko@kernel.org>
+Cc: linux-security-module@vger.kernel.org
+In-Reply-To: <20261220023749.2382873-1-jarkko@kernel.org>
 References: <20261220023749.2382873-1-jarkko@kernel.org>
- <20261220023749.2382873-15-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -74,53 +58,20 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 02:54:52 +0000
+Date: Sun, 20 Dec 2026 03:01:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] tpm: tpm2_read_public() declaration lacks CONFIG_TCG_TPM2_HMAC
-  guard
---
+Sashiko has finished reviewing this 25-patch series:
 
-commit f1bed4e7ad52a41c28b4b695a40bfcc54cc4a780
-Author: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+- Patches 1-13, 15, and 17-24: no issues found.
+- Patch 14 ("tpm2-sessions: Resolve handle names before building..."): 1
+  potential issue (1 Low)
+- Patch 16 ("tpm2-sessions: Drop TPM2_NAME_SIZE"): 1 potential issue (1
+  Low)
+- Patch 25: skipped (not reviewed).
 
-tpm2-sessions: Resolve handle names before building commands
-
-This commit exports tpm2_read_public() and updates callers to resolve TPM
-handle names before constructing commands rather than inside
-tpm_buf_append_name().
-
-> diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-> index f1a3dbf0f347a..e90d8d61789da 100644
-> --- a/include/linux/tpm.h
-> +++ b/include/linux/tpm.h
-
-[ ... ]
-
-> @@ -345,4 +346,6 @@ static inline int tpm_buf_check_hmac_response(struct =
-tpm_chip *chip,
->  }
->  #endif	/* CONFIG_TCG_TPM2_HMAC */
-> =20
-> +int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name);
-> +
->  #endif
-
-[Severity: Low]
-Should tpm2_read_public() be declared inside the CONFIG_TCG_TPM2_HMAC
-block with a matching static inline stub?
-
-In drivers/char/tpm/tpm2-sessions.c, tpm2_read_public() is only defined
-and exported when CONFIG_TCG_TPM2_HMAC is enabled.  Because this
-declaration sits outside both CONFIG_TCG_TPM2_HMAC and CONFIG_TCG_TPM,
-any unguarded caller will fail to link when CONFIG_TCG_TPM2_HMAC=3Dn.
-
-Moving the declaration under CONFIG_TCG_TPM2_HMAC with an inline stub
-(like the sibling session helpers above it) would match the definition
-and remove the need for repeated IS_ENABLED(CONFIG_TCG_TPM2_HMAC) checks
-in trusted_tpm2.c.
+Detailed reviews have been sent as separate replies to patches 14 and
+16.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220023749.2382=
-873-1-jarkko@kernel.org?part=3D14
+873-1-jarkko@kernel.org
