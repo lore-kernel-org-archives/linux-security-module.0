@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797720976;
-	b=OCHm+ux4UCgqYgtD+BNMXwK5jA1Nfo5v2Iz43VnQVaQC5dS1C5LsWyF7/DhGDFoJz1/v
-	 OMXJ4ZKlMpTaK8toTZ8iyz3Z9fF5q1NZkpvMaHmHNOTYR4Z/8e1T1XXQKztvS8F9jb82N
-	 OLNKcqN7DzENyMig30LIyF56l4NewYsh8GUJRlZdjf/c0/hEyRtoGagdR+ujbv1o24tpq
-	 0bcmw6fcmLc2d9tQzztFN3exSzON/KlAlIhCbp832nsXr6Spy2rlWQ9k1zxj0XZX+C0C9
-	 9sloWx/g8vL6oz3cO5q0nhF65ntTre5wUoy3/NXoptrnbeLpHlpoh6N5lOoDSHEUQAA==
+	t=1797729048;
+	b=uoALSpWKu098O4miQHca5bB6wN+AJi0G+n8IVpo6wpLTlqCsA7x8mYszx/C+uu8DZpaE
+	 aMV4B3a380jVb8IiurPi1H1E31YQlU4Qg+TAU1oCdaIV3dVS3/n47LCrVgbOzFHeg36zS
+	 HiiilxWd8l8j5lS6bdV2/KyowEASSErMFAt228fC3lLxFLmOrrsua4lfYDcTTAKT2mq2J
+	 TSajW3sPP/m/T1AVb8qn7Un6zvt8QVd/q9xY7diyeJlR2wDyz2aRXqWtUrqWgCgvhSSdN
+	 oXwWaJlng2E1uaNkG0uZ43JvIvLV+nod9PjgJtL4rFhmBUF7MICCYaoP8J9+D14zKGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797720976;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=J52sCEts53ePsWz9I1oLsQO97/whztyzw38jRm15Nho=;
-	b=c5pm6qoEbg++6ebl6Ogjz6769xS48b/kr8AHxrY3SsysymVxCt8KXJFDZMofLTH1iK+o
-	 aAMVa+yH4j3QCf0UxUfk6rK4jitLeLgYcQhoOcJtsqvdcqPyQWhgRYRvufGEG2ijXUlW1
-	 vY1ZzEMkNjoqdhv25XcIH0Iupwu9ubLR9jpgtqJn0p6J/g9GPYOnKD4NjKNr78Px35BB4
-	 VQ2a4LSotACzc87+UmV9m0KbUkY/UKvP3mZVsRuLRiGvjXxdt+oVPhzODt6AsB84gHfRU
-	 5lUL3LNZBFfHxmruiYC7t+vkwYQT5REmm+29nptoS4JpoAAo15qQauUPwllsNngeIyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729048;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oGDFxhYPTEeH/zoUZtZBGwi7sHSZ5OBW6cm9b8WL7Jo=;
+	b=b4Q1gU6zOz4YYERFaMY0/hLnMkQuglTkZ0LCk4yNSU2eXM7TXMZcW4aRVdDoQSOqmDb7
+	 kr4G8ozbfRVdBbaqL8fg/eSfKmDTaHItXtvN7/Gl4A/g+GveSFTaKIfSo0lrhE+BbH8om
+	 Tc6R4hQYo61ZDmFDWKxBbICQ1YzbhbrItdzFb7MkiAUy4SnMrcuL6Cf1QNk+pNUHg2eNL
+	 SM2SW/2m3C5nD144Ra8wHtNgtYHXTs1W8wTCOtm2QReP8Sm5F1uIyOXM9MaPWXv2Gff9L
+	 FNawA4tNsyB1EG2uQNXej98uGbBnmSl2oqLF8FF2NOnZfKkiMnMjvmyO3scFhjQT3kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brauner.io;
-	spf=pass smtp.mailfrom=brauner.io;
-	dkim=pass header.d=brauner.io header.i=@brauner.io header.a=rsa-sha256 header.s=google header.b=PP6pQTlM;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYbrxsZd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A872606A332
-	for <linux-security-module@vger.kernel.org>; Sat, 19 Dec 2026 22:56:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A872606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brauner.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=brauner.io
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2A27F606A32F;
+	Sun, 20 Dec 2026 01:10:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=brauner.io header.i=@brauner.io header.a=rsa-sha256 header.s=google header.b=PP6pQTlM
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef5a425c76so260541f8f.1
-        for <linux-security-module@vger.kernel.org>; Sat, 19 Dec 2026 14:56:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brauner.io; s=google; t=1797720974; x=1798325774; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J52sCEts53ePsWz9I1oLsQO97/whztyzw38jRm15Nho=;
-        b=PP6pQTlMWheiGMOi2T15SVr1a67TdT0mY7wUiKQETKktYKjuTuxvu1B5Rsyt2mT2CX
-         TcKN583geVXDO2kvfc8KP8s35RDtIl+MS6T0NAo2iZEDqKk7sjhgE11JXf0lRTgjAXwn
-         kfUjhIyymu+NicQu/lrKmSFnM2zX+ECStqtUdopU1i1/6H7X+BlWyElqOdlY7gslIAc4
-         lOi+AsVEJ42lpekdqFEtIPiSixK7NMhmZIozN2YTOW98AgWNiR+WlwvBNADHbWgJiHHx
-         GN9ILPjvMzWoZAL1JAetlIyRYVI1klKXRL7pbeokxN9P3U7Rsoc1l93xBoSdMWG815Zb
-         NaBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797720974; x=1798325774;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J52sCEts53ePsWz9I1oLsQO97/whztyzw38jRm15Nho=;
-        b=qTb+TQgc83JpyLquh3wdFbAv4aKJy9vEt+FnWuQmUxppUPLky2+eXrV57l9ULIDIfW
-         KLoqjhBdJtbXL0Wj9oaWNolsLqZvA228Yb/8vj5I93D/iYUC1USRxZnow/6Rz/c0Uc+S
-         CsJtAPaVndnbfw5LvSmYFQqgacgFWD+Cz+UMMrg+EC+vy86g1SxAiZ3eyO7W8HpCLeKe
-         oieLQ8y5OiexV20MX7+tkzKKYg0ZKIP3yMnoa3YiLOxtCCayIub3oNxEym74OGjCH25W
-         6ax7UrQNC3NxypM+B4sES9fMSU7nfpUtRDhEBI2viPvs0nv/V9Yd0deu1+fRBkIujHif
-         ax4g==
-X-Forwarded-Encrypted: i=1; AL+hErG919WjzCNKPy+FCqaTl1gYsDPeDS232kKVNtN2HcNCxX257/9HoOjAGROmIBTthZpddmghteBar6uzZPnwdN2ENwn8S84=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHBzqWm3Vh93ntutJfh+7EUh3q2rd97wijdH+vkw5d2lfbNMDG
-	JWqTBwQe3eQkUwPUkUmZmhS6qYhHy5243kEZgrfR9Y57qbBdqIU06nlWejRMFhkwOeU=
-X-Gm-Gg: AZFdTZeQoxjrVzjx8HiKbFF5bNPxj/ZL7vxoUljamigFNCGmAH8K7WGmYbiK+8KoIzx
-	nhS+FJmvN0YEI8QNrCjXtMtTAgDZObLnOql9d7t2rgkXz2WSvLsffGBR8xFLLGRlOTzCjRyn5MG
-	DRfE1iUdgGnQR3jDGdZTYdlvy2YilKvJN4XQHIeTu0QjGSYVV12LrgAM9d7ckZFap4l8z2sedqh
-	X2f1i6uvpEcRGUDI1No5jWWiEJwueKKhXbBrbTVa9G6QxO6lL8HZfRjs+Ww2/YsziMR97y3WXux
-	JULgua42aW0bxk9RIy9j6rpQ1rk0UTJ3jjPIQ2luk1CD/acb+LOblG3vSFxV+IpNfe/fvfcB3Bm
-	waYR36FoRxNT6XRalhObvV0uhm7tGLhEQE6YHrDFqO6I17hcg/Tefe7hJX9XoJ9FfL4QTgixBKD
-	VrxBfA/zyDFWjR6jvl0MKjmNJmpAO/fpuO7GgG9mKqyHx36qjnVSH1TI9JmVwcwh9INmchBywXP
-	Q0NcUNfLmW2UwqV4QIX6kzWs7HXLUgAZ4eifXyucp0PsLv+JDOmZkuC0yqasXwJ+1W95uP5Tvx1
-	SsSPNGZVNB+AzFKjPbLAvI882Y5VIPer8AQLqO8qbaO/cg0yLnnI+nZuzLVX24Zyak8zNw==
-X-Received: by 2002:a05:600c:6610:b0:4bc:9068:fc5a with SMTP id 5b1f17b1804b1-4bdb28c2582mr51462505e9.19.1797720974254;
-        Sat, 19 Dec 2026 14:56:14 -0800 (PST)
-Received: from so61 (p4fed3c15.dip0.t-ipconnect.de. [79.237.60.21])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd03dasm5978583f8f.55.2026.12.19.14.56.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:56:14 -0800 (PST)
-Date: Sat, 19 Dec 2026 23:56:13 +0100
-From: Christian Brauner <christian@brauner.io>
-To: Josef Bacik <josef@bacik.io>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>, 
-	Micah Morton <mortonm@chromium.org>, Paul Moore <paul@paul-moore.com>, 
-	Alexander Mikhalitsyn <alex@amutable.com>, linux-security-module@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Mimi Zohar <zohar@linux.ibm.com>, 
-	Christian Brauner <christian@brauner.io>
-Subject: Re: [PATCH] safesetid: don't print the raw value of a kuid_t
-Message-ID: <20261219-gerne-grabbeigaben-pyjama-ea6152d27298@brauner>
-References: <20261215-b4-safesetid-ids-v1-1-17f381ae737c@bacik.io>
- <ayMGEE8umU+y4T4s@hallyn.com>
- <ayMG6nruT+JAv70w@hallyn.com>
- <1797520657.2b5adf290519e3b8@bacik.io>
- <ayQO+N8BCxSszTEG@hallyn.com>
- <1797527289.bdf261c5d0c570de@bacik.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYbrxsZd
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 26CB61F000D9;
+	Sun, 20 Dec 2026 01:10:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797729047;
+	bh=oGDFxhYPTEeH/zoUZtZBGwi7sHSZ5OBW6cm9b8WL7Jo=;
+	h=From:To:Cc:Subject:Date;
+	b=NYbrxsZd5SHzhHFawnQzAw1XNMJ9CjBFBYaDjWAUphUXnlO9iPD+mIHBk1/XSR5lB
+	 Apt8CoMr1df3vEIGJLgEjR5vzinuv8R/RE1jwoy0fUy2yPHc1F510hjLF4phAuZcRP
+	 Bo6geRYtPpDf5EX5FA8h39u5I2Hlw0QYVy4+IITaj+G2oYijcL7LDHF5TJN4ww4IVE
+	 yWE4UdSmV0TMqAluFDwxi659Bl8FsHEEvDE83sz2kWUPhu3HqwbRLqw+zswZPsyVBo
+	 FO8m/thD5QMEmNibnrEeMY/CaNPBPE6XVSQ0mNJQL4sKPSVl3yHbwlHwOIiFve//+T
+	 PFnY4vlPPg4rw==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	keyrings@vger.kernel.org,
+	linux-crypto@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-security-module@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Kees Cook <kees@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Stefan Berger <stefanb@linux.vnet.ibm.com>
+Subject: [PATCH 00/25] tpm: Refurbish tpm_transmit_cmd()
+Date: Sun, 20 Dec 2026 03:10:11 +0200
+Message-ID: <20261220011037.1461168-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -104,22 +84,120 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <1797527289.bdf261c5d0c570de@bacik.io>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 12:15:54PM -0500, Josef Bacik wrote:
-> On Thu, Dec 17, 2026 at 10:34:00AM -0600, Serge E. Hallyn wrote:
-> > Is there a mailing list or git tree where the changes for 'isolated user
-> > namespaces' have been posted for review?
-> 
-> Not yet, Alex is still working on them, they're a required pre-requisite
-> to the cells work. You'll for sure be cc'ed on it when he sends it out.
-> We were hoping to get it out before the holidays but there's weird
-> corner cases that we need to get nailed down, so it may not be until
-> after the holidays. Getting these random silly fixes out first helps
-> keep that series limited to just the feature and not all this prep work
-> + the feature. Thanks,
+OVERVIEW
+========
 
-Plus, it's really wonky to just get at the raw value instead of using
-the proper helpers.
+These are the drivers that anchor these patches together as a whole;
+
+1. In-flight transient kalloc's are bad, unless there is a constrained
+   reason to do them.
+2. HMAC boilerplate makes the in-kernel TPM code obfuscated, and makes
+   in-kernel TPM code unreadable.
+
+BREAKDOWN
+=========
+
+01-06  Unsorted bug fixes.
+07-08  TIS driver latency optimizations.
+09-13  Refurbishment of tpm2-space (/dev/tpmrmX).
+14-20  Reducing allocations with a shared chip->buf.
+21-22  Migrating TPM 2.0 HMAC boilerplate to tpm_transmit_cmd().
+23-25  Adding a new TCG subsystem.
+
+Cc: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linux-hardening@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: linux-security-module@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Kees Cook <kees@kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: Roberto Sassu <roberto.sassu@huawei.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Stefan Berger <stefanb@linux.vnet.ibm.com>
+
+James Bottomley (1):
+  tcg: Add hash and HMAC helpers for TCG algorithm identifiers
+
+Jarkko Sakkinen (24):
+  tpm: vtpm_proxy: Allow the emulator to retry reads and writes
+  tpm: vtpm_proxy: Honor O_NONBLOCK on reads
+  tpm: Drain callbacks when cdev registration fails
+  tpm: ibmvtpm: Release resources when probe fails
+  tpm: Validate the primary before returning its handle
+  tpm2-sessions: Reject mismatched response session attributes
+  tpm: tpm_tis: Avoid redundant TPM_STS reads after waiting for VALID
+  tpm: tpm_tis: Defer the relinquish settling period
+  tpm: Look up command attributes once per TPM space command
+  tpm: Copy only modified data in tpm2_save_space()
+  tpm: Reparent /dev/tpmrmX to chip->dev
+  tpm: Simplify TPM2 space setup and /dev/tpmrmX cleanup
+  tpm: Allocate work_space only for /dev/tpmrmX
+  tpm2-sessions: Resolve handle names before building commands
+  tpm: Reuse a per-chip command buffer
+  tpm2-sessions: Drop TPM2_NAME_SIZE
+  tpm: Use a static parameter body in tpm2_create_primary()
+  tpm-buf: Remove sized buffer support
+  tpm-buf: Remove buf->handles
+  tpm-buf: Make tpm_buf_read*() fallible
+  tpm2-sessions: Trim away the out-of-date documentation
+  tpm: Do HMAC computation in tpm_transmit_cmd()
+  tcg: Move algorithm identifiers to linux/tcg.h
+  MAINTAINERS: Add an entry for the TCG headers
+
+ MAINTAINERS                               |  10 +
+ drivers/char/tpm/st33zp24/st33zp24.c      |   4 +-
+ drivers/char/tpm/tpm-buf.c                | 207 ++----
+ drivers/char/tpm/tpm-chip.c               |  52 +-
+ drivers/char/tpm/tpm-dev.c                |  11 +
+ drivers/char/tpm/tpm-interface.c          |  73 +-
+ drivers/char/tpm/tpm-sysfs.c              |  78 +-
+ drivers/char/tpm/tpm.h                    |  74 +-
+ drivers/char/tpm/tpm1-cmd.c               |  90 +--
+ drivers/char/tpm/tpm2-cmd.c               | 357 ++++-----
+ drivers/char/tpm/tpm2-sessions.c          | 850 +++++++++-------------
+ drivers/char/tpm/tpm2-space.c             | 298 +++-----
+ drivers/char/tpm/tpm_ibmvtpm.c            |  51 +-
+ drivers/char/tpm/tpm_tis_core.c           |  80 +-
+ drivers/char/tpm/tpm_tis_core.h           |   1 +
+ drivers/char/tpm/tpm_vtpm_proxy.c         |  66 +-
+ drivers/char/tpm/tpmrm-dev.c              |  14 +-
+ include/linux/tcg.h                       |  24 +
+ include/linux/tcg_hash.h                  | 157 ++++
+ include/linux/tpm.h                       |  78 +-
+ include/linux/tpm_buf.h                   |  40 +-
+ include/linux/tpm_command.h               |  43 +-
+ lib/crypto/Kconfig                        |   9 +
+ security/integrity/ima/ima_crypto.c       |   4 +-
+ security/keys/trusted-keys/trusted_tpm1.c | 138 ++--
+ security/keys/trusted-keys/trusted_tpm2.c | 172 ++---
+ 26 files changed, 1344 insertions(+), 1637 deletions(-)
+ create mode 100644 include/linux/tcg.h
+ create mode 100644 include/linux/tcg_hash.h
+
+
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+--
+2.47.3
+
