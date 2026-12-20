@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734354;
-	b=p1FGo/KmuL7V1hgAlWqG2bLf4dDM5v4hOlfSfbpsUjierwesQ00Nu3yv8BthAT/UYDIS
-	 V5ZbOerdY70cgDY9ESr8NAkIHPfD1SRdBhkYJv3Lu8Kf+NrSJCkBV5+LZIZcNt+a+R8TR
-	 PJn+lVaZqT1bFxt34c3kqWw9px86iapKVWLRmARFG5BZFleNVAOJSFU6lFCFtsXoPIchQ
-	 9o9haRSYJ2zGUAXYqhpBZcVeBMsff5ppOrfN/6FU2lEnNCwpHszkSDMe0WE0hGmkDwjME
-	 7uq/aKHJueT6ZRUUWoEOCJr0Jn7ruNymiuCn+7GCYMakQDUjdKg5jCQMTeqCS2Dl+Xg==
+	t=1797734366;
+	b=q5M3oobo9yFAn2KY/BOjfC3fHCCan9wXFhZiHaMvGRWjsyBr1uj6ueBXO/jEl9y8Scz1
+	 YHVet4MufAeW1y0WiFKzTGN+CxGVXmWploMj9l0TI4vOCwHuU0iLEufAn/5CulM08BYFw
+	 fQ4OJaTwc7acloEPhrMGlkcdcwHP3qHLNRK0B60Ma39T1vvqIg0OREOl7jLWEHk9sCtQw
+	 zrYpjwvLrHbWslGYJNTAry6YSG+cfiP4T7tHzAA3+i+pdoK5VuIbOOrErAwjVQDKw2Xig
+	 kR1qZ8hN8bR8z9j7eqRajHaWP1y5b8clbvTarHqpPcs2SBLly9DAGnoa+pC/LM1H7+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734366;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xWmzqIQIG11nTCkAWY3RQ1IsSXHv7LXEGOHWQUy+5Os=;
-	b=juxW4GEoLyVhnwBS868LWvgngALJWKl9EV4nqlMeCW4wEvXZBn7PIaHGqn3ppxktwIVa
-	 5S2Iu2HJmIUIE9i9RopRIdElpzcZdscdC3o7p7rRzJDldD55h2f8J/8yaBoXAHgM3BugC
-	 UpvddVVm4Kp6c8o+XDcWDUmDNk8uNI+uYBtnSoqHRGApBPcUuIf3HYb+SCIhYinaevHv+
-	 2t8Bdgu1dRTLkMAQ3eCt6fYxt0O2iF+7uf9MdRE74713MF8XCrevr7Pp0bGUU4r1FOVEG
-	 R8YfuC/a/T9hS8OPwKSZQ9SfuP78Ar9NjEzszW4Izpn0HRW/A0sTmbR+5PIvNrZYsbw==
+	bh=iH/dgQELmtkHgvS2aMT08e8jjPL7zUJC+qYSAhAcMzM=;
+	b=uHZQUL9yNTgtcptc4OyYpaVTdWv6IC7l/O4P1ZlxZEj2uNPiU5MMz1fPJRXerCP3me+8
+	 SnQKj/kQeoZboc53ko9zoA+TiFh/BLTTWwC0E/d2MoXoPmB54NrHslzC37pLNprGVeFOO
+	 +H8cPFQsuFweNOAM42XZuQYQxcW/GAdREkI5MTRmVWvGN2uLItT+cxLybqiijvfxsl+yh
+	 c3FUutEIQVZcCk4Nasul4aTPidiCWT+x0b+P8BBDwfBSIoeGThiw8Yy/b2MJUmy0tNsLC
+	 WSF7qTNOeA312SU8582IL97tw7lK4DI45HwxOLwcsijzBNUcn6IHxTwA2EDTaswHfOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=incRzqeG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwARzXzf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7DF04606A31A;
-	Sun, 20 Dec 2026 02:39:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0EEB8606A6B8;
+	Sun, 20 Dec 2026 02:39:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=incRzqeG
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CFA081F000E4;
-	Sun, 20 Dec 2026 02:39:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwARzXzf
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 57A811F008B5;
+	Sun, 20 Dec 2026 02:39:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734354;
-	bh=xWmzqIQIG11nTCkAWY3RQ1IsSXHv7LXEGOHWQUy+5Os=;
+	s=k20260515; t=1797734365;
+	bh=iH/dgQELmtkHgvS2aMT08e8jjPL7zUJC+qYSAhAcMzM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=incRzqeG6ZOkA+y1ng3VWmntm7hcuawJ/xKokEbqzVBr4s7igfaxBa66cPtyJPo/e
-	 QcyCBYeVPhRyoprwuhTgLoYfwxpFwl4SdnPBL25WUxxVNZ9pZ8rK0qHc9InrIy81LU
-	 Y47mpxsYTY1V//ufdDc+NqDt+uEJFVOeQ82O7oMszk1BtdiVbSie3d86099vmIMzLR
-	 MOi2dhPlmNuuFnUHwKzniOAuoOKeDOFHg689kgUGNX9FhDOWLwMnLC2JtD8aWYcUZE
-	 62CIMJ2x+3s5X3zUsiKHVGauX+SDW34BrOw4TGUeEpX0ZxSql/5DO0Yc0EhuB8kjMp
-	 +UAJnkPd+/Xrw==
+	b=CwARzXzfzegRDyt3FBU6zOqgwS0SmE5Cm2RZt0zdKUrVbh9TzLeehwi07SW1lWj3m
+	 la+4rNgLSMXB7WhQE6SFQkIZ1KCOpBHhCUdTnQsQAODGicjKnrGfe18IyIlTT0yL1R
+	 2WNc5X47Qq2BZ9WMcpn16iNyqf233s7rLNcOvmmLRWp4M5Yqz6gPRezWNcT8DPSehk
+	 R3Fmamav/Q4OPXvR2xbI/6RIugNhWzA8FK10R9RuDjr/j/Q1eqwOOZcKzpwjDcbnz6
+	 9VEQNsIeJRn/kJ04wUsbSYKOo5LHm9ZfVwMpIiYuazSf6aIPoz+rMyMpHAMnJi6348
+	 gH9EmKE7nioWw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -72,9 +72,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH v2 18/25] tpm-buf: Remove sized buffer support
-Date: Sun, 20 Dec 2026 04:37:41 +0200
-Message-ID: <20261220023749.2382873-19-jarkko@kernel.org>
+Subject: [PATCH v2 21/25] tpm2-sessions: Trim away the out-of-date documentation
+Date: Sun, 20 Dec 2026 04:37:44 +0200
+Message-ID: <20261220023749.2382873-22-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220023749.2382873-1-jarkko@kernel.org>
 References: <20261220023749.2382873-1-jarkko@kernel.org>
@@ -91,109 +91,84 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-tpm2_create_primary() was the last user of tpm_buf_init_sized() and
-now builds its parameters from a static body. Remove the function, the
-TPM_BUF_TPM2B flag and the TPM2B branches in tpm_buf_append() and
-tpm_buf_append_handle().
+Trim away the out-of-date documentation. It'll be replaced with up to date
+documentation.
 
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm-buf.c | 26 ++------------------------
- drivers/char/tpm/tpm.h     |  1 -
- include/linux/tpm_buf.h    |  7 ++-----
- 3 files changed, 4 insertions(+), 30 deletions(-)
+ drivers/char/tpm/tpm2-sessions.c | 59 +-------------------------------
+ 1 file changed, 1 insertion(+), 58 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm-buf.c b/drivers/char/tpm/tpm-buf.c
-index 48e2611cf524..47f8e70335ba 100644
---- a/drivers/char/tpm/tpm-buf.c
-+++ b/drivers/char/tpm/tpm-buf.c
-@@ -38,18 +38,6 @@ void tpm_buf_init(struct tpm_buf *buf, u16 tag, u32 ordinal)
- }
- EXPORT_SYMBOL_GPL(tpm_buf_init);
- 
--/**
-- * tpm_buf_init_sized() - Initialize a sized buffer
-- * @buf:	A &tpm_buf
-- */
--void tpm_buf_init_sized(struct tpm_buf *buf)
--{
--	memset(buf, 0, sizeof(*buf));
--	buf->flags = TPM_BUF_TPM2B;
--	buf->length = 2;
--	buf->capacity = sizeof(buf->data);
--}
--
- /**
-  * tpm_buf_reset() - Re-initialize a TPM command
-  * @buf:	A &tpm_buf
-@@ -95,11 +83,7 @@ void tpm_buf_append(struct tpm_buf *buf, const void *new_data, u16 new_length)
- 
- 	memcpy(&buf->data[buf->length], new_data, new_length);
- 	buf->length = total_length;
--
--	if (buf->flags & TPM_BUF_TPM2B)
--		((__be16 *)buf->data)[0] = cpu_to_be16(buf->length - 2);
--	else
--		((struct tpm_header *)buf->data)->length = cpu_to_be32(buf->length);
-+	((struct tpm_header *)buf->data)->length = cpu_to_be32(buf->length);
- }
- EXPORT_SYMBOL_GPL(tpm_buf_append);
- 
-@@ -131,19 +115,13 @@ EXPORT_SYMBOL_GPL(tpm_buf_append_u32);
-  * @handle:	a TPM object handle
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index ed4f9556eef7..422b41a8ca44 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -3,64 +3,7 @@
+  * Copyright (C) 2018 James.Bottomley@HansenPartnership.com
+  * Copyright (C) 2026 Opinsys Oy
   *
-  * Add a handle to the buffer, and increase the count tracking the number of
-- * handles in the command buffer. Works only for command buffers.
-+ * handles in the command buffer.
+- * Cryptographic helper routines for handling TPM2 sessions for
+- * authorization HMAC and request response encryption.
+- *
+- * The idea is to ensure that every TPM command is HMAC protected by a
+- * session, meaning in-flight tampering would be detected and in
+- * addition all sensitive inputs and responses should be encrypted.
+- *
+- * The basic way this works is to use a TPM feature called salted
+- * sessions where a random secret used in session construction is
+- * encrypted to the public part of a known TPM key.  The problem is we
+- * have no known keys, so initially a primary Elliptic Curve key is
+- * derived from the NULL seed (we use EC because most TPMs generate
+- * these keys much faster than RSA ones).  The curve used is NIST_P256
+- * because that's now mandated to be present in 'TCG TPM v2.0
+- * Provisioning Guidance'
+- *
+- * Threat problems: the initial TPM2_CreatePrimary is not (and cannot
+- * be) session protected, so a clever Man in the Middle could return a
+- * public key they control to this command and from there intercept
+- * and decode all subsequent session based transactions.  The kernel
+- * cannot mitigate this threat but, after boot, userspace can get
+- * proof this has not happened by asking the TPM to certify the NULL
+- * key.  This certification would chain back to the TPM Endorsement
+- * Certificate and prove the NULL seed primary had not been tampered
+- * with and thus all sessions must have been cryptographically secure.
+- * To assist with this, the initial NULL seed public key name is made
+- * available in a sysfs file.
+- *
+- * Use of these functions:
+- *
+- * The design is all the crypto, hash and hmac gunk is confined in this
+- * file and never needs to be seen even by the kernel internal user.  To
+- * the user there's an init function tpm2_sessions_init() that needs to
+- * be called once per TPM which generates the NULL seed primary key.
+- *
+- * These are the usage functions:
+- *
+- * tpm2_end_auth_session() kills the session and frees the resources.
+- *	Under normal operation this function is done by
+- *	tpm_buf_check_hmac_response(), so this is only to be used on
+- *	error legs where the latter is not executed.
+- * tpm_buf_append_name() to add a handle to the buffer.  This must be
+- *	used in place of the usual tpm_buf_append_u32() for adding
+- *	handles because handles have to be processed specially when
+- *	calculating the HMAC.  In particular, for NV, volatile and
+- *	permanent objects you now need to provide the name.
+- * tpm_buf_append_hmac_session() which appends the hmac session to the
+- *	buf in the same way tpm_buf_append_auth does().
+- * tpm_buf_fill_hmac_session() This calculates the correct hash and
+- *	places it in the buffer.  It must be called after the complete
+- *	command buffer is finalized so it can fill in the correct HMAC
+- *	based on the parameters.
+- * tpm_buf_check_hmac_response() which checks the session response in
+- *	the buffer and calculates what it should be.  If there's a
+- *	mismatch it will log a warning and return an error.  If
+- *	tpm_buf_append_hmac_session() did not specify
+- *	TPM_SA_CONTINUE_SESSION then the session will be closed (if it
+- *	hasn't been consumed) and the auth structure freed.
++ * Cryptographic helper routines for TCG TPM 2.0 integrity sessions.
   */
- void tpm_buf_append_handle(struct tpm_buf *buf, u32 handle)
- {
- 	if (buf->flags & TPM_BUF_INVALID)
- 		return;
  
--	if (buf->flags & TPM_BUF_TPM2B) {
--		WARN(1, "tpm-buf: invalid type: TPM2B\n");
--		buf->flags |= TPM_BUF_INVALID;
--		return;
--	}
--
- 	tpm_buf_append_u32(buf, handle);
- 	buf->handles++;
- }
-diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
-index ca91762c2f41..29affad08686 100644
---- a/drivers/char/tpm/tpm.h
-+++ b/drivers/char/tpm/tpm.h
-@@ -59,7 +59,6 @@ extern const struct file_operations tpmrm_fops;
- extern struct idr dev_nums_idr;
- 
- ssize_t tpm_transmit(struct tpm_chip *chip, u8 *buf, size_t bufsiz);
--void tpm_buf_init_sized(struct tpm_buf *buf);
- int tpm_get_timeouts(struct tpm_chip *);
- int tpm_auto_startup(struct tpm_chip *chip);
- void tpm_dev_exit(struct tpm_chip *chip);
-diff --git a/include/linux/tpm_buf.h b/include/linux/tpm_buf.h
-index 9d0ed29570cc..57d770887b05 100644
---- a/include/linux/tpm_buf.h
-+++ b/include/linux/tpm_buf.h
-@@ -28,15 +28,12 @@
- #include <linux/types.h>
- 
- enum tpm_buf_flags {
--	/* TPM2B format: */
--	TPM_BUF_TPM2B		= BIT(0),
- 	/* The buffer is in invalid and unusable state: */
--	TPM_BUF_INVALID		= BIT(1),
-+	TPM_BUF_INVALID		= BIT(0),
- };
- 
- /*
-- * A buffer for constructing and parsing TPM commands, responses and sized
-- * (TPM2B) buffers.
-+ * A buffer for constructing and parsing TPM commands and responses.
-  */
- struct tpm_buf {
- 	u8 flags;
+ #include "tpm.h"
 -- 
 2.47.3
 
