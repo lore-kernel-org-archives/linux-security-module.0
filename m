@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734350;
-	b=oh9D+iOUlPwNytpiee1QuH7SoLzsomdpyPqdT2pWhv/nS8bPvnhxwPy3WeoVtipJoPqz
-	 Rx7RMRbjBQboA3UhNIpQyJo+aZeeuSTDZ/A79KJrLYAMZPVzEyhtZ9RtBf2mNO/FXYDVu
-	 pZjBg2pK98FxgMzb4R4XFjY6fbZei5cw6ztzUdnzlmmDtmztZo3X0d51oVWUXCGeiFqtB
-	 h6uFj2tF5dCTnm4GOWYdMVJs+ib9Y4WYP6xT6CP888LghLU1N/g7ozDmz879RX53GldC7
-	 a7pTIQZpGRcpT6qbQ+RUbO/HbTYVGA0j33Ignc9ydIx8hPVw0sB8JM5p1pcpG7dIS4A==
+	t=1797734358;
+	b=YRwbP8VexeqYW1KJ15RwnKtwYR92SFwv+UArgCPUeyXCC1ji6+5L3Z46M6wBtQ9uszlQ
+	 zEp6cw3OZgx/7rGmV51k8mVL7PHagDO5yIhxclKqdkBN30ofUpGkJ+s08hgmIz0UuAKIk
+	 jJpGccoB1LL6ufv/Aku1tJC3nFifY0hic1zCoN0UtNf2ztGBlTbK2+feosMNN5ShizaQT
+	 YZQlcXA7OS8HoRMzWzWLasH8K1KwbJtTvJOSBJWPlnHzAIldRp3/jtAYGWtxQc2yNHGZj
+	 4erra2AJjEelrVXvJH99yfZyavVLE9t2iO38DAZNm7nwWUk3kG/vCc2gm/S9wSA4nvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734358;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pxWFZSPijX+IxU+iXYyzhmAZC8yrI6pIBQbuYLiDZgM=;
-	b=eAu5IF6lVwDn4ts7TfNRI5nBeaowvvIAQlyjiac0tG1622zQLOtc1UgAiBnkO9SSNMuM
-	 1dM4qzUXeF9QLK531MNyKOMuSQksveSyjpQ/kmbmX7W7rN/m9TjZZzVmjprhj3gQnfhZw
-	 S+6ao8hnnok53LDsaDg/3zvCww05sIBg8v0jF8ZJJ4FLQGHtlZFfgrCmarzKRXdgmY5gA
-	 J/0oRcIB/qzJe2eLejR0XpU7DmLMas6e8EFvM5X0Nx2IbPZbBp4p1hN6DHinM3coclGj7
-	 E0UHnOe0YGRhsXbvFU273XMwvpxoGLlUoKh25qLRbqGiZZS/tE4h4iXkouMKkz6IXTg==
+	bh=vQT2n2UmkW0j8Du+DySHZQH1LxglzyitPaFdiVp1VIg=;
+	b=yCHMcxUwusfm6uxb2TfY1DN2e3g7HjOnNIGOYvfjdAnlk7edLhrkASTvS6GiRs4sDRB8
+	 dHV7WzaD4dos+Dony7BseKo8AsFjXTISzsvtaZEWYINC7Wn4z8K9SOLhUXXBH0SZDYvod
+	 zYvSAfWDuPHp+kpjlIjjnxHhhN6v+F9ZZucGCl70/xZ/sL1csm9qgrIaWluL5Y0s4FfDN
+	 Ys2rDIE2e3AqCfJMH9xme21WDAmv1O7fOXkX+PyKRC2UvAS/w9+KwtpczmnI5jVhUaE+W
+	 QcV1mZfZ4ZIvNbP3oS284RD6KDqBm7UWYOhcjiIgYJv5w4ETpNFBse++Bkmwd+DzwDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpU+Hzmm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZdBHiA5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C2C51606A33E;
-	Sun, 20 Dec 2026 02:39:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5748B606A33B;
+	Sun, 20 Dec 2026 02:39:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpU+Hzmm
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D20D61F000DA;
-	Sun, 20 Dec 2026 02:39:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZdBHiA5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9E8BA1F000D9;
+	Sun, 20 Dec 2026 02:39:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734350;
-	bh=pxWFZSPijX+IxU+iXYyzhmAZC8yrI6pIBQbuYLiDZgM=;
+	s=k20260515; t=1797734358;
+	bh=vQT2n2UmkW0j8Du+DySHZQH1LxglzyitPaFdiVp1VIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kpU+HzmmriKhTRt06g3PlcfTRQNPuXp5zfHzvND/asxGbtRMYEFWFIcocb8wyQ52F
-	 NSngWn0kBJDgNYwMIfU6snzOqH+ACE6YjToYZeNtAo0CMfYn83Xzx5IKttAVIZ788d
-	 vItdbQFYJA7geCaBjmj3Z3akvBmZXpKYYTfYyAirs02nxr+ZfQH8JXJZ1ArK0G89N0
-	 zW393/m+h3pmMDCb0g8kwDdsxTu7R5bewBNBcfTQSy8A8zlihRI9amhR74paHhwgOQ
-	 Xk7CiK+ThowbKgbTJtY6hcz+mWHAvvFWhP+CbMNgtvEhPHB5MWHZm1Fbbctp3+WYAt
-	 z16yUMa4X5Iug==
+	b=BZdBHiA5i1+SDXBO5+7f4FWj7whDLoD4jVefbY1GxA3bRchqWYm7MntC39Bdyfzml
+	 SdjgLpZhz2eW9yByrtJ3DVe/UfGH2SjoMBm8P1/Kaf6VNgMrrN+JLRc5rr6fR0MFwE
+	 cUUyO9eMXTikI8yy6b7R4ax3ZrE7vVaPnzeU6WWD0IqzAYCY7U1pfBR5sxvQP63yQ/
+	 /+iGIu5PdcExIQe5xkz5lXlJj3uSWZvN0m6fhzVvX+dYFaEiTLSxDgWDteI09dcaFU
+	 uD+tUAiATFT8C1HBQQcp8+65R1J8mlnwJZ31rA+nmjm7FMIOWT3HLdas5Mj1eDs8ms
+	 VZseJFZ3VKM5Q==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -72,9 +72,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH v2 17/25] tpm: Use a static parameter body in tpm2_create_primary()
-Date: Sun, 20 Dec 2026 04:37:40 +0200
-Message-ID: <20261220023749.2382873-18-jarkko@kernel.org>
+Subject: [PATCH v2 19/25] tpm-buf: Remove buf->handles
+Date: Sun, 20 Dec 2026 04:37:42 +0200
+Message-ID: <20261220023749.2382873-20-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220023749.2382873-1-jarkko@kernel.org>
 References: <20261220023749.2382873-1-jarkko@kernel.org>
@@ -91,176 +91,242 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-TPM2_CreatePrimary allocates an 8 KiB scratch buffer for 40 bytes of
-constant parameters. Append a packed big-endian structure instead.
-Derive both TPM2B lengths from their contents and check the total size
-at build time.
+chip->cc_attrs_tbl already gives the number of handles for each TPM 2.0
+command. Use it to locate the authorization area instead of counting
+handles in buf->handles.
+
+The TPM supplies the handle count. Before updating an existing session
+area, check that its size field fits and that the area accounts for all
+bytes after the handles. Reject invalid buffers before transmission.
 
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm2-sessions.c | 139 ++++++++++++++-----------------
- 1 file changed, 62 insertions(+), 77 deletions(-)
+ drivers/char/tpm/tpm-buf.c                | 18 -----------
+ drivers/char/tpm/tpm-interface.c          |  2 ++
+ drivers/char/tpm/tpm.h                    |  6 ++++
+ drivers/char/tpm/tpm2-cmd.c               |  2 +-
+ drivers/char/tpm/tpm2-sessions.c          | 37 ++++++++++++++++++-----
+ drivers/char/tpm/tpm2-space.c             |  9 +++---
+ include/linux/tpm_buf.h                   |  6 ++--
+ security/keys/trusted-keys/trusted_tpm2.c |  2 +-
+ 8 files changed, 46 insertions(+), 36 deletions(-)
 
+diff --git a/drivers/char/tpm/tpm-buf.c b/drivers/char/tpm/tpm-buf.c
+index 47f8e70335ba..ce8177643615 100644
+--- a/drivers/char/tpm/tpm-buf.c
++++ b/drivers/char/tpm/tpm-buf.c
+@@ -19,7 +19,6 @@ static void __tpm_buf_reset(struct tpm_buf *buf, u16 tag, u32 ordinal)
+ 	buf->flags = 0;
+ 	buf->length = sizeof(*head);
+ 	buf->capacity = sizeof(buf->data);
+-	buf->handles = 0;
+ 	head->tag = cpu_to_be16(tag);
+ 	head->length = cpu_to_be32(sizeof(*head));
+ 	head->ordinal = cpu_to_be32(ordinal);
+@@ -109,23 +108,6 @@ void tpm_buf_append_u32(struct tpm_buf *buf, const u32 value)
+ }
+ EXPORT_SYMBOL_GPL(tpm_buf_append_u32);
+ 
+-/**
+- * tpm_buf_append_handle() - Add a handle
+- * @buf:	&tpm_buf instance
+- * @handle:	a TPM object handle
+- *
+- * Add a handle to the buffer, and increase the count tracking the number of
+- * handles in the command buffer.
+- */
+-void tpm_buf_append_handle(struct tpm_buf *buf, u32 handle)
+-{
+-	if (buf->flags & TPM_BUF_INVALID)
+-		return;
+-
+-	tpm_buf_append_u32(buf, handle);
+-	buf->handles++;
+-}
+-
+ /**
+  * tpm_buf_read() - Read from a TPM buffer
+  * @buf:	&tpm_buf instance
+diff --git a/drivers/char/tpm/tpm-interface.c b/drivers/char/tpm/tpm-interface.c
+index d90643aecb94..4bdaec22ec06 100644
+--- a/drivers/char/tpm/tpm-interface.c
++++ b/drivers/char/tpm/tpm-interface.c
+@@ -309,6 +309,8 @@ ssize_t tpm_transmit_cmd(struct tpm_chip *chip, size_t min_rsp_body_length, cons
+ 	ssize_t len;
+ 	int err;
+ 
++	if (buf->flags & TPM_BUF_INVALID)
++		return -E2BIG;
+ 	len = tpm_transmit(chip, buf->data, sizeof(buf->data));
+ 	if (len < 0)
+ 		return len;
+diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
+index 29affad08686..80581b23c18c 100644
+--- a/drivers/char/tpm/tpm.h
++++ b/drivers/char/tpm/tpm.h
+@@ -123,6 +123,12 @@ void tpm2_shutdown(struct tpm_chip *chip, u16 shutdown_type);
+ unsigned long tpm2_calc_ordinal_duration(u32 ordinal);
+ int tpm2_probe(struct tpm_chip *chip);
+ int tpm2_find_cc(struct tpm_chip *chip, u32 cc);
++
++static inline unsigned int tpm2_cmd_handles(u32 attrs)
++{
++	return (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
++}
++
+ int tpm2_space_init(struct tpm_space *space);
+ void tpm2_space_free(struct tpm_space *space);
+ void tpm2_space_flush(struct tpm_chip *chip, const struct tpm_space *space);
+diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
+index 7fb2d867a533..20573fa84bb9 100644
+--- a/drivers/char/tpm/tpm2-cmd.c
++++ b/drivers/char/tpm/tpm2-cmd.c
+@@ -186,7 +186,7 @@ int tpm2_pcr_extend(struct tpm_chip *chip, u32 pcr_idx,
+ 			return rc;
+ 		tpm_buf_append_hmac_session(chip, 0, NULL, 0);
+ 	} else {
+-		tpm_buf_append_handle(buf, pcr_idx);
++		tpm_buf_append_u32(buf, pcr_idx);
+ 		tpm_buf_append_auth(chip, NULL, 0);
+ 	}
+ 
 diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index e285ecc01384..0ccf7bb7497c 100644
+index 0ccf7bb7497c..32f05913d78b 100644
 --- a/drivers/char/tpm/tpm2-sessions.c
 +++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -1236,93 +1236,78 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
- 			       u32 *handle, u8 *name)
+@@ -244,7 +244,7 @@ int tpm_buf_append_name(struct tpm_chip *chip, u32 handle, u8 *name,
+ #endif
+ 
+ 	if (!tpm2_chip_auth(chip)) {
+-		tpm_buf_append_handle(buf, handle);
++		tpm_buf_append_u32(buf, handle);
+ 		return 0;
+ 	}
+ 
+@@ -282,14 +282,37 @@ void tpm_buf_append_auth(struct tpm_chip *chip, u8 *passphrase,
+ 			 int passphrase_len)
  {
--	struct tpm_buf *template __free(kfree) = NULL;
-+	/*
-+	 * User space must be able to recreate and certify the NULL primary.
-+	 * Follow TCG TPM v2.0 Provisioning Guidance for the SRK ECC key H
-+	 * template (H has zero size unique points).
-+	 */
-+	static const struct {
-+		struct {
-+			__be16 size;
-+			struct {
-+				__be16 user_auth_size;
-+				__be16 data_size;
-+			} __packed sensitive;
-+		} __packed in_sensitive;
-+		struct {
-+			__be16 size;
-+			struct {
-+				__be16 object_type;
-+				__be16 name_alg;
-+				__be32 object_attributes;
-+				__be16 auth_policy_size;
-+				struct {
-+					struct {
-+						__be16 algorithm;
-+						__be16 key_bits;
-+						__be16 mode;
-+					} __packed symmetric;
-+					__be16 scheme;
-+					__be16 curve_id;
-+					__be16 kdf;
-+				} __packed parameters;
-+				struct {
-+					__be16 x_size;
-+					__be16 y_size;
-+				} __packed unique;
-+			} __packed public_area;
-+		} __packed in_public;
-+		__be16 outside_info_size;
-+		__be32 creation_pcr_count;
-+	} __packed body = {
-+		.in_sensitive.size = cpu_to_be16(sizeof(body.in_sensitive.sensitive)),
-+		.in_public.size = cpu_to_be16(sizeof(body.in_public.public_area)),
-+		.in_public.public_area = {
-+			.object_type = cpu_to_be16(TPM_ALG_ECC),
-+			.name_alg = cpu_to_be16(TPM_ALG_SHA256),
-+			.object_attributes = cpu_to_be32(TPM2_OA_NULL_KEY),
-+			.parameters = {
-+				.symmetric = {
-+					.algorithm = cpu_to_be16(TPM_ALG_AES),
-+					.key_bits = cpu_to_be16(AES_KEY_BITS),
-+					.mode = cpu_to_be16(TPM_ALG_CFB),
-+				},
-+				.scheme = cpu_to_be16(TPM_ALG_NULL),
-+				.curve_id = cpu_to_be16(TPM2_ECC_NIST_P256),
-+				.kdf = cpu_to_be16(TPM_ALG_NULL),
-+			},
-+		},
-+	};
  	struct tpm_buf *buf = tpm_chip_buf(chip);
- 	int rc;
+-	/* offset tells us where the sessions area begins */
+-	int offset = buf->handles * 4 + TPM_HEADER_SIZE;
++	const struct tpm_header *head = (const void *)buf->data;
++	u32 cc = be32_to_cpu(head->ordinal);
+ 	u32 len = 9 + passphrase_len;
++	size_t offset;
++	int i;
++
++	i = tpm2_find_cc(chip, cc);
++	if (i < 0) {
++		dev_err(&chip->dev, "command 0x%08x not found\n", cc);
++		buf->flags |= TPM_BUF_INVALID;
++		return;
++	}
++
++	/* The sessions area begins after the command handles. */
++	offset = TPM_HEADER_SIZE + sizeof(u32) * tpm2_cmd_handles(chip->cc_attrs_tbl[i]);
  
--	template = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
--	if (!template)
--		return -ENOMEM;
-+	static_assert(sizeof(body) == 40);
+ 	if (tpm_buf_length(buf) != offset) {
+-		/* not the first session so update the existing length */
+-		len += get_unaligned_be32(&buf->data[offset]);
+-		put_unaligned_be32(len, &buf->data[offset]);
++		u32 size;
++
++		/* The TPM supplies the handle count, not the caller. */
++		if (offset + sizeof(size) > buf->length) {
++			buf->flags |= TPM_BUF_INVALID;
++			return;
++		}
++
++		size = get_unaligned_be32(&buf->data[offset]);
++		if (size < 9 || size != buf->length - offset - sizeof(size)) {
++			buf->flags |= TPM_BUF_INVALID;
++			return;
++		}
++		put_unaligned_be32(size + len, &buf->data[offset]);
+ 	} else {
+ 		tpm_buf_append_u32(buf, len);
+ 	}
+@@ -600,7 +623,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip)
  
- 	tpm_buf_init(buf, TPM2_ST_SESSIONS, TPM2_CC_CREATE_PRIMARY);
--	tpm_buf_init_sized(template);
--
--	/*
--	 * create the template.  Note: in order for userspace to
--	 * verify the security of the system, it will have to create
--	 * and certify this NULL primary, meaning all the template
--	 * parameters will have to be identical, so conform exactly to
--	 * the TCG TPM v2.0 Provisioning Guidance for the SRK ECC
--	 * key H template (H has zero size unique points)
--	 */
--
--	/* key type */
--	tpm_buf_append_u16(template, TPM_ALG_ECC);
--
--	/* name algorithm */
--	tpm_buf_append_u16(template, TPM_ALG_SHA256);
--
--	/* object properties */
--	tpm_buf_append_u32(template, TPM2_OA_NULL_KEY);
--
--	/* sauth policy (empty) */
--	tpm_buf_append_u16(template, 0);
--
--	/* BEGIN parameters: key specific; for ECC*/
--
--	/* symmetric algorithm */
--	tpm_buf_append_u16(template, TPM_ALG_AES);
--
--	/* bits for symmetric algorithm */
--	tpm_buf_append_u16(template, AES_KEY_BITS);
--
--	/* algorithm mode (must be CFB) */
--	tpm_buf_append_u16(template, TPM_ALG_CFB);
--
--	/* scheme (NULL means any scheme) */
--	tpm_buf_append_u16(template, TPM_ALG_NULL);
--
--	/* ECC Curve ID */
--	tpm_buf_append_u16(template, TPM2_ECC_NIST_P256);
--
--	/* KDF Scheme */
--	tpm_buf_append_u16(template, TPM_ALG_NULL);
--
--	/* unique: key specific; for ECC it is two zero size points */
--	tpm_buf_append_u16(template, 0);
--	tpm_buf_append_u16(template, 0);
--
--	/* END parameters */
--
--	/* primary handle */
- 	tpm_buf_append_u32(buf, hierarchy);
- 	tpm_buf_append_empty_auth(buf, TPM2_RS_PW);
--
--	/* sensitive create size is 4 for two empty buffers */
--	tpm_buf_append_u16(buf, 4);
--
--	/* sensitive create auth data (empty) */
--	tpm_buf_append_u16(buf, 0);
--
--	/* sensitive create sensitive data (empty) */
--	tpm_buf_append_u16(buf, 0);
--
--	/* the public template */
--	tpm_buf_append(buf, template->data, template->length);
--
--	/* outside info (empty) */
--	tpm_buf_append_u16(buf, 0);
--
--	/* creation PCR (none) */
--	tpm_buf_append_u32(buf, 0);
-+	tpm_buf_append(buf, &body, sizeof(body));
+ 	attrs = chip->cc_attrs_tbl[i];
  
- 	rc = tpm_transmit_cmd(chip, 0, "TPM2_CreatePrimary");
-+	if (rc)
-+		return rc;
+-	handles = (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
++	handles = tpm2_cmd_handles(attrs);
+ 	if (handles > AUTH_MAX_NAMES) {
+ 		ret = -EIO;
+ 		goto err;
+diff --git a/drivers/char/tpm/tpm2-space.c b/drivers/char/tpm/tpm2-space.c
+index 4ad6ae69c413..8b69002c0fcb 100644
+--- a/drivers/char/tpm/tpm2-space.c
++++ b/drivers/char/tpm/tpm2-space.c
+@@ -209,7 +209,7 @@ static int tpm2_map_command(struct tpm_chip *chip, u32 attrs, u8 *cmd)
+ 	__be32 *handle;
+ 	int i;
  
--	if (rc == TPM2_RC_SUCCESS)
--		rc = tpm2_parse_create_primary(chip, buf, handle, hierarchy,
--					       name);
--
--	return rc;
-+	return tpm2_parse_create_primary(chip, buf, handle, hierarchy, name);
- }
+-	nr_handles = (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
++	nr_handles = tpm2_cmd_handles(attrs);
  
- static int tpm2_create_null_primary(struct tpm_chip *chip)
+ 	handle = (__be32 *)&cmd[TPM_HEADER_SIZE];
+ 	for (i = 0; i < nr_handles; i++, handle++) {
+@@ -226,7 +226,7 @@ static int tpm_find_and_validate_cc(struct tpm_chip *chip, const void *cmd,
+ 				    size_t len, u32 *cc_attrs)
+ {
+ 	const struct tpm_header *header = cmd;
+-	unsigned int nr_handles;
++	size_t handle_bytes;
+ 	u32 cc, attrs;
+ 	int i;
+ 
+@@ -242,9 +242,8 @@ static int tpm_find_and_validate_cc(struct tpm_chip *chip, const void *cmd,
+ 	}
+ 
+ 	attrs = chip->cc_attrs_tbl[i];
+-	nr_handles =
+-		4 * ((attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0));
+-	if (len < TPM_HEADER_SIZE + 4 * nr_handles) {
++	handle_bytes = sizeof(u32) * tpm2_cmd_handles(attrs);
++	if (len < TPM_HEADER_SIZE + 4 * handle_bytes) {
+ 		dev_dbg(&chip->dev, "%s: insufficient command length %zu",
+ 			__func__, len);
+ 		return -EINVAL;
+diff --git a/include/linux/tpm_buf.h b/include/linux/tpm_buf.h
+index 57d770887b05..5f386968630f 100644
+--- a/include/linux/tpm_buf.h
++++ b/include/linux/tpm_buf.h
+@@ -36,11 +36,10 @@ enum tpm_buf_flags {
+  * A buffer for constructing and parsing TPM commands and responses.
+  */
+ struct tpm_buf {
+-	u8 flags;
+-	u8 handles;
++	u16 flags;
+ 	u16 length;
+ 	u16 capacity;
+-	u8 data[TPM_BUFSIZE - 2 * sizeof(u8) - 2 * sizeof(u16)];
++	u8 data[TPM_BUFSIZE - 3 * sizeof(u16)];
+ } __aligned(4);
+ 
+ static_assert(sizeof(struct tpm_buf) == TPM_BUFSIZE);
+@@ -57,6 +56,5 @@ void tpm_buf_append_u32(struct tpm_buf *buf, const u32 value);
+ u8 tpm_buf_read_u8(struct tpm_buf *buf, off_t *offset);
+ u16 tpm_buf_read_u16(struct tpm_buf *buf, off_t *offset);
+ u32 tpm_buf_read_u32(struct tpm_buf *buf, off_t *offset);
+-void tpm_buf_append_handle(struct tpm_buf *buf, u32 handle);
+ 
+ #endif
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index b7df2cad983a..564749028eda 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -533,7 +533,7 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 			tpm_buf_append_hmac_session(chip, TPM2_SA_ENCRYPT,
+ 						    NULL, 0);
+ 		} else  {
+-			offset = buf->handles * 4 + TPM_HEADER_SIZE;
++			offset = TPM_HEADER_SIZE + sizeof(blob_handle);
+ 			head = (struct tpm_header *)buf->data;
+ 			if (tpm_buf_length(buf) == offset)
+ 				head->tag = cpu_to_be16(TPM2_ST_NO_SESSIONS);
 -- 
 2.47.3
 
