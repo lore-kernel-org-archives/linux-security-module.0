@@ -1,101 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797787406;
-	b=4xvYqQEy/0ft/4ZCTBHPu8qUiKu1AG74PB9LgsyyT/58va/bpupJkb0eEaprmP/xNDHu
-	 tGASJAFytOlF00a/wFM1oNkp40SdWJicOpZUsK1Af9rxKteMiC2CzGJB1qyCFzkgG01rH
-	 qF4e1Im23/i/DD1P/yrh9Ktzw75xC2xpcSIbsaVV9Hj0AYjVoCvBnnYSUIThOTU55/7Ti
-	 J4Tv97v8JQrrweKSaqAlMt4zrgkNUy/FR4Gk4drL4rTz+xtnTE/2R9XBIFqjOGFcmHDWc
-	 IYJX1kbYOpe8vF79DmowhdDcJe7GWdIDpZqKUsOkrFbGa36uhUva7esIXI67v//5gXA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787406;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797787642;
+	b=3AbKmaEf9uzv7Yn/e/ltLX9kAn0+rCagMkTUc/X+FUV4s0h6AjxG679dF8WzQuBrKrPn
+	 eFyeWbdhLm1oQq6apu7DP5hUyGW8uFpEKSlN4CBpq1HQybjmfvOtpuAxSeHTgJbrC03Tq
+	 4IUTcKUoxea0nhK00V0O82ep90HTh2eeJmOUVaEy+p2F5muKK9SF0yiFXUKTQY0o0IGxY
+	 Hg+GKNIUyw0g2Y/pHjTAV+hgiE4AQSXpuF2JBKUzF65/eGabxs4elx+gdeM+2kIAiA0IN
+	 sedauw6BOiGSjRDOsTrvgh6LFXc05S0lQEZE120BUCVOyyE/PZ/cNzU6BPnSRgFUsFw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787642;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GA0Jc7zFIyjeFdXFpZsN6omUNMtjf80MwuGuOHOrfvQ=;
-	b=IbOTc6B19IT23IkI55cz81GfOQnElvZcfhwja4G0JFQVdmIk+TrxOHFddzSZaOZOCDM3
-	 Zpnm0cewqPqZAaEk0v72tcfjHfHqmqGvhp5OCdBxdZiV9hH+YF9zK2zwYjIeSuYXIhU4O
-	 tH3CVc/eBWP+64MB/XmS5a793esoJHc/OaAPT3fZ58YbArC1M8lwi79FrTxO5I2JDo2+f
-	 GT9/cMj/3kl2cH3XV8x/3seDmT8GB0hp65h+i+0Rzv2Y9mfn4xR/0LL3Ia380gumLtwgV
-	 XdQvVrb+ArfpHal6+QtkOcjl7wiehGtOq5lmuI+TTs2/Wp7mXCX1YssdZCxm81sz2eQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=TmGfVXW3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=qyiX26jNdjDs7YlpykznDpef49kso6V8IGQYqEsI0ng=;
+	b=MRUoSoZx0VQmYqomXexVqwN/tuHQTdYkCkce0GNeeHxlz1nEL7tROQA71o50NUhkPsp3
+	 wdvIJViZXAjQAOoBJGgXdZfZF/FVR7x3KsSX+Ca9ivp7jvUF47a6AeD1cHL+zbbBL5XVT
+	 Dy+3kaGSl36UKJQu26tpyhkmqfH/N+dRkil6+4jQMyxzhVOdHWMAsZVArMe9wNGSBH4yu
+	 GJf307q9FZYKBUBhxVTeKk/obMajEo9UsGT5xxY8pf9fTStrkfoUM9fMjXv11U/Pge+3b
+	 Unci+i4eQvzGXxyDAgStednjFIdZfoiTWa++MltkvHTJ4ItTL4yZkezIdPWfKP51BAg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=C4GWYFX0;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D9B5606A33C
-	for <linux-security-module@vger.kernel.org>; Sun, 20 Dec 2026 17:23:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D9B5606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F210E606A337
+	for <linux-security-module@vger.kernel.org>; Sun, 20 Dec 2026 17:27:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F210E606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=TmGfVXW3
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so1943067a12.1
-        for <linux-security-module@vger.kernel.org>; Sun, 20 Dec 2026 09:23:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797787405; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FcIKLCpFpwq7f4TdFX4aLmFfgwkBsm+vmZm9gj/ESjP7cNMbqwxMEW7jX8DZDiMTPz
-         qSIe48VU+eFGPWTrwcd+FSDlZSLe17gC8vwajHtHUUNmCY2Nqse5qmDFE7t+nkGFg1F6
-         WjII2nKGEYPwhYnQaf+4KMiwL02Um/15JKr+ifDOlus+zzUVdD+oj3PcXntG/g5qcww+
-         CERhw5N9tnSu8sv7Waw9EP0DpyhRB+euNOzsgIypDyHtcsEEaWUkMFd5v4EnevD8Ey8k
-         1fkcKSIEylc52W4/MB3Qxvvlw3HH1RZJf+WGxlmzkADtjAA4IEljeaR4wskvMHKlz7LZ
-         uJmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=GA0Jc7zFIyjeFdXFpZsN6omUNMtjf80MwuGuOHOrfvQ=;
-        fh=9o+dpTtaSnHSQfj7tJiPqwUAbBdG+uXmCZqGVC8arMU=;
-        b=JPCdVsc60P6VJuQG9COym3PN3npYgSVJ0W7fIUpGBbVJIzKH52g1JTNnhMOLveqZVR
-         GLH7ZHjv3iGkM6CrHhNkYDluzGGn3tDPZYr/tj7lCWnzb1Zo3G6GQp9lck2rAs9wy9Wt
-         n4JB/HQiT4tL0o+Zir102q9Fbe07/g5x7JvcrHe4nBu19dWUYyiQt/9FVYOMpYIQ3yuK
-         X+fG7SuS8ZPiVKFCoRjPRM0tw7JK9e/TACyWboxpjgRwkRfoXBUsyDph3LtcIJ7rBOa8
-         tPR3bJC4EOnt0mVlcYaaRcpRNKidRa/JM/PuR5NnQqpgaEJozmRVrP6LNBB+Mn+quvr2
-         0nQw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=C4GWYFX0
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso2268465f8f.2
+        for <linux-security-module@vger.kernel.org>; Sun, 20 Dec 2026 09:27:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1797787405; x=1798392205; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GA0Jc7zFIyjeFdXFpZsN6omUNMtjf80MwuGuOHOrfvQ=;
-        b=TmGfVXW3NEjTdQR9G70ue1jWGuC1dNLA1T2Y0xkpAEOQTQMqkWVnr+dQLnDGF3P/1H
-         HbDydzL9s+ity0A3DAvA2VH/BEyclqidWN+iXjO8+ixKdH7qhvvhvxzsldzC00VoLxgN
-         RiE2Xh6HfOUX0JmXfmC2BmD6YokZE8ZVc+ySd8QFd0enx/4ri8vZcEZJxFhNuNBOf9Lb
-         KQO7dWVxgPpM2ZqsqgobVuXoEA/9VybHHhFpN6r9kO0J2kjtyK/kaxGXqeKQf4jq48JS
-         y0SgImzo0GgNn/wt+DyhCWpBz7il3hFWdnvjTCG1Kj2t1h7CGH6cBJhYZubG1UC/PXuS
-         9jfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797787405; x=1798392205;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=chrisdown.name; s=google; t=1797787640; x=1798392440; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GA0Jc7zFIyjeFdXFpZsN6omUNMtjf80MwuGuOHOrfvQ=;
-        b=Kk9LVfMxuRfU6JwZ6jMOgVx+B9RNaGyldZtvG67nYtQ1E9hte+VoImKxf83XDuHXRE
-         fECyt2qHtuVcikPHQS74/I+AyR7EFAjRi4bW2eEbyrf59KjbDSPp2hd6kwRHHteQdfPr
-         xZ8DeGmqsgdPcMsxV8xgOAXt8TZ9cKM60xN1wD5HUk3RVvIW7oHHvjF8pAPXEIqEhCer
-         2Jrjx5xWIywtc7cu57z+5dasyJvruwHHv8fxxQYM5zcpsyVTlLDQTEtyEks0nIN8U/BT
-         49Mm3c6EuOCSRMor2+6z/w2z1WLGza/k3O3LLQ9zav2flI8bBsmTKYv+7MgwLU1hIKIT
-         14OQ==
-X-Forwarded-Encrypted: i=1; AL+hErF8gRxFSxeEMl91aCm+WDD1Cm4EhbIIdwsYPLG4KENqd7sC6ufFUjWhQPe/kGcp8PFjYvNiQ6ZTkkc/pA7S3uzI1mhLdJQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPZMAxLO75zbbkYcOfI5Ij4fg2Cmd8LRnnBbCuSYEm7escypBp
-	ytMdzApu1uoiUp05fJHJwfG3bsVOAhDhwUp8vClGjEp2soS2KRkA+Ia2N3a+fUb8jl+nU28F/ps
-	o9FZ9Zo4olV0FVWNPEXjsmvMQvAbaHCfHqPZBEI2D
-X-Gm-Gg: AZFdTZfQI7vvXhy+sxlKn/wLesLJi95sc5g4SnNDAs1X6ZW0EKztd2Ai010e2zOulCY
-	rRhJ3Qe1dVQ6gTLE0gvRitF+8zVoUGgN8qbrifNi9WBuoC592CmKdpWh/I903533LeIy+Btr0AK
-	3XJBegxyxOqiIrm3Zg6+JyPh70wIfAZEIS3lS1NRrAKuxQPk34hnaow/COUnxYC0pjhIoxBu8xl
-	k9zGzMMd024TyUeDIMNZ6nO/p8wEOv63MmLr9xlSXzzqRR7oY+nxHA18itydwLCinf7nLL3n5bL
-	2gqFFTwNysAged8NMKGz5xXhtLejAzwg3c9ahVNd0Q+V7vj5emP8CduDitYp7dxrqWxcxf2pVsu
-	Zi0wtWS09DvZECDeTO/Vfu1VpJS8n8jbq7ur49PzfJxlnbWy283omEALj6yKefY+PDWv/PQB/1H
-	QRtrKt3qM99XtTefJtYMC01ylmC6E9hkRECeGHGW4u4bml8GqT5w==
-X-Received: by 2002:a17:90b:380a:b0:3b9:c457:2c98 with SMTP id
- 98e67ed59e1d1-3b9c4573abdmr2717474a91.5.1797787405555; Sun, 20 Dec 2026
- 09:23:25 -0800 (PST)
+        bh=qyiX26jNdjDs7YlpykznDpef49kso6V8IGQYqEsI0ng=;
+        b=C4GWYFX098bMixDfScFk1O5CTwQmV1YA6w0FW4bwMy0aeM9f+WMU594gHiN/rbEOQE
+         OAaGVFl9fbYaLhhUlD00u0Ye6HzhBCxY5gOAQQMXwkkPLWausgM7NqauVpTd+/Yc+kc8
+         DlNQwneQj06KMi9Vr9BaO0Rh1tCPFtobtLePc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797787640; x=1798392440;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qyiX26jNdjDs7YlpykznDpef49kso6V8IGQYqEsI0ng=;
+        b=2cWKNLUsctgzKTsJweBbqadUcnCOWG091ntN5sgxulWxHPP3k9AHk6jPZLpmmstfqM
+         iStHfx5VpwPRuUYYLlFrkceze8BHEM7e3x5fJrjrAxoyMyokmUPxITsMiws5w7ZfZuu8
+         bAXcQjCzawdD63x8tvXRpKNxo7tqVChk+VI8fZzPAEhKnhgEwQm60ykDQ6co0pZNfYUJ
+         nnvv5Ibs0vZUfEqHQZI6+4iXkkQLTW3QbjluAnfSAtc6e3twGFmyRe5FkxlhApeF5Q7Z
+         7PkCqR0wloNLTtoWFb6z/f1pgCE0QKL4RYyk0jqOIwGnjjqj+uzGMbK6uKOJAuII3Cd3
+         80ow==
+X-Forwarded-Encrypted: i=1; AL+hErH0uafULcSTieBBcPeEw93gA8EfixMqQmOV0OfTcoo5+fjS3KVqC8HtObYNo5dCKOEiOzzIXx8mbl3/Hv7FGmr0X88lzrk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGX/mTggGfbtME42OItpYidqqNH2ZYGEhmLswxbDZT6DIRnMQ0+
+	jiSTNdx9P4YW17kzxnkE7bi0G4z7vSMwo9SKLGhkxTzL/fwB129OEkVIcXTfLj9HwXk=
+X-Gm-Gg: AZFdTZexzSTq2OC1oUtuKT80Dp3EsC19hv52fd9XQjdhMruMXFTpNWeNF+LZF3izC/N
+	425UjdCwDn0w+0UyJ0OsJO4lTypHAJ81AkAERyQJxZka4lwaiA1ZMEF32KlWEUllbifUwmBp3nA
+	IRXo5FiwpIMhe4l31qPBVR7oasjyNi99Q9nU34dW9B0OGfXhsAeLofOurqCsUch1LI4fy2OEIxN
+	pu5c5HiXV/kyY8R1+69KyuqbqTCjYLesQhIT66BW7J8cOkQTaRxW6i1d4XNooxaGdoFwWryRzk6
+	Jk8/910TooKuKviSnSDgSURcugZWxplQjMgeyKIsAsLdI5efG9O7OyXAJISuvETbBvCvso75tAf
+	kXZlrgR/uBaitpVA+piaj02NMsfAcK8JxJjrc9Cc6+oz9gTsyU1Iuh0mZhFb4zsSIX+cStkSioB
+	l47edDHhfi6+//3LgqYSqcHAWLT5DSXFRV33p+lR+EkeBHXJMFcRMcrWzKaThQdnyoRL+MD6rFW
+	NWlP5ZRvnDYmbZI2ygHzK4rWoT266E0oZhUwFiJwUmFw7pDXclb/e2US6k88s8LPcHuStdCFJ/N
+	vQ4Hb6OBShsqaLgtfiyEyl6vQtOkQ6fDD3jXT0K2kh5EAskELs3eNjFkxrsGvr9vvosJXQjMR3c
+	Bxl1SnNy5kk7dEeKfWKFqzYXpmmxdFk05ttZUfcJsPD4pKgDMJsiYp8AzUt9T+k1AghgaKP9tQG
+	EQP+Azy3mNBtoq9P8dVw7Av+ZYdn2Za2xC6b+SgdwerC20kh0gIItbr35wFmnotdK3T+d6PYfHF
+	wKpzxYP/uIsFVf2t/tn/q44SQWZ+ItdZKCgKRFB2oY=
+X-Received: by 2002:a5d:5d11:0:b0:4b7:6dcb:e90c with SMTP id ffacd0b85a97d-4eee13230f4mr8126712f8f.17.1797787640282;
+        Sun, 20 Dec 2026 09:27:20 -0800 (PST)
+Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm12109754f8f.9.2026.12.20.09.27.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 09:27:19 -0800 (PST)
+Date: Sun, 20 Dec 2026 09:27:16 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>
+Cc: Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH v5 0/5] mseal sysmap: Choose system mapping sealing at boot
+Message-ID: <cover.1797787473.git.chris@chrisdown.name>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -105,186 +133,104 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117101845.2523770-1-mic@digikod.net> <20261117101845.2523770-2-mic@digikod.net>
- <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
- <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
- <axwoL9x/q2WJSkvN@hallyn.com> <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
- <20261219.phepheiYa2ih@digikod.net>
-In-Reply-To: <20261219.phepheiYa2ih@digikod.net>
-From: Paul Moore <paul@paul-moore.com>
-Date: Sun, 20 Dec 2026 12:23:14 -0500
-X-Gm-Features: Aa3M54oiGFpFoHe1KWt_G32H6_F-mYls4dAzIn7SPa5COJHcZnAL7wtxKgeADF8
-Message-ID: <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-To: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Georgia Garcia <georgia.garcia@canonical.com>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	James Morris <jmorris@namei.org>, John Johansen <john.johansen@canonical.com>, 
-	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
-	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-On Sat, Dec 19, 2026 at 5:34=E2=80=AFPM Micka=C3=ABl Sala=C3=BCn <mic@digik=
-od.net> wrote:
-> On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
-> > On Fri, Dec 11, 2026 at 11:43=E2=80=AFAM Serge E. Hallyn <serge@hallyn.=
-com> wrote:
-> > > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
-> > > > On Fri, Dec 11, 2026 at 10:47=E2=80=AFAM Paul Moore <paul@paul-moor=
-e.com> wrote:
-> > > > > On Tue, Nov 17, 2026 at 5:18=E2=80=AFAM Micka=C3=ABl Sala=C3=BCn =
-<mic@digikod.net> wrote:
-> > > > > >
-> > > > > > AppArmor, Smack and SELinux check the capabilities that guard t=
-heir own
-> > > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE=
- for
-> > > > > > Smack's ptrace rule) with cap_capable(), usually followed by th=
-eir own
-> > > > > > internal check.  They use cap_capable() instead of capable() on=
- purpose:
-> > > > > > other stacked LSMs should not have to authorize these capabilit=
-ies,
-> > > > > > which may mean something else for their security model.  This a=
-lso hides
-> > > > > > these capability uses from LSMs that restrict capability use in=
- general:
-> > > > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a =
-process
-> > > > > > from managing AppArmor policy.
-> > > > > >
-> > > > > > Add security_capable_lsm() for these checks, and a capable_lsm =
-hook that
-> > > > > > it calls after cap_capable().  Only LSMs that implement this ne=
-w hook
-> > > > > > see these checks, so LSMs that only implement the capable hook =
-are still
-> > > > > > not asked about another LSM's policy, and the calling LSM's own=
- capable
-> > > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whos=
-e policy
-> > > > > > the capability guards, so that BPF LSM programs can tell these =
-checks
-> > > > > > apart, and so that an LSM calling the helper can recognize its =
-own
-> > > > > > checks.  Landlock implements this hook in the next commit.
-> > > > > >
-> > > > > > The new hook changes nothing for current users of the capable h=
-ook, and
-> > > > > > only adds a new BPF LSM attach point.  Calling every capable ho=
-ok except
-> > > > > > the caller's would not keep this property: BPF LSM programs att=
-ached to
-> > > > > > the capable hook would start seeing, and could deny, these chec=
-ks after
-> > > > > > a kernel update, and the other MAC LSMs would be asked about an=
-other
-> > > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks woul=
-d have
-> > > > > > the same effect on BPF LSM programs, and would require every MA=
-C LSM to
-> > > > > > explicitly ignore the flagged checks.
-> > > > > >
-> > > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
-> > > > > > Cc: G=C3=BCnther Noack <gnoack@google.com>
-> > > > > > Cc: John Johansen <john.johansen@canonical.com>
-> > > > > > Cc: KP Singh <kpsingh@kernel.org>
-> > > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
-> > > > > > Cc: Paul Moore <paul@paul-moore.com>
-> > > > > > Cc: Serge Hallyn <serge@hallyn.com>
-> > > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> > > > > > Signed-off-by: Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
-> > > > > > ---
-> > > > > >  include/linux/lsm_hook_defs.h |  2 ++
-> > > > > >  include/linux/security.h      |  9 +++++++
-> > > > > >  security/security.c           | 47 +++++++++++++++++++++++++++=
-++++++++
-> > > > > >  3 files changed, 58 insertions(+)
-> > > > >
-> > > > > My apologies, you had a couple of patchsets in flight with simila=
-r
-> > > > > names and when I was clearing out my review queue I mistakenly th=
-ought
-> > > > > this was superseeded by the patchset below (based solely on the n=
-ame).
-> > > > > I'll try to get to this today, this weekend, or early next week.
-> > > > >
-> > > > > https://lore.kernel.org/linux-security-module/20261118145217.2551=
-053-1-mic@digikod.net
-> > > >
-> > > > I'm quickly skimming the code and descriptions and I thought I woul=
-d
-> > > > put this out for a quick sanity check: this patchset allows any LSM
-> > > > that registers a security_capable_lsm() to enforce policy on other
-> > > > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
-> > >
-> > > Yes.
-> > >
-> > > I was wondering whether there would be objections on those grounds.  =
-But
-> > > it's what landmark needs (well, wants).
-> >
-> > Yeah, to be honest I'm kinda surprised this was even proposed, but I
-> > guess it doesn't hurt to toss an idea out to see if there is any
-> > interest.  However, in this particular case I'm not convinced the new
-> > security_capable_lsm() hook has much value as it is currently
-> > implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
-> > behavior in SELinux at this moment (patch 5/6).
-> >
-> > Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
-> > is being introduced as a way of enforcing a capability check on a
-> > specific LSM.  Unfortunately, the only LSM to register a callback in
-> > this patchset is Landlock, and it ignores the LSM parameter, removing
-> > the only thing that makes this hook unique, effectively turning this
-> > into another security_capable() hook.  This is not a very convincing
-> > argument for the new hook.
->
-> The reason for the separate hook is to preserve what the existing
-> capable hook sees. These call sites deliberately use cap_capable() so
-> that existing capable consumers aren't asked to authorize capability
-> checks that guard another LSM's policy. Changing the call sites to
-> security_capable() would expose these checks to those consumers,
-> including existing BPF LSM programs. The separate hook keeps the
-> commoncap check and lets interested consumers opt in.
->
-> Landlock applies the same restriction in both hooks, but the distinction
-> is which consumers are called, not how Landlock decides. Landlock
-> doesn't need the LSM ID, and I'd leave it out unless there's a concrete
-> use for it.
+System mapping sealing is currently a build time choice. Hosts which
+want it and hosts which need to move or unmap these mappings therefore
+need separate kernels, which is not ideal. Let's allow the administrator
+to choose at boot time.
 
-There is no practical distinction in this patchset, and the argument
-that this new hook is different from the existing security_capable()
-hook simply because no other LSMs (currently) provide a callback
-implementation is tenuous at best.
+v5:
 
-> > Even if Landlock incorporated the specified LSM into the capability
-> > check, I'm not convinced this is a good idea, or even in keeping with
-> > the basic concept of capabilities.  If Landlock wants to enfoce
-> > capability restrictions on other LSMs, LSMs that have explicitly
-> > avoided this in the past, I think Landlock first needs to convince
-> > those other LSMs to use security_capable().
->
-> Wherever the kernel checks a task's capability to authorize an
-> operation, that check should be subject to LSM mediation. That includes
-> checks made by SELinux. A direct call to cap_capable() checks the
-> capability without invoking the LSM capability hooks, so other stacked
-> LSMs cannot deny that capability use at this call site.
->
-> In the SELinux case, Landlock would enforce the task's restriction on
-> using CAP_MAC_ADMIN, not decide what a security context means or
-> whether SELinux policy allows the operation. SELinux would still make
-> its own policy decision. I'd keep SELinux in scope for the design
-> discussion: the goal is to mediate the task's use of the capability
-> without changing what existing capable consumers see or how SELinux
-> makes its own policy decision.
+- Move MSEAL_SYSTEM_MAPPINGS to mm/Kconfig as part of this series... again
+  :-) (Lorenzo)
+- Keep the !CHECKPOINT_RESTORE dependency, since without it a failed
+  ARCH_MAP_VDSO_* on x86 could leave sealed mappings behind (Lorenzo)
+- Stop listing CRIU in the documentation of the parameter, since a kernel
+  with CHECKPOINT_RESTORE still can't have sealing built in
+- Make MSEAL_SYSTEM_MAPPINGS depend on !COMPILE_TEST (Lorenzo)
+- Leave uprobe trampolines unsealed with a new no_seal in struct
+  vm_special_mapping, since the kernel unmaps them itself if it fails to
+  optimise the probe, and drop the uprobes patch as a result (Lorenzo,
+  Jiri)
 
-As I mentioned in my last response, I see no reason to change the
-existing SELinux behavior.
+v4:
 
---=20
-paul-moore.com
+- Drop the warning on unmapping the uprobe trampoline instead of checking
+  whether it's sealed (Oleg, Jiri)
+
+v3:
+
+- Trim the series to the boot parameter (and mandatory infrastructure for
+  that), with the move of MSEAL_SYSTEM_MAPPINGS to mm/Kconfig and the
+  selftest changes to follow separately in order to make it easier to
+  review (Andrew)
+- Split the removal of VM_SEALED_SYSMAP into its own patch
+
+v2:
+
+- Skip destructive vDSO tests on unsealed 32-bit x86 mappings
+- Move the sysmap tests into selftests/mm (Lorenzo)
+- Use shared vm_util helpers in the sysmap tests (Lorenzo)
+- Use PROCMAP_QUERY for the vDSO lookup (Lorenzo)
+- Keep test changes in separate patches (Lorenzo)
+- Put the enforcement tests before the kernel changes (Lorenzo)
+- Move MSEAL_SYSTEM_MAPPINGS to mm/Kconfig (Lorenzo)
+- Remove VM_SEALED_SYSMAP (Lorenzo)
+- Seal mappings in __install_special_mapping() (Lorenzo)
+- Leave a sealed uprobe trampoline mapped if optimisation fails
+- Replace the boolean parameter with no_mseal_sys_mappings (Lorenzo)
+- Drop MSEAL_SYSTEM_MAPPINGS_DEFAULT_ON (Lorenzo)
+- Drop the CHECKPOINT_RESTORE dependency (Lorenzo)
+- Document the software which sealing breaks (Lorenzo)
+- Keep Kconfig default-n regardless of CHECKPOINT_RESTORE (Andrei)
+- Retain sealing by default when built in, with no_mseal_sys_mappings as
+  the boot-time opt-out (Lorenzo)
+- Explain the security rationale (Lorenzo)
+- Describe the Meta/Reverie use case (Lorenzo)
+- Skip general checks on unsealed kernels (Lorenzo)
+- Add expect_sealed for strict CI checks (Jeff)
+- Use the existing -T filter to exclude strict checks when needed (Jeff)
+- Test that no_mseal_sys_mappings leaves mappings unsealed (Jeff)
+- Add the vDSO mprotect() enforcement test (Jeff)
+
+v4: https://lore.kernel.org/r/cover.1796862702.git.chris@chrisdown.name
+v3: https://lore.kernel.org/r/cover.1796692823.git.chris@chrisdown.name
+v2: https://lore.kernel.org/r/cover.1793718940.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/cover.1793094611.git.chris@chrisdown.name
+
+Chris Down (5):
+  mm/mseal: move MSEAL_SYSTEM_MAPPINGS to mm/Kconfig
+  mm/mseal: make MSEAL_SYSTEM_MAPPINGS depend on !COMPILE_TEST
+  mm/mseal: seal system mappings in __install_special_mapping()
+  mm/mseal: remove VM_SEALED_SYSMAP
+  mm/mseal: add no_mseal_sys_mappings boot parameter
+
+ .../admin-guide/kernel-parameters.txt         |  7 +++++
+ Documentation/userspace-api/mseal.rst         |  3 ++-
+ arch/arm64/kernel/vdso.c                      |  9 +++----
+ arch/loongarch/kernel/vdso.c                  |  3 +--
+ arch/riscv/kernel/vdso.c                      |  2 +-
+ arch/s390/kernel/vdso.c                       |  2 +-
+ arch/x86/entry/vdso/vma.c                     |  5 ++--
+ arch/x86/kernel/uprobes.c                     |  1 +
+ include/linux/mm.h                            |  6 -----
+ include/linux/mm_types.h                      |  2 ++
+ init/Kconfig                                  |  6 +++--
+ kernel/events/uprobes.c                       |  2 +-
+ lib/vdso/datastore.c                          |  2 +-
+ mm/Kconfig                                    | 27 +++++++++++++++++++
+ mm/mmap.c                                     |  2 +-
+ mm/mseal.c                                    | 12 +++++++++
+ mm/vma.c                                      |  4 ++-
+ mm/vma.h                                      | 10 ++++++-
+ security/Kconfig                              | 21 ---------------
+ 19 files changed, 78 insertions(+), 48 deletions(-)
+
+
+base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
+-- 
+2.56.1
+
