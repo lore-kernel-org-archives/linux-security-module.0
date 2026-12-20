@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729052;
-	b=oAsdADd8oQrK+DK78aqWu/ed5in4F1rq0d66eE+eF9L8mI4V2YYGWvK5b/1FUXMdKEPD
-	 IqlU60gRQw69XCVKQgUJvP3KBz/yp9FCu5dLCYnjU31/0zk7wjySBl28adoHX47JJwWUS
-	 MyyyITJkWUab6vWWLgG+fzgvo7W2YTPBZlsNzairR9iHL7by675EEFMJNTq/ZYa1RkQQr
-	 AmHgnjBMPsspG4FHnnSRPYcpGtrV6l8iN/Ejia+evOpo/ory8+/Gw02XWRgMuipF1MXQR
-	 f2GtcqBcE+tI8ryFUbZ1H5owQ86Ii/k0wuszLJWP1R9E8k+KVA9nYrqnQK8vya+J5Xg==
+	t=1797729059;
+	b=Y9s0bTF/s0RN4sWS9YinwD7mQc3VWIl8qjLRgKfWmibRMcR9bUUCE2Tb0x8wEDnci7vK
+	 Uh9z62gShIGqVMasMT7z3YscKnxQFhldtB6u4RWmmvgM5t8IFNhEYni6F47E84KMBAGri
+	 +HH6EtxxYuaFY9A7ekDjg8CRABX+hb9d2E5RY2SF8g9izogLquDmcCkP9yUZmLpMUZ7wt
+	 UcQ5z0tx8c1VGad71i3fyp7VJCBTxPcgymZDVM7J+DaioMUDXN4szMHHsruj3ag5Hpsft
+	 bx+jBMkcmVs2S1g0gD80gJhPPgjfxOh6+CmFg3SHTlun9NIBusT0prNTc5NxlGNgcKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729059;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kKVe1c+gtBsJ582AeHo5KgIl5lR94wR6u9LTRxrXLkw=;
-	b=TTk271KzGZHjY4dcULtGcCQPpFzIK+xPNBL6p6Geo+8HE+NoX6Laf+xtuy9V+zGnJEKI
-	 FnfzMjsXxAxFiBHWtDn7M3ZjseDIfagnDwzYDk8iRa7adh2NkoOZK2ME7F60YM2ubV2Qp
-	 ulk9tPzG2bdkmpzFXQHPcFyNyOJ9zw72dV6XuRxYVfUv/CjP7aoGP0bdY8fiFRgIKABvX
-	 fomcqDtroUtF+PVQTttsanm88rJnLLprbbuj88cvi3kv5OroW5+X7hp+/aOZPkBiyogMN
-	 PxB1nflbWGCW3Mk+sdO/N+hL9p9FdslHkK+G14QBLY3BK/j6ZJf5LSCT9rQrvllbz/g==
+	bh=NQ+7/BfE/mJzdl5siDY/MZhExnuY0ugWVT+HoWBRqlM=;
+	b=gp0ULwEZrGm+PPlx3hmlDm9kawTJzOwwxCFbemuwVcQMF2ymv/MrJVyTDwq6OWf9DpR7
+	 zwdq0nQwrz0HXuAMRfBNt0DkaC+4WoWUIGszOtU3m+cjrvaJpvqqqdmHTo8PP+8jc+lgt
+	 ln4n46oIna+dUW9Zzcl7u+Kt4a6ZYxx1pcNgpdSZ6tdBzLaB9F9kMHO6CLxcnm1i3zq+r
+	 S38WpZn8nm+HBGh88Z/+BJzMGisIf4f+DJ8VxQ/inhponqXIRj1mVg6lTnqvaCykVywL3
+	 PC+kf0SIEOK4fsC1ioKlY6iw0HTnv3heW/aB3OTNgWc6+KMQu+52yHIPO5kQCZuqdPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vp5FxisK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVrTzUg+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E189C606A334;
-	Sun, 20 Dec 2026 01:10:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1D0D2606A332;
+	Sun, 20 Dec 2026 01:10:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vp5FxisK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E51231F000D9;
-	Sun, 20 Dec 2026 01:10:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVrTzUg+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 693F61F000DC;
+	Sun, 20 Dec 2026 01:10:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729051;
-	bh=kKVe1c+gtBsJ582AeHo5KgIl5lR94wR6u9LTRxrXLkw=;
+	s=k20260515; t=1797729059;
+	bh=NQ+7/BfE/mJzdl5siDY/MZhExnuY0ugWVT+HoWBRqlM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vp5FxisKl4DVzOe1jmOj8u+cKX96P6HeN/TN11XInZzMnyTW3009/EJpgeS5ObOT2
-	 X5Rssg8iD68uTHN9JozSqeDGvXFFwmVvWbU6aoCmIh6hWLDBJ1X9+zJnQQbHIAy934
-	 YaOmFpuEuyWjkh9LxGcMlrxRl2OtOz7MFjKSFD45fikaN6v7UmD2gqUk2a8Nk3zfhh
-	 ysCuvE2uNcRdOSi/UsmNEs/w9olDs8WkLeG3KKBLC2VBe0XTEnBDdbDU9p/NkbLDRN
-	 8bbjainQR1iXyVMphl7nC+qSHevrO3memzEKLh2bbN9rEdMZGOFirMDLJpqvvJQka8
-	 7/Tz2EJR9DseQ==
+	b=WVrTzUg+d8k1RvT2ZP8Fp//97ZHzlEy9Y2XWZT8DzJXGhR8YCgRkSE6F+JfUHt95P
+	 coZqjpDWPG5lLnuowxLM2PzvGnJ2iznFZfpjqVjzbPnlKdHHcUo+Mx2tJkvEcl9/uI
+	 JyPB7xVn4IdWK6ArPKztB9OQ5Gd82uz/MP7nHbKr1gGBGNkbm0PAT+HLkTkXK/oJ4m
+	 H3R2wlO6133l/r6fZ6/KoO5jn5jkFv0BmKzMVpQmMpT2+4J2ygEGTAg2QgWtdrOxUF
+	 LUHEhdtGVNlxBp1nWXwnTQA82ldau7RI4jRgDj2HblPCCiD2WKH5lzQjl2AsUT5Pi/
+	 jxu9HK7zDfh3w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -70,10 +70,11 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Roberto Sassu <roberto.sassu@huawei.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>
-Subject: [PATCH 01/25] tpm: vtpm_proxy: Allow the emulator to retry reads and writes
-Date: Sun, 20 Dec 2026 03:10:12 +0200
-Message-ID: <20261220011037.1461168-2-jarkko@kernel.org>
+	Stefan Berger <stefanb@linux.vnet.ibm.com>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: [PATCH 03/25] tpm: Drain callbacks when cdev registration fails
+Date: Sun, 20 Dec 2026 03:10:14 +0200
+Message-ID: <20261220011037.1461168-4-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
@@ -88,75 +89,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vtpm_proxy_fops_read() erases the TPM command even if copy_to_user()
-fails. vtpm_proxy_fops_write() clears STATE_WAIT_RESPONSE_FLAG before
-copy_from_user(), so a second write fails with -EIO.
+From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Erase the command only after copying it to the emulator. Clear
-STATE_WAIT_RESPONSE_FLAG only after copying the response from it.
+Removing a cdev after failed registration does not close files that
+are already open. TPM callbacks can still run while probe releases
+the transport.
 
-Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Drain callbacks and clear chip->ops before returning the error. Call
+tpm_tis_clkrun_enable() directly in the TIS probe unwind so it does not
+depend on chip->ops.
+
+Fixes: d972b0523fa9 ("tpm: fix call order in tpm-chip.c")
+Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ drivers/char/tpm/tpm-chip.c     | 5 +++++
+ drivers/char/tpm/tpm_tis_core.c | 3 +--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index b81fd2a537df..d5f6fb50e2be 100644
---- a/drivers/char/tpm/tpm_vtpm_proxy.c
-+++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -74,7 +74,7 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- {
- 	struct proxy_dev *proxy_dev = filp->private_data;
- 	size_t len;
--	int sig, rc;
-+	int sig;
- 
- 	sig = wait_event_interruptible(proxy_dev->wq,
- 		proxy_dev->req_len != 0 ||
-@@ -98,18 +98,17 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 		return -EIO;
- 	}
- 
--	rc = copy_to_user(buf, proxy_dev->buffer, len);
-+	if (copy_to_user(buf, proxy_dev->buffer, len)) {
-+		mutex_unlock(&proxy_dev->buf_lock);
-+		return -EFAULT;
-+	}
+diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
+index 0be5dbfaa72e..b5cc885c10a3 100644
+--- a/drivers/char/tpm/tpm-chip.c
++++ b/drivers/char/tpm/tpm-chip.c
+@@ -593,6 +593,11 @@ int tpm_chip_register(struct tpm_chip *chip)
+ out_hwrng:
+ 	if (tpm_is_hwrng_enabled(chip))
+ 		hwrng_unregister(&chip->hwrng);
 +
- 	memset(proxy_dev->buffer, 0, len);
- 	proxy_dev->req_len = 0;
--
--	if (!rc)
--		proxy_dev->state |= STATE_WAIT_RESPONSE_FLAG;
-+	proxy_dev->state |= STATE_WAIT_RESPONSE_FLAG;
++	/* A file opened before cdev removal can still hold a chip reference. */
++	down_write(&chip->ops_sem);
++	chip->ops = NULL;
++	up_write(&chip->ops_sem);
+ out_ppi:
+ 	tpm_bios_log_teardown(chip);
  
- 	mutex_unlock(&proxy_dev->buf_lock);
+diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
+index 143ef160820e..1751a0cc283a 100644
+--- a/drivers/char/tpm/tpm_tis_core.c
++++ b/drivers/char/tpm/tpm_tis_core.c
+@@ -1334,8 +1334,7 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
+ 	dev_err(dev, "TPM vid 0x%X, did 0x%X init failed with error %d\n",
+ 		vendor_id, device_id, rc);
  
--	if (rc)
--		return -EFAULT;
--
- 	return len;
- }
+-	if (chip->ops->clk_enable != NULL)
+-		chip->ops->clk_enable(chip, false);
++	tpm_tis_clkrun_enable(chip, false);
  
-@@ -142,15 +141,13 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
- 		return -EIO;
- 	}
+ 	tpm_tis_remove(chip);
  
--	proxy_dev->state &= ~STATE_WAIT_RESPONSE_FLAG;
--
--	proxy_dev->req_len = 0;
--
- 	if (copy_from_user(proxy_dev->buffer, buf, count)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		return -EFAULT;
- 	}
- 
-+	proxy_dev->state &= ~STATE_WAIT_RESPONSE_FLAG;
-+	proxy_dev->req_len = 0;
- 	proxy_dev->resp_len = count;
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
 -- 
 2.47.3
 
