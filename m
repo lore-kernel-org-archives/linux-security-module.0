@@ -1,87 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797818851;
-	b=0YGUXCI1SPW6Lygo0T/LInByVwM6aZSa/LofSutnP3pz68WNfFic7Rz09h1weLcbNjqg
-	 BQYm6ZsEgKDzivo70MUc43bNLLuuabp4GF5+m0Ha+GcnDYnuNRpt+h9ZA4vRb1DaGHhCH
-	 xeLp+qmCv6XoqObSxN4hAaS/PmqqTRwrhflYrh8OXEKlTz0D1Ql9I0UZTRlOW2SpvcUD7
-	 qQG0h8v2/w+AXOw+/b1jbXcFCaZzz09yaRkVT0jC/ldBzkOUEY1d95RbFbh+8vxmLMj9t
-	 Gj2F1n1XKqcW3YfqVoxYD+eL+RY/t1eEWK9WnC0v37UaAGS+slD0n4CVZFm9zhjaBUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797818851;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=qwjrbffKkj2qyqJTArIJ7K9DOELRc417PS7U2P7a+qM=;
-	b=wPiHGQg7gxPXx/S+iI41nGaWWlOgHjh5MDOou4Mg3wGM49anCujdLqR9G4OYPQVI0gEh
-	 +8jyj7/cvVeiAonpj3N8LJksm6y5aSWAOCs/X8rGaBygY3K/p5MsEhjI2OqZcLawvlZVU
-	 YaDXJ1n1200MlvAiXQ548Ve7z9OyV5sLtFw/cf7t5hCor+kt8PEN79ucHc2PMwiDnVCzn
-	 PZczCGpmJvtFuMx+z8gEFmZx0D/ZTgmJzDeKJGJq8a+ZF244XpqkI1f8tTzPyuf2VI0z2
-	 zMA2CfbtzZoLx8gSnLEfi+xXHKTZr7cwQ39F/V/rua40N4mYTtYJ+dZxS2SSqnCjlrg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=pass smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797823143;
+	b=Uw4f1cmmkqpQaYnOBwWeH4XpO3ZGlC1GScxX2z3VMEhTgqind28sQ3EKseJWFsP2cch+
+	 ssGwu1A5tVzxBeYQrFLMeGkMkA8ofpuRk0q4TUC8YJ1LrYcLRoZMKOXKhWa6uvL/4LdFx
+	 Y9UUJF5I+qSGqR47xD5mytkf6gDtBPJ2f4E00sXpX/VyNeU3PJj8XiqtxC+kQ/GheYkkI
+	 REM0/4c06gVpG/ZnnBE2Z3VRUzqZcegiPIKNnzfO7CSDG6GXhcFEnlwFqCTPwS0MeRuYW
+	 QQ+kpnE4vqMeCLRrnqt6CKsFpzcdSaOJW/BZOsjO9mdWKO9+IOOHuzkF9sTgGkQ/aOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823143;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=MxIE1OqCG6T1z7oZvkrRe6motKaMUm8jV4POPO7xk1w=;
+	b=xbiKsbRTruoRlschsipJK4VF9gSAFDsDfb0lPUjhGd//fv3dAfzefrqrYHuuE145eJ4f
+	 lInZn5n0pfShW3xqYhbbHDARu5Pnn8NqDoIiBlXXDfv6sjlYJdAHrPrzNxUE/QVteEGQ/
+	 U+ZPfG81fhp2pGn34HQRwwwmg6T0q90KQIftfe7Qb4XRNzViKCtHRpTQOzgehH7bpKYyM
+	 MhUkDHa6L3RP3sLye/cs0/B+2qiXdGcxzHgx3AOvXrF3w7PRp5sBXr3XLWkkCpufFZEHO
+	 bzIKEWf+tV3TWce7HLCz6Q2R+DRM6XRb2qwFOo9cXaN+EPC3xnvhVgvsKP3UvPwBeqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1qqLWjz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26188606A31A;
-	Mon, 21 Dec 2026 02:07:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26188606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FE5606A332
+	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 03:19:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4FE5606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=TQOq8wSm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1797818841; bh=gJaSLBTNGDp4xps86Lc4jni7TeAWXlujMDunZAu8Np8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=TQOq8wSmUTBIuStygr6PDCMkah7vKgfZ2C0AGVCkFJGPj38be3gcgT1QN+LYdrtSV
-	 aTqtkwhN8iPH7ZqK21QMIT306p2VBsIE+PDWzbOPvB4qXnAfEhEEyJmHPpGf+dyGS6
-	 IhJKDRWietGIopV4Npfw6O4OSrAxHP4jt1nnXwDul2o+xVMhsdy592WBWEfwMpUgl/
-	 6lJDmlL7oAW66whOVh0BNuhPJ6xVU45sO243tZI/n16DZJLHAY4oBZXIXjws0gQjmk
-	 dPSYJzvQgokcmToxbgw+UzAppFBEVUnS1nUvhRsHxgjIBkQ2ka1fTUM+bhgy4ZjC0T
-	 fhRIsM188QZyQ==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id E8C489C4; Sun, 20 Dec 2026 20:07:21 -0600 (CST)
-Date: Sun, 20 Dec 2026 20:07:21 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	"Hallgrimur H. Gunnarsson" <halg@google.com>,
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Singh KP <kpsingh@kernel.org>,
-	Casey Schaufler <casey@schaufler-ca.com>,
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
-	LSM List <linux-security-module@vger.kernel.org>,
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
-	keyrings@vger.kernel.org,
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <ayiJ2TSMqSwcV6EK@hallyn.com>
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
- <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
- <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org>
- <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
- <1797617882.e1a12170592c97ac@kernel.org>
- <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1qqLWjz
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a2a394335so4892715eec.1
+        for <linux-security-module@vger.kernel.org>; Sun, 20 Dec 2026 19:19:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797823142; cv=none;
+        d=google.com; s=arc-20260327;
+        b=C5RehlILNXWUJpKU0kYTX3vHCAq1GbdPAS+al7SmXffSW2MrjrdO01gff+hOVpEME/
+         qzsywuX/AjMy+Ddr/ayZbktkAagDPq5aW+DiwknFEi1wFImxtxQJi9tMCcs1wv9QxzyP
+         JV91UFn2yfeZCdo+kAMg5+08GM3XUDgW2gFjKjLe1jJPb4HXMEgL0G1dbuVybi6QQGwG
+         8Q2bbUpHGvA3Hf4rDqZrF9U/Qwp6GOOPoFl0eQ0H/U4WtlXbbAFGmB8HT/9sQ19t3zVY
+         T26rCL7a0KW4ycvUOnd1rLu3aRiu/FlkKr3Wfrnqv0knvq0Sn8qUZADft6HkOHSQUcta
+         Uldw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=MxIE1OqCG6T1z7oZvkrRe6motKaMUm8jV4POPO7xk1w=;
+        fh=Eiyy0cVlmy/brqyLbc7Fi9FCLDnwE6NUOovPyW6EM6U=;
+        b=WBX3Fy/e3AAUC3Bsi97RehABV2gchJkRVNo8yl7v/iVqL5uo7CfOhIU4BKjcG/CtkN
+         z3snM5L905LyNXNNkm/3LOC6hE11sPITvo/O/2yTQ5niuBZF45N9Hm+bTF/xlQ1U8I1R
+         dQdEXTG95hGCwYOTFQ3MjQ3fijGQKWENo/2axAjMD1A/6Ht9QmaKK5HvrHLQWrKpSY+S
+         ZsmqGLjE4FmPSSrceD7pdKq7he/DXCaOfn/qeyuscnONQK3kHvTII4KK61M7XD9BET/u
+         Z+2fuPFDQHZbzn22Rt5k6kFwEyqh0GvNPrXiYLp+WNiY6+vCg8+RPB1lOx8z2KGWZ0Vp
+         9AwQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797823142; x=1798427942; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MxIE1OqCG6T1z7oZvkrRe6motKaMUm8jV4POPO7xk1w=;
+        b=h1qqLWjz7kxmjEFZENNU+V80SruvBd9EfC9EYBPBZzrZJ8JgStaTx7AA6FU1nZVj+P
+         T808V74WjOs6AgoklXTPGDoAMLVV8N/jJha5zwHDOywe3Re7uhagQGX7JV22ZW8eF8b0
+         WiR1zzwkLf78/06jCLZ5bE3pGIm2LFFQvhj2Zkm0RzIIEV4INylIGrUvpFfa5NspZdOI
+         4kF5w9WS/IUEXDxao7nHKOGz4//ULLTZptny3QjOk4WS8Pg79w9ClG3EVzoxcVysNTlO
+         yUZnEFIE3X9RImQ910p+R/WkcWk8dni85ym6cVYSTYdY7ASn0TF9zwPZ+6oOKXYi+i6k
+         npVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797823142; x=1798427942;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MxIE1OqCG6T1z7oZvkrRe6motKaMUm8jV4POPO7xk1w=;
+        b=dEuYHk5XsLmTbyK5zbKGVFLI623a+WQWQAS8dliVkSiRi+VZocCKe/u1X8ncaS2Guc
+         Y8gxbefi+oZIe6od4oKqQEMvoAOkB5Yq6Yoc477s7UYycFB2Rc3oaO97QwlT2/zCQpMq
+         w9y16ODQdt5z9ZNXXTLnXDXkueZQ3zIk8KJ29TH72Z0gLpdCHmWd2zHOGdvNjTbm7zcv
+         8sRkNq2dwMeBDbgYMMX4nBeJPlLcDH2tTbk74cPguA2dWEOhWYXx7odWQrAA8NifHCIH
+         FkIO6VRwjuNB7OSwqMiBQj6YUXdjfRj7oelpw1SrR9q8Ff89kfM7xpJ5TBI2BsXJHLja
+         dCKg==
+X-Forwarded-Encrypted: i=1; AL+hErHMFB7YJa/Bcq/WManSf+Wd8vQ/Avb7tdeepC2DxIqrTRfbl6EilCgHZ/cdIRrhgQegSlZSC/zq9bjmg4xgHy6NWn6kHC0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7/FChlZBrIBXvMLYFSG3CIo4QCDxZcUzHEiID1l9A/BMfeA2w
+	oTkqsWY1+M2wzqfyp03be2yhZarmgoOs7X4eqjrkWg6KtxekJG1ywgyyxMCxqq3B9Ami6yjd8J9
+	OVRRbKYb3Wo4Vtyy6t8PMzooV4cNzW5qZIa/j+GdFaVoJ
+X-Gm-Gg: AZFdTZcHqVxCLh/ToOzbcP16T7GxY51dfFboRDseHqeAd1tCEYof4pMyozUEFu/nyYD
+	Ty4YxCJzFWHSNaz7fDKaCv+PkYYgyWHXGAdwfoyVgEULSnicgqPpx2vmDO6KjCtMYcSnPz8t/m5
+	Up6ubLKAvP68soLFM6nPfcZitPjxSvrL5xQaOfMOtD23W+b9IfIqPHzRbdSK3pDwBpQJlqYtV/O
+	/UCtyEBlWHn9NBF5hClM3JJIB0Uw41t/BnzsAeH0UaPbKkcnOEkTjKFrZNJC039aag5rj084FvL
+	ZO6tEIPRbEiav/gLKrgUxwjekSTYemYkQWiYRMZ4Gs/EJ8XdpRA/j+M/V4svX4YW8IBbTDLPngx
+	xrXlNx0xtq0Q2WlY44+9chU+1YI+XoBoziILem4f2xjw65FI07jd5LpCoMuIiX9Wiv9eFa3y2vz
+	UDAWbks4eH2+Ie7+XdPZQfV3QTaLsRrZ4Z0+rF
+X-Received: by 2002:a05:7300:114c:20b0:389:d38e:935 with SMTP id
+ 5a478bee46e88-38a9a3c373amr5271994eec.29.1797823141701; Sun, 20 Dec 2026
+ 19:19:01 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 20 Dec 2026 22:19:00 -0500
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Sun, 20 Dec 2026 19:18:37 -0800
+From: =?UTF-8?B?5YiY5Y2a5a+S?= <p4nda0223@gmail.com>
+In-Reply-To: <CALBkoDZ1yXaHz7azYeA86N6KUeby7Cixj8nqNw3SjXBm48Lf=A@mail.gmail.com>
+References: <CALBkoDZ1yXaHz7azYeA86N6KUeby7Cixj8nqNw3SjXBm48Lf=A@mail.gmail.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -91,56 +111,47 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+Date: Sun, 20 Dec 2026 22:19:00 -0500
+X-Gm-Features: Aa3M54o5VsaEyJ7VoR19dttY9XvjBT02BztRYouBf-CfrmgMdltTYvvZMlncO5I
+Message-ID: <CALBkoDavTasL1SBWBH4jn06SQ-J1ka6UemSmK71kODK70cOFOg@mail.gmail.com>
+Subject: Re: [RFC PATCH] smack: take the socket lock in netlabel paths
+To: Casey Schaufler <casey@schaufler-ca.com>
+Cc: Eric Dumazet <edumazet@kernel.org>, Jann Horn <jannh@google.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
-> On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
-> >
-> > I think you're right about the hooks. NNP needs them because an LSM policy
-> > may rely on it, but nobody can rely on a new flag that's documented to
-> > go away with the next user namespace.
-> >
-> > I'd want two things from it:
-> >
-> > - A name and a prctl() of its own, so that nobody takes it for NNP by
-> >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
-> >   would keep reporting only NNP.
-> > - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
-> >   and io_uring.
-> 
-> I think this latter one may almost completely defeat the purpose.
-> 
-> I thought about all this yesterday and overnight, and here's a sort of
-> philosophical answer in the form of a counterfactual scenario:
-> 
-> Suppose we we back in time (or had enormous staffing or, um, enormous
-> LLM resources) and we designed a spiritually Linux-like system from
-> scratch.  And we wanted to get the security model right, remembering
-> all the lessons from the last few decades.  I bet we would settle on
-> something where exec (or spawn) just starts a process and does nothing
-> that that a process couldn't do itself.  The evolution of a task's
+Hi Casey, Eric, Jann,
 
-I haven't read this thread in enough detail, but felt I should point out
-that this idea flies in the face of "type enforcement" in systems like
-selinux, a well thought out and studied system where the new execution
-domain very much is dependant on what is being executed.  Exec is in
-fact the main place where auto transitions happen.
+Adding Eric (at @kernel.org) and Jann here, and linking this RFC patch
+to the earlier discussion on "[PATCH net] cipso: stop modifying live
+ip_options_rcu":
 
-Can you be a bit more precise about what you do propose as the
-credential or privilege switching mechanism?  It sounds like you are
-suggesting that new privilege only comes in a VM or a container?  So
-once init launches something, it can never change privilege again?
+  https://lore.kernel.org/all/0f1b2571-c573-4762-92fc-e3a8e4695f23@schaufler-ca.com/
 
-There's a strong push right now to use large centralized network
-services to hand out credentials and resources (like user namespace
-ranges) and ban setuid (or filecap) executables entirely.  I've also
-previously submitted p9auth patches, but centralized services have
-their downsides (for instance challenge in providing separation that
-TE provides) and completely lose their advantage when they become
-large, complicated, consolidated, and frequently updated.  So I'm
-curious what you're envisioning.
+I noticed Eric's side note there regarding Smack calling
+netlbl_sock_setattr() and netlbl_sock_delattr() under
+bh_lock_sock_nested() only, as well as Casey's comment inviting a
+viable patch. In case it is helpful, the RFC patch above attempts to
+address that bh_lock_sock_nested() vs. lock_sock() mismatch on
+inet->inet_opt by hoisting smack_netlbl_delete() out of
+rcu_read_lock() in smk_ipv4_check() and taking lock_sock() in both
+smack_netlbl_add() and smack_netlbl_delete(), following
+selinux_netlbl_socket_connect().
 
--serge
+Sorry for the separate thread -- I wanted to make sure the two
+discussions are cross-referenced. As noted in the patch, it has only
+been checked with git apply --check and scripts/checkpatch.pl --strict
+on commit 015013480 so far, and compile/runtime testing (KASAN +
+LOCKDEP + PROVE_RCU + DEBUG_ATOMIC_SLEEP) has not been completed yet.
+Details and reproducers for the resulting double kfree_rcu() race
+against setsockopt(IP_OPTIONS) were sent privately to the maintainers
+and security@kernel.org per Documentation/process/security-bugs.rst.
+
+I would be very grateful for any feedback on whether this direction
+looks reasonable, and am happy to run the tests and follow up with a
+tested patch (or adjust as needed) whenever convenient.
+
+Thanks,
+Bohan Liu
