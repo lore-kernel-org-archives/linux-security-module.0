@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797873818;
-	b=tBGseZI2MXCmMVbwrxjlQCrs8SIHO3b50TUmdfSNnBwIg8rItGvF7k3clthINBSAWhkP
-	 fTfkAzfyr9Gb8lUnE+1Pvp37un+e/juC+IIfbXoUaDy5QZ6y4fjUtChJ6zkpqeuurozMw
-	 im8tO/GXVFiIU7LjtQi6AfItt0X+ZEltRVjtyosFPRsEqKzpBhyCTg5IZltssUrx0E6B/
-	 JPHVsmcVP0YEchXZkcpr4Mt+EviM9l2Rrsv6Rg3DWB5dmA7Ncg/b0UUzZiKgG3xCxVJ24
-	 yYZdEf1RURiH3eGJ/9qIrboZFbENoG/o+Ekn4nLdT5f3+hxnXzICrSDt8QavBV4at0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873818;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-	b=AzZ1XwaO5TK77Wra7UWJqXeqvsyAcjJ9nZZHQmtZmzXY+OOkMHOWPUZRjCdPhyz0PnuS
-	 eNr7OlAPaFWS3yhLaI2UNApaDmTsu+DvkQ7AiUPQ8EYqfI8F841ISrMb/77tyXw4243e0
-	 ZYqgGdRo7bSK3kKyzcAukIpQoaK2jsG8eAT3Wv61WoMp5mteWHBKLyAQwY4h7tWV+/44d
-	 7YLDF/f89QODU8jDVYNaM4uGfhMaUX1N2/fn4Tk/t1ZP91nfus7PwfEmDbMSs2jDnYf36
-	 TxheWfmFPL+WlNaFM74Yhs5P6C4H/cFz5IYyV9qiziVA8OP7XIR8V3H/VpV1GLOc5vA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="SE/XU+FL";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797874115;
+	b=gFfS/lCTALEAzyBlfKHyWwIrSYs5PIaZ0RmB221jtswQkh6U3y64OouZ0a+FFC5T7t6b
+	 PDxxnAezxIiL5c5BdtpXtwPIVb9v2wpzv3r4mVEQBbvwKDUMuY3iWdd/YdBUy31dINjxu
+	 hd5xQJXPHhI6vG+I7AUuz+rNBFWlzM86YF2wmQXFRAkI5UsjE/8nTv7nw4VQ8mzAmCNl+
+	 cVcuvJg20s9FVotZem74faQI1FjNnf6SrMDfPNQiOA69q6TJ0xP39g0Q4I+z5KiOJqpY7
+	 BVEuGZ2Z7jdCDye43JpaWSSlgBObJuYpxYbSDYQbvcWthwOtQTs4954G6gXFartoOgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874115;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=bjDzGMETtVqS2HjeXcCG5Ed7R6pLDbq2UxfEHOu6zEg=;
+	b=UjW9HTaXozxNuLHlmS6Tue6Yxqp00s2cSQl1+pqG0wqqa/vwRH44G23VPOhiFa84bsY0
+	 He3ZV5fXnJ9lPZQOTAgIawb5MtOnmUNmHxTvab48MeuJa8T3ROWdH+Ngd4yf4J5ZwIFPW
+	 lG3PX+25MPiBIq/zBbJGJjmugpTjDv7Ut51wnq2j1Q5qB0tDTy6uiY/qBfRlspS+OfvJr
+	 4Et1vwdC71lCIfV+cXUXmGkv2E70UhHN8jXIVFIH5yLAFwCL2xqThRzLbdrrRvOkHcYaL
+	 VFptGR7j9ZO/MxNd1wsZqxjeTOF6OGWC09viTyLcTNffEDTbGkO58Ko91+M69uVALWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDDTVAwa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E6360BBC1A
-	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 17:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E6360BBC1A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0785D606CB97;
+	Mon, 21 Dec 2026 17:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SE/XU+FL
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so12811fa.2
-        for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 09:23:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797873815; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bxynqp4+H0HzRjoaF3syv7Kilysaa+rR41HfgiHDhvBxyZxM8N89FFCxhK+gFgQ6W/
-         6P50nL6V9vZSiCtazN3AgJu/rWczYgTtyJn0RplqSy3Kre0W9uYJ0I71dXR+HceoH52G
-         xvf6IpySlqMvtpOau45GwqU5EK2rO0t4W66bAejxLdZMJzlPQdmwGFL8MgYMUNpjrj7B
-         08IFJ45veSfMQOVwscEaM87N+P/Na46fo/7wA5Rcuyjwd8Fg0Vdz5BH0BaFvAD92EeO6
-         dvIBcXJBYMHzD7J9q/pmykUJGBREznzkrc5zhSjHYLN/UqoNTI983wKF9bBz0o6ErzHL
-         c+xQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        fh=BqVhj9kfgx41J4uvqiEO+F8CabOlnwBmfYZcJmU5jzU=;
-        b=eITR4Bk5bUfsre2gPjvSOjuAJyqd1ykIcHq2/Kp+yOg4YUXFrjMHz2FY9prWVvREcK
-         z2gtomuKI0p6MuRuhr2IVeFL0dpR6i3a1+3YIJJq+UiINOQkNn24UkH44rDEi3mQ6yki
-         DT46JLMzgrNeCEh2d1G8Paqa9pTZ0GsRVdF+zsknNwVa0p3CG332wOnOLuAVZN5DxNa7
-         GcMLlFhBk3ojt+4hcS9SXZpcUSGLeW8AUlw5PuEZruGuFNqvOYcQDQmJ30W1Hh8PCXE7
-         d5UHRnr8OuBwaVHlnPMGFwvENB+diF1rcutTGYYNEwl3dnwceM4Y0MW9vM/S9wPEr2xi
-         kXUA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797873815; x=1798478615; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        b=SE/XU+FL3qLhSzomfCfJ6oyUsYCGDWfvEe2aMKX6xcF/ydkXih0RvP8V5bDEdnWCj0
-         xjJDItfvQhUIV7acvt37vyzZNKhJhnrj22PSfEgaVUl0HgwEXT9u3WKsXEVwawVoc3J+
-         vwp1zmCu/TiAr8T3i4rwSVYvNyKIjDa16SwPCHeYHzb29iIfRZHCycET7qnhaLKVJdmY
-         HjcMHFxiZ6XPjkaG1Y0/R5JUNgmeZuMkrJ0l35dCwQWasDAiW7Hbo3bT3naY4GEsFuL6
-         2yx1payrGSQmw2WwLSIggyStAKyoKf5QBdl9iEB4ukY1eAsAa2ed+l5dri2wtwtBv3Uw
-         EBEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873815; x=1798478615;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=usqVJ0J63lJ8bZUGy4fim8sVIpFrw7V5J4VmlXSpSXg=;
-        b=jApXJlWT9tPKsDoScFJ4xht/rhCv75KUhBvraapRFXxwcK4a0pIJo7zP/VEimwMlOX
-         PxBxVVsjwmuKy3GeLJaITKEy/NV26EjIFN5XGKVU+t0KmoTu3VUL1Zu+55AhTbbrOBD3
-         GMU4EgR94ngpNUcZ91k9s2iLMm8YtXwagR7PGQMUswXN4wYyRfQJ7i6MgNP7wDh5/GxK
-         UgGfhX9+ReB6wSHhHIM0fewM9lsrqJ9H6bKlxnFd8eiLS/jaKC9yOuiWv9oogWZZ4brd
-         MVjR2QM4plrRetbNTJVtrCGw/oski33pjGfKOyMy7Gl6/FHPyW6bUlstIcerlud5magp
-         XKWA==
-X-Forwarded-Encrypted: i=1; AL+hErFn3JD1s/+26s+8RHfa0cHSj2Gcmq3DwxW4dYbu+ibLXYmJM4RIXyX2t5v43RBUAyAqdmioiZQfMsVngZwXG7t2reup8YE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeld39Iv4wfHcP3DyiPiiEKBUj7t4UhL8A0FaFiGxDo5zPu+31
-	K/CeIU4JnKIJHt3+PI2HYXsi2ntmm/nd3/1drCECOzyakhLMvoLcmAcDQiPPmZIDwEnkalQvUBH
-	3vxUYCkkhPYW2lCWAstpxi3chzajvaI4Q/Urwg0tM
-X-Gm-Gg: AZFdTZdKMEHyI3TFEfxxHJZew/Qzf3ehpDKzFr6uH+VNeQRhV+4oO02bVC5kUA6atGA
-	K+0Wdz1gEpt3cuZtJji3zNErXEUjJfMQ4tw3GPq1zjnYCPqg07uBvy9S8yNbyitZR0g0oMt8Qyo
-	os8GGaipTbfYGnyQqiGaM3QBfO3wGcVFeMmMrEPa2ZBu7DUbmdeqoDyianLtZLXOrhAZzpr2faW
-	8tKVqlAuomw16JOcHQF4EMkS5yE1WvHQRQ9+xE94NWWosTOwMWqAgRm5e5CYPQeCSwrePvBnW+X
-	P8w1+0wBkEecGVlPnCQNnIbPdUqj3DZER/35+K7TXKUXNrI84wjrBwV1LjmwgnMHAfdJHPJqAoT
-	TCrwi4o8jrmcUx1RnS2f2m76yNuDAfneSMQQSJia5OmdF7n/tvYtxklA=
-X-Received: by 2002:a05:651c:1511:b0:3b3:aac0:3d0f with SMTP id
- 38308e7fff4ca-3be72227d44mr20585691fa.14.1797873814813; Mon, 21 Dec 2026
- 09:23:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDDTVAwa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40651F000DC;
+	Mon, 21 Dec 2026 17:28:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874114;
+	bh=bjDzGMETtVqS2HjeXcCG5Ed7R6pLDbq2UxfEHOu6zEg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MDDTVAwaD7LguuH2FEJxHPp5WBI+0xKp07v5iS2HokrDzFNoSRuKM8SWr/gNvUqXv
+	 35RTH8FvCHWB9t0CXX6h6+c5YCqyoh1NuCJiiojS/qvj1Z6oEZw+ymimnjx1Z8kV6w
+	 /qS6ucnPFkqoHGJ+pATvfpETDxa7SgQmD1Ps+8dEDqKM0GM/feUs167aTGp+ax1mmz
+	 uArWkGmjZKT9/NhwVbjP12OnQAeXiKmM5ZbL42+x20dzxURW0wAlJkQn1EIvtaMULM
+	 nrp0yt/QQYiTpHT0HeK2WnC71p3BKj6cfopCD5QBfYRTH3Z14TQK5nVa6GOfCxZ5wq
+	 HzfWK3Z7cC4Ng==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Sasha Levin <sashal@kernel.org>,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] apparmor: Fix the return value in split_token_from_name() kernel-doc
+Date: Mon, 21 Dec 2026 11:56:43 -0500
+Message-ID: <20261221171316.1184659-488-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -104,185 +67,294 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org> <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
- <1797617882.e1a12170592c97ac@kernel.org> <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
- <ayiJ2TSMqSwcV6EK@hallyn.com>
-In-Reply-To: <ayiJ2TSMqSwcV6EK@hallyn.com>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Mon, 21 Dec 2026 09:23:22 -0800
-X-Gm-Features: Aa3M54omU60SIZljCKzSr9-XO1s6r0ZfXrJZnDju2ENU-4xCY4q4ieRzXWSJW5Y
-Message-ID: <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
-	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 6:07=E2=80=AFPM Serge E. Hallyn <serge@hallyn.com> =
-wrote:
->
-> On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
-> > On Fri, Dec 18, 2026 at 10:58=E2=80=AFAM Kees Cook <kees@kernel.org> wr=
-ote:
-> > >
-> > > I think you're right about the hooks. NNP needs them because an LSM p=
-olicy
-> > > may rely on it, but nobody can rely on a new flag that's documented t=
-o
-> > > go away with the next user namespace.
-> > >
-> > > I'd want two things from it:
-> > >
-> > > - A name and a prctl() of its own, so that nobody takes it for NNP by
-> > >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
-> > >   would keep reporting only NNP.
-> > > - It doesn't count where we ask for NNP today, as in seccomp, Landloc=
-k,
-> > >   and io_uring.
-> >
-> > I think this latter one may almost completely defeat the purpose.
-> >
-> > I thought about all this yesterday and overnight, and here's a sort of
-> > philosophical answer in the form of a counterfactual scenario:
-> >
-> > Suppose we we back in time (or had enormous staffing or, um, enormous
-> > LLM resources) and we designed a spiritually Linux-like system from
-> > scratch.  And we wanted to get the security model right, remembering
-> > all the lessons from the last few decades.  I bet we would settle on
-> > something where exec (or spawn) just starts a process and does nothing
-> > that that a process couldn't do itself.  The evolution of a task's
->
-> I haven't read this thread in enough detail, but felt I should point out
-> that this idea flies in the face of "type enforcement" in systems like
-> selinux, a well thought out and studied system where the new execution
-> domain very much is dependant on what is being executed.  Exec is in
-> fact the main place where auto transitions happen.
->
-> Can you be a bit more precise about what you do propose as the
-> credential or privilege switching mechanism?  It sounds like you are
-> suggesting that new privilege only comes in a VM or a container?  So
-> once init launches something, it can never change privilege again?
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-No, that's not what I'm trying to say.
+[ Upstream commit fcd621debff51f09cc665e1063a6025d7c1bfd48 ]
 
-In my idealized model, processes/tasks would have a tree (just like in
-most OSes including Linux).  But there would be two rules that Linux
-does not have:
+split_token_from_name() returns ERR_PTR(-EINVAL) for malformed input,
+but its kernel-doc describes NULL as the failure result. NULL is instead
+a successful result when the name following the token is empty.
 
-1. The ordinary spawn API never grants privilege: if task A directly
-spawns task B, then task B cannot do anything that task A could not
-have done.
+Document all three results: the name, NULL for an empty name, and an
+error pointer for malformed input.
 
-2. The ordinary spawn API grants complete control over the child: if
-task A directly spawns task B, then task A may fully control task B.
+Assisted-by: LLM
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: John Johansen <john.johansen@canonical.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-and there would be a couple features that Linux makes somewhat
-awkward.  First, there would be real capability passing.  Second, the
-process tree would be less entangled with terminals and such -- it
-should be completely non-awkward for task C to ask task I to spawn D
-where D lives in C's terminal.  And third, I'm fine with having tasks
-have types, labels, etc, and even a way to attest to their labels (but
-labels need to have an appropriately transitive definition here: a
-task should not be able to arbitrarily label its children).
+LLM Generated explanations, may be completely bogus:
 
-In this model, no_new_privs is basically implicit.
+**Backport `fcd621debff51` to the checked-out Linux v7.3.6 tree under
+the documentation-fix exception.** The local kernel-doc tells readers
+that `NULL` means failure. The implementation returns `ERR_PTR(-EINVAL)`
+for malformed input and reserves `NULL` for an empty name after a parsed
+token. The sole caller relies on that distinction. The patch applies
+cleanly, and I verified that the local kernel-doc tool renders the
+corrected contract. [Local helper and caller](/home/sasha/linux-
+cve/security/apparmor/procattr.c:77)
 
-But I think that TE works even better than it does in Linux.  It just
-feels a little different.  Let's suppose that we want to use TE to
-make some rules: let's make it so that /home/user/.ssh can only be
-accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
-ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
-tricky.
+### Phase 1 — Commit message
 
-In Linux, if I'm in bash and I do:
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `apparmor`. Action `Fix`. The subject
+identifies the return-value documentation for `split_token_from_name()`.
+|
+| 1.2 Tags | The commit has exactly three trailers: `Assisted-by: LLM`,
+`Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>`, and `Signed-
+off-by: John Johansen <john.johansen@canonical.com>`. The original email
+also had a `Fixes:` trailer, and Johansen supplied an `Acked-by:` in his
+reply. |
+| 1.3 Body | The author describes a false failure result in the
+documentation and gives all three actual outcomes. The message reports
+no runtime symptom, affected release, crash, or reproducer. |
+| 1.4 Hidden fix | The stated intent accounts for the entire patch. The
+diff changes one documentation comment. |
 
-$ ssh host
+### Phase 2 — Diff analysis
 
-then, with SELinux running, a transition rule gets evaluated
-implicitly as part of the execve() call and, if no_new_privs is not
-set, then ssh gets labeled ssh_t:user. [0]
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `security/apparmor/procattr.c`, one hunk,
+**+2/−1**. The comment belongs to `split_token_from_name()`.
+`aa_getprocattr()` appears only as hunk context. |
+| 2.2 Before and after | The old sentence assigns failure to `NULL`. The
+replacement documents a pointer to the name, `NULL` for an empty name,
+and `ERR_PTR(-EINVAL)` for malformed input. |
+| 2.3 Mechanism | The helper parses a hexadecimal token with
+`simple_strtoull()`. It returns the error pointer if parsing consumed
+nothing or the next character is not `^`. After the delimiter, it
+returns either the name pointer or `NULL` at the string terminator. |
+| 2.4 Quality | Each documented outcome corresponds to a branch in the
+local implementation. The local kernel-doc renderer accepted the change
+with warnings treated as errors. The hunk contains no executable
+statement or declaration. |
 
-In my hypothetical system, that doesn't work at all.  If bash is
-labeled user:user/bash, then at best ssh can get labeled
-user:user/bash/ssh, and user:user/bash/ssh can only do things that
-user:user/bash can do, which had better not include accessing
-/home/user/.ssh.
+### Phase 3 — Git history
 
-So instead bash doesn't directly spawn ssh.  Bash observes that the
-user wants to run ssh and calls out to the user's service manager,
-which is part of the user's TCB.  So bash says:
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `63e2b423771a` (“AppArmor: userspace interfaces”)
+introduced both the incorrect comment and the three return paths.
+Ancestry checks place it after v2.6.35 and in v2.6.36-rc1, v2.6.36, and
+local `HEAD`. |
+| 3.2 Introducing commit | The committed message has no `Fixes:`
+trailer. The original submission names `63e2b423771a`. Reading that
+revision confirms the mismatch existed from the first implementation. |
+| 3.3 File history | `47f6e5cc7355e` changed the operation parameter
+type. `fea23bf73f0ca`, the most recent local change to this file, fixed
+a leak in `aa_getprocattr()`. The intervening file history and current
+source show the helper’s return contract persisted. |
+| 3.4 Author | The author-filtered AppArmor history through the
+candidate returned this patch alone. The local `MAINTAINERS` entry names
+John Johansen and Georgia Garcia. Johansen committed the patch and
+acknowledged it on-list. |
+| 3.5 Prerequisites | The patch uses no new symbol or API. The complete
+local file matches the candidate’s parent blob, so no prerequisite or
+context adjustment is necessary. |
 
-"Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
-terminal.  Here's the capability to launch into my terminal."
+### Phase 4 — Mailing-list evidence
 
-the service manager runs its AAA code and decides that this is okay.
-It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
-MAC policy grants the appopriate access.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the patch by patch ID. `b4 dig -a`
+found one revision, v1, dated September 12, 2026. The retrieved thread
+contains the submission and Johansen’s October 27 acknowledgment.
+Neither message raises an objection or requests stable inclusion.
+[Original submission](https://lists.openwall.net/linux-
+kernel/2026/09/12/10) · [Maintainer reply](https://lore.kernel.org/r/247
+a50dd-9fc3-460d-8ad2-1da34c0c5678@canonical.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed both AppArmor maintainers, Paul
+Moore, James Morris, Serge Hallyn, and the AppArmor, Linux Security
+Module, and Linux kernel lists received the submission. Johansen
+supplied the acknowledgment. |
+| 4.3 Bug report | Neither the commit nor the retrieved thread
+identifies a separate reporter, runtime failure, or affected
+installation. The source itself verifies the documentation defect. |
+| 4.4 Series | The single v1 patch matches the committed diff. `b4`
+found no companion patch or later revision. |
+| 4.5 Stable discussion | The stable archive returned “No results found”
+for the helper name and for a subject search on the AppArmor return-
+value documentation. No stable-specific rationale was found in those
+searches. |
 
-sshd, in contrast, can probably get its label directly as
-systemd/service:sshd or something.
+### Phase 5 — Code semantics
 
-Notably, bash is free to set seccomp and io_uring task restrictions,
-but those restrictions are not inherited by ssh, because ssh is not
-actually bash's direct child.
+| Step | Record: |
+|---|---|
+| 5.1 Function | `split_token_from_name()` is the only function
+documented by the change. It is `static`. |
+| 5.2 Caller | Its sole caller, `aa_setprocattr_changehat()`, checks
+`IS_ERR(hat)` first and propagates `PTR_ERR(hat)`. It separately rejects
+an empty name paired with a zero token. An empty name with a nonzero
+token reaches `aa_change_hat()` with zero names.
+[Caller](/home/sasha/linux-cve/security/apparmor/procattr.c:110) |
+| 5.3 Callees | The helper uses `simple_strtoull()` for parsing,
+`AA_ERROR()` for the malformed-input diagnostic, and `ERR_PTR()` to
+encode `-EINVAL`. |
+| 5.4 Reachability | Both a proc attribute write and
+`lsm_set_self_attr()` can reach AppArmor’s `do_setattr()`. For the
+current attribute, `changehat` and `permhat` dispatch to the caller
+above. In `aa_change_hat()`, a zero name count can lead to restoring the
+previous label with the token. This gives the empty-name case a concrete
+purpose. [Dispatch](/home/sasha/linux-cve/security/apparmor/lsm.c:882) ·
+[Restore path](/home/sasha/linux-cve/security/apparmor/domain.c:1418) |
+| 5.5 Similar patterns | Nearby `build_change_hat()` documents and
+implements its own label-or-error-pointer contract. Inspection found no
+sibling change needed for this correction. [Related
+helper](/home/sasha/linux-cve/security/apparmor/domain.c:1117) |
 
+### Phase 6 — Local applicability
 
-Now we run a Linux container.  Per #2 above, it's completely fine for
-a task (whatever unprivileged program decided to run the container) to
-start the container tasks under completely different rules, so long as
-the container itself can't do anything that the parent can't do.  If
-that means that no_new_privs=3D0 inside the container, that's fine --
-nothing in the container will ever gain a privilege that the parent
-didn't have unless the container convinces an outside service to grant
-a privilege.  (And the container can't even *talk to* outside services
-without permission from the manager.)
+| Step | Record: |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned **v7.3.6** at
+`1a0388846138`. The Makefile independently reports 7.3.6. The incorrect
+sentence is present at line 77. |
+| 6.2 Clean application | The working file, `HEAD` blob, and candidate
+parent blob all hash to `c07b6e8fd9c93…`. `git apply --check --verbose`
+succeeded on the actual commit diff. |
+| 6.3 Equivalent fix | File history, the current source, and the
+rendered local documentation all confirm that the incorrect wording
+remains in this checkout. |
 
+### Phase 7 — Subsystem context
 
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** AppArmor is a security module.
+`CONFIG_SECURITY_APPARMOR` controls the build of `procattr.o`. The
+defect affects readers of this internal interface documentation. |
+| 7.2 Activity | The latest 20 local AppArmor commits include networking
+mediation, reference-count, and policy-load fixes dated November 10 and
+23, 2026. Blame independently establishes the age of this particular
+defect. |
 
-[0] I'm pretending that ssh_t:user is the label for this particular
-user's ssh client.  I imagine that selinux can do this, possibly with
-extreme awkwardness.  I try to never write selinux policies.
+### Phase 8 — Impact and risk
 
->
-> There's a strong push right now to use large centralized network
-> services to hand out credentials and resources (like user namespace
-> ranges) and ban setuid (or filecap) executables entirely.  I've also
-> previously submitted p9auth patches, but centralized services have
-> their downsides (for instance challenge in providing separation that
-> TE provides) and completely lose their advantage when they become
-> large, complicated, consolidated, and frequently updated.  So I'm
-> curious what you're envisioning.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Developers and maintainers consulting the
+stable source or extracting this helper’s kernel-doc receive incorrect
+guidance about error handling. |
+| 8.2 Trigger | Reading the old return section exposes the defect. An
+unprivileged task can reach the parser through its own current attribute
+when permitted. Executing that path does not trigger a failure
+attributable to the comment. |
+| 8.3 Severity | **LOW.** The demonstrated failure is a misleading API
+contract. The existing caller already distinguishes an error pointer
+from an empty name. |
+| 8.4 Risk versus benefit | The benefit is accurate guidance on a
+distinction the caller actually uses. Regression risk is minimal because
+the edit is confined to the comment, applies against an identical file,
+and passes the documentation check. |
 
-Did the above answer the question?
+### Phase 9 — Stable decision
 
-(FWIW, I really really dislike selinux, primarily because it does not
-work the way
+**9.1 Record:** Evidence for backporting includes a demonstrably false
+contract in this checkout, a precise correction, maintainer
+acknowledgment, clean application, and verified rendering. The limiting
+factor is impact: no runtime failure or downstream misuse was
+established. Independent runtime testing and the number of affected
+readers are unverified and carry no weight in the verdict.
 
+**9.2 Record:** The local stable rules require a real benefit and
+exclude trivial changes without one. The supplied review rubric
+expressly admits corrections to inaccurate documentation. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-In any case, I'm not actually advocating that Linux fully implement my
-dream, although I think it would be nice.  But I am trying to argue
-that no_new_privs=3D1 is a bit like my dream, and this sort of
-interpretation of no_new_privs=3D1 is fully compatible with running a
-container that has no_new_privs=3D0 inside.  And Linux could spell that
-CLONE_CLEAR_NNP | CLONE_NEWUSER.
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS** — verified against every
+return path and tested with the local kernel-doc renderer. |
+| 2. Fixes a real bug affecting users | **PASS** — readers of the
+extracted documentation receive a factually incorrect failure contract
+today. |
+| 3. Important runtime issue | **FAIL** — documentation severity is low.
+No crash, corruption, security failure, or deadlock was established. |
+| 4. Small and contained | **PASS** — one comment, two lines added and
+one removed. |
+| 5. No new features or APIs | **PASS** — the change is entirely within
+the comment. |
+| 6. Applies to the local tree | **PASS** — identical parent blob and
+successful dry run. |
 
---Andy
+**9.3 Record:** The **documentation-fix exception** applies. The old
+wording directs a reader to the wrong failure value, and that error is
+visible in the rendered output.
+
+**9.4 Record:** Include the correction in v7.3.6. Its technical merit is
+the accurate distinction between a parse error and a valid empty name in
+the exact code shipped by this tree.
+
+### Verification
+
+- **Phase 1.** Located the candidate by a path-limited subject search
+  and read its full commit message and trailers with `git show`. The
+  matching project directory had no `memory/` index.
+- **Phase 2.** Checked `git show --numstat`, the complete hunk, and the
+  numbered local source. Rendered both versions with `tools/docs/kernel-
+  doc -Werror -s split_token_from_name`. Both exited successfully.
+  Comparing the output verified that the signature and parameter text
+  matched and that the new return section listed all three outcomes.
+- **Phase 3.** Ran line-limited blame, inspected the introducing
+  revision, tested release and `HEAD` ancestry, and examined path-
+  limited file, function-name, and author histories. Cross-checked the
+  maintainers in [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:2035).
+- **Phase 4.** Ran `b4 dig` and its `-a`, `-w`, and `-m` modes, then
+  read both messages in the saved mailbox. Direct Lore web and Atom
+  requests were inaccessible or returned HTTP 403. The mailbox and a
+  public mirror verified the thread. Lore’s mailbox search returned
+  explicit empty results for the targeted stable queries. [Submission
+  mirror](https://lists.openwall.net/linux-kernel/2026/09/12/10)
+- **Phase 5.** Semcode was unavailable. Used `git grep` and source
+  inspection to trace the sole caller, both LSM hooks, both userspace
+  entry points, the zero-name path, and the neighboring helper. [Proc
+  write](/home/sasha/linux-cve/fs/proc/base.c:2772) · [LSM
+  syscall](/home/sasha/linux-cve/security/lsm_syscalls.c:57)
+- **Phase 6.** Checked `git describe HEAD`, the Makefile version, blob
+  identities, ancestry, targeted history, and `git apply --check`. The
+  candidate is upstream, and its diff applies directly to the checked-
+  out file.
+- **Phase 7.** Read AppArmor’s Kconfig, Makefile, maintainer entry, and
+  the 20 most recent local subsystem commits. [Build
+  configuration](/home/sasha/linux-cve/security/apparmor/Makefile:4)
+- **Phase 8.** Checked proc attribute permissions, self-task
+  restrictions, the parser, and the caller’s error handling. The impact
+  assessment rests on the incorrect rendered text and the comment-only
+  diff. No running-kernel test was performed.
+- **Phase 9.** Compared those findings with the checkout’s stable rules
+  and the requested documentation exception. No independent `Tested-by`,
+  field incident, or downstream misuse was verified.
+
+**YES**
+
+ security/apparmor/procattr.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/security/apparmor/procattr.c b/security/apparmor/procattr.c
+index c07b6e8fd9c93..cfc45db43aa0c 100644
+--- a/security/apparmor/procattr.c
++++ b/security/apparmor/procattr.c
+@@ -74,7 +74,8 @@ int aa_getprocattr(struct aa_label *label, char **string, bool newline)
+  * @args: string to parse  (NOT NULL)
+  * @token: stores returned parsed token value  (NOT NULL)
+  *
+- * Returns: start position of name after token else NULL on failure
++ * Returns: the name following the token, %NULL if the name is empty, or
++ * ERR_PTR(-EINVAL) if the input is malformed.
+  */
+ static char *split_token_from_name(const char *op, char *args, u64 *token)
+ {
+-- 
+2.53.0
+
