@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835939;
-	b=4q/0VOBypLtb1vvzLpRf8TU080PSi+HcQrjKc8fqRxpTajoTwKqcNJgz/ZcUZIvwC/T8
-	 UJPrLcZt/MsjodNb8JQ60tGB9nvPKmtqaLMQUyTTey6AjfVk6DKIYMyTES6sZEnoCi0nM
-	 pecR0NYlJ7ISYHEXb1daQvDGzkPD4s0NxRka0VwMyKwNo+exJEONnCa/YeM9bd58f42ht
-	 eGZRCoLepSldJJr+btuM19Fajb3Yr0kaG9oNhe7EjrvHNSTsHcfWzITWaxWcdsWDgETla
-	 V3nchV+lAaKPi/eEMQEmY5no54U7qMDPV86KLj3RS5eV8jLq9aNAbYGWsPxk9QA1oOw==
+	t=1797835947;
+	b=gnpwynQgo0Htw89+xPySaCnobZULYBCP9qlUHolDT3mODPVLC9OlCVJIAa1TBiOgh0rP
+	 O9tJZmW+6UBt9Glg7X2C5HRT7bsv9b4o1UQ2y5WFEPGKFF577cMzuojxBK2gXC6QGqWTn
+	 MPbwKhi3RM/yxWg3NXB4vkyw/ggdU+5K9ot7YJNufomWrwNp3fhHIatp8R8XwBSaoh/KC
+	 BwsE6WvdRicQuDJZbUu7X7Prq/yCGzGXVsPy4AvIKOt3qZE2nGoTQhVa0WDQJFzyYO81V
+	 a8tAgA7myQdr8Lh+YMaUymdRcj5I56KEeBEyxZREXNC5kYDDiRW7zc39BGNRCktoqng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835947;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ncftUmSUol7SVMQ0NNX9xv+2XeddRD1ffyeRHPr+l9s=;
-	b=V5ENfXcFPIN/VehHl4dnrhCrM1tZyqOcG13xCTlVwY/gDgSbWm1NwDgaLAxOnkqsjDLm
-	 Oc18E8iBO2znWNX4NF/sp8grbYVSLbuPyn/z56i+/wGhVwyxo2gEwgvYtbUHEHUxFpolT
-	 MNNLg9keBiFNIqDifbN5Tl8ABTsq8hZqTxSkAmUe2/cow+puLTzVbX8cLYTwmTmG1dsRO
-	 KtP77GII7Aba3R2UVo8izSrH/wfEe+JnD2oMFk61lhLaSOad5sSp/InlSe4ik4Z+IcZLV
-	 W9eQegR6nY1Ar8+PTXtuKSDVpxzGspzUkptJiBSnz8kJ3dpbwmNC9pVw9c9zaswy6jQ==
+	bh=TrC8+ZQUbaaHReKPz3bgRC4XapnDRNg0Z7AR6Ya40Xw=;
+	b=VPhCt41U6S5Mi/QdwJV0C8JcBw/DEpURCiL7uhwMZY8H0Rc9sosb+wFGEbjf10sjI2g/
+	 mP9oo7q6Fq1DHc0QLf0UlBUf8TJZLWtIQnR0kUcZB2QXOtY9U57GBKT+zBna6km1xLqQj
+	 NrLt0t6UN0gEKcUAXhu2Xvq0rQtZT9LidOdFGSPR4G4JVOWQrYxc/DYsvKfDiXJiLk5GA
+	 bXPKUOW1bUj6hqfNU4ABoWx/zUqQ20qrKZ9qzKzwX/qbPlM1UzFg5p9vugAbDig93OvUQ
+	 GDFidyYie+DbLnN23UW/I2RJ3h1SKXIdRw9fcgajNTuqt49H7rVT+5uYGMWY9hWBXOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhtu8HLG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcpgIDHo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ACBB1606A335;
-	Mon, 21 Dec 2026 06:52:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A5E8B606A335;
+	Mon, 21 Dec 2026 06:52:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhtu8HLG
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ED8621F000DC;
-	Mon, 21 Dec 2026 06:52:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcpgIDHo
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AD2921F000DE;
+	Mon, 21 Dec 2026 06:52:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797835939;
-	bh=ncftUmSUol7SVMQ0NNX9xv+2XeddRD1ffyeRHPr+l9s=;
+	s=k20260515; t=1797835947;
+	bh=TrC8+ZQUbaaHReKPz3bgRC4XapnDRNg0Z7AR6Ya40Xw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lhtu8HLG4rvNXh7mCNwq4fdiUoCrmH1O1G5MlA3LQoDdPwtF0OrQxnN2+l0Tpvamn
-	 kFhbHfC+omywDrEOEPiHLK7wA4MSKKmuS7bR4oNBpU3VcL2E33pxljAtBVrF8/HLuV
-	 JCipzZhNEilS8MQfDM3MzjBYV1HtU8SQBO3MQehAaGECKJVEW3lPJujs1N/iaZ/Eg4
-	 6x4Ba6vaSFjc2TVdJhhNKlEQYIpEP4He9wKU96nRUD8yntLsDX8qGLzVfFFl+hU9k8
-	 Ww3JoVN5Js4uY65xvFL/I8Wcpzg7YbG07r8EhE5nWhMNgaWYaHnlG/ALFw50P04Gen
-	 3GsHmQSLZe4VQ==
+	b=RcpgIDHoHmaoj/s2DNNShfY4Y7wX647HhKz74KLx724PPqHGAceIq+J2u6N7zb08y
+	 /cMM5HxauhT/pXfvolTn6fpjzV73HXgZKjuwqwovHFMsDn/NzRNc8kzRoxIZb0opeW
+	 4RUT9ysgltaW6rq1ip3emboTYNZwMrJoBZzHTLty3woiF6Hgr24vgOn0C4mUw0aiRx
+	 R02Wor3LuOJXhliUAD5SeQ7ValqxpnY+SDGY4TWWPsURaK6EaRfBoKcEgew5qQf4Rl
+	 mCHKRUYIBd9jeAzzeCOexL2P2L/6b2CljOnMEboSYHDyR15LyWqTw2pLACSzVZ/ad1
+	 1ef/ZYYGVa89w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -72,9 +72,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH v3 04/15] tpm: Simplify TPM2 space setup and /dev/tpmrmX cleanup
-Date: Mon, 21 Dec 2026 08:51:38 +0200
-Message-ID: <20261221065150.3010904-5-jarkko@kernel.org>
+Subject: [PATCH v3 06/15] tpm2-sessions: Resolve handle names before building commands
+Date: Mon, 21 Dec 2026 08:51:40 +0200
+Message-ID: <20261221065150.3010904-7-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221065150.3010904-1-jarkko@kernel.org>
 References: <20261221065150.3010904-1-jarkko@kernel.org>
@@ -91,483 +91,456 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-The two 16 KiB buffers in a TPM space have the same lifetime. Allocate
-both in one object with kvzalloc_obj() so they need not be physically
-contiguous. Group the handle tables separately so copying them cannot
-overwrite the pointer to the buffers.
+Looking up a Name while building a command requires another TPM command.
+Resolve Names first and pass them to tpm_buf_append_name(). For example:
 
-Pair tpm2_space_init() with tpm2_space_free() for the chip and each
-open file. Flush sessions before freeing the buffers in tpmrm_release().
+	TPM2_Load:        read the storage parent's Name with TPM2_ReadPublic
+	TPM2_PCR_Extend:  use the four-byte big-endian PCR index
 
-Store the device returned by device_create() in chip->rm_dev and call
-device_unregister() instead of device_destroy(). Use tpm_dev_exit() in
-tpm-dev.c for registration failure and unbind.
+Export tpm2_read_public() for trusted keys and provide an -EOPNOTSUPP
+stub when CONFIG_TCG_TPM2_HMAC is disabled. Skip Name lookups in that
+configuration because no command HMAC needs them. Check the handle
+count before indexing the Name arrays.
 
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm-chip.c   |  14 ++--
- drivers/char/tpm/tpm-dev.c    |  11 +++
- drivers/char/tpm/tpm.h        |   6 +-
- drivers/char/tpm/tpm2-space.c | 134 +++++++++++++++-------------------
- drivers/char/tpm/tpmrm-dev.c  |  14 +++-
- include/linux/tpm.h           |  11 +--
- include/linux/tpm_command.h   |   3 -
- 7 files changed, 94 insertions(+), 99 deletions(-)
+ drivers/char/tpm/tpm2-cmd.c               |   8 +-
+ drivers/char/tpm/tpm2-sessions.c          | 148 ++++++++--------------
+ include/linux/tpm.h                       |   8 +-
+ security/keys/trusted-keys/trusted_tpm2.c |  46 +++++--
+ 4 files changed, 98 insertions(+), 112 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
-index 136880f4b1d9..610bb0a23c6a 100644
---- a/drivers/char/tpm/tpm-chip.c
-+++ b/drivers/char/tpm/tpm-chip.c
-@@ -220,8 +220,7 @@ static void tpm_dev_release(struct device *dev)
- 	idr_remove(&dev_nums_idr, chip->dev_num);
- 	mutex_unlock(&idr_lock);
+diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
+index 431f4fa6111b..dcf2321dace8 100644
+--- a/drivers/char/tpm/tpm2-cmd.c
++++ b/drivers/char/tpm/tpm2-cmd.c
+@@ -194,11 +194,11 @@ int tpm2_pcr_extend(struct tpm_chip *chip, u32 pcr_idx,
+ 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_PCR_EXTEND);
  
--	kfree(chip->work_space.context_buf);
--	kfree(chip->work_space.session_buf);
-+	tpm2_space_free(&chip->work_space);
+ 	if (!disable_pcr_integrity) {
+-		rc = tpm_buf_append_name(chip, buf, pcr_idx, NULL);
+-		if (rc) {
+-			tpm2_end_auth_session(chip);
++		__be32 pcr_idx_be = cpu_to_be32(pcr_idx);
++
++		rc = tpm_buf_append_name(chip, buf, pcr_idx, (u8 *)&pcr_idx_be, sizeof(pcr_idx_be));
++		if (rc)
+ 			return rc;
+-		}
+ 		tpm_buf_append_hmac_session(chip, buf, 0, NULL, 0);
+ 	} else {
+ 		tpm_buf_append_handle(buf, pcr_idx);
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index 9608e545602c..b963d9a7d361 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+-
+ /*
+  * Copyright (C) 2018 James.Bottomley@HansenPartnership.com
++ * Copyright (C) 2026 Opinsys Oy
+  *
+  * Cryptographic helper routines for handling TPM2 sessions for
+  * authorization HMAC and request response encryption.
+@@ -131,13 +131,11 @@ struct tpm2_auth {
+ 	u8 attrs;
+ 	__be32 ordinal;
+ 
+-	/*
+-	 * memory for three authorization handles.  We know them by
+-	 * handle, but they are part of the session by name, which
+-	 * we must compute and remember
+-	 */
+-	u32 name_h[AUTH_MAX_NAMES];
+-	u8 name[AUTH_MAX_NAMES][2 + SHA512_DIGEST_SIZE];
++	/* Command handle Names in the order used to compute cpHash. */
++	struct {
++		u16 size;
++		u8 data[TPM2_MAX_NAME_SIZE];
++	} names[AUTH_MAX_NAMES];
+ };
+ 
  #ifdef CONFIG_TCG_TPM2_HMAC
- 	kfree_sensitive(chip->auth);
- #endif
-@@ -312,7 +311,7 @@ struct tpm_chip *tpm_chip_alloc(struct device *pdev,
- 	cdev_init(&chip->cdev, &tpm_fops);
- 	chip->cdev.owner = THIS_MODULE;
+@@ -163,16 +161,26 @@ static int name_size(const u8 *name)
+ 	}
+ }
  
--	rc = tpm2_init_space(&chip->work_space, TPM2_SPACE_BUFFER_SIZE);
-+	rc = tpm2_space_init(&chip->work_space);
- 	if (rc) {
- 		rc = -ENOMEM;
- 		goto out;
-@@ -393,6 +392,7 @@ static int tpm_add_char_device(struct tpm_chip *chip)
- 			cdev_del(&chip->cdevs);
- 			goto err_del_cdev;
- 		}
-+		chip->rm_dev = dev;
+-static int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
++/**
++ * tpm2_read_public() - Resolve TPM name for a handle
++ * @chip:	TPM chip to use.
++ * @handle:	TPM handle.
++ * @name:	Buffer for returning the name blob. Must have a capacity of at
++ *		least %TPM2_MAX_NAME_SIZE bytes.
++ *
++ * Context: Sleepable context with chip operations held via tpm_try_get_ops().
++ * Return: Size of the TPM name on success or a negative error code.
++ */
++int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
+ {
+-	u32 mso = tpm2_handle_mso(handle);
++	enum tpm2_mso_type mso = tpm2_handle_mso(handle);
+ 	off_t offset = TPM_HEADER_SIZE;
+ 	struct tpm_buf *buf __free(kfree) = NULL;
+ 	int rc, name_size_alg;
+ 
+ 	if (mso != TPM2_MSO_PERSISTENT && mso != TPM2_MSO_VOLATILE &&
+ 	    mso != TPM2_MSO_NVRAM) {
+-		memcpy(name, &handle, sizeof(u32));
++		put_unaligned_be32(handle, name);
+ 		return sizeof(u32);
  	}
  
- 	/* Make the chip available. */
-@@ -403,13 +403,13 @@ static int tpm_add_char_device(struct tpm_chip *chip)
+@@ -212,41 +220,32 @@ static int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
+ 	memcpy(name, &buf->data[offset], rc);
+ 	return name_size_alg;
+ }
++EXPORT_SYMBOL_GPL(tpm2_read_public);
+ #endif /* CONFIG_TCG_TPM2_HMAC */
+ 
+ /**
+- * tpm_buf_append_name() - add a handle area to the buffer
+- * @chip: the TPM chip structure
+- * @buf: The buffer to be appended
+- * @handle: The handle to be appended
+- * @name: The name of the handle (may be NULL)
++ * tpm_buf_append_name() - Append a handle and store TPM name
++ * @chip:	TPM chip to use.
++ * @buf:	TPM buffer containing the TPM command in-transit.
++ * @handle:	TPM handle to be appended.
++ * @name:	TPM name of the handle.
++ * @name_size:	Size of the TPM name.
+  *
+  * In order to compute session HMACs, we need to know the names of the
+- * objects pointed to by the handles.  For most objects, this is simply
+- * the actual 4 byte handle or an empty buf (in these cases @name
+- * should be NULL) but for volatile objects, permanent objects and NV
+- * areas, the name is defined as the hash (according to the name
+- * algorithm which should be set to sha256) of the public area to
+- * which the two byte algorithm id has been appended.  For these
+- * objects, the @name pointer should point to this.  If a name is
+- * required but @name is NULL, then TPM2_ReadPublic() will be called
+- * on the handle to obtain the name.
++ * objects pointed to by the handles. For permanent and PCR handles this is
++ * the 4-byte big-endian handle; for volatile objects, persistent objects
++ * and NV areas this is the name resolved with tpm2_read_public().
+  *
+- * As with most tpm_buf operations, success is assumed because failure
+- * will be caused by an incorrect programming model and indicated by a
+- * kernel message.
++ * An invalid name or authorization area ends the session.
+  *
+- * Ends the authorization session on failure.
++ * Return: 0 on success or ``-EIO`` on failure.
+  */
+ int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
+-			u32 handle, u8 *name)
++			u32 handle, u8 *name, u16 name_size)
+ {
+ #ifdef CONFIG_TCG_TPM2_HMAC
+-	enum tpm2_mso_type mso = tpm2_handle_mso(handle);
+ 	struct tpm2_auth *auth;
+-	u16 name_size_alg;
+-	int slot;
+-	int ret;
++	unsigned int slot;
+ #endif
+ 
+ 	if (!tpm2_chip_auth(chip)) {
+@@ -255,53 +254,31 @@ int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
+ 	}
+ 
+ #ifdef CONFIG_TCG_TPM2_HMAC
+-	slot = (tpm_buf_length(buf) - TPM_HEADER_SIZE) / 4;
++	slot = (tpm_buf_length(buf) - TPM_HEADER_SIZE) / sizeof(handle);
+ 	if (slot >= AUTH_MAX_NAMES) {
+ 		dev_err(&chip->dev, "too many handles\n");
+-		ret = -EIO;
+ 		goto err;
+ 	}
+ 	auth = chip->auth;
+ 	if (auth->session != tpm_buf_length(buf)) {
+-		dev_err(&chip->dev, "session state malformed");
+-		ret = -EIO;
++		dev_err(&chip->dev, "session state malformed\n");
+ 		goto err;
+ 	}
+-	tpm_buf_append_u32(buf, handle);
+-	auth->session += 4;
+-
+-	if (mso == TPM2_MSO_PERSISTENT ||
+-	    mso == TPM2_MSO_VOLATILE ||
+-	    mso == TPM2_MSO_NVRAM) {
+-		if (!name) {
+-			ret = tpm2_read_public(chip, handle, auth->name[slot]);
+-		} else {
+-			ret = name_size(name);
+-		}
+-
+-		if (ret < 0)
+-			goto err;
+-
+-		name_size_alg = ret;
+-	} else {
+-		if (name) {
+-			dev_err(&chip->dev, "handle 0x%08x does not use a name\n",
+-				handle);
+-			ret = -EIO;
+-			goto err;
+-		}
++	if (name_size > sizeof(auth->names[slot].data)) {
++		dev_err(&chip->dev, "name too long: %u\n", name_size);
++		goto err;
+ 	}
+-
+-	auth->name_h[slot] = handle;
+-	if (name)
+-		memcpy(auth->name[slot], name, name_size_alg);
++	tpm_buf_append_u32(buf, handle);
++	auth->session += sizeof(handle);
++	memcpy(auth->names[slot].data, name, name_size);
++	auth->names[slot].size = name_size;
+ #endif
  	return 0;
  
- err_del_cdev:
--	cdev_device_del(&chip->cdev, &chip->dev);
-+	tpm_dev_exit(chip);
- 	return rc;
+ #ifdef CONFIG_TCG_TPM2_HMAC
+ err:
+ 	tpm2_end_auth_session(chip);
+-	return tpm_ret_to_err(ret);
++	return -EIO;
+ #endif
  }
+ EXPORT_SYMBOL_GPL(tpm_buf_append_name);
+@@ -629,22 +606,12 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
+ 	attrs = chip->cc_attrs_tbl[i];
  
- static void tpm_del_char_device(struct tpm_chip *chip)
- {
--	cdev_device_del(&chip->cdev, &chip->dev);
-+	tpm_dev_exit(chip);
- 
- 	/* Make the chip unavailable. */
- 	mutex_lock(&idr_lock);
-@@ -644,10 +644,6 @@ void tpm_chip_unregister(struct tpm_chip *chip)
- 	if (tpm_is_hwrng_enabled(chip))
- 		hwrng_unregister(&chip->hwrng);
- 	tpm_bios_log_teardown(chip);
--	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip)) {
--		device_destroy(&tpmrm_class, chip->cdevs.dev);
--		cdev_del(&chip->cdevs);
+ 	handles = (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
+-
+-	/*
+-	 * just check the names, it's easy to make mistakes.  This
+-	 * would happen if someone added a handle via
+-	 * tpm_buf_append_u32() instead of tpm_buf_append_name()
+-	 */
+-	for (i = 0; i < handles; i++) {
+-		u32 handle = tpm_buf_read_u32(buf, &offset_s);
+-
+-		if (auth->name_h[i] != handle) {
+-			dev_err(&chip->dev, "invalid handle 0x%08x\n", handle);
+-			ret = -EIO;
+-			goto err;
+-		}
++	if (handles > AUTH_MAX_NAMES) {
++		ret = -EIO;
++		goto err;
+ 	}
+-	/* point offset_s to the start of the sessions */
++	offset_s += handles * sizeof(u32);
++
+ 	val = tpm_buf_read_u32(buf, &offset_s);
+ 	/* point offset_p to the start of the parameters */
+ 	offset_p = offset_s + val;
+@@ -705,23 +672,8 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
+ 	/* ordinal is already BE */
+ 	sha256_update(&sctx, (u8 *)&head->ordinal, sizeof(head->ordinal));
+ 	/* add the handle names */
+-	for (i = 0; i < handles; i++) {
+-		enum tpm2_mso_type mso = tpm2_handle_mso(auth->name_h[i]);
+-
+-		if (mso == TPM2_MSO_PERSISTENT ||
+-		    mso == TPM2_MSO_VOLATILE ||
+-		    mso == TPM2_MSO_NVRAM) {
+-			ret = name_size(auth->name[i]);
+-			if (ret < 0)
+-				goto err;
+-
+-			sha256_update(&sctx, auth->name[i], ret);
+-		} else {
+-			__be32 h = cpu_to_be32(auth->name_h[i]);
+-
+-			sha256_update(&sctx, (u8 *)&h, 4);
+-		}
 -	}
- 	tpm_del_char_device(chip);
- }
- EXPORT_SYMBOL_GPL(tpm_chip_unregister);
-diff --git a/drivers/char/tpm/tpm-dev.c b/drivers/char/tpm/tpm-dev.c
-index 9c2f0ad826be..e3b6dc75e46b 100644
---- a/drivers/char/tpm/tpm-dev.c
-+++ b/drivers/char/tpm/tpm-dev.c
-@@ -67,3 +67,14 @@ const struct file_operations tpm_fops = {
- 	.poll = tpm_common_poll,
- 	.release = tpm_release,
- };
++	for (i = 0; i < handles; i++)
++		sha256_update(&sctx, auth->names[i].data, auth->names[i].size);
+ 	if (offset_s != tpm_buf_length(buf))
+ 		sha256_update(&sctx, &buf->data[offset_s],
+ 			      tpm_buf_length(buf) - offset_s);
+diff --git a/include/linux/tpm.h b/include/linux/tpm.h
+index dae6d369e28c..9c1702015359 100644
+--- a/include/linux/tpm.h
++++ b/include/linux/tpm.h
+@@ -14,6 +14,7 @@
+  * Device driver for TCG/TCPA TPM (trusted platform module).
+  * Specifications at www.trustedcomputinggroup.org
+  */
 +
-+void tpm_dev_exit(struct tpm_chip *chip)
+ #ifndef __LINUX_TPM_H__
+ #define __LINUX_TPM_H__
+ 
+@@ -307,7 +308,7 @@ static inline struct tpm2_auth *tpm2_chip_auth(struct tpm_chip *chip)
+ }
+ 
+ int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
+-			u32 handle, u8 *name);
++			u32 handle, u8 *name, u16 name_size);
+ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
+ 				 u8 attributes, u8 *passphrase,
+ 				 int passphraselen);
+@@ -316,6 +317,7 @@ void tpm_buf_append_auth(struct tpm_chip *chip, struct tpm_buf *buf,
+ 
+ #ifdef CONFIG_TCG_TPM2_HMAC
+ 
++int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name);
+ int tpm2_start_auth_session(struct tpm_chip *chip);
+ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf);
+ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
+@@ -324,6 +326,10 @@ void tpm2_end_auth_session(struct tpm_chip *chip);
+ #else
+ #include <linux/unaligned.h>
+ 
++static inline int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
 +{
-+	if (chip->rm_dev) {
-+		device_unregister(chip->rm_dev);
-+		chip->rm_dev = NULL;
-+		cdev_del(&chip->cdevs);
-+	}
-+
-+	cdev_device_del(&chip->cdev, &chip->dev);
++	return -EOPNOTSUPP;
 +}
-diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
-index 557bda0e3b41..b33da8f4be6c 100644
---- a/drivers/char/tpm/tpm.h
-+++ b/drivers/char/tpm/tpm.h
-@@ -61,6 +61,7 @@ extern struct idr dev_nums_idr;
- ssize_t tpm_transmit(struct tpm_chip *chip, u8 *buf, size_t bufsiz);
- int tpm_get_timeouts(struct tpm_chip *);
- int tpm_auto_startup(struct tpm_chip *chip);
-+void tpm_dev_exit(struct tpm_chip *chip);
- 
- int tpm1_pm_suspend(struct tpm_chip *chip, u32 tpm_suspend_pcr);
- int tpm1_auto_startup(struct tpm_chip *chip);
-@@ -130,8 +131,9 @@ static inline unsigned int tpm2_cmd_handles(u32 attrs)
- 	return (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
- }
- 
--int tpm2_init_space(struct tpm_space *space, unsigned int buf_size);
--void tpm2_del_space(struct tpm_chip *chip, struct tpm_space *space);
-+int tpm2_space_init(struct tpm_space *space);
-+void tpm2_space_free(struct tpm_space *space);
-+void tpm2_space_flush(struct tpm_chip *chip, const struct tpm_space *space);
- void tpm2_flush_space(struct tpm_chip *chip);
- int tpm2_prepare_space(struct tpm_chip *chip, const struct tpm_space *space,
- 		       u8 *cmd, size_t cmdsiz);
-diff --git a/drivers/char/tpm/tpm2-space.c b/drivers/char/tpm/tpm2-space.c
-index 9d5186e52146..1e2c2f904daa 100644
---- a/drivers/char/tpm/tpm2-space.c
-+++ b/drivers/char/tpm/tpm2-space.c
-@@ -12,47 +12,34 @@
+ static inline int tpm2_start_auth_session(struct tpm_chip *chip)
+ {
+ 	return 0;
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index 30188a0ec676..6532c5a69e9a 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -2,6 +2,7 @@
+ /*
+  * Copyright (C) 2004 IBM Corporation
+  * Copyright (C) 2014 Intel Corporation
++ * Copyright (C) 2026 Opinsys Oy
   */
  
- #include <linux/gfp.h>
-+#include <linux/sizes.h>
- #include <linux/unaligned.h>
- #include "tpm.h"
- 
--static void tpm2_flush_sessions(struct tpm_chip *chip, struct tpm_space *space)
-+struct tpm_space_buffers {
-+	u8 context[SZ_16K];
-+	u8 session[SZ_16K];
-+};
-+
-+void tpm2_space_flush(struct tpm_chip *chip, const struct tpm_space *space)
+ #include <linux/asn1_encoder.h>
+@@ -241,12 +242,14 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 		      struct trusted_key_options *options)
  {
- 	int i;
- 
--	for (i = 0; i < ARRAY_SIZE(space->session_tbl); i++) {
--		if (space->session_tbl[i])
--			tpm2_flush_context(chip, space->session_tbl[i]);
-+	for (i = 0; i < ARRAY_SIZE(space->handles.session); i++) {
-+		if (space->handles.session[i])
-+			tpm2_flush_context(chip, space->handles.session[i]);
- 	}
- }
- 
--int tpm2_init_space(struct tpm_space *space, unsigned int buf_size)
-+int tpm2_space_init(struct tpm_space *space)
- {
--	space->context_buf = kzalloc(buf_size, GFP_KERNEL);
--	if (!space->context_buf)
--		return -ENOMEM;
--
--	space->session_buf = kzalloc(buf_size, GFP_KERNEL);
--	if (space->session_buf == NULL) {
--		kfree(space->context_buf);
--		/* Prevent caller getting a dangling pointer. */
--		space->context_buf = NULL;
--		return -ENOMEM;
--	}
--
--	space->buf_size = buf_size;
--	return 0;
-+	space->buffers = kvzalloc_obj(*space->buffers);
-+	return space->buffers ? 0 : -ENOMEM;
- }
- 
--void tpm2_del_space(struct tpm_chip *chip, struct tpm_space *space)
-+void tpm2_space_free(struct tpm_space *space)
- {
--
--	if (tpm_try_get_ops(chip) == 0) {
--		tpm2_flush_sessions(chip, space);
--		tpm_put_ops(chip);
--	}
--
--	kfree(space->context_buf);
--	kfree(space->session_buf);
-+	kvfree(space->buffers);
- }
- 
- int tpm2_load_context(struct tpm_chip *chip, const u8 *buf,
-@@ -149,11 +136,11 @@ void tpm2_flush_space(struct tpm_chip *chip)
- 	struct tpm_space *space = &chip->work_space;
- 	int i;
- 
--	for (i = 0; i < ARRAY_SIZE(space->context_tbl); i++)
--		if (space->context_tbl[i] && ~space->context_tbl[i])
--			tpm2_flush_context(chip, space->context_tbl[i]);
-+	for (i = 0; i < ARRAY_SIZE(space->handles.context); i++)
-+		if (space->handles.context[i] && ~space->handles.context[i])
-+			tpm2_flush_context(chip, space->handles.context[i]);
- 
--	tpm2_flush_sessions(chip, space);
-+	tpm2_space_flush(chip, space);
- }
- 
- static int tpm2_load_space(struct tpm_chip *chip, const struct tpm_space *src)
-@@ -163,38 +150,38 @@ static int tpm2_load_space(struct tpm_chip *chip, const struct tpm_space *src)
- 	int i;
+ 	struct trusted_key_tpm *private = options->private;
+-	off_t offset = TPM_HEADER_SIZE;
+-	struct tpm_buf *buf __free(kfree) = NULL;
+ 	struct tpm_buf *sized __free(kfree) = NULL;
++	struct tpm_buf *buf __free(kfree) = NULL;
++	u8 parent_name[TPM2_MAX_NAME_SIZE];
++	off_t offset = TPM_HEADER_SIZE;
++	u16 parent_name_size = 0;
+ 	int blob_len = 0;
+-	int hash;
+ 	u32 flags;
++	int hash;
  	int rc;
  
--	for (i = 0, offset = 0; i < ARRAY_SIZE(space->context_tbl); i++) {
--		if (!space->context_tbl[i])
-+	for (i = 0, offset = 0; i < ARRAY_SIZE(space->handles.context); i++) {
-+		if (!space->handles.context[i])
- 			continue;
- 
- 		/* sanity check, should never happen */
--		if (~space->context_tbl[i]) {
-+		if (~space->handles.context[i]) {
- 			dev_err(&chip->dev, "context table is inconsistent");
- 			return -EFAULT;
- 		}
- 
--		rc = tpm2_load_context(chip, src->context_buf, &offset,
--				       &space->context_tbl[i]);
-+		rc = tpm2_load_context(chip, src->buffers->context, &offset,
-+				       &space->handles.context[i]);
- 		if (rc)
- 			return rc;
- 	}
- 
--	for (i = 0, offset = 0; i < ARRAY_SIZE(space->session_tbl); i++) {
-+	for (i = 0, offset = 0; i < ARRAY_SIZE(space->handles.session); i++) {
- 		u32 handle;
- 
--		if (!space->session_tbl[i])
-+		if (!space->handles.session[i])
- 			continue;
- 
--		rc = tpm2_load_context(chip, src->session_buf, &offset, &handle);
-+		rc = tpm2_load_context(chip, src->buffers->session, &offset, &handle);
- 		if (rc == -ENOENT) {
--			space->session_tbl[i] = 0;
-+			space->handles.session[i] = 0;
- 			continue;
- 		}
- 		if (rc)
- 			return rc;
--		if (handle != space->session_tbl[i]) {
-+		if (handle != space->handles.session[i]) {
- 			dev_warn(&chip->dev, "session restored to wrong handle\n");
--			space->session_tbl[i] = handle;
-+			space->handles.session[i] = handle;
- 			return -EFAULT;
- 		}
- 	}
-@@ -217,9 +204,9 @@ static int tpm2_map_command(struct tpm_chip *chip, u32 attrs, u8 *cmd)
- 			continue;
- 
- 		slot = 0xFFFFFF - (handle & 0xFFFFFF);
--		if (slot >= ARRAY_SIZE(space->context_tbl) || !space->context_tbl[slot])
-+		if (slot >= ARRAY_SIZE(space->handles.context) || !space->handles.context[slot])
- 			return -EINVAL;
--		put_unaligned_be32(space->context_tbl[slot], p);
-+		put_unaligned_be32(space->handles.context[slot], p);
- 	}
- 
- 	return 0;
-@@ -269,10 +256,7 @@ int tpm2_prepare_space(struct tpm_chip *chip, const struct tpm_space *space,
+ 	hash = tpm2_find_hash_alg(private->hash);
+@@ -260,6 +263,13 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
  	if (rc)
  		return rc;
  
--	memcpy(chip->work_space.context_tbl, space->context_tbl,
--	       sizeof(space->context_tbl));
--	memcpy(chip->work_space.session_tbl, space->session_tbl,
--	       sizeof(space->session_tbl));
-+	chip->work_space.handles = space->handles;
- 
- 	rc = tpm2_load_space(chip, space);
- 	if (rc)
-@@ -295,14 +279,14 @@ static bool tpm2_add_session(struct tpm_chip *chip, u32 handle)
- 	struct tpm_space *space = &chip->work_space;
- 	int i;
- 
--	for (i = 0; i < ARRAY_SIZE(space->session_tbl); i++)
--		if (space->session_tbl[i] == 0)
-+	for (i = 0; i < ARRAY_SIZE(space->handles.session); i++)
-+		if (space->handles.session[i] == 0)
- 			break;
- 
--	if (i == ARRAY_SIZE(space->session_tbl))
-+	if (i == ARRAY_SIZE(space->handles.session))
- 		return false;
- 
--	space->session_tbl[i] = handle;
-+	space->handles.session[i] = handle;
- 	return true;
- }
- 
-@@ -310,17 +294,17 @@ static u32 tpm2_map_to_vhandle(struct tpm_space *space, u32 phandle, bool alloc)
- {
- 	int i;
- 
--	for (i = 0; i < ARRAY_SIZE(space->context_tbl); i++) {
-+	for (i = 0; i < ARRAY_SIZE(space->handles.context); i++) {
- 		if (alloc) {
--			if (!space->context_tbl[i]) {
--				space->context_tbl[i] = phandle;
-+			if (!space->handles.context[i]) {
-+				space->handles.context[i] = phandle;
- 				break;
- 			}
--		} else if (space->context_tbl[i] == phandle)
-+		} else if (space->handles.context[i] == phandle)
- 			break;
- 	}
- 
--	if (i == ARRAY_SIZE(space->context_tbl))
-+	if (i == ARRAY_SIZE(space->handles.context))
- 		return 0;
- 
- 	return TPM2_HT_TRANSIENT | (0xFFFFFF - i);
-@@ -417,45 +401,46 @@ static int tpm2_map_response_body(struct tpm_chip *chip, u8 *rsp, size_t len)
- static int tpm2_save_space(struct tpm_chip *chip, struct tpm_space *dst)
- {
- 	struct tpm_space *space = &chip->work_space;
-+	struct tpm_space_buffers *buffers = space->buffers;
- 	unsigned int context_size = 0;
- 	unsigned int session_size = 0;
- 	int i;
- 	int rc;
- 
--	for (i = 0; i < ARRAY_SIZE(space->context_tbl); i++) {
--		if (!(space->context_tbl[i] && ~space->context_tbl[i]))
-+	for (i = 0; i < ARRAY_SIZE(space->handles.context); i++) {
-+		if (!(space->handles.context[i] && ~space->handles.context[i]))
- 			continue;
- 
--		rc = tpm2_save_context(chip, space->context_tbl[i],
--				       space->context_buf, space->buf_size,
-+		rc = tpm2_save_context(chip, space->handles.context[i],
-+				       buffers->context, sizeof(buffers->context),
- 				       &context_size);
- 		if (rc == -ENOENT) {
--			space->context_tbl[i] = 0;
-+			space->handles.context[i] = 0;
- 			continue;
- 		} else if (rc)
- 			return rc;
- 
--		tpm2_flush_context(chip, space->context_tbl[i]);
--		space->context_tbl[i] = ~0;
-+		tpm2_flush_context(chip, space->handles.context[i]);
-+		space->handles.context[i] = ~0;
- 	}
- 
--	for (i = 0; i < ARRAY_SIZE(space->session_tbl); i++) {
--		if (!space->session_tbl[i])
-+	for (i = 0; i < ARRAY_SIZE(space->handles.session); i++) {
-+		if (!space->handles.session[i])
- 			continue;
- 
--		rc = tpm2_save_context(chip, space->session_tbl[i],
--				       space->session_buf, space->buf_size,
-+		rc = tpm2_save_context(chip, space->handles.session[i],
-+				       buffers->session, sizeof(buffers->session),
- 				       &session_size);
- 		if (rc == -ENOENT)
--			space->session_tbl[i] = 0;
-+			space->handles.session[i] = 0;
- 		else if (rc)
- 			return rc;
- 	}
- 
- 	if (context_size)
--		memcpy(dst->context_buf, space->context_buf, context_size);
-+		memcpy(dst->buffers->context, buffers->context, context_size);
- 	if (session_size)
--		memcpy(dst->session_buf, space->session_buf, session_size);
-+		memcpy(dst->buffers->session, buffers->session, session_size);
- 
- 	return 0;
- }
-@@ -483,10 +468,7 @@ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
- 
- 	*bufsiz = be32_to_cpu(header->length);
- 
--	memcpy(space->context_tbl, chip->work_space.context_tbl,
--	       sizeof(space->context_tbl));
--	memcpy(space->session_tbl, chip->work_space.session_tbl,
--	       sizeof(space->session_tbl));
-+	space->handles = chip->work_space.handles;
- 
- 	return 0;
- 
-diff --git a/drivers/char/tpm/tpmrm-dev.c b/drivers/char/tpm/tpmrm-dev.c
-index 0c8c1a1b0b3b..89ee37550130 100644
---- a/drivers/char/tpm/tpmrm-dev.c
-+++ b/drivers/char/tpm/tpmrm-dev.c
-@@ -18,13 +18,13 @@ static int tpmrm_open(struct inode *inode, struct file *file)
- 
- 	chip = container_of(inode->i_cdev, struct tpm_chip, cdevs);
- 	priv = kzalloc_obj(*priv);
--	if (priv == NULL)
-+	if (!priv)
- 		return -ENOMEM;
- 
--	rc = tpm2_init_space(&priv->space, TPM2_SPACE_BUFFER_SIZE);
-+	rc = tpm2_space_init(&priv->space);
- 	if (rc) {
- 		kfree(priv);
--		return -ENOMEM;
-+		return rc;
- 	}
- 
- 	tpm_common_open(file, chip, &priv->priv, &priv->space);
-@@ -36,9 +36,15 @@ static int tpmrm_release(struct inode *inode, struct file *file)
- {
- 	struct file_priv *fpriv = file->private_data;
- 	struct tpmrm_priv *priv = container_of(fpriv, struct tpmrm_priv, priv);
-+	struct tpm_chip *chip = fpriv->chip;
- 
- 	tpm_common_release(file, fpriv);
--	tpm2_del_space(fpriv->chip, &priv->space);
-+	if (tpm_try_get_ops(chip) == 0) {
-+		tpm2_space_flush(chip, &priv->space);
-+		tpm_put_ops(chip);
++	if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC)) {
++		rc = tpm2_read_public(chip, private->keyhandle, parent_name);
++		if (rc < 0)
++			goto out_put;
++		parent_name_size = rc;
 +	}
 +
-+	tpm2_space_free(&priv->space);
- 	kfree(priv);
+ 	rc = tpm2_start_auth_session(chip);
+ 	if (rc)
+ 		goto out_put;
+@@ -283,7 +293,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
  
- 	return 0;
-diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index f272ca7b174a..dae6d369e28c 100644
---- a/include/linux/tpm.h
-+++ b/include/linux/tpm.h
-@@ -74,11 +74,11 @@ enum tpm_duration {
- #define TPM_PPI_VERSION_LEN		3
+ 	tpm_buf_init_sized(sized, TPM_BUFSIZE);
  
- struct tpm_space {
--	u32 context_tbl[3];
--	u8 *context_buf;
--	u32 session_tbl[3];
--	u8 *session_buf;
--	u32 buf_size;
-+	struct {
-+		u32 context[3];
-+		u32 session[3];
-+	} handles;
-+	struct tpm_space_buffers *buffers;
- };
+-	rc = tpm_buf_append_name(chip, buf, private->keyhandle, NULL);
++	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name, parent_name_size);
+ 	if (rc)
+ 		goto out;
  
- struct tpm_bios_log {
-@@ -109,6 +109,7 @@ struct tpm_chip {
- 	struct device dev;
- 	struct cdev cdev;
- 	struct cdev cdevs;
-+	struct device *rm_dev;
+@@ -386,15 +396,17 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 			 struct trusted_key_options *options,
+ 			 u32 *blob_handle)
+ {
+-	u8 *blob_ref __free(kfree) = NULL;
+ 	struct trusted_key_tpm *private = options->private;
+ 	struct tpm_buf *buf __free(kfree) = NULL;
++	u8 *decoded_blob __free(kfree) = NULL;
++	u8 parent_name[TPM2_MAX_NAME_SIZE];
++	u16 parent_name_size = 0;
+ 	unsigned int private_len;
+ 	unsigned int public_len;
+ 	unsigned int blob_len;
+ 	u8 *blob, *pub;
+-	int rc;
+ 	u32 attrs;
++	int rc;
  
- 	/* A driver callback under ops cannot be run unless ops_sem is held
- 	 * (sometimes implicitly, eg for the sysfs code). ops becomes null
-diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
-index 5f8cc0feb5f8..dbf89175aa6b 100644
---- a/include/linux/tpm_command.h
-+++ b/include/linux/tpm_command.h
-@@ -166,9 +166,6 @@ struct tpm1_get_random_out {
-  * https://trustedcomputinggroup.org/resource/tpm-library-specification/
-  */
+ 	rc = tpm2_key_decode(payload, options, &blob, &blob_len);
+ 	if (rc) {
+@@ -404,7 +416,7 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 		payload->old_format = 1;
+ 	} else {
+ 		/* Bind for cleanup: */
+-		blob_ref = blob;
++		decoded_blob = blob;
+ 	}
  
--/* TPM2 specific constants. */
--#define TPM2_SPACE_BUFFER_SIZE		16384 /* 16 kB */
--
- enum tpm2_timeouts {
- 	TPM2_TIMEOUT_A		= 750,
- 	TPM2_TIMEOUT_B		= 4000,
+ 	/* new format carries keyhandle but old format doesn't */
+@@ -439,6 +451,13 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 	if (blob_len > payload->blob_len)
+ 		return -E2BIG;
+ 
++	if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC)) {
++		rc = tpm2_read_public(chip, private->keyhandle, parent_name);
++		if (rc < 0)
++			return rc;
++		parent_name_size = rc;
++	}
++
+ 	rc = tpm2_start_auth_session(chip);
+ 	if (rc)
+ 		return rc;
+@@ -452,7 +471,7 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 	tpm_buf_init(buf, TPM_BUFSIZE);
+ 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_LOAD);
+ 
+-	rc = tpm_buf_append_name(chip, buf, private->keyhandle, NULL);
++	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name, parent_name_size);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -499,11 +518,20 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 	struct trusted_key_tpm *private = options->private;
+ 	struct tpm_header *head;
+ 	struct tpm_buf *buf __free(kfree) = NULL;
++	u8 blob_name[TPM2_MAX_NAME_SIZE];
++	u16 blob_name_size = 0;
+ 	u16 data_len;
+ 	int offset;
+ 	u8 *data;
+ 	int rc;
+ 
++	if (IS_ENABLED(CONFIG_TCG_TPM2_HMAC)) {
++		rc = tpm2_read_public(chip, blob_handle, blob_name);
++		if (rc < 0)
++			return rc;
++		blob_name_size = rc;
++	}
++
+ 	rc = tpm2_start_auth_session(chip);
+ 	if (rc)
+ 		return rc;
+@@ -517,7 +545,7 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 	tpm_buf_init(buf, TPM_BUFSIZE);
+ 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_UNSEAL);
+ 
+-	rc = tpm_buf_append_name(chip, buf, blob_handle, NULL);
++	rc = tpm_buf_append_name(chip, buf, blob_handle, blob_name, blob_name_size);
+ 	if (rc)
+ 		return rc;
+ 
 -- 
 2.47.3
 
