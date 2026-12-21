@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861695;
-	b=MjG6fQ1TJDWOvxALjeg21wFYFjqY/dlhLTIBTnJK2T7foFsQYgrMpVfpslSVxmfCgUch
-	 gqjWKGUljJwmV9Ii/cgbHzUSZdFUHjlAKjUcXL3c03S+3SrD3NyuI8ME3ufS+blLWcmvk
-	 dl7Hh/I7aICMYffLoOujkfgDgzHT+gUIIwNwYBivnacIpbxrti84vGJz71gJ2lpNJMFpY
-	 l1Ay+BXiHP1aLHzIgshzHEQMRzNeDArkpLqR2v3N42/5YhJEn0BTpNd4r1ONGPcXFMNP8
-	 GDtKex/TCxjVdyJTNU+U4ruKMNtlojDkpmgwTONp5P1bPr1I5gCM2BiL0gKD2bldZ9g==
+	t=1797861807;
+	b=jPjhRsmHFcw48uUEt55un3CIZxv3kLjG5b4pDgYctJdhAdlwotCGWstlNbiFZTw8K0yy
+	 AaZ0/YH4zPi47gy4EbZ6kmNiRJo9Kqy82aahbqi2651VMWwb63MhhjHpXxglajQixpBGK
+	 Xx+7ncENyqQLXHvaLjRBtsIB1ga5fj3RPA4jrroxpkMfWcoxiZVa7rptANCnLybtb+mYL
+	 3sdDlIqS9JO066B6arOiKeyexsVbyoRrKtQ1r673RuHBgT+e5cF8RbYiZzeo27MrEW8cA
+	 yeJBUV/eH5GU4QXKAJv/iOLWZ8bxfs7BjbHm05/pvXFR/Po/fgeO6qUPDyuI1zSWceQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861807;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XCHB2LSqPfNn8VwEJRXuWUwzJjF/AwhRZaQ81aqasUo=;
-	b=VATaNAZ4418Hz1ZyFc8gy6GSeuwUw6exgZGSvzH3BrQw2cV3mz4UaDZ8SV2bKe4Gtb3y
-	 cXMNzEughdFal9InWh1wETORmcn7MKBVVodA9BtcJ8e24UDolqv7RCyo3BSTDPQCliI+S
-	 KEYnorFMb0XPrKrFtdqXe/H9VqvsbMCBhu9IeWzx6p+bn+qlXnHboZN2GHFmFmL1MMiFA
-	 EW0BF0oSrvtR09HmZ18PN4zltaGnbJRja7mGYIiZF4y5S5F2xJYT72A7iiYoHRQzso188
-	 YVlgVcmxIePFb/3WQ6mXLNiRxwcC/EMWUe8+QtJtHmVCh2Sw/WOglaV/QxA88D7pEFQ==
+	bh=xmUQvzTIMlPQjHsruUqqU/39ocfphyqOLh/WvGe62iQ=;
+	b=dMqw0Oy8f1uUGqlLrGxDTe0SLTBhv7MjanSXXoPS9zcNYfv+z74vdsV3IvcyTJBkuwOq
+	 oGBx9woUuiMfyqOeka1hcv/nH/jygTJ5IPIc+9644OwQwHlHRFGMT/SCDKJc4WczxyfD8
+	 ab2VaNoRhSfIRI/uQAUbJ/RlH6fy0wJnhmGYUlR3QITeqR1rKEQBh5PxPbtHAqOmX8xBX
+	 A44sZIMrOmy850gMiM4zz1oc34a4ZnlVyLpq1MXiQ3Ps3aQUL8x5JD2f0I+6Pi7jARx/G
+	 PpLg16s9NWJ1uayu60IDbJiihDTrYFA11hteamdkG39YWNLO4r2SOX8DyQ2fDd/c0vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNUmu1x8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPeA5uJv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362A9606A31A;
-	Mon, 21 Dec 2026 14:01:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A933D606A33B;
+	Mon, 21 Dec 2026 14:03:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNUmu1x8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786B61F000D9;
-	Mon, 21 Dec 2026 14:01:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPeA5uJv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 513181F008B4;
+	Mon, 21 Dec 2026 14:03:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797861694;
-	bh=XCHB2LSqPfNn8VwEJRXuWUwzJjF/AwhRZaQ81aqasUo=;
+	s=k20260515; t=1797861807;
+	bh=xmUQvzTIMlPQjHsruUqqU/39ocfphyqOLh/WvGe62iQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mNUmu1x8sB7ZpsEB3C+qsast8hVvFwyeN0gGx+SZtblP4MJNMUWuSmmFMY6HRmvuz
-	 Daedw04742IpOOTe/k8glzA0DNxI/Lj9qYZNsVxacyj6iYr+b/PPJoTzZsaHHQv2zx
-	 abnJHGlavA2e8lVd5V80jNspGJ6LbrXCnT4XOdLxACLmEFJYW57XT3EryKzLyOBqL3
-	 WtHD+nHZCVRbw+FJ5fOHNtTsrx/9jlMqiKwIM+uncPomzxJmMYg3EW/7fXjzOF6QxX
-	 ra7NpniIUW6NnsgCfDcDIex6Z3rmalL2aSNyjQNYHz/xPKhWnIM+cPxedHeAvLJNf/
-	 u4NKo/vkSBOMA==
-Message-ID: <sashiko-outbox-281763@kernel.org>
+	b=bPeA5uJv6s2IC8Eo+a73Z8lGS97Sx8CLnHmCIhyS3lJ576sxE3r3XT/ZTMfZ1v2h0
+	 kRY4+BagfCZiJMVZL7+BFF5Dm5CEQSwjGFXbfYWgPXEBOZyzKNcYGH3eEKPVyvnkGJ
+	 Re4IHeBmHhI3rv9B9X4P0oH5JVYjjluK6JeAosbcQ4rYp+OcQkd429+RuGJTlYyOuY
+	 Qwn/CszYjzlrIwCMaOSS/hSmpQgW/9dyEIajyAUseVcI1gZblYXOKIcmvGX4rQI8xp
+	 iNyRVgNI9XfYe7P4pTcn60rYiwfV1aJpyoMSX+M5CqycqI6N0evb5bl61OHhbrlov5
+	 VISolepl3NzuA==
+Message-ID: <sashiko-outbox-281766@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/2] selftests/perf_events: Add ptrace access test
- for stack/regs sampling
+Subject: Re: [RFC PATCH 1/2] perf/core: Require PTRACE_MODE_ATTACH for user
+ stack and register sampling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Elvand Lie" <elvandlie@gmail.com>
 Cc: linux-perf-users@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261221135102.1770-3-elvandlie@gmail.com>
+In-Reply-To: <20261221135102.1770-2-elvandlie@gmail.com>
 References: <20261221135102.1770-1-elvandlie@gmail.com>
- <20261221135102.1770-3-elvandlie@gmail.com>
+ <20261221135102.1770-2-elvandlie@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -61,161 +61,78 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:01:34 +0000
+Date: Mon, 21 Dec 2026 14:03:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] selftests/perf_events: insufficient Yama write checks in
-  FIXTURE_SETUP()
-- [Low] selftests/perf_events: missing CONFIG_SECURITY_YAMA in config
-  fragment
-- [Low] selftests/perf_events: FIXTURE_TEARDOWN() leaks
-  yama.ptrace_scope on signal
-- [Low] selftests/perf_events: unchecked waitpid() can cause false pass
-  and child leak
-- [Low] selftests/perf_events: drop_privileges(false) skips explicit
-  capset() clearing
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] perf/core: perf_check_permission() misses aux_output
+  PEBS-via-PT bypass
 --
 
-commit f1ecff8986955f87151fdfe8d40c6c2de25e22bb
+commit 4dbed2c04b015af8ec5028eb0c50582a9ac2f47a
 Author: Elvand Lie <elvandlie@gmail.com>
 
-selftests/perf_events: Add ptrace access test for stack/regs sampling
+perf/core: Require PTRACE_MODE_ATTACH for user stack and register sampling
 
-This commit adds a kselftest verifying that perf_event_open() enforces
-PTRACE_MODE_ATTACH for user stack and register sampling under different
-Yama ptrace_scope settings while keeping basic profiling, frame-pointer
-callchains, and CAP_PERFMON access working.
+This commit upgrades perf_check_permission() to require
+PTRACE_MODE_ATTACH_REALCREDS when targeting another task without CAP_PERFMON
+and sampling user stack or registers, and documents the requirement in
+Documentation/admin-guide/perf-security.rst.
 
-> diff --git a/tools/testing/selftests/perf_events/ptrace_access.c b/tools/=
-testing/selftests/perf_events/ptrace_access.c
-> new file mode 100644
-> index 0000000000000..118d376ecfe6e
-> --- /dev/null
-> +++ b/tools/testing/selftests/perf_events/ptrace_access.c
-> @@ -0,0 +1,509 @@
+Link: https://github.com/KSPP/linux/issues/117
 
-[ ... ]
-
-> +static int drop_privileges(bool keep_perfmon)
-> +{
-> +	if (keep_perfmon && prctl(PR_SET_KEEPCAPS, 1, 0, 0, 0) < 0)
-> +		return -1;
-> +
-> +	if (setgroups(0, NULL) < 0)
-> +		return -1;
-> +	if (setresgid(UNPRIV_UID, UNPRIV_UID, UNPRIV_UID) < 0)
-> +		return -1;
-> +	if (setresuid(UNPRIV_UID, UNPRIV_UID, UNPRIV_UID) < 0)
-> +		return -1;
-> +
-> +	if (keep_perfmon) {
-> +		struct __user_cap_header_struct hdr =3D {
-> +			.version =3D _LINUX_CAPABILITY_VERSION_3,
-> +			.pid =3D 0,
-> +		};
-> +		struct __user_cap_data_struct data[2] =3D {};
-> +
-> +		data[CAP_TO_INDEX(CAP_PERFMON)].effective =3D
-> +			CAP_TO_MASK(CAP_PERFMON);
-> +		data[CAP_TO_INDEX(CAP_PERFMON)].permitted =3D
-> +			CAP_TO_MASK(CAP_PERFMON);
-> +		if (syscall(__NR_capset, &hdr, data) < 0)
-> +			return -1;
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 466f76ba50a3d..2a3874cae5c3c 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -14112,6 +14112,18 @@ perf_check_permission(struct perf_event_attr *at=
+tr, struct task_struct *task)
+>  		ptrace_mode =3D PTRACE_MODE_ATTACH_REALCREDS;
+>  	}
+> =20
+> +	if (attr->sample_type & (PERF_SAMPLE_STACK_USER |
+> +				 PERF_SAMPLE_REGS_USER |
+> +				 PERF_SAMPLE_REGS_INTR)) {
+> +		/*
+> +		 * Sampling user stack memory or registers exposes target
+> +		 * process memory and execution state, matching interfaces
+> +		 * such as /proc/pid/mem and process_vm_readv() that require
+> +		 * PTRACE_MODE_ATTACH when CAP_PERFMON is not held.
+> +		 */
+> +		ptrace_mode =3D PTRACE_MODE_ATTACH_REALCREDS;
 > +	}
 
-[Severity: Low]
-Can drop_privileges(false) leave root capabilities intact if the test
-inherits SECBIT_NO_SETUID_FIXUP?
-
-cap_task_fix_setuid() skips clearing capabilities across setresuid()
-when SECURE_NO_SETUID_FIXUP is set, so an unprivileged reader could keep
-CAP_PERFMON or CAP_SYS_ADMIN and bypass the ptrace_may_access() check.
-Calling capset() unconditionally with a zeroed capability mask when
-keep_perfmon is false would ensure capabilities are always cleared.
-
-[ ... ]
-
-> +FIXTURE_SETUP(perf_yama)
-> +{
-> +	int paranoid =3D 0;
-> +
-> +	self->scope_saved =3D false;
-> +	signal(SIGPIPE, SIG_IGN);
-> +
-> +	if (read_sysctl_int(YAMA_SCOPE_PATH, &self->orig_scope) < 0)
-> +		SKIP(return, "Yama LSM not enabled");
-
-[Severity: Low]
-Should tools/testing/selftests/perf_events/config also enable
-CONFIG_SECURITY=3Dy and CONFIG_SECURITY_YAMA=3Dy?
-
-CONFIG_SECURITY_YAMA depends on CONFIG_SECURITY and defaults to n, while
-the config fragment currently only sets CONFIG_PERF_EVENTS=3Dy.  Without
-those options, defconfig builds using kselftest-merge will skip all six
-tests in ptrace_access.
-
-[ ... ]
-
-> +	if (geteuid() !=3D 0)
-> +		SKIP(return, "requires root to configure yama.ptrace_scope");
-> +
-> +	self->scope_saved =3D true;
-
 [Severity: Medium]
-Is checking geteuid() !=3D 0 enough to guarantee that yama.ptrace_scope
-can be modified and privileges can be dropped?
+Does this miss attr->aux_output events using Intel PEBS-via-PT, which can
+still capture the target's general-purpose registers under
+PTRACE_MODE_READ_REALCREDS?
 
-In a container or unprivileged user namespace where euid is 0 but
-/proc/sys is read-only or the process lacks CAP_SYS_PTRACE in
-init_user_ns, yama_dointvec_minmax() rejects writes with -EPERM and all
-six tests fail on ASSERT_EQ(0, write_sysctl_int(...)) instead of
-skipping.  Probing a write of self->orig_scope back to YAMA_SCOPE_PATH
-and checking CAP_SETUID/CAP_SETGID in FIXTURE_SETUP() would let those
-environments skip cleanly.
+An unprivileged same-UID process can open an intel_pt event on a sibling
+task, map its AUX buffer, and attach a grouped PEBS event with
+attr->aux_output =3D 1, attr->precise_ip =3D 1, and attr->sample_type =3D 0.
 
-Separately, write_sysctl_int() calls close(fd) before checking the
-write() return value and always returns -EIO on failure, discarding the
-actual errno such as EPERM or EROFS.
+intel_pmu_hw_config() enables PERF_X86_EVENT_PEBS_VIA_PT for any nonzero
+precise_ip, and pebs_update_adaptive_cfg() unconditionally enables
+PEBS_DATACFG_GP whenever precise_ip < 2:
 
-[ ... ]
+arch/x86/events/intel/ds.c:pebs_update_adaptive_cfg() {
+    ...
+	if (gprs || (attr->precise_ip < 2) || tsx_weight)
+		pebs_data_cfg |=3D PEBS_DATACFG_GP;
+    ...
+}
 
-> +FIXTURE_TEARDOWN(perf_yama)
-> +{
-> +	if (self->scope_saved)
-> +		write_sysctl_int(YAMA_SCOPE_PATH, self->orig_scope);
-> +}
+intel_pmu_pebs_via_pt_enable() then directs the CPU to write Adaptive PEBS
+general-purpose register snapshots directly into the caller's mapped Intel =
+PT
+AUX buffer.  On Intel platforms with Adaptive PEBS and PEBS-via-PT, this
+bypasses the new PTRACE_MODE_ATTACH_REALCREDS check under yama.ptrace_scope=
+=3D1.
 
-[Severity: Low]
-Can this leave the host-wide yama.ptrace_scope sysctl modified if the
-test grandchild dies from a signal?
-
-FIXTURE_TEARDOWN() runs inside the forked test grandchild, so an
-abnormal signal after write_sysctl_int(YAMA_SCOPE_PATH, ...) skips
-restoring self->orig_scope and can leave ptrace_scope lowered to 0 or
-raised to 2.  Using FIXTURE_TEARDOWN_PARENT(perf_yama) runs cleanup in
-the parent wrapper after waitpid(), restoring the sysctl even if the
-grandchild terminates abnormally.
-
-[ ... ]
-
-> +	waitpid(reader, &status, 0);
-> +	ret =3D WIFEXITED(status) ? WEXITSTATUS(status) : 106;
-> +
-> +out_kill_victim:
-> +	kill(victim, SIGKILL);
-> +	waitpid(victim, NULL, 0);
-
-[Severity: Low]
-Can an interrupted or failed waitpid() turn into a false pass here?
-
-Because status is initialized to 0 and waitpid()'s return value is
-ignored, EINTR leaves status at 0 so WIFEXITED(0) and WEXITSTATUS(0)
-evaluate to 0, reporting success while leaving reader unreaped and
-killing victim while reader may still be running.  run_descendant_test()
-has the same unchecked waitpid(parent, &status, 0), and the cleanup
-waitpid() calls also do not retry on EINTR.
+Should perf_check_permission() also upgrade ptrace_mode to
+PTRACE_MODE_ATTACH_REALCREDS when attr->aux_output is set (and update
+Documentation/admin-guide/perf-security.rst accordingly)?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221135102.1770=
--1-elvandlie@gmail.com?part=3D2
+-1-elvandlie@gmail.com?part=3D1
