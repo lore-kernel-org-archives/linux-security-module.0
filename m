@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865337;
-	b=HTCRktc2vUs3a3KAhcKlIBG3yxmIJk7tWAIYPa9DxOtzqLSwzVItfe+bweooziPLv54k
-	 VdxNxvpwDwzccjFUq6dG5LKsh/90QO8uH2+YVytPeUF0KrbJs+1Xq1npG7sqAbrT+vmG+
-	 0vgjNmFpPH63R7zzWOPuDBTjTFegtNvJOwb8jwHQJFaYGmDdaXXJ/iuN4gj576AKLWtAj
-	 igXMWyjNd9wJQF7f3zI/mtUNOIxcAV6Xd449wsMk7ZkEVKGyjCPSpAurl3kwWMHme6un3
-	 cf8BUmq4WBECh6fp0yEBBiHEPrGrdKDF6fAkG5cT9YD28TE9WGO24fkfUmfAyEI3oqA==
+	t=1797865338;
+	b=zFM3n22SC6w0F07a5NfLQQ/zrI7URIwBMXYgneI9iveNTvRCkJooIdE4NB+mGgP+FDKO
+	 8T6FYwTOZbXWqUJC6Zcew+UQrgeKOQT7Xrsy3j81JjNkf6PuNtwSMKTgcnECzdbffkVJz
+	 DXCiMAcuRIsdohxvj8cq2LLdr4ZXgUWcL96xF82rT+veZyhLPUKUQRgmZnEJZbSIwRTPP
+	 c+Pnz8EgGOwsjWaS5JmOeSghHEzTYrygxX/CjLfmcLqOxs4VP8t8ochh8q3H64jYFbNTk
+	 XzHY8l0VInOEvzpNpuWM7vToeq9oOdOOgPBLoYpaxdonkwjOuTmljDFx52IYxMWaHmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865338;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ADkKJevcSNs27fGmqtn/0LpEseyEriGaBa/N9Solrv0=;
-	b=huSNxFS/WGLBr95/x2yiOOWhhe/sI1c5Af/9TnTsaVTCCMlQSVFIANAo2lSXsQwSVo5l
-	 Ye3+jnOXSvKaDLR7Wy8uyRes6DShB5TpFhaxfWVMCGi1nloq4nStiIbYhU+ODFLR2z68I
-	 0HqK8ZgRsbkxqzPR/91LSpUdTYq7WkDaZNlSlk8TjO5o7IExZPeFV/z04cFZoBXZMpaVL
-	 sfkR0yXB24MuAM/yvzAZ0V1v1zmDKQzNc09Odl98bhbqdudeF86qicfGC/sm7HjYHcxLy
-	 63uwzeni+jalLmI55ldUlXUHQa6vzqap+eI9BSDOhMf/mw5ShZ1XP61IQOo0rwXM9Hg==
+	bh=wlHGVgnCRbU4ZcCIIf6gQy4F9tpE41fYjbIKSYVpYi8=;
+	b=36JCGRLilFO7bY7A/jtISuv8NZ51cJPxBob+DCcoo1QlFWNMMUFU8581kXzY1sOc1JLi
+	 ywgqcwN5ftTxiWpeDBofKKYsggLAR2Am/FrUFH7O6RYJEvFX9+x1MCDdapAYvIwt09M0t
+	 BCWoCiaZpTr1VsAe4T/OejjVZ1I0gYwaLrTysffSryDqoVz75azy3EQprYjmMQYKlX73u
+	 zzK22VI4H1Rj4GnkR1ZSTJc4wVLT+ZVayp8B+XnnXcQAXFAlw62MD9oKsvschUzOBNcg2
+	 598Haer6WqIEE281KaP2CD4iftR2/GFa53y+xj+nj7DB9ywVAOAhU9Lf13+a8rH3dxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6wStrWW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOaH8MNg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3ED9606A31A
-	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 15:02:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3800E606A338
+	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 15:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6wStrWW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5611C1F000D9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOaH8MNg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D547F1F000D9
 	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 15:02:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797865337;
-	bh=ADkKJevcSNs27fGmqtn/0LpEseyEriGaBa/N9Solrv0=;
+	bh=wlHGVgnCRbU4ZcCIIf6gQy4F9tpE41fYjbIKSYVpYi8=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=N6wStrWWP9mHQq9Y0kvaq0DmpTJTS5xNf9ctdxlHACkcD958WxgyZK3h3tqlWm3GG
-	 c2OpyXyDqDrYxJBbqMG2ktn8iu478iRpGzYnyj1OVKfOKl8tpJNOMm4VKWQCdDRdVT
-	 90Jnp9rWua4sxo5LgcruXsREO20KhXsFb8MU4lQxdH/0xw6OWJAKy+ddP/veF9yjBr
-	 YEPIRDNW7FxTqGwBnPepddRAA53TyfQZ97udH70ltGoMeAMZ2OgESHfMCtxIEq/uPt
-	 b1+qRPgjNf4C2pCPvAoOL2Fr/PU2KFJwLYH+Qo0eF3RwSJEjXULsmSLLwTMC0dvNyG
-	 YgHAHhq9/bOUQ==
-Message-ID: <sashiko-outbox-281848@kernel.org>
+	b=XOaH8MNgusQGDCBQ4oSP/GFKzSMgP92idUP7Eznh3IrJ4rZvCd1VupjVRHKePlpqQ
+	 p70dJ07AHULe0OhN4qLYZAlO9Gi6wso99ZPEmUvFoCi9aO22a74pdGL2PAp9G9XV49
+	 fEkz+pAq+P3HdmalqcABcxp/fwJr/r3u1P5x7yzTY5ZX+cYARD5zeOq2RGeDkScmni
+	 CDpUCOw71TNgoJh5CYB19Q8KzAbgBiU/V8+UWccS/Gi0CzHR1AbhH5SsrO4F2j6P0A
+	 Op3dnlS5Vo1l6eCB6xgKyqslhApIlpVHzFQWtOT1p01SU9Ok/lGjl+yWi5LQ3CoMY1
+	 WPbZp8FzfkbbQ==
+Message-ID: <sashiko-outbox-281849@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v1 12/19] landlock: Implement
- LANDLOCK_ADD_RULE_INTERSECT
+Subject: Re: [RFC PATCH v1 11/19] landlock: Check supervisor ruleset for cap
+ and ns permissions
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261221145202.843816-13-m@maowtm.org>
+In-Reply-To: <20261221145202.843816-12-m@maowtm.org>
 References: <20261221145202.843816-1-m@maowtm.org>
- <20261221145202.843816-13-m@maowtm.org>
+ <20261221145202.843816-12-m@maowtm.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -62,150 +62,169 @@ Precedence: list
 MIME-Version: 1.0
 Date: Mon, 21 Dec 2026 15:02:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] landlock: landlock_append_fs_rule() allocates object on no-op
-  intersect
-- [Medium] landlock: missing handled-access check for intersect in
-  fs/net add_rule()
-- [Low] landlock: outdated UAPI docs for zero masks in namespace and
-  capability attrs
-- [Low] landlock: KUNIT_ASSERT_EQ() inside scoped_guard() leaks mutex on
-  failure
+- [Medium] landlock: hierarchy false sharing in
+  landlock_permission_is_denied()
+- [Low] landlock: torn RCU read between permission denial and quieting
 --
 
-commit a4fdfd20362ca355edec7e29d9c85bf9016b604f
+commit eb289878233a99c4678eddb3e61b76f088e843a3
 Author: Tingmao Wang <m@maowtm.org>
 
-landlock: Implement LANDLOCK_ADD_RULE_INTERSECT
+landlock: Check supervisor ruleset for cap and ns permissions
 
-This commit adds the LANDLOCK_ADD_RULE_INTERSECT flag to landlock_add_rule()
-so callers can intersect and remove existing rules or access rights in a
-ruleset, along with KUnit tests for the rbtree updates.
+This commit extends Landlock's capability and namespace permission checks
+and denial quieting to consult committed supervisor rulesets, and copies
+permission masks into the committed snapshot in landlock_commit_supervisor(=
+).
 
-> diff --git a/security/landlock/ruleset.c b/security/landlock/ruleset.c
-> index 3f1d06620e789..99bb483b15d94 100644
-> --- a/security/landlock/ruleset.c
-> +++ b/security/landlock/ruleset.c
+> diff --git a/security/landlock/domain.h b/security/landlock/domain.h
+> index f3bf3e256e108..54a3cba61d668 100644
+> --- a/security/landlock/domain.h
+> +++ b/security/landlock/domain.h
+
 [ ... ]
-> @@ -343,27 +348,111 @@ static void build_check_layer(void)
-[ ... ]
-> +	/* We're going to modify *rule, so need a pointer to non-const */
-> +	rule =3D find_rule_in_tree(root, id);
-> +	if (!rule)
-> +		return 0;
+
+> @@ -376,6 +401,10 @@ landlock_permission_is_denied(const struct landlock_=
+domain *const domain,
+>  			      const u64 request_value)
+>  {
+>  	ssize_t layer;
+> +#ifdef CONFIG_SECURITY_LANDLOCK_SUPERVISE
+> +	const struct landlock_hierarchy *hierarchy =3D domain->hierarchy;
+> +	const bool check_supervisor =3D hierarchy->has_supervisor;
+> +#endif /* CONFIG_SECURITY_LANDLOCK_SUPERVISE */
+> =20
+>  	BUILD_BUG_ON(sizeof(permission_bit) > sizeof(u32));
+> =20
+> @@ -384,32 +413,50 @@ landlock_permission_is_denied(const struct landlock=
+_domain *const domain,
+>  		return domain->num_layers;
+> =20
+>  	for (layer =3D domain->num_layers - 1; layer >=3D 0; layer--) {
+> +#ifdef CONFIG_SECURITY_LANDLOCK_SUPERVISE
+> +		const struct landlock_hierarchy *cur_hierarchy =3D hierarchy;
+> +		const struct landlock_committed_supervisor_rules *committed;
+> +
+> +		if (check_supervisor) {
+> +			if (WARN_ON_ONCE(!hierarchy))
+> +				return layer + 1;
+> +			hierarchy =3D hierarchy->parent;
+> +		}
+> +#endif /* CONFIG_SECURITY_LANDLOCK_SUPERVISE */
+>  		u64 allowed;
+> =20
+>  		if (!(domain->layers[layer].handled.permissions &
+>  		      permission_bit))
+>  			continue;
+> =20
+> +		allowed =3D get_permission_member_mask(
+> +			&domain->layers[layer].allowed, permission_bit);
+>  		/*
+> -		 * Current callers pass only permission types with an explicit
+> -		 * case below.  The default catches a new caller missing its
+> -		 * member mask.
+> +		 * We immediately check if allowed & request_value without OR-ing
+> +		 * it with any supervisor-provided values, as it is fast to do and
+> +		 * allows skipping fetching of the supervisor rules altogether if
+> +		 * the non-supervised ruleset already allows the request.
+>  		 */
+> +		if (allowed & request_value)
+> +			continue;
 
 [Severity: Medium]
-Does landlock_append_fs_rule() needlessly allocate and publish a
-landlock_object when LANDLOCK_ADD_RULE_INTERSECT targets an inode with no
-existing rule?
+Can reading domain->hierarchy->has_supervisor up front introduce cacheline
+false sharing on hot capability checks?
 
-When landlock_inode(inode)->object is NULL, no rule for that inode can exist
-in the ruleset.  Yet landlock_append_fs_rule() still calls
-get_inode_object(), which allocates a new object, takes inode->i_lock, calls
-ihold(), and publishes inode_sec->object before intersect_rule() misses and
-landlock_put_object() immediately tears it down via release_inode() and
-kfree_rcu().
+On 64-bit systems, has_supervisor shares the first cacheline of struct
+landlock_hierarchy with num_denials, which landlock_log_denial() updates
+with atomic64_inc() on every denial.  Hot check_cap() calls will now bounce
+that cacheline across CPUs even on non-supervised domains.
 
-Besides risking a spurious -ENOMEM on a no-op intersect and bouncing the
-per-superblock inode_refs counter, transiently publishing a non-NULL
-inode_sec->object forces concurrent sandboxed path walks off the
-get_inode_id() fast path into unnecessary rbtree lookups.  When
-LANDLOCK_ADD_RULE_INTERSECT is set and no object is attached to the inode,
-landlock_append_fs_rule() could skip object creation and just take
-ruleset->lock to bump ruleset->version and emit the tracepoint.
+Eagerly walking hierarchy->parent before checking handled.permissions or the
+static allowed mask also defeats the fast path below on multi-layer
+supervised domains.  Deferring both the has_supervisor check and the parent
+walk until a layer misses the static allowed mask would avoid both costs.
 
 [ ... ]
 
-> +	scoped_guard(mutex, &fix->ruleset->lock) {
-> +		KUNIT_ASSERT_EQ(test, 0,
-> +				landlock_insert_rule(fix->ruleset, id1,
-> +						     tc->initial_access |
-> +							     TEST_UNHANDLED_FS,
-> +						     init_flags));
-> +		KUNIT_ASSERT_EQ(test, 1, fix->ruleset->rules.num_rules);
-> +		KUNIT_ASSERT_EQ(test, 2, refcount_read(&fix->obj1->usage));
+> diff --git a/security/landlock/log.c b/security/landlock/log.c
+> index c132b343f0ee0..f58f55fcb4259 100644
+> --- a/security/landlock/log.c
+> +++ b/security/landlock/log.c
+> @@ -457,6 +457,41 @@ pick_access_mask_for_request_type(const enum landloc=
+k_request_type type,
+>  	}
+>  }
+> =20
+> +/*
+> + * Check whether a permission is quieted by either the domain itself or =
+any
+> + * supervisor rulesets attached to it
+> + */
+> +static bool
+> +is_permission_quieted(const struct landlock_hierarchy *const youngest_de=
+nied,
+> +		      const access_mask_t permission_bit,
+> +		      const u64 request_value)
+> +{
+> +	u64 quiet =3D get_permission_member_mask(
+> +		&youngest_denied->quiet_permission, permission_bit);
+> +	if (quiet & request_value)
+> +		return true;
 > +
-> +		KUNIT_ASSERT_EQ(test, 0,
-> +				landlock_insert_rule(
-> +					fix->ruleset,
-> +					tc->intersect_existing_rule ? id1 : id2,
-> +					tc->intersect_access |
-> +						TEST_UNHANDLED_FS,
-> +					int_flags));
+> +#ifdef CONFIG_SECURITY_LANDLOCK_SUPERVISE
+> +	if (youngest_denied->supervisor) {
+> +		scoped_guard(rcu) {
+> +			const struct landlock_committed_supervisor_rules
+> +				*committed;
+> +
+> +			committed =3D landlock_get_supervisor_committed_rules_rcu(
+> +				youngest_denied->supervisor);
+> +			if (committed)
+> +				quiet |=3D get_permission_member_mask(
+> +					&committed->quiet_permission,
+> +					permission_bit);
+> +		}
+> +		if (quiet & request_value)
+> +			return true;
 > +	}
-
-[Severity: Low]
-Will a failed KUNIT_ASSERT_EQ() here leave fix->ruleset->lock held?
-
-A failing KUNIT_ASSERT_* calls __kunit_abort() -> kunit_try_catch_throw() ->
-kthread_exit(0), which exits the test kthread without running the
-scoped_guard() cleanup destructor.  That triggers lockdep held-lock-on-exit
-warnings and leaves the mutex locked when put_test_ruleset() later frees the
-ruleset.  Moving the assertions outside the scoped_guard() block avoids
-leaking the lock on failure.
-
-> diff --git a/security/landlock/syscalls.c b/security/landlock/syscalls.c
-> index d6ee8b2f46ffa..07393aa4e4b72 100644
-> --- a/security/landlock/syscalls.c
-> +++ b/security/landlock/syscalls.c
-[ ... ]
-> @@ -680,9 +681,11 @@ static int add_rule_namespace(struct landlock_rulese=
-t *const ruleset,
-> =20
->  	/*
->  	 * Informs about useless rule: neither allows nor quiets anything.  A
-> -	 * quiet-only rule (empty allowed set) is legal.
-> +	 * quiet-only rule (empty allowed set) or an intersect rule (which can
-> +	 * clear all bits) is legal.
->  	 */
-> -	if (!ns_attr.allowed_namespace_types && !ns_attr.quiet_namespace_types)
-> +	if (!intersect && !ns_attr.allowed_namespace_types &&
-> +	    !ns_attr.quiet_namespace_types)
->  		return -ENOMSG;
-
-[Severity: Low]
-Should the UAPI documentation for struct landlock_namespace_attr and struct
-landlock_capability_attr in include/uapi/linux/landlock.h also be updated?
-
-Both quiet_namespace_types and quiet_capabilities still state
-unconditionally that at least one of the allowed or quiet masks must be
-non-zero or the call returns -ENOMSG, which now contradicts
-add_rule_namespace() and add_rule_capability() when
-LANDLOCK_ADD_RULE_INTERSECT is set.
-
-[ ... ]
-
-> @@ -848,7 +879,10 @@ SYSCALL_DEFINE4(landlock_add_rule, const int, rulese=
-t_fd,
->  	if (!is_initialized())
->  		return -EOPNOTSUPP;
-> =20
-> -	if (flags && flags !=3D LANDLOCK_ADD_RULE_QUIET)
-> +	const u32 valid_flags =3D LANDLOCK_ADD_RULE_QUIET |
-> +				LANDLOCK_ADD_RULE_INTERSECT;
+> +#endif /* CONFIG_SECURITY_LANDLOCK_SUPERVISE */
 > +
-> +	if (flags & ~valid_flags)
->  		return -EINVAL;
+> +	return false;
+> +}
 
-[Severity: Medium]
-Can add_rule_path_beneath() and add_rule_net_port() now succeed on a ruleset
-that does not handle filesystem or network accesses?
+[Severity: Low]
+Is there a torn RCU read between landlock_permission_is_denied() and
+is_permission_quieted() when a supervisor commits a policy update?
 
-Before this change, a zero ruleset->layer.handled.fs (or .net) was always
-rejected because flags =3D=3D 0 with allowed_access =3D=3D 0 returned -ENOM=
-SG,
-non-zero allowed_access failed the subset check, and LANDLOCK_ADD_RULE_QUIET
-failed the quiet_access check.  With LANDLOCK_ADD_RULE_INTERSECT and
-allowed_access =3D=3D 0, both helpers bypass those checks and proceed into
-landlock_append_fs_rule() or landlock_append_net_rule(), returning 0 (or
--EAFNOSUPPORT when CONFIG_INET is disabled) instead of -EINVAL while bumping
-ruleset->version and emitting the add-rule tracepoint.
+landlock_commit_supervisor() publishes allowed_permission and
+quiet_permission together in one snapshot, but the denial check and the
+quiet check read committed_rules in separate RCU critical sections:
 
-Unlike add_rule_namespace() and add_rule_capability(), which explicitly
-check that the category is handled, add_rule_path_beneath() and
-add_rule_net_port() should reject !mask with -EINVAL.
+CPU0                                    CPU1
+check_cap()
+  landlock_permission_is_denied()
+    rcu_read_lock()
+    reads R1 (allowed=3D0, quiet=3D0)
+    rcu_read_unlock()
+    returns denied layer
+                                        landlock_commit_supervisor()
+                                          publishes R2 (allowed=3D1, quiet=
+=3D1)
+  landlock_log_denial()
+    ...
+      is_permission_quieted()
+        rcu_read_lock()
+        reads R2->quiet_permission  <-- suppresses log for R1 denial
+        rcu_read_unlock()
+
+A denied capability or namespace request can then be silently omitted from
+audit and trace logs (or spuriously logged if R2 clears quiet while allowing
+the permission).  Passing the quiet bit captured from the same committed
+snapshot out of landlock_permission_is_denied() would keep both consistent.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221145202.8438=
-16-1-m@maowtm.org?part=3D12
+16-1-m@maowtm.org?part=3D11
