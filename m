@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873335;
-	b=TWPu2eAv2w8foMyyJd6HeQf4zSWXKNuACYdUkhlRGyRCDwUApfGOwu5fvtvKO2RiCElO
-	 SlRp0xqEethYWrb3f4UkG16On31dZgjpUK8ED6ZwrbhWJ9HfVPvyuu7VBZ1pJtN3w6IKa
-	 FpPvFhh3zl2u9OqztNar71IYbvT+uFtrtu+wozup07e57je+dz27bcbJOfuefjujEw3rx
-	 o0zlNONEOpxrfZ9Hen4bBPz/ttw1WUk9AHIH5KaweFKEyp8gSFE7qhsTY86D60zhv/LWd
-	 4nXasxXvIeoJmBWTVnW6ilP2laUcZsRpAbqDB5jeHTKIguo4e7aao4W+dCkrFo4UXBA==
+	t=1797873772;
+	b=Kt8Dy3hfmXVLsl06TeVYaCqiY+ohZASq5NIfbPw+YuarZNuT0dYTO05Kci7bCtswuunq
+	 /5ml3YwWgj01nAi0s1MN/auoxJD63ZitlJ/etjKy79L++3YE3012qPgIOvhHcWQZ5hi7o
+	 i3BfmOiicw+BFwLXe3sEYl7mjmdFzmh26ALKag/tNaySc1jTc4K9W+D5FRXjymAZnhJZj
+	 GNbXVQrFMzg6jrI9B4A+0aMAtqCByoc9F/T86w8+C7gMyu4gBJczf13CL8jZsXtMCnBlX
+	 E8FiJ2n8B771t94VSdXg2jcbhQdzwpJMZLCzXz7D/gt3RVx13zl5dmSauz8+VN2GTSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873772;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lGQQ2rMVw+iw1uIxn2ysSTdyDs1HZC9ghG5UpmitAWA=;
-	b=Cp/gpHtvfw/0+fK1SHvSRnRdnDL5uYHQP/xfahOKCKdBH1IYAu9asXH1LiwwjBxKLclO
-	 u4awToIhw51DbguNuE0ijuPcr6Kxj5gY4MtW0oHR161yhV0OGKE77FFYGPLiDwiIPI+mC
-	 AHT30FK0opccGou+QH5W6VhbSaya/JfeCm8jGvZhUyPOC0P7Nmfx8oIQTIquPRgRUTIYa
-	 w9Ndat4xk+h6adPTM7QSXru0+spUBQCB4ZI12IgaaF6X7RyoRrJafYds85Z1xlgjk9qdg
-	 YwyBWDI4V2/xuJ8Mm2Mb4KvnQ9nCjlNUR2pctbWX615PRb/QqimcwOO8QDsp/e28Ucw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=dfQ7w/u4nznl4PJa4HOfV4dM7NxVEqVwyOAznFpAvJ4=;
+	b=m0mhcNe3lTXVbauV/w947Zz4Pm8DqjQreK/0/7Mw2wThqwCTKnun1eggx9CNigXgDeM5
+	 NBXMF1jJ7h9UuAPRue+D+GGK12HO6/WMOp3RasBfPwteqh7Wrn4GEII+kbypH7evyAMzi
+	 NHd0c2zJlbKL+LBeAdOOOQTnq5fvUOvCzpT+6ydsA0Y5nyWEkwRKIan4ussHaviUe78ZL
+	 zPXJ7EgEEDmTFfOXjhIfQ/5pX8GxuYhWP7JTvm/C72yFUzZTQKSYdtUX/2k0iTt2+WNfc
+	 tvaDl95lSVZ2m5g9HKolczxXyWSH9Dw/gdAFGuQ6buJGjNezvSVe0spcZo6AVUlA+pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oissqxaj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2REYcT2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819A9606A33B;
-	Mon, 21 Dec 2026 17:15:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913646081B8C;
+	Mon, 21 Dec 2026 17:22:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oissqxaj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93D71F000E7;
-	Mon, 21 Dec 2026 17:15:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2REYcT2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B02F1F008B3;
+	Mon, 21 Dec 2026 17:22:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873335;
-	bh=lGQQ2rMVw+iw1uIxn2ysSTdyDs1HZC9ghG5UpmitAWA=;
+	s=k20260515; t=1797873772;
+	bh=dfQ7w/u4nznl4PJa4HOfV4dM7NxVEqVwyOAznFpAvJ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Oissqxajjp9d1xMnZZqNUpqCY449BTIRxArka61SJBKibmkhlVrntVsnU1tGxwVA6
-	 xKpzsJ9teDCsctEdn97USJBll2sLoMyqNP5peJuI1SsBKDrcQur//WsC0PEIGidws4
-	 PHGgnhVImJzhKMvGwK/oN2w5VQ7KQs5mdLV4SDHo/vFYZXM/D91YmnfMwwfkiAEKfX
-	 BTXOhU5YMK0L4C2AKovlBQb5jaTgYipT7624SCXiNVtCtGAjAeNWkOqAJzhhLLXgIA
-	 4lUJ8+ke/RjRXSkYwpK5baO6wuEJuIAB0ZkvLubqvHgHlQ3ULS76q+6V+Y6ax5qRpB
-	 L7X1idVpspaxg==
+	b=A2REYcT2o4fX0bSzjlCRiKpdrYInYBj98RqzU5tpy9DJOMyDBr+++f2Pw+PS4gVO6
+	 79AxT7b3rURqnsj6NwYO+tb5+Swl8R0VrpKRM8aFuqIABwJIWuhzG4oszWPtEaVXIw
+	 nVBIsqUj9sX8uf3ZFOlNfHrcQS1b5H0OZhs1Tujrsg4NeaP1bZ0fUoqDVB/P2iLeDS
+	 LxbdDJzgQH7gMY1FUny7HOxgffxVYCDhHT38HbGr24OFYGOjL/rF2hPDKqKXHQS04Y
+	 d/W8o4YnXlRI+o9jXK0FASULETiTc+KlfybjdydB0KzzCzxtFlZXU58XEcPow5Z27t
+	 qPShSQ3rmJZxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srish Srinivasan <ssrish@linux.ibm.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
+Cc: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	jejb@linux.ibm.com,
-	zohar@linux.ibm.com,
-	dhowells@redhat.com,
+	mic@digikod.net,
 	paul@paul-moore.com,
 	jmorris@namei.org,
 	serge@hallyn.com,
-	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
 	linux-security-module@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] keys/trusted/tpm2: Validate TPM2_Create object sizes separately
-Date: Mon, 21 Dec 2026 11:49:50 -0500
-Message-ID: <20261221171316.1184659-75-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] docs: landlock: fix ENOMSG condition in create_ruleset kernel-doc
+Date: Mon, 21 Dec 2026 11:53:49 -0500
+Message-ID: <20261221171316.1184659-314-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,373 +67,302 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Srish Srinivasan <ssrish@linux.ibm.com>
+From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
 
-[ Upstream commit 9dbaf2346de978331f202d1a700b07af84c5795b ]
+[ Upstream commit 2ef355c4e68648b9ba77d39c1b0129d06c0c18a2 ]
 
-TPM2_Create returns outPrivate, outPublic, creationData, creationHash and
-creationTicket in its response parameter area. However, only outPrivate and
-outPublic are included in the trusted key blob. The size of the blob is
-therefore not determined by the size of the complete response parameter
-area.
+The kernel-doc stated ENOMSG applies when handled_access_fs is empty,
+but landlock_create_ruleset() returns ENOMSG only when handled_access_fs,
+handled_access_net, and scoped are all zero.
 
-tpm2_seal_trusted() currently compares the size of the complete response
-parameter area against MAX_BLOB_SIZE. This can reject a valid response
-when the remaining response outputs cause the entire response parameter
-area to exceed MAX_BLOB_SIZE, even though the outPrivate and outPublic
-TPM2B structures consumed by tpm2_key_encode() remain small enough to be
-encoded in the key blob.
-
-This is observed when creating larger trusted keys using the swtpm TPM 2.0
-emulator backed by libtpms.
-
-For example, requesting a 113-byte key succeeds, 114 fails.
-
-~$ keyctl add trusted trusted_key1 "new 113 keyhandle=0x81000001" @u
-520504613
-~$ keyctl add trusted trusted_key2 "new 114 keyhandle=0x81000001" @u
-add_key: Argument list too long
-~$
-
-Remove the MAX_BLOB_SIZE check on the complete response parameter area.
-Instead, use the response length passed to tpm2_key_encode() to validate
-that the outPrivate and outPublic TPM2B structures are fully contained
-in the response before accessing them.
-
-Previously, a response parameter area larger than MAX_BLOB_SIZE was
-rejected with -E2BIG before ASN.1 encoding. With this change, if the
-resulting encoded blob does not fit in payload->blob, the error returned by
-asn1_encode_sequence() is propagated instead.
-
-Also, use scope-based cleanup to simplify resource management.
-
-Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
-Link: https://lore.kernel.org/r/20260926184203.479203-1-ssrish@linux.ibm.com
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260831143125.151360-3-ivanrwcm25@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to v7.3.6 (YES). It isn't a crash fix. It
-fixes a documented key-creation request that fails, and it adds bounds
-checks on data returned by the TPM. It needs a small context change to
-apply.
+Backport `2ef355c4e6864` to the checked-out **v7.3.6** tree. Its
+userspace documentation says an empty filesystem mask causes `ENOMSG`,
+but a valid network-only or scope-only ruleset can succeed. The patch
+corrects that distinction in one line, applies cleanly, and produces the
+expected kernel-doc output. [Current documentation
+comment](/home/sasha/linux-cve/security/landlock/syscalls.c:207) ·
+[Ruleset constructor](/home/sasha/linux-
+cve/security/landlock/ruleset.c:42)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1** Record: subsystem `keys/trusted/tpm2`. Verb "Validate", which
-  here is a correctness fix. The intent is to stop rejecting valid
-  TPM2_Create responses, and to check the outPrivate/outPublic sizes
-  against the actual response length.
-- **1.2** Record: tags are `Signed-off-by: Srish Srinivasan` (IBM),
-  `Link: lore 20260926184203.479203-1-ssrish@linux.ibm.com`, `Reviewed-
-  by: Jarkko Sakkinen` (TPM/KEYS-TRUSTED maintainer), and `Signed-off-
-  by: Jarkko Sakkinen`. There are no Reported-by, Tested-by, Fixes or
-  Cc: stable tags.
-- **1.3** Record:
-  - **Bug:** `tpm2_seal_trusted()` compares the size of the whole
-    TPM2_Create response parameter area against MAX_BLOB_SIZE (512).
-    That area includes outPrivate, outPublic, creationData, creationHash
-    and creationTicket, but only outPrivate and outPublic go into the
-    blob.
-  - **Symptom:** `keyctl add trusted k "new 114 keyhandle=..."` fails
-    with E2BIG ("Argument list too long"); 113 works. The documented
-    range is 32–128 bytes.
-  - **Where seen:** swtpm/libtpms. No kernel version is named.
-- **1.4** Record: this is an open bug fix (wrongly rejected valid
-  input). It also hides a hardening change: the TPM-supplied TPM2B sizes
-  are now checked against the response length before being dereferenced.
+- **1.1 Record:** Subsystem `docs: landlock`. Action `fix`. The stated
+  intent is to correct the `ENOMSG` condition documented for
+  `landlock_create_ruleset()`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Iván
+  Ezequiel Rodriguez <ivanrwcm25@gmail.com>`, `Signed-off-by: Jonathan
+  Corbet <corbet@lwn.net>`, and `Message-ID:
+  <20260831143125.151360-3-ivanrwcm25@gmail.com>`. There are no
+  reporter, tester, reviewer, acknowledgment, `Fixes`, `Link`, or `Cc`
+  trailers.
+- **1.3 Record:** The author identifies a mismatch between the
+  filesystem-only description and the implementation’s three-field
+  check. The commit body names no affected release, crash, or user
+  incident. The cover letter says the author found the discrepancy while
+  comparing documentation with v7.3-rc1. [Series cover letter](https://l
+  ore.kernel.org/all/20260831143125.151360-1-ivanrwcm25@gmail.com/)
+- **1.4 Record:** This is an explicit documentation bug. The diff
+  contains no hidden runtime fix.
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff analysis
 
-- **2.1** Record: one file, `security/keys/trusted-keys/trusted_tpm2.c`,
-  +24/−18. Two functions change, `tpm2_key_encode()` and
-  `tpm2_seal_trusted()`. It is a single-file surgical change.
-- **2.2** Record, before → after per hunk:
-  - **`tpm2_key_encode()`, before:** `priv_len` (a u16) is read from the
-    TPM data without any check against `len`. `get_unaligned_be16(src +
-    priv_len)` can read up to about 64 KB past the 4096-byte response
-    buffer. A size of 0xFFFE or 0xFFFF wraps the u16 when 2 is added.
-  - **`tpm2_key_encode()`, after:** `len < 4` returns -EINVAL. `priv_len
-    + 2 > len` and `priv_len + pub_len > len` return -EIO. The lengths
-    are now u32. Scratch memory uses `__free(kfree)`, which replaces the
-    goto/kfree error path.
-  - **`tpm2_seal_trusted()`:** the `blob_len > MAX_BLOB_SIZE` check is
-    dropped. The TPM_BUF_INVALID check and the `buf->length - offset <
-    blob_len` check stay.
-- **2.3** Record: two things are fixed. The main one is a logic fix: a
-  size check applied to the wrong quantity. The second is memory safety:
-  TPM-provided sizes were not validated before access. That second issue
-  (a 2-byte out-of-bounds read) is only reachable with a malformed or
-  malicious TPM response.
-- **2.4** Record: the output is still bounded. `asn1_encode_sequence()`
-  limits writes to `sizeof(payload->blob)`, and the scratch-size WARN
-  check is unchanged. No new write path. Low regression risk. One
-  caveat: on 64-bit, a response whose `blob_len` has the top bit set
-  becomes negative as an `int`. That passed the old check and still
-  passes after this patch, so it is neither fixed nor introduced here.
+- **2.1 Record:** `security/landlock/syscalls.c` is the only changed
+  file, with one insertion and one deletion. The sole hunk changes the
+  kernel-doc above `SYSCALL_DEFINE3(landlock_create_ruleset)`. It
+  modifies no function body.
+- **2.2 Record:** The old error entry names only `handled_access_fs`.
+  The replacement names `handled_access_fs`, `handled_access_net`, and
+  `scoped` together. It describes ruleset creation after argument
+  validation. Version and errata queries return earlier. [Syscall
+  implementation](/home/sasha/linux-
+  cve/security/landlock/syscalls.c:223)
+- **2.3 Record:** The bug is an incorrect description of a syscall
+  error. The constructor returns `ERR_PTR(-ENOMSG)` when all three masks
+  are zero, and the syscall propagates that error with `PTR_ERR()`.
+  [Constructor check](/home/sasha/linux-
+  cve/security/landlock/ruleset.c:42) · [Error
+  propagation](/home/sasha/linux-cve/security/landlock/syscalls.c:277)
+- **2.4 Record:** The replacement matches the predicate exactly.
+  Comparing kernel-doc output before and after showed only the intended
+  error-entry change. The minor presentation trade-off is that the
+  former field cross-reference becomes plain text.
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1** Record:
-  - The parsing in `tpm2_key_encode()` comes from f2219745250f ("use
-    ASN.1 TPM2 key format", v5.13).
-  - The E2BIG check goes back to 2e19e10131a08 (2019), reworked by
-    3d9e043dab0a0.
-  - Since v5.13 only priv and pub are stored, but the whole-area check
-    was kept. It has been overly strict ever since.
-- **3.2** Record: there is no Fixes: tag. The logical origin is
-  f2219745250f, which is in this tree.
-- **3.3** Record: the mainline parent is d909d83901496 ("move TPM-
-  specific fields into struct trusted_key_tpm"). It is part of the PKWM
-  refactor series and is not in this tree. That causes only a context
-  difference: `private->` versus `options->`. No mainline follow-up
-  fixes to 9dbaf2346de97 exist.
-- **3.4** Record: the author (IBM) is an active contributor to trusted
-  keys (the PKWM series, f92d0ccb05bf9). The maintainer reviewed the
-  patch over three revisions.
-- **3.5** Record: there is no functional prerequisite. `__free()`
-  already exists and is used in this file.
+- **3.1 Record:** `265885daf3e50` introduced the filesystem-only
+  description in v5.13, when it was accurate. Blame attributes the
+  present line to `2fff00c81d4c3`, which changed its markup. The
+  description became inaccurate in v6.7 when `fff69fb03dde1` allowed
+  network-only rulesets. `21d52e295ad2a` added the third operand,
+  `scope_mask`, in v6.12. Both behavior changes are ancestors of the
+  local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. The introducing
+  changes above were identified from their diffs and release-tag
+  ancestry.
+- **3.3 Record:** The recent file history includes `50492f942c281`, a
+  correction to the same syscall’s flag and return documentation, and
+  `b4540a72be413`, which added ruleset tracepoints. Neither corrected
+  this error entry. The candidate was patch 2 of 7, but its hunk stands
+  alone.
+- **3.4 Record:** The scoped author search found this candidate in its
+  own history and no commit by the author in the local Landlock history
+  searched. `MAINTAINERS` lists Mickaël Salaün for Landlock and Jonathan
+  Corbet for documentation. [Landlock maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:14704) · [Documentation
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:7793)
+- **3.5 Record:** Upstream revert `8fdbd353e6928` deserves weight.
+  Corbet cited an independent fix in the namespace-permissions change
+  `dfec62ac8b246`. Its mainline counterpart, `15dd86021b57a`, adds a
+  **fourth** mask and updates the documentation accordingly. Neither
+  namespace commit is an ancestor of this checkout. The three-field
+  wording is correct here and requires no prerequisite. [Revert](https:/
+  /git.kernel.org/linus/8fdbd353e6928492fdc46c359aabd2bfb7630fba) ·
+  [Namespace change](https://git.kernel.org/linus/15dd86021b57a)
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1** Record: `b4 dig -a` found three revisions, v1 (09-02), v2
-  (09-10) and v3 (09-27). The applied version is v3, the latest. Jarkko
-  asked for simpler checks, for -EIO instead of -EFAULT, and for
-  `__free`. He then gave Reviewed-by: "leaves the tree to cleaner
-  state". There were no NAKs. The Sashiko bot made one Low-severity
-  style remark about mixing goto and `__free` in `tpm2_seal_trusted()`,
-  which was not acted on. No one asked for stable.
-- **4.2** Record: the TPM maintainer (Jarkko) reviewed it on linux-
-  integrity.
-- **4.3** Record: there is no separate bug report. The commit message
-  has a reproducer.
-- **4.4** Record: this is a standalone patch, not part of a series.
-- **4.5** Record: there is no thread on the stable list.
+- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. Its
+  revision search found v1. Corbet accepted the documentation patches
+  and questioned authorship disclosure for the series. The retrieved
+  thread contains no technical objection, NAK, or stable nomination
+  specific to the Landlock change. [Submission](https://lore.kernel.org/
+  all/20260831143125.151360-3-ivanrwcm25@gmail.com/) · [Corbet’s
+  reply](https://lore.kernel.org/all/87mrti70vy.fsf@trenco.lwn.net/)
+- **4.2 Record:** `b4 dig -w` confirmed that Salaün, Corbet, `linux-
+  doc`, and `linux-kernel` were included. The thread contains no review
+  or test acknowledgment from the Landlock maintainer.
+- **4.3 Record:** There is no linked bug report or named affected user.
+  The cover letter documents a source comparison. The number of readers
+  affected is unverified.
+- **4.4 Record:** The other patches concern futex, GPIO, DMA-BUF heaps,
+  VDUSE, and ioctl documentation or behavior. None supplies code or
+  definitions used by this patch. [Series cover letter](https://lore.ker
+  nel.org/all/20260831143125.151360-1-ivanrwcm25@gmail.com/)
+- **4.5 Record:** A stable-list search for Landlock, `ENOMSG`, and
+  `create_ruleset` returned seven messages concerning other changes. I
+  found no stable-specific nomination or objection for this correction.
+  The exact-subject stable query returned HTTP 404, so the search cannot
+  establish that no discussion exists.
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics
 
-- **5.1** Record: `tpm2_key_encode()` and `tpm2_seal_trusted()`.
-- **5.2** Record: `tpm2_seal_trusted()` is the TPM2 `seal` operation of
-  trusted keys. It runs from `trusted_instantiate()` on
-  `add_key("trusted", "new N ...")`. `tpm2_key_encode()` has only this
-  one caller.
-- **5.3** Record: the callees are the `asn1_encode_*` helpers and
-  `kmalloc`. The data comes from `tpm_transmit_cmd()` into a kzalloc'd
-  TPM_BUFSIZE buffer.
-- **5.4** Record: the path is reachable from userspace via `keyctl add
-  trusted`. The E2BIG failure is deterministic for key sizes above the
-  TPM's overhead threshold.
-- **5.5** Record: the load path (`tpm2_key_decode()`) already limits
-  priv+pub to MAX_BLOB_SIZE, so blobs from the patched seal path stay
-  loadable. The sibling bounds fixes 114f00d738f15 and 11077cbcc2695 are
-  in this tree; the latter was tagged Cc: stable (v5.13+).
+- **5.1 Record:** No function changes. The documented syscall and the
+  internal constructor of the same name establish whether the text is
+  accurate.
+- **5.2 Record:** The x86-64 syscall table exposes
+  `sys_landlock_create_ruleset` to userspace. The Landlock source search
+  found one direct call to the internal constructor, from that syscall.
+  [Syscall table](/home/sasha/linux-
+  cve/arch/x86/entry/syscalls/syscall_64.tbl:371) · [Constructor
+  call](/home/sasha/linux-cve/security/landlock/syscalls.c:277)
+- **5.3 Record:** The syscall copies and validates the attributes, then
+  passes the three masks to the constructor. The constructor checks for
+  an empty ruleset before allocation. On success the syscall calls
+  `anon_inode_getfd()` to return a descriptor.
+  [Validation](/home/sasha/linux-cve/security/landlock/syscalls.c:239) ·
+  [Descriptor creation](/home/sasha/linux-
+  cve/security/landlock/syscalls.c:296)
+- **5.4 Record:** An ordinary process can reach this creation path with
+  Landlock enabled. A local selftest drops capabilities, supplies only
+  `handled_access_net`, and expects a valid descriptor. A separate test
+  creates a scope-only ruleset. These are concrete counterexamples to
+  the old wording. [Network-only test](/home/sasha/linux-
+  cve/tools/testing/selftests/landlock/base_test.c:656) · [Scope-only
+  test](/home/sasha/linux-
+  cve/tools/testing/selftests/landlock/scoped_signal_test.c:874)
+- **5.5 Record:** Nearby `ENOMSG` checks handle empty access on
+  individual filesystem and network **rules**. They belong to
+  `landlock_add_rule()` and have different predicates. [Filesystem rule
+  check](/home/sasha/linux-cve/security/landlock/syscalls.c:376) ·
+  [Network rule check](/home/sasha/linux-
+  cve/security/landlock/syscalls.c:417)
 
-## Phase 6: Local tree
+### Phase 6 — Local applicability
 
-- **6.1** Record: the tree is v7.3.6. The buggy check (line 339) and the
-  unchecked parsing (lines 34–40) are both present.
-- **6.2** Record: as-is, `git apply --check` fails on the `private->`
-  context. After changing `private->blobauth_len`/`keyhandle` to
-  `options->` and dropping the `private` declaration line, `git apply
-  --recount --check` succeeds on all 5 hunks.
-- **6.3** Record: no equivalent fix is in this tree.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. The local source contains both the stale sentence and
+  the three-mask predicate. The userspace API guide imports this exact
+  syscall comment. [Documentation inclusion](/home/sasha/linux-
+  cve/Documentation/userspace-api/landlock.rst:618)
+- **6.2 Record:** The local file’s Git blob matches the candidate
+  preimage, `1d02d57f4c48c`. `git apply --check --verbose` passed. No
+  backport adjustment is necessary.
+- **6.3 Record:** Inspection of the current comment, constructor, file
+  history, and namespace-change ancestry found no equivalent correction
+  in this tree.
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1** Record: `security/keys`, TPM2 trusted keys. IMPORTANT (used
-  for EVM, encrypted keys and dm-crypt key material on TPM systems).
-- **7.2** Record: actively maintained, with several 2026 fixes in this
-  file.
+- **7.1 Record:** **IMPORTANT** — Landlock is a security module with a
+  userspace ABI. This patch affects readers of that ABI documentation.
+  [Landlock Kconfig](/home/sasha/linux-cve/security/landlock/Kconfig:3)
+- **7.2 Record:** The last 20 local Landlock commits show active
+  maintenance, including ruleset validation, tracing, and memory-safety
+  fixes. The history in phase 3 dates this particular documentation
+  error independently of that recent activity.
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1** Record: users of TPM2 trusted keys, including VMs whose vTPM
-  is swtpm/libtpms.
-- **8.2** Record: triggered on any trusted-key creation whose full
-  TPM2_Create response exceeds 512 bytes. With swtpm that means 114–128
-  byte keys.
-  - A policy digest (outPublic) or blobauth (outPrivate sensitive area)
-    lowers that threshold byte for byte. This follows from the template
-    the kernel sends, but I did not test it.
-  - Triggering needs permission to add trusted keys.
-- **8.3** Record: a documented operation fails with E2BIG. Severity
-  MEDIUM, with no crash. The hardening part covers a LOW-severity out-
-  of-bounds read from a malformed TPM response.
-- **8.4** Record: moderate benefit, low risk (42 lines in one file,
-  maintainer-reviewed, output still bounded, in mainline since v7.4-rc1
-  with no follow-ups).
+- **8.1 Record:** The affected audience is developers using Landlock,
+  particularly those creating network-only or scope-only policies. The
+  error appears in the generated userspace guide.
+- **8.2 Record:** The discrepancy is visible whenever a reader checks
+  whether zero filesystem access makes an otherwise valid ruleset empty.
+  It requires no timing condition or elevated privilege. Frequency in
+  deployed applications is unverified.
+- **8.3 Record:** **LOW severity.** The documented errno condition is
+  wrong. The reviewed evidence establishes no runtime failure, security
+  bypass, or data loss.
+- **8.4 Record:** The benefit is a precise explanation of which rulesets
+  the syscall accepts. Regression risk is very low because the patch
+  changes one comment line, applies against the exact preimage, and
+  produces the expected documentation.
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis
 
-- **9.1** Record:
-  - **For:** documented key sizes don't work, and the reproducer is
-    deterministic. The fix adds validation of untrusted TPM sizes (u16
-    wrap, out-of-bounds header read). It is small, reviewed by the
-    maintainer over three revisions, has no follow-ups, and blob
-    compatibility is kept.
-  - **Against:** no crash or corruption. The limitation has existed for
-    years. The `__free` cleanup is mixed in. A context adjustment is
-    needed.
-  - **Unresolved:** whether hardware TPMs hit the same threshold; only
-    swtpm is shown.
-- **9.2** Record:
-  1. Obviously correct and tested: PASS (reviewed; reproducer in the
-     commit message).
-  2. Real bug: PASS.
-  3. Important: borderline PASS (a valid documented request fails; also
-     hardening).
-  4. Small and contained: PASS.
-  5. No new features or APIs: PASS (it removes a wrong limit).
-  6. Applies here: PASS with a trivial context adaptation.
-- **9.3** Record: none of the exception categories apply.
-- **9.4** Record: YES.
+- **9.1 Record:** The local predicate, selftest examples, generated
+  guide, and clean application support backporting. The limitations are
+  low severity, no documented user incident, and loss of one field
+  cross-reference. The upstream revert addresses a different constructor
+  signature. Independent runtime testing on v7.3.6 and deployment
+  frequency remain unverified.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  local rules distinguish user-benefiting corrections from trivial
+  edits. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-## Verification
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The text matches the local
+predicate. The kernel-doc extraction test passed. |
+| Fixes a real user-facing bug | PASS | The generated guide misdescribes
+valid network-only and scope-only requests. |
+| Fixes a serious runtime issue | FAIL | The demonstrated impact is
+documentation accuracy. |
+| Small and contained | PASS | One replaced comment line in one file. |
+| No new feature or API | PASS | The diff changes no executable code or
+UAPI definition. |
+| Applies to this tree | PASS | Exact preimage match and successful `git
+apply --check`. |
 
-- [Phase 1] Parsed the tags: there is no Fixes, Cc: stable or Reported-
-  by; Jarkko gave Reviewed-by and committed it.
-- [Phase 2] Read the mainline diff (`git show 9dbaf2346de97`): +24/−18
-  in one file.
-- [Phase 3] `git describe HEAD` = v7.3.6. Blame: the parsing comes from
-  f2219745250f (in v5.13) and the E2BIG lines go back to 2e19e10131a08
-  and 3d9e043dab0a0.
-- [Phase 3] `git merge-base --is-ancestor d909d83901496 HEAD` shows it
-  is not in this tree, and it is a refactor only.
-- [Phase 3] `git log 9dbaf2346de97..origin/master` on the file shows no
-  follow-up fixes. The commit is in v7.4-rc1 through rc5.
-- [Phase 4] `b4 dig -a` found v1/v2/v3. Fetched all three threads with
-  `lei`: Jarkko's review is as described above, with no NAK and no
-  stable request. The v1 base had no `private->`, which confirms the
-  context dependency is cosmetic.
-- [Phase 4] A stable-list search for the subject found nothing.
-- [Phase 5] Confirmed in the local file:
-  - `tpm2_key_encode()` has a single caller.
-  - The response buffer is `kzalloc(TPM_BUFSIZE)`.
-  - The load path keeps `priv_len + pub_len > MAX_BLOB_SIZE`.
-  - Documentation gives the 32–128 byte range, and trusted_core.c
-    enforces MAX_KEY_SIZE.
-- [Phase 6] `git apply --check` of the raw patch fails on context. The
-  adapted patch (`private->` changed to `options->`) passes `git apply
-  --recount --check` on all 5 hunks.
-- UNVERIFIED:
-  - Whether hardware TPMs hit the same 113-byte threshold.
-  - The exact threshold reduction with policy digests, blobauth or
-    larger hash algorithms. I had no swtpm or tpm2-tools to measure it.
+- **9.3 Record:** The requested documentation-fix exception applies.
+  This changes the meaning of a published syscall error condition.
+- **9.4 Record:** The correction is worthwhile for v7.3.6 because it
+  accurately documents a supported use of the local ABI and carries very
+  low regression risk.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the supplied message and `git show` for `2ef355c4e6864`.
+Confirmed the subject, body, author, and three trailers. |
+| 2 | Compared the before/after Git blobs, commit stat, and sole hunk.
+`git diff --check` passed. Ran the checkout’s `scripts/kernel-doc` on
+both versions and compared the output. Only the `ENOMSG` entry changed.
+|
+| 3 | Ran line-limited blame, file- and author-scoped logs, commit
+inspection, and `git merge-base --is-ancestor` against release tags and
+`HEAD`. Confirmed the original wording, both behavioral milestones, and
+absence of the namespace change locally. An initial blame pattern missed
+the split-line signature and was rerun successfully by line number. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 12-message thread
+and cover letter. Direct web and Atom fetches failed, but b4 retrieved
+the thread and completed the broader archive searches. Exact-subject
+stable and supplemental hash searches returned HTTP 404. |
+| 5 | Semcode was unavailable. Used `git grep` and direct source
+inspection for the syscall entry, constructor caller, mask validation,
+descriptor return, sibling error paths, and selftest examples. An
+initial selftest filename was absent; the scope-only case was located in
+`scoped_signal_test.c`. |
+| 6 | Checked `git describe HEAD`, Makefile version fields, the local
+blob ID, UAPI fields, path-limited history, and `git apply --check
+--verbose`. Confirmed v7.3.6 and a clean apply. The initial sandbox
+commands failed because `/tmp` had exhausted its inodes. The checkout
+checks succeeded on retry. |
+| 7 | Read the Landlock and documentation `MAINTAINERS` entries,
+Landlock Kconfig and Makefile, and 20 recent subsystem commits. |
+| 8 | Inspected the empty-ruleset, capability-dropped network-only, and
+scope-only selftests. These were source checks. The running kernel
+differed from the checkout, and no v7.3.6 runtime selftest result is
+claimed. |
+| 9 | Compared the verified behavior, generated output, and
+applicability results with the local stable rules and the requested
+documentation exception. Removed the temporary review files and
+confirmed the reviewed source files were unchanged. |
 
 **YES**
 
- security/keys/trusted-keys/trusted_tpm2.c | 42 +++++++++++++----------
- 1 file changed, 24 insertions(+), 18 deletions(-)
+ security/landlock/syscalls.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index a9b8a31a637ce..2b5d26a0a38d1 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -24,24 +24,36 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 			   u8 *src, u32 len)
- {
- 	const int SCRATCH_SIZE = PAGE_SIZE;
--	u8 *scratch = kmalloc(SCRATCH_SIZE, GFP_KERNEL);
--	u8 *work = scratch, *work1;
--	u8 *end_work = scratch + SCRATCH_SIZE;
-+	u8 *scratch __free(kfree) = NULL;
-+	u8 *work, *work1;
-+	u8 *end_work;
- 	u8 *priv, *pub;
--	u16 priv_len, pub_len;
-+	u32 priv_len, pub_len;
- 	int ret;
- 
-+	if (len < 4)
-+		return -EINVAL;
-+
- 	priv_len = get_unaligned_be16(src) + 2;
--	priv = src;
-+	if (priv_len + 2 > len)
-+		return -EIO;
- 
-+	priv = src;
- 	src += priv_len;
- 
- 	pub_len = get_unaligned_be16(src) + 2;
-+	if (pub_len + priv_len > len)
-+		return -EIO;
-+
- 	pub = src;
- 
-+	scratch = kmalloc(SCRATCH_SIZE, GFP_KERNEL);
- 	if (!scratch)
- 		return -ENOMEM;
- 
-+	work = scratch;
-+	end_work = scratch + SCRATCH_SIZE;
-+
- 	work = asn1_encode_oid(work, end_work, tpm2key_oid,
- 			       asn1_oid_len(tpm2key_oid));
- 
-@@ -49,10 +61,9 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 		unsigned char bool[3], *w = bool;
- 		/* tag 0 is emptyAuth */
- 		w = asn1_encode_boolean(w, w + sizeof(bool), true);
--		if (WARN(IS_ERR(w), "BUG: Boolean failed to encode")) {
--			ret = PTR_ERR(w);
--			goto err;
--		}
-+		if (WARN(IS_ERR(w), "BUG: Boolean failed to encode"))
-+			return PTR_ERR(w);
-+
- 		work = asn1_encode_tag(work, end_work, 0, bool, w - bool);
- 	}
- 
-@@ -64,8 +75,7 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 	 */
- 	if (WARN(work - scratch + pub_len + priv_len + 14 > SCRATCH_SIZE,
- 		 "BUG: scratch buffer is too small")) {
--		ret = -EINVAL;
--		goto err;
-+		return -EINVAL;
- 	}
- 
- 	work = asn1_encode_integer(work, end_work, options->keyhandle);
-@@ -78,15 +88,10 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 	if (IS_ERR(work1)) {
- 		ret = PTR_ERR(work1);
- 		pr_err("BUG: ASN.1 encoder failed with %d\n", ret);
--		goto err;
-+		return ret;
- 	}
- 
--	kfree(scratch);
- 	return work1 - payload->blob;
--
--err:
--	kfree(scratch);
--	return ret;
- }
- 
- struct tpm2_key_context {
-@@ -336,10 +341,11 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 		goto out;
- 
- 	blob_len = tpm_buf_read_u32(buf, &offset);
--	if (blob_len > MAX_BLOB_SIZE || buf->flags & TPM_BUF_INVALID) {
-+	if (buf->flags & TPM_BUF_INVALID) {
- 		rc = -E2BIG;
- 		goto out;
- 	}
-+
- 	if (buf->length - offset < blob_len) {
- 		rc = -EFAULT;
- 		goto out;
+diff --git a/security/landlock/syscalls.c b/security/landlock/syscalls.c
+index b6200ce5b726c..bc43bb64b4dd0 100644
+--- a/security/landlock/syscalls.c
++++ b/security/landlock/syscalls.c
+@@ -204,7 +204,7 @@ const int landlock_abi_version = 11;
+  *   scoped;
+  * - %E2BIG: @attr or @size inconsistencies;
+  * - %EFAULT: @attr or @size inconsistencies;
+- * - %ENOMSG: empty &landlock_ruleset_attr.handled_access_fs.
++ * - %ENOMSG: empty handled_access_fs, handled_access_net, and scoped fields.
+  *
+  * .. kernel-doc:: include/uapi/linux/landlock.h
+  *     :identifiers: landlock_create_ruleset_flags
 -- 
 2.53.0
 
