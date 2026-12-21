@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865397;
-	b=VRBMUowW/qZn8dStBaSTvluOwSSqX22TthwODrbXQ7I55YqSPONhLbPEntXDjo5KFpu2
-	 3fPme32SeSwq6yfJZn9AVBNAix5ODb/cJJ4Kjld+GeLT0QdzxDhbTzHwjwXjA+xf7gZ0U
-	 LnbCY9AiVg5XwDyvOC+2HSFzK/JIOcyqMmu+Mlrh8YW/t0BaIzrKApxx3u3s9StrWwESu
-	 m6/VvaQvAXwwT/CPcpqAte1gsK7SPqvbE6lJAaNKMwgBiF70obdokiegI55eZfhEoyjIZ
-	 mGpFdVogYLWjARDCuPKA4RyKIU95rD/3/FTmFTFBBVqcbmKrKvxj/4xf/NtDm5Ify4w==
+	t=1797865398;
+	b=4qNJUUHsuoGezefHuGX2j1wLIhVivt4gIrV/bZcHGYoLBScgggpZPDYGIQrUBrKPcHNs
+	 QUi7jx3Tl84BnglIu4SZHq3heXJLqx4GhGb8NWwIPlWnkcLQqUMTSQhoxukngDHW1CAx3
+	 h115WXhpL5uRGM6P6UnJfdePI3+LYYZfGmVE4RrFsZ+q4vJZTT7Daj12O6hKTLCgaCA/E
+	 bUTwgvJlGb9WNTES6/cef6ZZ1GgwY0yaNQrU504NpAqARoCU0+fa1oOOKjP+PUtatL8Zf
+	 J5a29yXAKMVSD5BEPXFJMdZL7VVPdIH7MySKwP3sPWtN/AK8inWAf0XhtRqAlctd/Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865398;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8e6y2o3JQGNz3mH94j7yvt7Zknnkzp5SIgRIy6utF7A=;
-	b=jU8oTSffm6E8DM0UFXt/5zUvwN1PQ2YfVC9j7XLXkxPy/wtibhQlw4Q2+Ceqxq16v3tW
-	 jSmRy1N0uaGF+4xzbgpwwnXYcZjewg/Nx7/pKX74evV9A2eRoqXDoMoenhMYx4frHf/z5
-	 4FHULb22tsta/+4K2SIuF3sF3quXktWmbc7A5HBaiiizSIkx9QPZ9rZd+jH69eCRRgJDo
-	 oXeQsWSypg8Qv7KeJGK26IGsTp7sMdpkX+kaJq/hYZtQ6uUPGPjhdjiCDNDhBbVbAm8e0
-	 02g3mZu+f/iRDNGYFOIPCLcGMjwjQ8od3feXzed5+8cMl8JsSEcL6p9ny7nftPCUDcA==
+	bh=H8n+qumzNc1m9QIFcTfvqr8EBP+uNY7Gvo1LetquW9o=;
+	b=oF9/pClZwVsbUWqT5+a/re27XwOA1zjc60E3kIWMSswp1cvr81wqbF5yMLIgHHU1hTDk
+	 C7wW8ToLqetoGiKuVbvFIr3tfQiQFcBt2hyF/kLzqsHKsa1Hl81wG9jYoAJ118ezumUHI
+	 VvggWS1ocSzF07WjVbLA0jFSUdhQ6lyHweZmCRhHpnrEhoz+WdTGA/WT9VtW1Il5EaVrk
+	 LXl41+mMlPejexthIej7lZPmlAe5IZLu0IQjczJ3Vee38lOj2a4Ex26x9fkxpFLAdVJCr
+	 kBKfItJLz8uI22usceSVIG/JSxP3dP2dMnkRg9be4lTAmm5MVo6jrQLSNUvCdhuRveQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwJRs7Z9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYVQczka;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FFF606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEA4606A335
 	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 15:03:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwJRs7Z9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CA391F000D9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYVQczka
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14E01F000D9
 	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 15:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797865397;
-	bh=8e6y2o3JQGNz3mH94j7yvt7Zknnkzp5SIgRIy6utF7A=;
+	bh=H8n+qumzNc1m9QIFcTfvqr8EBP+uNY7Gvo1LetquW9o=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=WwJRs7Z9dzXpDwDck7KmlSQfWoFpDJscpgRnLcRKDgejNFZcbJfVfR8UZjy4CakgE
-	 jXdzs74j6hQU6+dggbeP6LV2GUYsQBjMFZy8i3hrJGNxBCArL8DwSD3Mcc854PxvE7
-	 oKIs1jTSDy7JfnutKp3xWrBhLtzEhKGDsIh9ycLb/FwAzQ5EZ1DOSnoXVoUGiAU6YX
-	 sj89EWl11eif1GA8Pu1S8awQHVeZj105cv10o2jTLdkhWoXjy046ppGnBc45p7Rb1D
-	 nN6/jcaVI5LjLQsqCq0DRqqlp8BIwQDImtkaZnnRr1iyCzLtn2qwRQe0naQT3SH4r7
-	 asw/V3AnN0qvQ==
-Message-ID: <sashiko-outbox-281854@kernel.org>
+	b=eYVQczkaOkYME6gP68OMEteMdhRK9iOfLkHpzDAIIBM7wKjU8r81ijdhFvy4VHyGJ
+	 xRkiAe9aFMQ7osfhWrjbhb0B8Qjxm0+gMUw6628mtIkX/o3Mx13qne00LgYJrneNL5
+	 oC7rJqQRUgKMpL5aCq2T+8fXzNAFh2HMOqqdjRUUcTVvoSunrAx2foeKYLOPhGEA0I
+	 7Xnroz25OMl97GpoxgIhjvZ9P8wzmzDq6O/3kqe5/qvHBJjTASCw+CnbdFFX7COZ49
+	 daBNIU82peFnrirQjrBKdLdKyF2yoAqjWCUC02irwnRUnS/s0CPzzg1Ru1P9WK5Emb
+	 3P9t+Xl9UmdyA==
+Message-ID: <sashiko-outbox-281855@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v1 10/19] landlock: Check supervisor ruleset for
- network access
+Subject: Re: [RFC PATCH v1 15/19] selftests/landlock: Add tests for basic
+ operation of supervisor rulesets
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261221145202.843816-11-m@maowtm.org>
+In-Reply-To: <20261221145202.843816-16-m@maowtm.org>
 References: <20261221145202.843816-1-m@maowtm.org>
- <20261221145202.843816-11-m@maowtm.org>
+ <20261221145202.843816-16-m@maowtm.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -60,84 +60,59 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 15:03:16 +0000
+Date: Mon, 21 Dec 2026 15:03:17 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] landlock: unmask_layers_net() lacks snapshot cache across UDP
-  autobind checks
+- [Low] selftests/landlock: rule_type=3D0 masks flag check in
+  supervisor_commit_ioctl()
 --
 
-commit e5b365df494a6194dc41eeca0ee9a11b3dc842dc
+commit 10a3f91ea94ee0135ac97d964c4412378d3973b5
 Author: Tingmao Wang <m@maowtm.org>
 
-landlock: Check supervisor ruleset for network access
+selftests/landlock: Add tests for basic operation of supervisor rulesets
 
-This commit updates unmask_layers_net() to fall back to
-landlock_unmask_supervisor_layers() with a NULL committed-rules cache when
-regular Landlock rules deny network access in a supervised domain.
+This commit adds selftests in supervisor_test.c covering supervisor
+ruleset creation, supervisee ruleset retrieval, commit ioctls,
+landlock_add_rule() error handling, and duplicate supervisor layer
+rejection.
 
-> diff --git a/security/landlock/net.c b/security/landlock/net.c
-> index 8fd73cf4bd15b..536de18a5b055 100644
-> --- a/security/landlock/net.c
-> +++ b/security/landlock/net.c
+> diff --git a/tools/testing/selftests/landlock/supervisor_test.c b/tools/t=
+esting/selftests/landlock/supervisor_test.c
+> new file mode 100644
+> index 0000000000000..ad2755022a955
+> --- /dev/null
+> +++ b/tools/testing/selftests/landlock/supervisor_test.c
+> @@ -0,0 +1,206 @@
 
 [ ... ]
 
-> @@ -67,6 +68,19 @@ static bool unmask_layers_net(const struct landlock_do=
-main *const domain,
->  		trace_landlock_check_rule_net_port(
->  			domain, rule, access_request,
->  			ntohs((__force __be16)id.key.data));
-> +
-> +#ifdef CONFIG_SECURITY_LANDLOCK_SUPERVISE
-> +	if (!ret && domain->hierarchy->has_supervisor) {
-> +		/*
-> +		 * For supervisor checks on network denial, we pass NULL for the
-> +		 * committed rules cache so that it will fetch the committed rules
-> +		 * from the shared supervisor struct itself.  Because there is no
-> +		 * multi-step pathwalk here, atomicity is not a concern.
-> +		 */
-> +		ret =3D landlock_unmask_supervisor_layers(domain, id, masks,
-> +							NULL);
-> +	}
-> +#endif /* CONFIG_SECURITY_LANDLOCK_SUPERVISE */
+> +TEST(supervisor_commit_ioctl)
+> +{
 
-[Severity: Medium]
-Can passing NULL for the committed-rules cache here allow a torn policy
-check across the two port lookups done for unbound UDP sockets?
+[ ... ]
 
-Both hook_socket_connect() and hook_socket_sendmsg() call
-current_check_access_socket() twice on unbound UDP sockets: first for
-LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP on the destination port, then via
-current_check_autobind_udp_socket() for LANDLOCK_ACCESS_NET_BIND_UDP.
+> +	/* rule_type=3D0 and unknown add_rule flags must fail. */
+> +	EXPECT_EQ(-1, landlock_add_rule(supervisor_fd, 0, NULL, 0));
+> +	EXPECT_EQ(EINVAL, errno);
+> +	EXPECT_EQ(-1, landlock_add_rule(supervisor_fd, 0, NULL,
+> +					LANDLOCK_ADD_RULE_INTERSECT << 1));
+> +	EXPECT_EQ(EINVAL, errno);
 
-Because unmask_layers_net() passes NULL, each lookup fetches
-committed_rules in a separate RCU read-side critical section.  With rule
-revocation via LANDLOCK_ADD_RULE_INTERSECT (commit "landlock: Implement
-LANDLOCK_ADD_RULE_INTERSECT"), a supervisor commit can race between them:
+[Severity: Low]
+Does passing rule_type=3D0 here mask the unknown-flags check in
+landlock_add_rule()?
 
-CPU0 (sandboxed task)             CPU1 (supervisor)
-hook_socket_connect()
-  current_check_access_socket()
-    unmask_layers_net() [port P]
-      reads old committed_rules
-      -> CONNECT_SEND_UDP allowed
-                                  LANDLOCK_IOCTL_COMMIT
-                                    rcu_replace_pointer()
-                                    (revokes port P, grants port 0)
-  current_check_autobind_udp_socket()
-    lock_sock_fast()
-    current_check_access_socket()
-      unmask_layers_net() [port 0]
-        reads new committed_rules
-        -> BIND_UDP allowed  <-- torn policy check
+In security/landlock/syscalls.c, landlock_add_rule() returns -EINVAL for
+both unknown flags and an unrecognized rule_type.  Because supervisor_fd
+is valid and rule_type is 0, this assertion still passes with EINVAL even
+if LANDLOCK_ADD_RULE_INTERSECT << 1 is no longer rejected.
 
-This lets the socket autobind and connect or send to port P even though
-neither policy allows it.  Since current_check_autobind_udp_socket()
-already calls sleepable lock_sock_fast(), pinning a
-supervisor_committed_cache across both checks would keep them atomic.
+Passing a valid rule_type such as LANDLOCK_RULE_PATH_BENEATH with NULL
+(which returns EFAULT if the flag is accepted) would test the flag check
+in isolation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221145202.8438=
-16-1-m@maowtm.org?part=3D10
+16-1-m@maowtm.org?part=3D15
