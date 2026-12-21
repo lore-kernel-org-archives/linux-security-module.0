@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797865640;
-	b=a3NqYV7DARHJrGazp/RPsvf6mmUV7XMdJYh9PQmIPHHTnyJLKyty1T+sTQagjsZnYw62
-	 Uim5ujatQgGs7X1NGc/YguVHPAP636j9yDpQVVCzZzFuDR9NFnG74hwDXN7cNI8pyl3D5
-	 Ci9Fq6Oliq7M0nLVXuPRPISfBt9PhSiA57MI1N8xklOt1ZA85AMZbGoOH20yNmGq6kNJZ
-	 1cpBu1Jhnw8ccRRzT5UigYrETjNXpfBpYpCg6DRIWj+gkWDX4OWQgJQehabrlDaBM0phd
-	 eE/IbBs/RmK0eC9+gBr5zOC0s/OwHIpd1lOPAIl9HExtazh21uHjOA5kLO8J+dQMJ5A==
+	b=DffKpmg5fBkjU5u3Cx7VniMOb1azbZuUoTu61wmSeGfcPdRkCT8N0YeBCtCFzuka1SU1
+	 uuT7mtjtG7sf37ut8D/oT1xZUtikBApQXLBWikAhe/M5JT+P/4dAryUmaAuZsv64qghU+
+	 bEJiZcjOfBRW/WkgsHmIfDUjI8SUS2DTLIZ72bVNgh/ffpY58URhVjZHWecjIj/+X8mVn
+	 fTFdMhBZThRVQy5pivLGCeneDBh3YD1+qOyKfYJ80wlb8TXP9OnoKnRKqbMV5Y+UpCvMX
+	 P5PFjeD8ohLWGXISBAmjuysmVjhd0RgGp1+1val4TOJ6kspsj5KUOikaVBKSSq8w3iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797865640;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vmd5ksMthQG0WuvDNACe7Fc/rAqS7JOLpDHRS2ukG6Q=;
-	b=zZOd6tYhbD6xRSg/t2SjV3bE2WvdreyKye++R4osqv5DWqwuFdE1ZVsdbiRl0y1xSu9o
-	 2MpheWqwJzBdZliiOGMnypPWA45EP+PBFiOP8wor0YKoad/DknZrhmWiRN+mvEjZSzjD8
-	 Q5bZr/cjdRQ7FbozuTtvopnT4u5tG/JZCnCrIcU6YZtrjA6buq+/PwlhRSJKQbdYFT7ij
-	 6zMoJNn1J5RCjWh2tgf5s0k2zc0SiH5yk73Edxnx0htN8yGbyY5k5Nq7rh8hpo6B7X/sZ
-	 iYztBY8EFl2zuDpQtO4wCAAjZBsYmffdpk9q6qU+sEZgv4SI0D5a7HUbyUs1DWr5xOA==
+	bh=tzn4xyk+vpaA3iX32AX8SDrhaG75ts4s4NTJYkNdnV0=;
+	b=MvitmbkCEzwBRkzo8KSPKSz47YKPXOH3hns9pAUs8s42/YT1+KYdkMItFsNrRJIPhVtC
+	 vkuV1x5QAOK8fJQsHXl06ns8OvoM9s/lepwE7ZLM5dOeZDAIjH61UEnagGdJzobvX2ivV
+	 iRQlAIWUa6LgZwyeP42pQQ1DfrRqF3Y+GaP4gf9wyc6XMiv8TRHQB1UX+iosbVJanUNlM
+	 YDRIWupl4G3dtAyzgywfv+8S9DCiZifFl1p0pZ82t593KBzZk9+n9DyrhtY39Gofgm1ZO
+	 YGU2j+OjwGS+/pkmmBuovbg69fufbPLZdt+W+CnkNLfrPU5DAhTTEOhQBfPQjQVI4DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAoCbps7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cI3xyoTN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D5D606A682
-	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 15:07:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D73A606A689
+	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 15:07:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAoCbps7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802A91F000D9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cI3xyoTN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09FA31F000DA
 	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 15:07:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797865639;
-	bh=vmd5ksMthQG0WuvDNACe7Fc/rAqS7JOLpDHRS2ukG6Q=;
+	s=k20260515; t=1797865640;
+	bh=tzn4xyk+vpaA3iX32AX8SDrhaG75ts4s4NTJYkNdnV0=;
 	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=kAoCbps7R95380Z68rzPik8xI5zjnQf7vYxz+h1vYSbYPYwqJArdsFKcwTAmkqcA8
-	 vq8p3Lh/u9esN6335vMLpOv8B8U43w3Q5uv6AedqE6ZWga1yoVwHbHQ1wpolrdfeXl
-	 Y9C+IM+1LSrpZZsa/YbpJ6lGVfDutrmaytDIytKPvlbqD+8og4bTY1Qfwx+OckOpy7
-	 vEFUZvD6294WWx6CbyQv3eNs4D3X/ZaAZY++2yFSzA13NC2ofVnfvC8U6UywOrfpDY
-	 sY96Sa0hJg45jt5o/5pg1oqNCV6r2V/7Pdb2/Vz/8VioCSL1RLLzrJ9+/r6TEDNn9V
-	 wafrdFWaZuV6w==
-Message-ID: <sashiko-outbox-281861@kernel.org>
+	b=cI3xyoTN8iOpUr0FcZI5CygBy3wLoh4jWUTea5pUI7+Dwvybs2uFxl8UvE06j2YrH
+	 FDUS+WsvHxwW9LTu4tB/7bsF1P66S0elENJlWNmUesTy3hlndWSVCtPhFz/u912g/D
+	 IYhuDNMb/dx0TKcsh1kD6qDPNHs2VM3cMZdt/M0lZ7QziGjWn74Ow9b99fH/Woepsc
+	 M9SABL1byfHmIO+poaE03BBfVd6ZQTo1mMfLaMf4aK8DQg8A2t9/mzG4GYGFmJqP5I
+	 g5+hFJMme20y7VP7vrof5sJ5shwaLRfhhtm36rlvzE+dPBigHLUvbRaTQCQmxgqtMu
+	 hU8GH3DguYv0w==
+Message-ID: <sashiko-outbox-281862@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v1 08/19] landlock: Check supervisor ruleset for
- non-refer FS accesses
+Subject: Re: [RFC PATCH v1 09/19] landlock: Check supervisor ruleset for FS
+ refer access
 Reply-To: sashiko-reviews@lists.linux.dev
 Cc: linux-security-module@vger.kernel.org
-In-Reply-To: <20261221145202.843816-9-m@maowtm.org>
+In-Reply-To: <20261221145202.843816-10-m@maowtm.org>
 References: <20261221145202.843816-1-m@maowtm.org>
- <20261221145202.843816-9-m@maowtm.org>
+ <20261221145202.843816-10-m@maowtm.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -64,157 +64,143 @@ Date: Mon, 21 Dec 2026 15:07:19 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] landlock: synchronous iput() in
-  landlock_release_supervisor_committed_cache()
-- [Medium] landlock: hierarchy cacheline false sharing in check_paths()
-- [Medium] landlock: refcount contention and false sharing in supervisor
-  committed rules
+- [High] landlock: synchronous iput() under VFS locks in
+  check_refer_path_supervised()
+- [Medium] landlock: unnecessary supervisor cache capture on same-dir
+  link/rename
+- [Medium] landlock: unsupervised link/rename false sharing via
+  hierarchy->has_supervisor
 --
 
-commit 2cce364b7d4f81bb5153f63c48bdd21561156c3d
+commit 455f57b22c0df9a2e684d4ed82d455f36d3277ea
 Author: Tingmao Wang <m@maowtm.org>
 
-landlock: Check supervisor ruleset for non-refer FS accesses
+landlock: Check supervisor ruleset for FS refer access
 
-This commit adds supervisor ruleset checking to non-refer filesystem access
-checks by capturing a stack-allocated snapshot of committed supervisor rules
-in check_paths_supervised() and unmasking them during the pathwalk.
+This commit wires supervisor ruleset checking into current_check_refer_path=
+()
+by capturing a single supervisor_committed_cache snapshot in
+check_refer_path_supervised() and sharing it across the parent walks and fi=
+nal
+ancestry walk in check_refer_path().
 
 > diff --git a/security/landlock/fs.c b/security/landlock/fs.c
-> index 3653ecf7ccaf8..b476067f7ebc7 100644
+> index b476067f7ebc7..b16da116ba0da 100644
 > --- a/security/landlock/fs.c
 > +++ b/security/landlock/fs.c
 
 [ ... ]
 
-> @@ -1063,6 +1082,33 @@ is_access_to_paths_allowed(const struct path_acces=
-s_check_data *const data)
->  	return allowed_parent1 && allowed_parent2;
+> @@ -1475,6 +1483,48 @@ static int current_check_refer_path(struct dentry =
+*const old_dentry,
+>  	return -EXDEV;
 >  }
 > =20
 > +#ifdef CONFIG_SECURITY_LANDLOCK_SUPERVISE
-> +/* Keep the snapshot array off the unsupervised call path's stack. */
-> +static noinline bool
-> +check_paths_supervised(struct path_access_check_data *const data)
+> +/* Keep one snapshot for both parent walks, child rules and common ances=
+try. */
+> +static noinline int check_refer_path_supervised(
+> +	const struct landlock_cred_security *const subject,
+> +	struct dentry *const old_dentry, const struct path *const new_dir,
+> +	struct dentry *const new_dentry, const bool removable,
+> +	const bool exchange, const bool whiteout)
 > +{
 > +	struct supervisor_committed_cache cache;
-> +	bool allowed;
+> +	int err;
 > +
-> +	landlock_capture_supervisor_committed_cache(data->domain, &cache);
-> +	data->supervisor_cache =3D &cache;
-> +	allowed =3D is_access_to_paths_allowed(data);
-> +	data->supervisor_cache =3D NULL;
+> +	landlock_capture_supervisor_committed_cache(subject->domain, &cache);
+> +	err =3D check_refer_path(subject, old_dentry, new_dir, new_dentry,
+> +			       removable, exchange, whiteout, &cache);
 > +	landlock_release_supervisor_committed_cache(&cache);
-> +	return allowed;
-> +}
-> +#endif /* CONFIG_SECURITY_LANDLOCK_SUPERVISE */
 
 [Severity: High]
-Can landlock_release_supervisor_committed_cache() synchronously run final
-iput() while VFS callers hold directory i_rwsem and superblock write
-protection?
+Can landlock_release_supervisor_committed_cache() trigger an ABBA deadlock
+with freeze_super() by calling iput() while VFS locks are held?
 
-VFS hooks such as filename_unlinkat() hold mnt_want_write() and parent
-directory i_rwsem across security_path_unlink(), and explicitly defer
-iput() until after end_dirop().  If a supervisor commits while a pathwalk
-holds a snapshot, the snapshot can end up with the final reference:
+hook_path_rename() and hook_path_link() run with sb_start_write(sb1) and
+directory i_rwsem held, and rename also holds s_vfs_rename_mutex.  When a
+supervisor concurrently commits a ruleset that drops an inode rule,
+cache->rules[layer] can hold the final reference to the old snapshot.
 
-CPU0                                CPU1
-filename_unlinkat()
-  mnt_want_write(sb1)
-  start_dirop() /* dir->i_rwsem */
-  security_path_unlink()
-    check_paths_supervised()
-      landlock_capture_...(&cache)
-                                    landlock_commit_supervisor()
-                                      rcu_replace_pointer(...)
-                                      synchronize_rcu()
-                                      put_committed_supervisor_rules(old)
-      is_access_to_paths_allowed()
-      landlock_release_...(&cache)
-        put_committed_...(old)
-          landlock_free_rules()
-            release_inode()
-              iput(inode_on_sb2)    <-- evict_inode() under dir->i_rwsem
+put_committed_supervisor_rules() then synchronously runs
+landlock_free_rules() -> landlock_put_object() -> release_inode() -> iput()
+on an unlinked inode from another superblock sb2:
 
-If the superseded snapshot held the last reference to an unlinked inode on
-a frozen superblock sb2, ext4_evict_inode() blocks in sb_start_intwrite()
-while holding sb_start_write(sb1) and dir->i_rwsem, deadlocking freeze/thaw
-or waiters on that directory.  Even without a frozen superblock, this shifts
-unbounded rule-tree teardown and eviction I/O onto unrelated syscalls.
+CPU0                              CPU1
+----                              ----
+sb_start_write(sb1)
+                                  freeze_super(sb2)
+sb_start_intwrite(sb2)
+                                  freeze_super(sb1)
+                                    sb_wait_write(sb1, SB_FREEZE_WRITE)
 
-Deferring landlock_free_rules() to a workqueue on the final reference drop,
-like landlock_put_domain_deferred(), would avoid synchronous teardown here.
+ *** DEADLOCK ***
 
-> +
-> +static bool check_paths(struct path_access_check_data *const data)
-> +{
-> +#ifdef CONFIG_SECURITY_LANDLOCK_SUPERVISE
-> +	if (data->domain->hierarchy->has_supervisor)
-> +		return check_paths_supervised(data);
+CPU0: filename_renameat2() -> check_refer_path_supervised() ->
+      landlock_release_supervisor_committed_cache() ->
+      put_committed_supervisor_rules() -> release_inode() ->
+      iput() -> ext4_evict_inode()
+CPU1: freeze_super(sb2) then freeze_super(sb1)
+
+This stalls directory operations and cross-directory renames on sb1 and
+wedges sequential multi-mount freezes such as fsfreeze.  Deferring the final
+free of landlock_committed_supervisor_rules to a workqueue, matching
+landlock_put_domain_deferred(), would avoid calling iput() under VFS locks.
+
+> +	return err;
+> +}
 > +#endif /* CONFIG_SECURITY_LANDLOCK_SUPERVISE */
 > +
-> +	return is_access_to_paths_allowed(data);
-> +}
-
-[Severity: Medium]
-Does reading data->domain->hierarchy->has_supervisor here introduce an extra
-pointer chase and cacheline false sharing on every unsupervised filesystem
-check?
-
-struct landlock_hierarchy is a separate allocation that allowed path checks
-did not previously touch.  Its has_supervisor bitfield shares the first
-64-byte cacheline with atomic64_t num_denials (incremented on every denial
-in landlock_log_denial(), even when quieted) and refcount_t usage, so
-concurrent denials or child-domain churn bounce this cacheline across CPUs.
-
-Storing has_supervisor directly in struct landlock_domain would avoid both
-the extra dereference and false sharing with hierarchy->num_denials.
-
-[ ... ]
-
-> diff --git a/security/landlock/supervisor.c b/security/landlock/superviso=
-r.c
-> index c1d2c84e88ea0..3d4e4bbbe7442 100644
-> --- a/security/landlock/supervisor.c
-> +++ b/security/landlock/supervisor.c
-
-[ ... ]
-
-> +void landlock_capture_supervisor_committed_cache(
-> +	const struct landlock_domain *const domain,
-> +	struct supervisor_committed_cache *cache)
+> +static int current_check_refer_path(struct dentry *const old_dentry,
+> +				    const struct path *const new_dir,
+> +				    struct dentry *const new_dentry,
+> +				    const bool removable, const bool exchange,
+> +				    const bool whiteout)
 > +{
-
-[ ... ]
-
-> +			committed =3D landlock_get_supervisor_committed_rules_rcu(
-> +				supervisor);
-> +			if (committed)
-> +				refcount_inc(&committed->usage);
-> +			cache->rules[layer] =3D committed;
+> +	const struct landlock_cred_security *const subject =3D
+> +		landlock_get_applicable_subject(current_cred(), any_fs, NULL);
+> +
+> +	if (!subject)
+> +		return 0;
+> +
+> +#ifdef CONFIG_SECURITY_LANDLOCK_SUPERVISE
+> +	if (subject->domain->hierarchy->has_supervisor)
 
 [Severity: Medium]
-Will refcount_inc(&committed->usage) and the matching decrement in
-put_committed_supervisor_rules() create global atomic contention and false
-sharing for multi-threaded supervised workloads?
+Does reading subject->domain->hierarchy->has_supervisor here introduce false
+sharing on the unsupervised link and rename path?
 
-Unlike path_get(), which uses per-CPU mount counts and per-dentry lockrefs,
-committed->usage is a single global counter per supervised layer shared by
-all threads and descendant domains.  Inside
-struct landlock_committed_supervisor_rules, usage shares a 64-byte cacheline
-with rules, allowed_permission, and quiet_permission, so every supervised
-filesystem syscall dirties the cacheline read during rule lookups and RCU
-checks.
+Previously, allowed link(2) and rename(2) calls never touched
+domain->hierarchy.  In struct landlock_hierarchy, has_supervisor shares the
+first cacheline with atomic64_t num_denials, which landlock_log_denial()
+increments atomically on every denial, including quieted or unaudited ones.
 
-In addition, check_paths_supervised() acquires and releases these refcounts
-before is_access_to_paths_allowed() handles cheap early returns like
-is_nouser_or_private() or empty access requests.
+Caching the immutable has_supervisor bit in struct landlock_domain, which is
+already hot from landlock_get_applicable_subject(), would avoid both the
+extra pointer chase and the cacheline bouncing.
 
-Using percpu_ref or SRCU would avoid hot-path atomic contention; at minimum,
-placing usage on its own cacheline and checking early-return conditions
-before capturing the cache would avoid false sharing and unneeded atomics.
+> +		return check_refer_path_supervised(subject, old_dentry, new_dir,
+> +						   new_dentry, removable,
+> +						   exchange, whiteout);
+
+[Severity: Medium]
+Does dispatching to check_refer_path_supervised() unconditionally bounce
+committed->usage on same-directory renames and negative dentries?
+
+Because current_check_refer_path() matches via any_fs, a supervised domain
+handling only non-MAKE/REMOVE rights still captures and releases
+supervisor_committed_cache before check_refer_path() checks d_is_negative()
+or old_dentry->d_parent =3D=3D new_dir->dentry.
+
+In struct landlock_committed_supervisor_rules, usage shares a cacheline with
+rules.root_inode, so those refcount_inc() and refcount_dec_and_test() pairs
+contend with concurrent supervised pathwalks even when no walk is needed.
+
+Only cross-directory reparenting needs a snapshot shared across
+collect_domain_accesses() and is_access_to_paths_allowed(), so the
+same-directory branch can skip capturing when access_request_parent1 is zero
+or use a single-walk helper.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221145202.8438=
-16-1-m@maowtm.org?part=3D8
+16-1-m@maowtm.org?part=3D9
