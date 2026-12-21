@@ -1,73 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863662;
-	b=qaoUarVQuqIvfTd1aiD+lGUgMzvKJmAOzHElAY1yJwiQltseVunUv6JuyKVbe9e2B3Iq
-	 JtYHpDXZtpW4OnoMNpMMAAND7tEMNdaWPtUlfLVfHA7AMqU+Q0XZdBPpGCj8Ki2d2lJbg
-	 iU44uFFZ67rTWA7YtaV2KnkgSRTPy3LLFASGEy6BdzzzO9y/W3JzjD6yru+WNqskBOHI3
-	 B2H5XNj+/i851hk6PDvA51uYy6IFwgMngXghNNCP+KQoujpVg+aNP7TVLqGs7oXGukRWp
-	 IGUrs5h9B9JbcfyRg3GuA5DkdRcjRMmL0gYDEameygKIxCIbVqDI9wNRSWjQxZzSe3Q==
+	t=1797864101;
+	b=jchiY1eaX8gBb9br+Xsf69sjh906UHLCo0+EampHSO0Z7ABswQpWy2gmainGnw7pZIiE
+	 6ioXUD9AU7PpHmmViD7f2BksQsloJjbu2iHMDS+nDfN0guTIFKXRmp8Tmnl/xZkynfuKE
+	 kr8t1/d00btTxDGBzi/H1Q7YG6RQNVVoRhNOrW4m8oA8Pj5EwDWzLFkX9cW7p5ikF0PAw
+	 J7N5ypwxbwWsQ+m/wQVCgFore+eekZ+BfyHL+OfMNQuKWna7/TKoqMDesabe41tT3mP7F
+	 uf3lqDgfTgMcrct3D9KomgxQw8OJuJJKRAwaP9ekrpjRBwjeNcxjkJCuh6iztPjAajA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863662;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=09iC4P69rci3w7ke/Q8IVOWQshcpDfgkMzwKo/Wt08E=;
-	b=fvBUfBdZLDHSo9/fZcyN5nslCDnMlVGN95KMdV7uZjo/yc9JD53E8wAOTkf1G1FRKpzz
-	 NaQZ2lvCwkoy1Wkf1ep3kX8ARoRcy2Yt4UhTidvIQaQkGMTl7584nR1umfq4WY3xjH+EV
-	 ha4S7f+7fiKUvi491IzmJFNUZJCG1BAm+Nd8nLBH6Rdls/FsQvT7yfj5l3bL1j424jo0c
-	 ZS4JXExjPm3fbUMmf0TflZ4qvkd1TGy0FulxdQQn2mqP9q/BRw0fBNnaduVwLdtLlIKh0
-	 IBecpIC/UY2EL2uW+CRilLz2rDEN23c6GXCmPrCx63e0yrKYc2sSksBPdSYnw6wBUlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864101;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=AZwKR0D8gMLlErQQ8mWq3lq6WZUrmVhfAPJS6aby9LI=;
+	b=RPgv7/fjfF8F3C+bxzAtQb7AIIPeG/tJ5tkmQqKVkIoYj5xG61zRvBHDuhpClRLNYRFb
+	 fUwrvjOPCP8DrmsVravHq02lJMRUQFxeBxgQDloWE6Gedn/BXBReIX9Mo38v4nYs2Nocv
+	 e1W6DAKruNZYK1WFPrAR7CrRFZY5h/xSbb0+a0MyU62KOD4ScKkuYcj1rDnc4pGf7l8gm
+	 zuaM3k6/tSDVGKsJk+6PAEOcL1ikVHMEWYAQoHf8OIk7WqNA1EULh5arcB6V6SgSOS/Wk
+	 KQaTuJTNMGiDbgkNo7VdCtO+23foF0wnz7IVtQYvYlIIpi5FyERqtjdLqhUCao/PUTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OgrCipKg;
-	arc=none smtp.remote-ip=84.16.66.171
-Received: from smtp-42ab.mail.infomaniak.ch (smtp-42ab.mail.infomaniak.ch [84.16.66.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cedxlAFP;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C06606A33A
-	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 14:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55C06606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16AAA606A333
+	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 14:41:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16AAA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=OgrCipKg
-Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch [10.7.10.108])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jtLNz3Qmqz2HM9;
-	Mon, 21 Dec 2026 15:34:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1797863651;
-	bh=09iC4P69rci3w7ke/Q8IVOWQshcpDfgkMzwKo/Wt08E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=OgrCipKg7eFxLCbILQISG3uIBe+GXrAjBphexqPsGyhE1VfVJTAcKs6Jpp4Z/u0sL
-	 Z5BRzD/8tw3ZMDACQbkfg7VXcxAKEpTQZIaqaFwH0Q1BrKGNGn4u14KAV6yGmbByrP
-	 +YX0mNuMOF9khsUtL+Bj0dkF4iK7svV1zm0ecZNE=
-Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA id 4jtLNw3GqHzJNB;
-	Mon, 21 Dec 2026 15:34:08 +0100 (CET)
-Date: Mon, 21 Dec 2026 15:34:03 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: Paul Moore <paul@paul-moore.com>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, James Morris <jmorris@namei.org>, 
-	John Johansen <john.johansen@canonical.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
-	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-Message-ID: <20261221.Gie0aere7fiz@digikod.net>
-References: <20261117101845.2523770-1-mic@digikod.net>
- <20261117101845.2523770-2-mic@digikod.net>
- <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
- <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
- <axwoL9x/q2WJSkvN@hallyn.com>
- <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
- <20261219.phepheiYa2ih@digikod.net>
- <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cedxlAFP
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso43000345e9.3
+        for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 06:41:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797864099; x=1798468899; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AZwKR0D8gMLlErQQ8mWq3lq6WZUrmVhfAPJS6aby9LI=;
+        b=cedxlAFPiRXOA7iLuMVYuc2tUVkwnSpJY88QLNHnU3L8z7c13emhjyydU86fF+jlAJ
+         yaU8thOljHgdXA9ku+RCJC/MCP1GUQfNG3jirqmVqRpEhctYDaS0UTP3sFH5rlFsjQJO
+         SAy7LruiFXNydeHZkQhaTXqQ7RcmuWK0lt+nCP5MCIjcP5u3ZCdsZB4SsvD8opwOHYpl
+         mS3ctqsLuhvwveZqxTa3fscwr4U48sfGGMqUDoaA3PCbdo8lmE3KO4Tde6A0+V+kdPJ7
+         ff5fsA8BoTSVj/3Rc9hyXGF1oysuOgY70jWu3orl9F0qJegni5LCVJjdj9qrdcrqx+0l
+         6i/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797864099; x=1798468899;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AZwKR0D8gMLlErQQ8mWq3lq6WZUrmVhfAPJS6aby9LI=;
+        b=Go6FvNDurI/nK3ViQrHZooRmUPQBmvcBmzmI58K0IrGii7pbZlkeDMLqSODvzZvG0A
+         5PlAWRgHLngh9GmnnpZCIyRmANJgHRny07ZlCBgHvDGKR0NUO7pmj2kj42X2zqyZuciC
+         huHB20a1xn24kAtOp2L1NRXY3a4ts6j+NHBGDWDfSUI41Uy/HzQ6msf3SCa2MBSIZR2t
+         b8gFloJ+N3cvJtqU6ph6OAgc+GRYkMKmzdH3LxnNf80X8gD25zgk+F4C8mfj6Tx0mQRR
+         WXKC+hUVmBAqeQWqbINqJGPTR4I8GHW8BJaFMuKBdKwJW0E3NESsbtlE/NrDtCTDWxnV
+         CEMA==
+X-Forwarded-Encrypted: i=1; AL+hErF1+u60XUzH3zzmuC3Kepx6wXmPLGfNeDEKRlZCFZZI55CElsCa0sDaPWnlKCg9MV4Dg2XfC3h0g5VYfFOPsLJj4YqcUCI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHM9thRtvG38UB+u3k/LvI27G08dp4RsUxDyeA59obrhZ/3UFUB
+	O4Y0HQ+vRo8m4XBMhoGrpy8JHsnOnduesOrwpcuFpWXAAB4NdfeXGzDs
+X-Gm-Gg: AZFdTZdmnGudBRThMIysA6Uojr8Jk7aGXB5dilMUEDN3KkN+Fyjubgv+m2jlHD3x3GJ
+	LXSbPIg4J1cFtyF9JWD4vFDVdgf6Ann7y+S90K6PHPwa/BsprkEvvXjNtyZCg3vRtl422c6A8Rn
+	zzaMg+/w4MOm++71411bjL/HPUPUXg8y3OLwhAOFzrxAJ95Np1IhIuJvUve40cEgruAmYL2qnKf
+	hP3ev8j8nhZTYHKFEm+sZdbBL2JWNZNnTvqZNXETCG2I1/vrhOfVlK+wUS8VCLlDMZorUisCXxv
+	1yLi0M5bFJgUZTpgMdVAQ4tXiCm1LRM8TFMMPoz3xYTatz8IW6u+hx4TDGqkOW9FsE1Xg4gd1C7
+	x0Y24qF4UJ8HsmYbsHrJWDJ+cXAKqooWcz7/aIp2WwzPv8/4wgZnpOtk8obWF09GBwLkHJo2Y+2
+	ho68DEoP2SMAn1mjhBOusQI2xhQ6LN0V+6+GSQafNueoGF4yvrTgXqSlfC5gzipp87/xU9Hlk0l
+	KR3pDwNOrYf4KivCKF+i7odglKVls51lYWyKoH1hxOKKU6HeJFAoHGsxQJnE6zhZpLvHhehBKW4
+	USLqcsuz1of2/7IH3l6SBnlU3AiIOhnSkMttsAnFNdw3+NquTX0sIEVkCzU3krIGBicz2Y2PcbI
+	=
+X-Received: by 2002:a05:600c:4f87:b0:4bd:b6b5:6a33 with SMTP id 5b1f17b1804b1-4bdb6b56af6mr107646085e9.7.1797864099118;
+        Mon, 21 Dec 2026 06:41:39 -0800 (PST)
+Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm167936985e9.12.2026.12.21.06.41.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 06:41:38 -0800 (PST)
+Date: Mon, 21 Dec 2026 15:41:22 +0100
+From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
+To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
+Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-security-module@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 12/27] selftests/landlock: Assert
+ audit_count_records() before using its result
+Message-ID: <20261221.8018a8a25339@gnoack.org>
+References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
+ <20261104-selftests-refactor-v2-12-c52f23f7ce33@gmail.com>
+ <20261204.Eem7IuNg8Tha@digikod.net>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -80,139 +106,25 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
-X-Infomaniak-Routing: alpha
+In-Reply-To: <20261204.Eem7IuNg8Tha@digikod.net>
 
-On Sun, Dec 20, 2026 at 12:23:14PM -0500, Paul Moore wrote:
-> On Sat, Dec 19, 2026 at 5:34 PM Mickaël Salaün <mic@digikod.net> wrote:
-> > On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
-> > > On Fri, Dec 11, 2026 at 11:43 AM Serge E. Hallyn <serge@hallyn.com> wrote:
-> > > > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
-> > > > > On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
-> > > > > > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
-> > > > > > >
-> > > > > > > AppArmor, Smack and SELinux check the capabilities that guard their own
-> > > > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
-> > > > > > > Smack's ptrace rule) with cap_capable(), usually followed by their own
-> > > > > > > internal check.  They use cap_capable() instead of capable() on purpose:
-> > > > > > > other stacked LSMs should not have to authorize these capabilities,
-> > > > > > > which may mean something else for their security model.  This also hides
-> > > > > > > these capability uses from LSMs that restrict capability use in general:
-> > > > > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
-> > > > > > > from managing AppArmor policy.
-> > > > > > >
-> > > > > > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
-> > > > > > > it calls after cap_capable().  Only LSMs that implement this new hook
-> > > > > > > see these checks, so LSMs that only implement the capable hook are still
-> > > > > > > not asked about another LSM's policy, and the calling LSM's own capable
-> > > > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
-> > > > > > > the capability guards, so that BPF LSM programs can tell these checks
-> > > > > > > apart, and so that an LSM calling the helper can recognize its own
-> > > > > > > checks.  Landlock implements this hook in the next commit.
-> > > > > > >
-> > > > > > > The new hook changes nothing for current users of the capable hook, and
-> > > > > > > only adds a new BPF LSM attach point.  Calling every capable hook except
-> > > > > > > the caller's would not keep this property: BPF LSM programs attached to
-> > > > > > > the capable hook would start seeing, and could deny, these checks after
-> > > > > > > a kernel update, and the other MAC LSMs would be asked about another
-> > > > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
-> > > > > > > the same effect on BPF LSM programs, and would require every MAC LSM to
-> > > > > > > explicitly ignore the flagged checks.
-> > > > > > >
-> > > > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
-> > > > > > > Cc: Günther Noack <gnoack@google.com>
-> > > > > > > Cc: John Johansen <john.johansen@canonical.com>
-> > > > > > > Cc: KP Singh <kpsingh@kernel.org>
-> > > > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
-> > > > > > > Cc: Paul Moore <paul@paul-moore.com>
-> > > > > > > Cc: Serge Hallyn <serge@hallyn.com>
-> > > > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> > > > > > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
-> > > > > > > ---
-> > > > > > >  include/linux/lsm_hook_defs.h |  2 ++
-> > > > > > >  include/linux/security.h      |  9 +++++++
-> > > > > > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
-> > > > > > >  3 files changed, 58 insertions(+)
-> > > > > >
-> > > > > > My apologies, you had a couple of patchsets in flight with similar
-> > > > > > names and when I was clearing out my review queue I mistakenly thought
-> > > > > > this was superseeded by the patchset below (based solely on the name).
-> > > > > > I'll try to get to this today, this weekend, or early next week.
-> > > > > >
-> > > > > > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
-> > > > >
-> > > > > I'm quickly skimming the code and descriptions and I thought I would
-> > > > > put this out for a quick sanity check: this patchset allows any LSM
-> > > > > that registers a security_capable_lsm() to enforce policy on other
-> > > > > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
-> > > >
-> > > > Yes.
-> > > >
-> > > > I was wondering whether there would be objections on those grounds.  But
-> > > > it's what landmark needs (well, wants).
-> > >
-> > > Yeah, to be honest I'm kinda surprised this was even proposed, but I
-> > > guess it doesn't hurt to toss an idea out to see if there is any
-> > > interest.  However, in this particular case I'm not convinced the new
-> > > security_capable_lsm() hook has much value as it is currently
-> > > implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
-> > > behavior in SELinux at this moment (patch 5/6).
-> > >
-> > > Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
-> > > is being introduced as a way of enforcing a capability check on a
-> > > specific LSM.  Unfortunately, the only LSM to register a callback in
-> > > this patchset is Landlock, and it ignores the LSM parameter, removing
-> > > the only thing that makes this hook unique, effectively turning this
-> > > into another security_capable() hook.  This is not a very convincing
-> > > argument for the new hook.
-> >
-> > The reason for the separate hook is to preserve what the existing
-> > capable hook sees. These call sites deliberately use cap_capable() so
-> > that existing capable consumers aren't asked to authorize capability
-> > checks that guard another LSM's policy. Changing the call sites to
-> > security_capable() would expose these checks to those consumers,
-> > including existing BPF LSM programs. The separate hook keeps the
-> > commoncap check and lets interested consumers opt in.
-> >
-> > Landlock applies the same restriction in both hooks, but the distinction
-> > is which consumers are called, not how Landlock decides. Landlock
-> > doesn't need the LSM ID, and I'd leave it out unless there's a concrete
-> > use for it.
-> 
-> There is no practical distinction in this patchset, and the argument
-> that this new hook is different from the existing security_capable()
-> hook simply because no other LSMs (currently) provide a callback
-> implementation is tenuous at best.
+On Fri, Dec 04, 2026 at 06:07:44PM +0100, Mickaël Salaün wrote:
+> In audit_exec.signal_and_open, the helper is still waiting on a pipe
+> when we count the records. If the count fails, can we skip checking the
+> counts but still close the pipes and wait for the helper?
 
-Does that mean that you're ok to just use the security_capable() hook?
+Good point; I'll change these places to:
 
-How would current LSMs handle their own capability checks?
+  err = audit_count_records(...);
+  EXPECT_EQ(0, err);
+  if (!err) {
+      /* use the results of audit_count_records() */
+  }
 
-> 
-> > > Even if Landlock incorporated the specified LSM into the capability
-> > > check, I'm not convinced this is a good idea, or even in keeping with
-> > > the basic concept of capabilities.  If Landlock wants to enfoce
-> > > capability restrictions on other LSMs, LSMs that have explicitly
-> > > avoided this in the past, I think Landlock first needs to convince
-> > > those other LSMs to use security_capable().
-> >
-> > Wherever the kernel checks a task's capability to authorize an
-> > operation, that check should be subject to LSM mediation. That includes
-> > checks made by SELinux. A direct call to cap_capable() checks the
-> > capability without invoking the LSM capability hooks, so other stacked
-> > LSMs cannot deny that capability use at this call site.
-> >
-> > In the SELinux case, Landlock would enforce the task's restriction on
-> > using CAP_MAC_ADMIN, not decide what a security context means or
-> > whether SELinux policy allows the operation. SELinux would still make
-> > its own policy decision. I'd keep SELinux in scope for the design
-> > discussion: the goal is to mediate the task's use of the capability
-> > without changing what existing capable consumers see or how SELinux
-> > makes its own policy decision.
-> 
-> As I mentioned in my last response, I see no reason to change the
-> existing SELinux behavior.
 
-Do you think SELinux is special wrt capability checks?
+> It shouldn't
+> inherit the audit socket across exec either.
 
-Why do you think SELinux behavior would be changed with this series?
+Adding that one as a separate commit to keep it separated.
+
+–Günther
