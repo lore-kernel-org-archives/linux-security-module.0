@@ -1,57 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861807;
-	b=jPjhRsmHFcw48uUEt55un3CIZxv3kLjG5b4pDgYctJdhAdlwotCGWstlNbiFZTw8K0yy
-	 AaZ0/YH4zPi47gy4EbZ6kmNiRJo9Kqy82aahbqi2651VMWwb63MhhjHpXxglajQixpBGK
-	 Xx+7ncENyqQLXHvaLjRBtsIB1ga5fj3RPA4jrroxpkMfWcoxiZVa7rptANCnLybtb+mYL
-	 3sdDlIqS9JO066B6arOiKeyexsVbyoRrKtQ1r673RuHBgT+e5cF8RbYiZzeo27MrEW8cA
-	 yeJBUV/eH5GU4QXKAJv/iOLWZ8bxfs7BjbHm05/pvXFR/Po/fgeO6qUPDyuI1zSWceQ==
+	t=1797863127;
+	b=hyzsSFpEwdVvTnqzv8uEPoDE1gv9e1oEYbs2rQutwPvj6KBgNv6nKpkwvL1Pg2NJYGqj
+	 YWuAWn9XY5vIRike4uvSHp+rFrNJhe+Dl9lWJS31vU4BUX6Jwr3aFhcf5EuICrO4dsunx
+	 fD0yp+Z1u1BJbgwC4pube6xOupHuSmjbj93ojAkCVB95J0QNMsXT8XLJg+4H/6zjsHCso
+	 hgKVHjkV1lxn7uWrkEr6c0LQ3huui/Bejz6k7f+43w6ak/W+tT0eECN8vI/XDq32Iw03L
+	 7wHNjfK3sG7nO20372dI6O9WOOrDetefnMirY16D7AH1lpkQxzk5WlTHmyB+cz1UrKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861807;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xmUQvzTIMlPQjHsruUqqU/39ocfphyqOLh/WvGe62iQ=;
-	b=dMqw0Oy8f1uUGqlLrGxDTe0SLTBhv7MjanSXXoPS9zcNYfv+z74vdsV3IvcyTJBkuwOq
-	 oGBx9woUuiMfyqOeka1hcv/nH/jygTJ5IPIc+9644OwQwHlHRFGMT/SCDKJc4WczxyfD8
-	 ab2VaNoRhSfIRI/uQAUbJ/RlH6fy0wJnhmGYUlR3QITeqR1rKEQBh5PxPbtHAqOmX8xBX
-	 A44sZIMrOmy850gMiM4zz1oc34a4ZnlVyLpq1MXiQ3Ps3aQUL8x5JD2f0I+6Pi7jARx/G
-	 PpLg16s9NWJ1uayu60IDbJiihDTrYFA11hteamdkG39YWNLO4r2SOX8DyQ2fDd/c0vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863127;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=aUlgQODuW1xLfy+3OmPjqS6nsBht2LvKWyrh/y9HrC0=;
+	b=0uvXDjci9QtZudhTtBm28jMsHmQ8nJRYI/PJLFwTvQS+5An15d7SlzIq7KHJcXCHYdDV
+	 7YXF+/jGz7wRq9nmA/tvH6qG8F6AasmQVO8S/T/ZoGnRW9jJ7t7OYlQPi0dARqRD/aRTN
+	 6LCk4cqoxRzCLyfDXhVOTlmSMmtQZhwiC5hSj5a6/Nqdy5UGJZjKtaA+zLlgsJYqsieRF
+	 SXm2KN5SmCSleWDFnklj+SPmYfB4F/Xuqpp5gFnLGMICjdRae2C0aTImqgDJu/XrTfCap
+	 Xg0/w/0BYGPwEyNcaEHip8lQkBlTwERbW++r6RU1X14e+OO0YI+5A9gIVqY/GG7+62w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPeA5uJv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcvC3cxQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A933D606A33B;
-	Mon, 21 Dec 2026 14:03:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570A2606A31A;
+	Mon, 21 Dec 2026 14:25:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPeA5uJv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 513181F008B4;
-	Mon, 21 Dec 2026 14:03:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcvC3cxQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93E431F000D9;
+	Mon, 21 Dec 2026 14:25:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797861807;
-	bh=xmUQvzTIMlPQjHsruUqqU/39ocfphyqOLh/WvGe62iQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bPeA5uJv6s2IC8Eo+a73Z8lGS97Sx8CLnHmCIhyS3lJ576sxE3r3XT/ZTMfZ1v2h0
-	 kRY4+BagfCZiJMVZL7+BFF5Dm5CEQSwjGFXbfYWgPXEBOZyzKNcYGH3eEKPVyvnkGJ
-	 Re4IHeBmHhI3rv9B9X4P0oH5JVYjjluK6JeAosbcQ4rYp+OcQkd429+RuGJTlYyOuY
-	 Qwn/CszYjzlrIwCMaOSS/hSmpQgW/9dyEIajyAUseVcI1gZblYXOKIcmvGX4rQI8xp
-	 iNyRVgNI9XfYe7P4pTcn60rYiwfV1aJpyoMSX+M5CqycqI6N0evb5bl61OHhbrlov5
-	 VISolepl3NzuA==
-Message-ID: <sashiko-outbox-281766@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/2] perf/core: Require PTRACE_MODE_ATTACH for user
- stack and register sampling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Elvand Lie" <elvandlie@gmail.com>
-Cc: linux-perf-users@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261221135102.1770-2-elvandlie@gmail.com>
-References: <20261221135102.1770-1-elvandlie@gmail.com>
- <20261221135102.1770-2-elvandlie@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797863126;
+	bh=aUlgQODuW1xLfy+3OmPjqS6nsBht2LvKWyrh/y9HrC0=;
+	h=Date:From:To:Cc:Subject;
+	b=IcvC3cxQSUjW19knG/yAksg+bk/NmvfNAZ6SoqDnZycK9P6QM4WScrkGLBKNd4YkH
+	 oWJVxgh18FF1pe4qx3xrBjz4+TiUesiYKftAMHuGH5dA2Wzv3Qn0VXX0hZbY0jH0RE
+	 Jik0QyGAHAjDHDDF8CrFE1Tze3iyVW5RrXjb/l7q0VY9KPMY6QuKBtcQaAM6zngYjw
+	 yIoTffO2GRB8XF8X1II1Ux3AXOG8CtP5tP7powIyCymWwl9XAfAFfwFGbhnF/NlH7H
+	 L1o7q9+QZgtXA9jLue5jknCg57I4Cv18lsO0b6u+O5IkHK8nk/Aw0LptHT0pqYO+6H
+	 ArRoXX0n4UBWQ==
+Date: Mon, 21 Dec 2026 08:25:24 -0600
+From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
+To: torvalds@linux-foundation.org, linux-security-module@vger.kernel.org
+Cc: Adriano Cordova <adrianox@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] capabilities update for 7.4
+Message-ID: <ayk21LZ2Lenq8no8@shallyn-amd>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -61,78 +54,33 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:03:26 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] perf/core: perf_check_permission() misses aux_output
-  PEBS-via-PT bypass
---
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
-commit 4dbed2c04b015af8ec5028eb0c50582a9ac2f47a
-Author: Elvand Lie <elvandlie@gmail.com>
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
 
-perf/core: Require PTRACE_MODE_ATTACH for user stack and register sampling
+are available in the Git repository at:
 
-This commit upgrades perf_check_permission() to require
-PTRACE_MODE_ATTACH_REALCREDS when targeting another task without CAP_PERFMON
-and sampling user stack or registers, and documents the requirement in
-Documentation/admin-guide/perf-security.rst.
+  https://git.kernel.org/pub/scm/linux/kernel/git/sergeh/linux.git tags/caps-pr-2026-12-18
 
-Link: https://github.com/KSPP/linux/issues/117
+for you to fetch changes up to df025989bfdeca11c2e3368795bf0b3b6d6126ff:
 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 466f76ba50a3d..2a3874cae5c3c 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -14112,6 +14112,18 @@ perf_check_permission(struct perf_event_attr *at=
-tr, struct task_struct *task)
->  		ptrace_mode =3D PTRACE_MODE_ATTACH_REALCREDS;
->  	}
-> =20
-> +	if (attr->sample_type & (PERF_SAMPLE_STACK_USER |
-> +				 PERF_SAMPLE_REGS_USER |
-> +				 PERF_SAMPLE_REGS_INTR)) {
-> +		/*
-> +		 * Sampling user stack memory or registers exposes target
-> +		 * process memory and execution state, matching interfaces
-> +		 * such as /proc/pid/mem and process_vm_readv() that require
-> +		 * PTRACE_MODE_ATTACH when CAP_PERFMON is not held.
-> +		 */
-> +		ptrace_mode =3D PTRACE_MODE_ATTACH_REALCREDS;
-> +	}
+  security: commoncap: drop stale CAP_FS_MASK FIXME (2026-11-09 08:28:44 -0600)
 
-[Severity: Medium]
-Does this miss attr->aux_output events using Intel PEBS-via-PT, which can
-still capture the target's general-purpose registers under
-PTRACE_MODE_READ_REALCREDS?
+----------------------------------------------------------------
+Capabilities update for 7.4
 
-An unprivileged same-UID process can open an intel_pt event on a sibling
-task, map its AUX buffer, and attach a grouped PEBS event with
-attr->aux_output =3D 1, attr->precise_ip =3D 1, and attr->sample_type =3D 0.
+This branch contains just one trivial patch:
 
-intel_pmu_hw_config() enables PERF_X86_EVENT_PEBS_VIA_PT for any nonzero
-precise_ip, and pebs_update_adaptive_cfg() unconditionally enables
-PEBS_DATACFG_GP whenever precise_ip < 2:
+	security: commoncap: drop stale CAP_FS_MASK FIXME
 
-arch/x86/events/intel/ds.c:pebs_update_adaptive_cfg() {
-    ...
-	if (gprs || (attr->precise_ip < 2) || tsx_weight)
-		pebs_data_cfg |=3D PEBS_DATACFG_GP;
-    ...
-}
+removing a stale FIXME comment.
 
-intel_pmu_pebs_via_pt_enable() then directs the CPU to write Adaptive PEBS
-general-purpose register snapshots directly into the caller's mapped Intel =
-PT
-AUX buffer.  On Intel platforms with Adaptive PEBS and PEBS-via-PT, this
-bypasses the new PTRACE_MODE_ATTACH_REALCREDS check under yama.ptrace_scope=
-=3D1.
+----------------------------------------------------------------
+Adriano Cordova (1):
+      security: commoncap: drop stale CAP_FS_MASK FIXME
 
-Should perf_check_permission() also upgrade ptrace_mode to
-PTRACE_MODE_ATTACH_REALCREDS when attr->aux_output is set (and update
-Documentation/admin-guide/perf-security.rst accordingly)?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221135102.1770=
--1-elvandlie@gmail.com?part=3D1
+ security/commoncap.c | 3 ---
+ 1 file changed, 3 deletions(-)
