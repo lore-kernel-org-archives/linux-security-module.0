@@ -1,68 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875095;
-	b=pDFwZ9ip+F6LnfNnZCmPZwzyLq7JjA79QgOeqeKP3jnoSKfG01pOgaJy0ZzEu3CVCTqR
-	 keelOYQhcS4E1SWAe+xVujdp4831pqGnLaCyCiLRaiM9uQWZ7u9rUqo/ih7KB5u5vWsks
-	 wj7rptBk+7IyVOvwdP3CDt8uorN+bhEv/LD+xHNFEXjUCm9ShF8t6ELlzRcd++Io1AG8l
-	 +GZv+BR4dwOsnplVkr1LJEcBVHi4gAfVmDgwc0kj8kobYbZ/iv8xsJ17U5hPBNdsJy17Z
-	 HW02OuMaxmZ8mIoeU13yn5irDYem22jVsn3uvzTI9MOSo3bZ3jVFUOcHxTud6SlmUMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875095;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=rZBuy8qk8Mhd2O+DMKPj3xgXKFInBilZ/DMmwkpakws=;
-	b=5SPVl2dgQrKxLU1HgavjMbkgxRIZTqEgUG+u0XqdLGYBMXpeIVk09w2HDMH0x26+DQy/
-	 eM5c6wM/fTj3hDfAv/TmSHXEMsHuLrQfcZtx0UhXbigtzbeVwZLa3XvMVYprMmi16GvKL
-	 u+AcfStim5JsYKlsxr5wD4wo6ibU4cFlQLGHP/t5w4GEr5ooKjB0hiFoT9PjWppWnPTU1
-	 fOITt8HZDQ0uVlrl6sWLLItkV6k6XddoBc+o4KYfjzcpk+TXfHGFxB4YeUWi6fDbzLxnJ
-	 Kh9cymK2/k5aHwsdVVDNYo9Ly5OiOuw7rkT1ZUqkMqBw2UOJ9bVIdjoRP8t9KU1VnzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ+40YeJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797876451;
+	b=TCcedipnVdooFhkmkBB4EV1gqvkrPmUJvo+zQapwPyxsSCfxfHcvrY9n0NsbJjypbVpM
+	 cjTEDe6mIQYqGf9mi5xXuY47T+NoUgiZn2AuOA4VpNv1tE3DJAWhMMRzvvk55A/RVm4Q8
+	 syjrC/tHb6kghELTMwYsWloenZmCg2Z2z/nJiTVjjzyFzeDhDSz1NGFmB4VjTgisuCkec
+	 ZYUkk5IxCAeFnz03vK39KsBpbAQMFeLMN1m3/WqplifLtK0zJmiC4jL03Lw6P8BGoU+n5
+	 B4bjh95r7P98AE001hYPPcuu1FGzKqIbeNB/pqIDUPJ/ZgtAXpEWItCmfS90bYNQxKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876451;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+	b=B8obvD7hOJz4JOQYVLTsqEmliqPJTtwZ1BbHoc6vuo+jnmZ6XKT4PaxwXgv/L7HcAwCY
+	 e1j94V7zoz2IpgqG1e0+laId737gTXgX/FIKSkd/xPUhdednZATAK1V9fkGkhapPYHU7Z
+	 JJQFRPNRSkY1VeVVDlzb0ATklNW9EUe8V3yzXmyNYfFZPnTgKEL+IE5iYpLxS4V1jhTvO
+	 oFp+44UqXjO9TvRsvCUEPsaVW6WLdfFUDNyUoak/RL0Ux5v1VZgQUIVkV7neUxJa/oeGP
+	 LRLp+qWeRGVSUcr7laizu6Etw5vcIHDq9jhOONmmYq6gvfDXPs3/wd0ZzqGMj2H/jjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Lah3CNTj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFB66073B75;
-	Mon, 21 Dec 2026 17:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CBA7606A64E
+	for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 18:07:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CBA7606A64E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ+40YeJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6471F000E8;
-	Mon, 21 Dec 2026 17:44:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875095;
-	bh=rZBuy8qk8Mhd2O+DMKPj3xgXKFInBilZ/DMmwkpakws=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WQ+40YeJcQu2zOCLQQAP7cHky5vDB6R7jkN6oySam/6NV0WE1LLZMQB9x3U/CyVOn
-	 MwszjhJdOOmQsuogLb+LzAuVIRgMeNuHQlYfiVlYmsCnyrccI4FbaZ69rc5DozRSvS
-	 y5LLBj47uM21LQ0Ytd9BGKqYr6jY/WEkw+7TFpYnCyceShLBZXflNWNzrMchhWkHXf
-	 zfeyBSWi5Bg3MB75GwBApalp0mrQU30TEtpkBpOtsk7ZGKdP0SZ/Q14mHcXGLCw+Jt
-	 ewvzrW4R81K5iGsyOweKjavBZTTcYssFlNZZyweu1J24rhVMe6XoCG/lz4p2Nou2Hb
-	 EQDfWH35+vATw==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>,
-	sumit.garg@linaro.org,
-	jejb@linux.ibm.com,
-	zohar@linux.ibm.com,
-	dhowells@redhat.com,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] KEYS: trusted: TEE: Disable sysfs bind attributes
-Date: Mon, 21 Dec 2026 12:05:53 -0500
-Message-ID: <20261221171316.1184659-1038-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Lah3CNTj
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso3303424a12.2
+        for <linux-security-module@vger.kernel.org>; Mon, 21 Dec 2026 10:07:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797876451; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TeFwMVatb12WxM1EYzx6Vn0qS/Ao0UPqBItNpuMP0KA6D21W2efK5Ogg2FbXv6yqHj
+         4r/y6OsSLyaWVf5Tc7s+c3WchjT+uKbzq/GXThbP0Rhr90eZZpHT051NGDGk7muOy8C4
+         BIZ1RY8FUNzXVm/JE7jb/YE87VwNopXDoqGMjnRocT2E3XDZZwAREBeK/H3jSVANrLqT
+         uwLkB82L8batUY5gXC0cE4rg47qMdnj2B86rZzyGkOCrmOgjD/6eMkReY9/aTWsTvmiq
+         Mg9lXZ20R4ne66bXsu0LIfFdycMcm6ErKSbRsKumS8C9eWom0FRYtuJinv4hX11S9b/T
+         KZeA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+        fh=CSOqFjULQ8wlOMTHyCWnei6IEr813Fh49Kt3fd3rWA8=;
+        b=YzhVtotGsQYdzshbNf6qhxsnfDlUaPy1FHQN1xsy2gyKvi0e//f78YgGZtXLejfIs7
+         53kOOMZPwPt2e1e4c6r8+qcGrhccttWW7rIapWXv2O0A3JdnOiuLPvWwwzMzRX5zeERO
+         W7kStvfjIc66Al+4KFfuSo3oK48XmstSICu7ygpp73YvuAB2b1GB+2DkZDnBK7y7gNC7
+         Oo+2qsvppQ8Ysbu1fnVJFqODuEGrMZEpYYrvfm9KXfekvzVs6/De3N6qE8UsqtzkJP7P
+         CSDhyaG/xoyFy7sIjAvqKuuNgy/qVetd5s3t80qZpkh9wh5ZXrjd4zwbHPOnaYQpVksk
+         LJVA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1797876451; x=1798481251; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+        b=Lah3CNTju1njVk5Otkz2Z7EEukBG0UBip9W4c/8DycwmaEXlNAbHBNmvql9On4iKHo
+         rXA01VZ4mRSguMmYEQOxIHkvkjlnxU4au2uM26NjW+8Hbyx4yDTeFDXfGjfjffkOnIsd
+         AxTdCPYR6YVky8QwmcYBR06oNbZwZ6VY0fxw1RmCW700ObIid44HpJnE0f23636MkP7+
+         Duek/qkr1adAjFM4PD7mNuHJjXH4LvncR9R9GKfYELglUSGNpkvzcoDDO9/rzYK5+27G
+         kUEclB7libs0UKGVv8M4j/J8ilr5YSGArR0YKqGBbnLB0/CNQbVqBi++4IpiuxLMWTwB
+         l/yA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797876451; x=1798481251;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R0GwK5la2jaanSiXltikBC7Eu24PaM0iBXw5/CSjFhw=;
+        b=mzET3MmO5apGi5yszJ4/Bs9GX2V6PE1hsODIi9ZphLTOHz9Kujt6mpmrvJwrss1/0d
+         tsmoOPFTAhJbdHeLFn6WLeTAfeqfRjbBIF7vw0/KhQ6JW1fzzXNerai8kvuzwFO0RBBl
+         yVqP47k4zbbj3xUgGJpPVOSVRafRm3Nr02z5+mcxNlFu+Dc0M/JmOpTeYYjiBzZzQ8Wf
+         rr1/hb65foSMDTh4Fyr3Q50I/cY0WN8ZjEyWn7do7ayP5IdJ/gt4FEtIQ6ULYJRNRPlw
+         NItVK3ER/LQMLEMTyGZgKHdUnYU89jSjWzEK0LL0N4v4Lpx/PykMX3gG1cS+cgAXYS1V
+         dLew==
+X-Forwarded-Encrypted: i=1; AL+hErGvM18gVaKaiVhy77ROPhcx6yc7F/hzAOM6k57xDp738ZkaS2bIilJHjRGN2sJ7Ncqd/lBH0DlqsZwZ2TgEPLZ7ffjNkuc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwP9tY7KyEhfEGWZFw+l/7/kgAvIooS4dtUYYZJ+5GGfWpFSYr
+	dc2ZQfG0z0UfrnAd33m4TjQticqgAe6NLcmJarDp/MOmKE/s9Ri8UOnPVbR7uLohU6gbUwotooe
+	EEIjY/MWJ433i0kkwmWWmzndUfNoAjPSvrqEBGa9e
+X-Gm-Gg: AZFdTZc6oE4AfGheX2qdRYbsjcw0pizcxnezbEIXQ1WE5Ta/Sn2WIlXxHHarztN4vfU
+	5JTRzS8yS0Ez7F7VXxmei04C/6fNu6qje9U5gMwhu4k/ofOOtdAPHQo+L8k2BJxak0P4zqXK/hc
+	O113RIHc7I79/AWVRcZhdRJlRtPzKi5MKSd9bRFohGSOdeXE2QmZ/osqTaOanwpn3avmz1iYYtH
+	ZNn1E1OtjhrKXoZHpgpRbpaeDe9zpp+3m07ka1g0Lrv0zgHeCkvcsbWyNm3TlNhgQmDsZLXsf1w
+	h7B4GpxKpZRMBzkYVFIHbpmgjFv7J3TDZDrKLQwEdwmemkwViNQjaOweMSdm/QIXbaMTA/M5NA9
+	I+zStXTZRg6mZgtG/AIkC2ha3NqtX3gzxdz38yZQ7YjCO2P+V0zp7XzaVEmIN40b3kdmj4dfGpU
+	FO6o74TTtYGMRc9pN4Wcy7p9WVJWI81X9H7H/IBbKmUVp9/hC029s4SP2z2Ku5rBJ9UoijeX4=
+X-Received: by 2002:a17:90b:3d84:b0:3b5:29e:11a8 with SMTP id
+ 98e67ed59e1d1-3b9b654291fmr5516636a91.8.1797876450607; Mon, 21 Dec 2026
+ 10:07:30 -0800 (PST)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -72,319 +105,228 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261117101845.2523770-1-mic@digikod.net> <20261117101845.2523770-2-mic@digikod.net>
+ <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
+ <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
+ <axwoL9x/q2WJSkvN@hallyn.com> <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
+ <20261219.phepheiYa2ih@digikod.net> <CAHC9VhQz0q5i_hBAmsc7V4Pn92wnsaR7LBZfCgVAaUHyWad57A@mail.gmail.com>
+ <20261221.Gie0aere7fiz@digikod.net>
+In-Reply-To: <20261221.Gie0aere7fiz@digikod.net>
+From: Paul Moore <paul@paul-moore.com>
+Date: Mon, 21 Dec 2026 13:07:17 -0500
+X-Gm-Features: Aa3M54rPldlTaDnYm_g3YtjDtZM35pkPeKwEb-YAdJvsmyWHN5cPdhLlqh_FcLg
+Message-ID: <CAHC9VhTQ9kW=x0aW21nBO-ARHD28Lq+bQdUk_q7AA=w=aMzzYw@mail.gmail.com>
+Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
+ guarding an LSM's policy
+To: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Georgia Garcia <georgia.garcia@canonical.com>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	James Morris <jmorris@namei.org>, John Johansen <john.johansen@canonical.com>, 
+	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
+	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+On Mon, Dec 21, 2026 at 9:34=E2=80=AFAM Micka=C3=ABl Sala=C3=BCn <mic@digik=
+od.net> wrote:
+> On Sun, Dec 20, 2026 at 12:23:14PM -0500, Paul Moore wrote:
+> > On Sat, Dec 19, 2026 at 5:34=E2=80=AFPM Micka=C3=ABl Sala=C3=BCn <mic@d=
+igikod.net> wrote:
+> > > On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
+> > > > On Fri, Dec 11, 2026 at 11:43=E2=80=AFAM Serge E. Hallyn <serge@hal=
+lyn.com> wrote:
+> > > > > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
+> > > > > > On Fri, Dec 11, 2026 at 10:47=E2=80=AFAM Paul Moore <paul@paul-=
+moore.com> wrote:
+> > > > > > > On Tue, Nov 17, 2026 at 5:18=E2=80=AFAM Micka=C3=ABl Sala=C3=
+=BCn <mic@digikod.net> wrote:
+> > > > > > > >
+> > > > > > > > AppArmor, Smack and SELinux check the capabilities that gua=
+rd their own
+> > > > > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PT=
+RACE for
+> > > > > > > > Smack's ptrace rule) with cap_capable(), usually followed b=
+y their own
+> > > > > > > > internal check.  They use cap_capable() instead of capable(=
+) on purpose:
+> > > > > > > > other stacked LSMs should not have to authorize these capab=
+ilities,
+> > > > > > > > which may mean something else for their security model.  Th=
+is also hides
+> > > > > > > > these capability uses from LSMs that restrict capability us=
+e in general:
+> > > > > > > > a Landlock domain that denies CAP_MAC_ADMIN does not preven=
+t a process
+> > > > > > > > from managing AppArmor policy.
+> > > > > > > >
+> > > > > > > > Add security_capable_lsm() for these checks, and a capable_=
+lsm hook that
+> > > > > > > > it calls after cap_capable().  Only LSMs that implement thi=
+s new hook
+> > > > > > > > see these checks, so LSMs that only implement the capable h=
+ook are still
+> > > > > > > > not asked about another LSM's policy, and the calling LSM's=
+ own capable
+> > > > > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM =
+whose policy
+> > > > > > > > the capability guards, so that BPF LSM programs can tell th=
+ese checks
+> > > > > > > > apart, and so that an LSM calling the helper can recognize =
+its own
+> > > > > > > > checks.  Landlock implements this hook in the next commit.
+> > > > > > > >
+> > > > > > > > The new hook changes nothing for current users of the capab=
+le hook, and
+> > > > > > > > only adds a new BPF LSM attach point.  Calling every capabl=
+e hook except
+> > > > > > > > the caller's would not keep this property: BPF LSM programs=
+ attached to
+> > > > > > > > the capable hook would start seeing, and could deny, these =
+checks after
+> > > > > > > > a kernel update, and the other MAC LSMs would be asked abou=
+t another
+> > > > > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks =
+would have
+> > > > > > > > the same effect on BPF LSM programs, and would require ever=
+y MAC LSM to
+> > > > > > > > explicitly ignore the flagged checks.
+> > > > > > > >
+> > > > > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
+> > > > > > > > Cc: G=C3=BCnther Noack <gnoack@google.com>
+> > > > > > > > Cc: John Johansen <john.johansen@canonical.com>
+> > > > > > > > Cc: KP Singh <kpsingh@kernel.org>
+> > > > > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
+> > > > > > > > Cc: Paul Moore <paul@paul-moore.com>
+> > > > > > > > Cc: Serge Hallyn <serge@hallyn.com>
+> > > > > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> > > > > > > > Signed-off-by: Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
+> > > > > > > > ---
+> > > > > > > >  include/linux/lsm_hook_defs.h |  2 ++
+> > > > > > > >  include/linux/security.h      |  9 +++++++
+> > > > > > > >  security/security.c           | 47 +++++++++++++++++++++++=
+++++++++++++
+> > > > > > > >  3 files changed, 58 insertions(+)
+> > > > > > >
+> > > > > > > My apologies, you had a couple of patchsets in flight with si=
+milar
+> > > > > > > names and when I was clearing out my review queue I mistakenl=
+y thought
+> > > > > > > this was superseeded by the patchset below (based solely on t=
+he name).
+> > > > > > > I'll try to get to this today, this weekend, or early next we=
+ek.
+> > > > > > >
+> > > > > > > https://lore.kernel.org/linux-security-module/20261118145217.=
+2551053-1-mic@digikod.net
+> > > > > >
+> > > > > > I'm quickly skimming the code and descriptions and I thought I =
+would
+> > > > > > put this out for a quick sanity check: this patchset allows any=
+ LSM
+> > > > > > that registers a security_capable_lsm() to enforce policy on ot=
+her
+> > > > > > LSMs when those LSMs call security_capable_lsm()?  Is that corr=
+ect?
+> > > > >
+> > > > > Yes.
+> > > > >
+> > > > > I was wondering whether there would be objections on those ground=
+s.  But
+> > > > > it's what landmark needs (well, wants).
+> > > >
+> > > > Yeah, to be honest I'm kinda surprised this was even proposed, but =
+I
+> > > > guess it doesn't hurt to toss an idea out to see if there is any
+> > > > interest.  However, in this particular case I'm not convinced the n=
+ew
+> > > > security_capable_lsm() hook has much value as it is currently
+> > > > implemented (patch 1/6), and I don't want to change the CAP_MAC_ADM=
+IN
+> > > > behavior in SELinux at this moment (patch 5/6).
+> > > >
+> > > > Looking at patch 1/6 and patch 2/6, we see that security_capable_ls=
+m()
+> > > > is being introduced as a way of enforcing a capability check on a
+> > > > specific LSM.  Unfortunately, the only LSM to register a callback i=
+n
+> > > > this patchset is Landlock, and it ignores the LSM parameter, removi=
+ng
+> > > > the only thing that makes this hook unique, effectively turning thi=
+s
+> > > > into another security_capable() hook.  This is not a very convincin=
+g
+> > > > argument for the new hook.
+> > >
+> > > The reason for the separate hook is to preserve what the existing
+> > > capable hook sees. These call sites deliberately use cap_capable() so
+> > > that existing capable consumers aren't asked to authorize capability
+> > > checks that guard another LSM's policy. Changing the call sites to
+> > > security_capable() would expose these checks to those consumers,
+> > > including existing BPF LSM programs. The separate hook keeps the
+> > > commoncap check and lets interested consumers opt in.
+> > >
+> > > Landlock applies the same restriction in both hooks, but the distinct=
+ion
+> > > is which consumers are called, not how Landlock decides. Landlock
+> > > doesn't need the LSM ID, and I'd leave it out unless there's a concre=
+te
+> > > use for it.
+> >
+> > There is no practical distinction in this patchset, and the argument
+> > that this new hook is different from the existing security_capable()
+> > hook simply because no other LSMs (currently) provide a callback
+> > implementation is tenuous at best.
+>
+> Does that mean that you're ok to just use the security_capable() hook?
 
-[ Upstream commit a361f81c2db79f92e5af145d7728ab757d81f55d ]
+Please re-read my response from December 13th where I said the following:
 
-Suppress sysfs bind and unbind attributes on trusted_key_driver so that
-userspace cannot unbind the driver and unregister key_type_trusted while
-the trusted module remains loaded.
+"If Landlock wants to enforce [spello fixed] capability restrictions
+on other LSMs, LSMs that have explicitly avoided this in the past, I
+think Landlock first needs to convince those other LSMs to use
+security_capable()."
 
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+> How would current LSMs handle their own capability checks?
 
-LLM Generated explanations, may be completely bogus:
+That is up to the individual LSMs.
 
-I recommend backporting `a361f81c2db7` to the checked-out **v7.3.6**
-tree. A privileged sysfs unbind of one TEE client unregisters the global
-`trusted` key type while the module remains loaded. On this tree,
-unregistration marks existing keys of that type dead and destroys their
-payloads. Rebinding can restore the type for new keys, but it cannot
-restore those live key instances. The patch closes that administrative
-path with one driver flag and applies cleanly. [TEE
-driver](/home/sasha/linux-cve/security/keys/trusted-
-keys/trusted_tee.c:247) · [Key-type unregistration](/home/sasha/linux-
-cve/security/keys/key.c:1263) · [Payload destruction](/home/sasha/linux-
-cve/security/keys/gc.c:366)
+> > > > Even if Landlock incorporated the specified LSM into the capability
+> > > > check, I'm not convinced this is a good idea, or even in keeping wi=
+th
+> > > > the basic concept of capabilities.  If Landlock wants to enfoce
+> > > > capability restrictions on other LSMs, LSMs that have explicitly
+> > > > avoided this in the past, I think Landlock first needs to convince
+> > > > those other LSMs to use security_capable().
+> > >
+> > > Wherever the kernel checks a task's capability to authorize an
+> > > operation, that check should be subject to LSM mediation. That includ=
+es
+> > > checks made by SELinux. A direct call to cap_capable() checks the
+> > > capability without invoking the LSM capability hooks, so other stacke=
+d
+> > > LSMs cannot deny that capability use at this call site.
+> > >
+> > > In the SELinux case, Landlock would enforce the task's restriction on
+> > > using CAP_MAC_ADMIN, not decide what a security context means or
+> > > whether SELinux policy allows the operation. SELinux would still make
+> > > its own policy decision. I'd keep SELinux in scope for the design
+> > > discussion: the goal is to mediate the task's use of the capability
+> > > without changing what existing capable consumers see or how SELinux
+> > > makes its own policy decision.
+> >
+> > As I mentioned in my last response, I see no reason to change the
+> > existing SELinux behavior.
+>
+> Do you think SELinux is special wrt capability checks?
 
-### Phase 1 — Commit message
+I think every LSM is allowed its own security model.
 
-- **1.1 Record:** Subsystem `KEYS: trusted: TEE`. Action `Disable`. The
-  stated intent is to prevent userspace from manually detaching the
-  trusted-key driver through sysfs.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Sumit Garg
-  <sumit.garg@oss.qualcomm.com>` and `Signed-off-by: Jarkko Sakkinen
-  <jarkko@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, `Link`, or `Cc` trailer.
-- **1.3 Record:** The author identifies a lifetime mismatch. Userspace
-  can trigger device removal and key-type unregistration independently
-  of module unload. The message gives no affected version, crash trace,
-  or incident report.
-- **1.4 Record:** This is an explicit behavioral fix. The important
-  consequence established from the local code is that unregistering the
-  type also invalidates existing keys. [Submitted patch](https://lore.ke
-  rnel.org/keyrings/20261112040242.247168-9-jarkko@kernel.org/) · [Local
-  key garbage collector](/home/sasha/linux-cve/security/keys/gc.c:226)
+> Why do you think SELinux behavior would be changed with this series?
 
-### Phase 2 — Diff
+I read the patchset.
 
-- **2.1 Record:** One file, `security/keys/trusted-keys/trusted_tee.c`,
-  with two lines added and one removed. The sole hunk modifies the
-  static `trusted_key_driver` initializer. No function body changes.
-- **2.2 Record:** Previously the zero-initialized `suppress_bind_attrs`
-  field allowed the driver core to publish `bind` and `unbind`. Setting
-  it to `true` skips publication of both files at registration. The
-  `.name` edit changes alignment only.
-- **2.3 Record:** The bug category is object lifetime and availability.
-  A device-level control can tear down a system-wide key type. The fix
-  prevents that specific teardown path.
-- **2.4 Record:** The implementation is surgical. Automatic attachment
-  has a separate condition in `bus_add_driver()`. The compatibility cost
-  is that administrators lose both manual controls for this driver.
-  [Driver registration and attribute creation](/home/sasha/linux-
-  cve/drivers/base/bus.c:775) · [Flag definition](/home/sasha/linux-
-  cve/include/linux/device/driver.h:107)
-
-### Phase 3 — Git history
-
-- **3.1 Record:** Blame attributes the registration, unregistration, and
-  original driver initializer to Sumit Garg’s `0a95ebc91305a`, *KEYS:
-  trusted: Introduce TEE based Trusted Keys*. It is an ancestor of
-  `HEAD`. The file is absent at `v5.12` and present at `v5.13-rc1`,
-  making v5.13 its first final release.
-- **3.2 Record:** The candidate has no `Fixes` target. I verified the
-  introducing commit independently through blame, its diff, release
-  tags, and ancestry.
-- **3.3 Record:** Local commits `7b7e532b58e89` and `c6ef3e90575b7`
-  migrated the driver to TEE-specific registration and bus callbacks.
-  Both are present. Upstream, the candidate follows `f8b462c497549` for
-  static-call initialization and `b8d381d5ed798` for session lifetime.
-- **3.4 Record:** Jarkko Sakkinen is a listed trusted-keys maintainer
-  and a recurring contributor to this directory. Sumit Garg is the
-  listed trusted-keys TEE maintainer and wrote the original backend.
-  [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:14457) · [TEE
-  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:14496)
-- **3.5 Record:** Neither neighboring upstream change is an ancestor of
-  local `HEAD`. Neither is required for this flag. The local driver
-  already embeds `struct device_driver`, and the local driver core
-  already honors the field. Parent-device teardown remains a separate
-  issue.
-
-### Phase 4 — Mailing-list investigation
-
-- **4.1 Record:** `b4 dig -c` matched RFC v3, and `-a` found v1 through
-  v3. A subject search found v4 through v6 as well. The v6 posting,
-  patch 8 of 13, has the **same Git patch ID** as the candidate. The
-  later v7 series omitted this hunk and proposed a separate change to
-  key-type unregistration. [Initial
-  submission](https://lore.kernel.org/linux-
-  integrity/20261102121518.1197453-2-jarkko@kernel.org/) · [b4 match](ht
-  tps://lore.kernel.org/keyrings/20261105005311.804098-7-
-  jarkko@kernel.org/) · [v6 patch](https://lore.kernel.org/keyrings/2026
-  1112040242.247168-9-jarkko@kernel.org/) · [v7 follow-up](https://lore.
-  kernel.org/keyrings/20261129170543.2915157-13-jarkko@kernel.org/)
-- **4.2 Record:** `b4 dig -w` confirmed that the recipients included
-  Sumit Garg, David Howells, James Bottomley, Mimi Zohar, `keyrings`,
-  and `linux-integrity`. Garg explicitly reviewed v5, and v6 carries his
-  trailer. I found no patch-specific NAK or request for a change in the
-  reviewed replies. [Garg’s
-  review](https://lore.kernel.org/keyrings/avF19RckYZWu_3FD@sumit-
-  xelite/)
-- **4.3 Record:** The commit provides no reporter or bug link. I found
-  no user incident, affected-user count, or hardware test report for
-  this hunk in the retrieved discussion.
-- **4.4 Record:** The series covered key garbage collection and module
-  pinning. Its cover letter distinguishes the static-call ordering fix,
-  TEE session synchronization, and suppression of the sysfs attributes.
-  Only the last behavior is under consideration here. [Series cover
-  letter](https://lists.openwall.net/linux-kernel/2026/11/12/569)
-- **4.5 Record:** I found no explicit stable nomination or objection for
-  this hunk in the retrieved replies. Direct queries to the stable
-  archive returned HTTP 403, including on retry, so a separate stable-
-  list discussion remains unverified.
-
-### Phase 5 — Code semantics
-
-- **5.1 Record:** The changed object is `trusted_key_driver`. Its
-  relevant callbacks are `trusted_key_probe()` and
-  `trusted_key_remove()`. The patch changes neither body.
-- **5.2 Record:** `init_trusted()` selects the backend and calls its
-  initializer. `trusted_tee_init()` registers `trusted_key_driver`. The
-  TEE bus dispatches probe and remove through that driver’s callback
-  table. [Backend selection](/home/sasha/linux-
-  cve/security/keys/trusted-keys/trusted_core.c:376) · [TEE bus
-  callbacks](/home/sasha/linux-cve/drivers/tee/tee_core.c:1445)
-- **5.3 Record:** Probe opens the TEE context and session, then
-  registers `key_type_trusted`. Remove unregisters the type before
-  closing the session and context. The key core removes the type from
-  its lookup list and runs garbage collection. [Probe and
-  remove](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_tee.c:205) · [Unregistration](/home/sasha/linux-
-  cve/security/keys/key.c:1267)
-- **5.4 Record:** The verified path is `unbind_store()` → device detach
-  → `device_remove()` → TEE bus remove → `trusted_key_remove()`.
-  Existing trusted keys are marked dead. A subsequent `add_key()` for
-  `"trusted"` reaches a failed type lookup, which the creation path maps
-  to `-ENODEV` while the type is absent. [Sysfs
-  handler](/home/sasha/linux-cve/drivers/base/bus.c:235) · [Driver-core
-  removal](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Key
-  creation](/home/sasha/linux-cve/security/keys/key.c:835)
-- **5.5 Record:** The DCP and CAAM trusted-key backends unregister the
-  type in their backend exit paths. Other drivers also use
-  `suppress_bind_attrs` to opt out of manual binding. [DCP
-  exit](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_dcp.c:354) · [CAAM exit](/home/sasha/linux-
-  cve/security/keys/trusted-keys/trusted_caam.c:181) · [Another driver
-  using the flag](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_scm.c:2986)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The local Makefile agrees. The initializer omits the
-  flag, and the remove callback unregisters the type. [Local
-  initializer](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_tee.c:261)
-- **6.2 Record:** `git apply --check --verbose` succeeded at a 44-line
-  offset. I applied the unmodified commit diff to a temporary copy and
-  compiled both original and patched driver objects against this
-  checkout. GDB read the field as `false` before and `true` after. The
-  compiled `.text` was identical, and `.data` differed by exactly one
-  byte.
-- **6.3 Record:** The local file history, initializer, and driver-core
-  gate show no equivalent suppression. The checkout’s own `.config`
-  disables trusted keys and TEE. The object builds were targeted compile
-  checks, and I did not run a live OP-TEE test.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT**, with platform-specific exposure. The
-  changed code implements the TEE backend of kernel trusted keys. Its
-  build is gated by `CONFIG_TRUSTED_KEYS_TEE`, and its context match
-  requires OP-TEE with registered-memory support.
-  [Kconfig](/home/sasha/linux-cve/security/keys/trusted-keys/Kconfig:41)
-  · [Context match](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_tee.c:196)
-- **7.2 Record:** The latest 20 local trusted-keys directory commits
-  include active maintenance of several backends. The TEE file itself
-  has only six commits in the checked-out history, beginning with its
-  introduction.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Affected systems have the TEE trusted-key backend
-  enabled, selected, and bound to a matching device. Consumers of
-  existing TEE-backed trusted keys can lose their live keys even though
-  the trusted module remains loaded.
-- **8.2 Record:** The trigger is an explicit administrative detach of
-  the bound client. Both sysfs attributes have mode `0200` and default
-  root ownership. No timing race is needed for the verified availability
-  failure. Its frequency in deployments is unknown. [Attribute
-  permissions](/home/sasha/linux-cve/drivers/base/bus.c:251) · [Default
-  ownership](/home/sasha/linux-cve/lib/kobject.c:50)
-- **8.3 Record:** **HIGH for affected workloads with live keys.**
-  Unregistration destroys existing payloads, and re-registering the type
-  does not recreate them. The evidence establishes loss of in-memory
-  keys and temporary loss of key creation. It does not establish a
-  kernel crash, privilege escalation, or loss of a separately saved
-  sealed blob. [Garbage collection](/home/sasha/linux-
-  cve/security/keys/gc.c:366) · [Trusted payload
-  destructor](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_core.c:323)
-- **8.4 Record:** The benefit outweighs the low implementation risk. A
-  device-level administrative operation currently invalidates every live
-  key of the type. The cost is concrete and narrow: workflows using this
-  driver’s manual sysfs bind or unbind files lose those operations.
-  Parent-device removal still follows its own path. [OP-TEE device
-  teardown](/home/sasha/linux-cve/drivers/tee/optee/device.c:183)
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes the verified
-  destruction of live keys, the TEE maintainer’s review, the existing
-  driver-core flag, the clean application, and the before-and-after
-  object check. Evidence against is the loss of an administrative
-  interface for a privileged trigger. Deployment frequency, independent
-  hardware testing, and any separate stable-list discussion remain
-  unverified.
-- **9.2 Record:** Applying the requested criteria against the [local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9):
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The driver-core gate is
-  explicit. Both objects compiled, and the field change was verified
-  directly. Testing was at object level. |
-  | Fixes a real user-visible bug | PASS | Manual detachment unregisters
-  the global type and invalidates existing trusted keys. |
-  | Important issue | PASS | Loss of live key payloads affects every
-  consumer holding those keys on the affected system. |
-  | Small and contained | PASS | One initializer, +2/−1, one functional
-  assignment. |
-  | No new feature or API | PASS | Uses an existing driver-core flag to
-  suppress two existing controls. |
-  | Applies to this tree | PASS | The original diff applies without
-  edits and the patched object compiles. |
-
-- **9.3 Record:** No exception category applies. The technical basis is
-  a driver and key-type lifetime bug.
-- **9.4 Record:** Backport the candidate to the checked-out tree. Its
-  standalone benefit is preventing manual TEE client detachment from
-  destroying live trusted keys.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject in path-limited Git history. `git
-show` confirmed the body, author, and two trailers. |
-| 2 | Inspected the patch, numstat, driver flag declaration, and both
-driver-core attribute gates. Confirmed one functional initializer
-change. |
-| 3 | Used line-limited blame, scoped file and author logs, commit
-inspection, release-tag file checks, and `merge-base --is-ancestor`.
-Established introduction, maintainer roles, and the status of the two
-neighboring changes. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read archived
-submissions and replies, checked later revisions, and compared the v6
-and commit patch IDs. Both were
-`c2da93870719160faeb9228bc9b080ecf487ed6d`. General archive searches
-succeeded. Direct stable-list searches failed as recorded above. |
-| 5 | Semcode was unavailable. Used source searches and call-site reads
-in the driver core, TEE bus, trusted-key backends, key syscalls, and
-garbage collector to trace registration, removal, and user-visible
-effects. |
-| 6 | Verified `HEAD`, Makefile version, local configuration, file
-history, clean patch application, and both object builds. Checked the
-compiled field with GDB and compared the `.text` and `.data` sections.
-The tracked checkout was clean afterward. |
-| 7 | Read Kconfig, Kbuild, `MAINTAINERS`, the OP-TEE matching code, and
-subsystem-scoped history to establish exposure and activity. |
-| 8 | Checked sysfs mode and ownership, dead-key marking, the payload
-destructor, failed type lookup, and the independent parent-removal path.
-Severity and risk are judgments based on those effects. |
-| 9 | Compared the verified behavior and test scope with
-`Documentation/process/stable-kernel-rules.rst`. The decision relies on
-the local key-loss path. |
-
-**YES**
-
- security/keys/trusted-keys/trusted_tee.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
-index ad9c7baddcef4..87ea549f7f0b9 100644
---- a/security/keys/trusted-keys/trusted_tee.c
-+++ b/security/keys/trusted-keys/trusted_tee.c
-@@ -307,7 +307,8 @@ static struct tee_client_driver trusted_key_driver = {
- 	.remove		= trusted_key_remove,
- 	.id_table	= trusted_key_id_table,
- 	.driver		= {
--		.name		= DRIVER_NAME,
-+		.name			= DRIVER_NAME,
-+		.suppress_bind_attrs	= true,
- 	},
- };
- 
--- 
-2.53.0
-
+--=20
+paul-moore.com
