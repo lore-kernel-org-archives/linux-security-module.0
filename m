@@ -1,73 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797898119;
-	b=vHcHYAt38o5ds7nLPTaIfMAEC6xfugq2pvOyW2Hvwgms+B4St4FVmsulFp0/X2B/EiST
-	 ssXFoYA0q/OrlJD3ydUxPLjryZj+TL054a9pfU+rTG59pDB/lN0cA4N4GzWWBgyEXZ4mI
-	 i/8wOK1BgRnuoxH9qTMPz5Qd6KXkxCYieBLLmGlzB//eeZPCTb8IyqhM8w+GQQKKMHezg
-	 aelChXFRug0QOVyCAiRz69d/WgXQY5f7D+sc/MLHMx7DrzVtwr+tQbjL4I3etghLWOwpK
-	 mtiZz8cR3UvWQTnHrBfr13AEQp3zTuyfxrcGXP+IVP/PspEVjim33bVb0/ifCCcqcXw==
+	t=1797898120;
+	b=IQnfTLOsuUHeRMJP6AbNpB38gGJb6tPEtHW+bAKacDHerJgJ/K5xmS2qvqOfsw80FLgh
+	 9g39rPKeLrm6NhwvVoVV3cspqchhRPOlvsO6ScXpLa574vocv7bCY94sJQIBinGBrDiYw
+	 QbJamCynlkUsy1sLri/YvgseosyL2hAiUoPLw9aUDFqBuVg+acmYSEXbwbQqFZgkoqONK
+	 QquCnFD91IGKFdh4/HrrUS7hebeuJU0QcC+R5C+zAZevar1yYakfm6+ansUCYabktGCe3
+	 Cue+1KjhSpvzkDVAjjNScvfiUUWXerPEhISFzHk7/TI88wN/FiAvQcAalELDJQG538g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797898119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797898120;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6Z/NvMbAKwdEFE89K5oIf1zI7MwSpUlu+Wjd/flKIVk=;
-	b=LGOv4t6pL424PxogZIowWPtqm7Hwot+Tuy8JxvdxGhZIl3OYI6fP6FRQI1LGawx1GlW3
-	 f35bOdXuZNjpHllIcx77644GRkbiooPjfe2EhBExwENqr50JxJdB77UyuHvCbhTuRoXVO
-	 J/msqQq595xP7HmdQIkemsnxwN7QpbxzNmELUT9QiyLF4zti7j9iwnVKP0WcXMV1giLFW
-	 enTER9HK8E6wWTmNgixLu6Zx5HEQzuPWg3KBZASdcNrzPbfaz58tMGf9/qp+sHgUYtUnM
-	 WxvxTzO1yhI3RtMF57ierdsMueQbpFsFIcfMSNfYnDiAF9baea//Uk0PT2ZnKhQicvA==
+	bh=2qIP6o5umn9nNANKKt8rAjj/i5nGUWpXXYTMuEBNW/U=;
+	b=1ZT0zSEabV6f1LfJP96Y3TEvR17VhwtCmVQAamlzYaMCkuK4axps6V3ML5bFv9LMhcp8
+	 RG+DjK4Y9S6ahPJqZkzunbBZdbsiUIKqauP+2LcNqQR5bmOTgMKdOKttQXXAChbNw21kp
+	 9TXH6ptEbLls85hUO8+8Yb43WT5iu8qxP0ncE5TEIrozhD+5hEUsyps5bGSbbhEdGdrCC
+	 ZEfzd0YT1xpAzjygisoaCJxQf1gPhzVqtXLHJSWa6O+JWdxFMlGS1M6bpkg36YK8L6ChV
+	 9iPK2a9U7dz2EnhYqLgwqsjnkXhB+5oQNL+eZzKaO5h/vtbddQfsReAR+U7cwmUET5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJiu8tdW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcNl2h2F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D15C606A333;
-	Tue, 22 Dec 2026 00:08:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540C5606A31A;
+	Tue, 22 Dec 2026 00:08:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJiu8tdW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4FD1F000D9;
-	Tue, 22 Dec 2026 00:08:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcNl2h2F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A567E1F000E7;
+	Tue, 22 Dec 2026 00:08:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797898119;
-	bh=6Z/NvMbAKwdEFE89K5oIf1zI7MwSpUlu+Wjd/flKIVk=;
+	s=k20260515; t=1797898120;
+	bh=2qIP6o5umn9nNANKKt8rAjj/i5nGUWpXXYTMuEBNW/U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cJiu8tdWtq4gyz2F/RHDVHYa52dO0DXFfbv/HBgAyAk0eVaBss7l4AGBVlmnS8q5d
-	 mVEsYHcp5AFXx98HQzon7QvJczM6bip6FqMw8NCV8+aV4xNE9bgj9Wmq+6FPqmX32u
-	 gTTaph59fsxBSumrFgFejDsIQvBFg+JGODP8WmdYzUXzEvsRS0suZS4ny8rBYvs4U6
-	 qqEWZJZmHGl19Hzisw04+3Tu6zFzq3ZnfcgUqdj0DGvdnLpDve4pYlkgdpQWDzAdvL
-	 IP84CpXYYSc7nK34xOMdWPc+GVis5FEIVZMrgl4gF0ucCZEaNlsPsvtlm5vdazjGAO
-	 cGrZ1HHEzG0Mw==
-Message-ID: <sashiko-outbox-283520@kernel.org>
+	b=kcNl2h2FenWHZTizY8QrLLKzjbjNTyi9DZN1f3MVB/NvMIekxlQ9URh9XxH37LIPO
+	 fjinYy2y7Zddew2uoXu0oe1HxmTGNb3GnwDWBxERJy2o+UEfYkQKZoTOMDqxibiRW4
+	 quS/5NXUcz5UAcOfoXdajR6OpDMdQ7iZe+RBgwymqgG7UrPKlJX2JFkqe9G+pngtjX
+	 +w0xeTq0lpsBwL7bIFn+liDHb77NwAAKG9ch/U1m+X4VEA13wM4/Lj+L/isOUDP8IL
+	 1XUhxAcGWnAJbv0XfjF4UVVGZECwaj+NxN6D85G2WeqvVJCuDDUuaaAHqx4Ju0kzHL
+	 KUoFASClNXI2g==
+Message-ID: <sashiko-outbox-283527@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 09/15] s390/cert_store: Start tracking subsystem
- keys
+Subject: Re: [PATCH v10 00/15] KEYS: Drop key_type_dead
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Anna Schumaker" <anna@kernel.org>, "Benjamin
- Coddington" <bcodding@hammerspace.com>, "Bharath SM" <bharathsm@microsoft.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>, "Christoph Hellwig" <hch@lst.de>, "David
- Howells" <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, "Heiko Carstens" <hca@linux.ibm.com>, "Jakub
- Kicinski" <kuba@kernel.org>, "James Bottomley" <James.Bottomley@HansenPartnership.com>, "James
- Morris" <jmorris@namei.org>, "Jens Axboe" <axboe@kernel.dk>, "Jonathan
- Corbet" <corbet@lwn.net>, "Keith Busch" <kbusch@kernel.org>, "Marc Dionne" <marc.dionne@auristor.com>, "Mimi
- Zohar" <zohar@linux.ibm.com>, "Namjae Jeon" <linkinjeon@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, "Paul Moore" <paul@paul-moore.com>, "Paulo
- Alcantara" <pc@manguebit.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Ronnie
- Sahlberg" <ronniesahlberg@gmail.com>, "Sagi Grimberg" <sagi@grimberg.me>, "Serge
- E. Hallyn" <serge@hallyn.com>, "Shuah Khan" <skhan@linuxfoundation.org>, "Shyam
- Prasad N" <sprasad@microsoft.com>, "Simon Horman" <horms@kernel.org>, "Sumit
- Garg" <sumit.garg@kernel.org>, "Sven Schnelle" <svens@linux.ibm.com>, "Tom
- Talpey" <tom@talpey.com>, "Trond Myklebust" <trondmy@kernel.org>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Willem de Bruijn" <willemb@google.com>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>
-In-Reply-To: <20261221000657.335245-10-jarkko@kernel.org>
+To: "Jarkko Sakkinen" <jarkko@kernel.org>
+Cc: linux-cifs@vger.kernel.org, linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261221000657.335245-1-jarkko@kernel.org>
 References: <20261221000657.335245-1-jarkko@kernel.org>
- <20261221000657.335245-10-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -79,41 +61,27 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 00:08:37 +0000
+Date: Tue, 22 Dec 2026 00:08:39 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] s390/cert_store: unused linux/rwsem.h header include
---
+Sashiko has finished reviewing this 15-patch series:
 
-commit 71d17934fa8d5d7e332001912fe96a9430542945
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+- Patches 1, 2, 4, and 10-15: no issues found.
+- Patch 3 ("KEYS: Move key garbage collection to a dedicated wor..."): 1
+  potential issue (1 Medium)
+- Patch 5 ("KEYS: Add key_gc_flush() for draining RCU callbacks"): 4
+  potential issues (3 Medium, 1 Low)
+- Patch 6 ("dns_resolver: Move the key type into a separate module"): 1
+  potential issue (1 Medium)
+- Patch 7 ("NFSv4: Clear idmap keyring cache when the last clien..."): 2
+  potential issues (2 Medium)
+- Patch 8 ("smb: client: Clear idmap/SPNEGO caches when the last..."): 1
+  potential issue (1 Low)
+- Patch 9 ("s390/cert_store: Start tracking subsystem keys"): 1
+  potential issue (1 Low)
 
-s390/cert_store: Start tracking subsystem keys
-
-This commit registers key_type_cert_store_key once during init and
-explicitly tracks cert_store keys and keyrings so refreshes can
-invalidate and unlink them directly.  It also changes the uninitialized
-status value to positive and uses READ_ONCE()/WRITE_ONCE() for status
-accesses.
-
-> diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-> index 6e518ff383228..bc12d415b0718 100644
-> --- a/arch/s390/kernel/cert_store.c
-> +++ b/arch/s390/kernel/cert_store.c
-> @@ -17,6 +17,7 @@
->  #include <linux/key.h>
->  #include <linux/keyctl.h>
->  #include <linux/kobject.h>
-> +#include <linux/list.h>
->  #include <linux/module.h>
->  #include <linux/rwsem.h>
->  #include <linux/seq_file.h>
-
-[Severity: Low]
-Can #include <linux/rwsem.h> be dropped now that invalidate_keyring_keys()
-has been removed?  Nothing else in cert_store.c uses rwsem primitives.
+Detailed reviews have been sent as separate replies to patches 3 and
+5-9.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221000657.3352=
-45-1-jarkko@kernel.org?part=3D9
+45-1-jarkko@kernel.org
