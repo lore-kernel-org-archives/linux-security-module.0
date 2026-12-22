@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797962608;
-	b=np5oXsv1gdoEoJS5G6xbC8ErtTs4/diRmvYDetiSRSgjBjYSSFiT1QLncVfQvdzlcUCS
-	 oIQ7pu7JaSZsiDlR6f0ej1+GiXYvABbF/Ilnclv+T0wROkrGoONmLgtjpgR9PJaPimE/9
-	 DKFBq4LTaWaWerXcHnW5+1wzM4B01bYb/gzJBeflypYHq32ggT5J9zfzh3r0V5TTHdggA
-	 wgaZA+id8KeRjF0mQAY5d3m/KuvNYQxX1qHfZQSAYomJBpnuXaFAP2qjBEEvbYNpTJaR/
-	 pvhBJRJDmvrE/iNvZn7rVJFgwOKLa1fX5ow8SnrOHbZ/8OY0eJFwLy3lKTgqHgDEIgA==
+	t=1797962612;
+	b=JopuPCga7eqKh39vulMzQtg6qI4ZnqbTmnHSya+OLgtJVXqquZyacZx4xkbb1XNoS462
+	 l5Ujaonnek5q4GhgdAxy2Xrv+VBoCBfbgCgjvSAryWN5tqidUGlOSFDgGiP1vVfLYVOSl
+	 0e0eTyJFjn03SeKeq1/oqW5DHHgOjOfxalDxsOZCpDPI/km/0e3AR1dVMQ8MTGLP+mzME
+	 uXF+U51MCZkiy0qworBDNBgU0vR4jkVyr/EFjok3RR7Cl369c0WXb6Cgj7tmnNubyJHmd
+	 JtdQ9BaV2AfY6OJxq5h7XRIrmbklEV6G1fdJYAEbd4BrgENkRuGgIgihIl+I9Sgr47Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797962608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797962612;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=MyquhN1ObJR8jSnMSIXnng+IiT9kDML99uH05qz3xzM=;
-	b=FozK0134vBfWLTi9Xu3t6uVKPYLHDCdk5E3ZLxuQWjouGLw7OYCj4hcHLJaICNCsua5C
-	 Wv4MeqlFq223GmA/qVXB3mZuZEscuoeAHElL1lY+TgceXBVlwHOKhW4mRLsPhJUFeI0fX
-	 1crLRM4FQsXhxxrHbq71W32nucHyRB2hvvbaRJSSn85rqGBL3zZCfD3i0/YTpva47aWgK
-	 UKMuABnF54yTmA0kaVQSQaQ4aDsY4iV7X4vPsMptxUDebc1YG7Q/PhI+W17xQgwImK+W1
-	 ZAyfvcFc3Fvthm55M1Bu61/Oq9IyZEFvo3ncO2yb+MMh1TT9uiLxIT+jCuUNUoOmwjQ==
+	bh=E2dpnEBtN29qk1SAfigST5PrqpUZ0xsyFdfKH62iVo0=;
+	b=qKnugrONs1tSJal0FRdtEz2XSiT7U3O5RCI5qzwjWKZJQWlOoJIfu/E3XKvepSFSaN0z
+	 1iiUHlGERljizArNoBpdUV1LumrD8jYKz6bJW3uXtM9+Hwfvcr6C93uqA353ydD5SBU8M
+	 uuLTSXHGwHXMC+C/Y/DU3qKG/ELTjKmn2NS6375EINW73fx2/bO5Jtd9I6NdKC20yS0hB
+	 tUI8alRtga/wfOIzui5Uam4Q7KQXh39IohuGThKrbm1pn64hP/15JuSwhrJo8fo3oQeK4
+	 +9WNUU7qJGns+Rm2qyYt8ngHsdwxNePc4tGAbOeuW5y6S0puKHxI/5He5VE7l3Qge5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mEUdMAqu;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AN6SC/cs";
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29EEA60A2614
-	for <linux-security-module@vger.kernel.org>; Tue, 22 Dec 2026 18:03:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29EEA60A2614
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE00060A2624
+	for <linux-security-module@vger.kernel.org>; Tue, 22 Dec 2026 18:03:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE00060A2624
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mEUdMAqu
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso6061075e9.3
-        for <linux-security-module@vger.kernel.org>; Tue, 22 Dec 2026 10:03:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AN6SC/cs
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4eff4679153so766815f8f.2
+        for <linux-security-module@vger.kernel.org>; Tue, 22 Dec 2026 10:03:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797962606; x=1798567406; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797962609; x=1798567409; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MyquhN1ObJR8jSnMSIXnng+IiT9kDML99uH05qz3xzM=;
-        b=mEUdMAqul6glErdoHITpdBcsdfh1UtWkjgZ8KQlNZ/En3FAg1ccxqDeXZRfYBsem1h
-         Lbs8tDV6pTZjbToZSTNJTiks6QFRoa4tFOBY0Hwx2/sZYGhh0Sm01xTfAt92QwZOVVgg
-         12dla2J5F+mUtSLbmeDiVCwetGeTMnefUis0uYywbQJLfGb/QX235d+Jx/OL8p8/dBM+
-         1K1l92Z26vsGGSmjbw3Ce4qIufSOYVLUnuo7ejAZFk8geMHXMlsEV3SphfFXtdAolYjS
-         FB3TcrTy7ADFA+DbsVwBRpw5KSsJ3SurTIAV9MpDbyMfLFU1WdeEpJ+HP9VGF68eiNSv
-         RLbA==
+        bh=E2dpnEBtN29qk1SAfigST5PrqpUZ0xsyFdfKH62iVo0=;
+        b=AN6SC/csAipRE43sJDWVkLo56AiYC8TNhM54GB+MVtVjqVsvTv2lu/tv2W3CAPeF/h
+         ZAaPdO2lqtPyKWCFstv2hRY8esDYDdQvzxCkaxIuYx+5qXwdOLWqolZxmS7u0UkXaE59
+         pdBBdXRICHFFFUVPfCaut0lykmKJZx6kpMn5LaKyYcIR8O/BIqOxrwvYV1heZAyCs8lK
+         JhyT5dL4kDUdXTKp31VvlX8J0LO9/MybCKW9W0Ol1ZraRG3tOixG5CCC0waQzm6DGJil
+         szJeyeQ7ubeJ0ZBGEGBWmLg86F8k3k15xFa5Z6kjI/xTzxlQI3wK1tKgJUQ/l53wR9yq
+         T1mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797962606; x=1798567406;
+        d=1e100.net; s=20260707; t=1797962609; x=1798567409;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MyquhN1ObJR8jSnMSIXnng+IiT9kDML99uH05qz3xzM=;
-        b=0bMbtp3xWlXeCwfwuklRywiD5XB0MAq49SoHK6NV9KSOcMyQLmi7wm+9R6d9jXyOgp
-         +3WJJCoJGbCB/GZulpR9YdixaoxvjPFdmwojOdwoGc7QT9LR0CEZzVMludkV0Jo8B/BP
-         4IUkEpEgtyyPpjoWU20BeAyd+4GD+0/VT09RGA48skwc+CG6OV9q9nT48HsnSyLVJiPs
-         7mz3c5e7AOUL5oYciWhs6jv/grPgPgipH5m7t8rfWVXpVuwksRLziqjgt2xM8X3y5f/s
-         6SH8qi4953HMd9Z03YDZENLzBllhTFGVWRiedTUbRiM/EAUR6yMzxHQ+NypQiC3HaB0X
-         +VWg==
-X-Gm-Message-State: AB4q+uEKvAcRVc5rSGCDRsBzQetckwtTQJ73/uRnRW95j6pgs6iTBiz5
-	jc8KsAz5vThUtYesEZfB0QTFtpuzdk2cyHqIZuuQK5XfXm1eDQnKyOG8
-X-Gm-Gg: AZFdTZfmtpnaCZp/9UUzgnSifmFXjXfjKPnaaAGHANCf2zW+dF4T8eZkTrGkyuQgIHw
-	p+n3yQ4u8vOn9j80I/SZdkso+t+2J3Lsvy5BvxFeZgdXe2KlBV+tIH5NSsaop+TJ7XbC9HOfVx5
-	oeKmA0SMazVbM3OkSrFlVZWUAAiEY8H5THicUPaH0NIsm7ye0JvMpGlBfbfwKn6d1Ruq8oIUxsL
-	grR2oFunM+49JPBKZDDjkS3hGAi2DVKeC8ctSCLnoD5PN3NRFDuQVWBB2Prhm0+BwjjWDw4Q7d/
-	K/LH3fL1m2tAQVimtZxQI+b/Vng9eJSh4+mRNtIOOyHMXQh/46y/yhVgXI/HJWqjnweZcnkwyal
-	wBePqNWkOLwugNoiVpwHSmJmXNuCmKsHfqynaDQDRQB1y8V7xv7TazHLx0ZIEDafzlYd+qKt3+3
-	hkTEwuxrAqSRBh3GXK8Eo5O6qNSBwij7sEDu8VjQacXhEaVyC7/9aRFrvSuGO1EszQam+Ewz5va
-	gEMBpanY6VcQl3wOsjM2O+UArNbZ9KsXnmdj/4luBGxLmXAvH+eSeMmsa4h1ZvdHmJL5BPvCnlT
-	BRzPmUlllrb6rQJmDvQp47ZoiaAFehCxonUgrdUsEM8CR0ZvdkjRlUspCsRwz8k7oLhP6ysN21c
+        bh=E2dpnEBtN29qk1SAfigST5PrqpUZ0xsyFdfKH62iVo0=;
+        b=TMc7S4KqCGy+lyGYlFtNE0PolkrlEHe8BBZrnChoc/+vA5di8kCDSIAcE5isGa8qBI
+         dOlzizNiL34E9xCkD+rMB8uRxVPku0wHBMtY2iNWv4bgtb9Io3njF2cSIr0gi18/4+dc
+         YHjNNGo1RZ2K08mUsZe6FKQGKGAW1fXt39qb25Ou7YIZCMQ70JVY570BrS+LE32kedIw
+         52Jo67w8j/t1Uxtl4soSLMI7oc37h5QWzg0A40IPlAWtyRHaufOac1dxq0FrwFW4bjVQ
+         6BB0bbGRcE9hmAYbruxPUe2QorZgoTtb3UEtPYPE2g4uQRt9sErWI8KUuaxATJ+JtjAi
+         zvQA==
+X-Gm-Message-State: AB4q+uE6YPzIXWx+JN+OXl301NzR5a52sOImn4cJ/Qjp9VNuSsLfWThA
+	WPKn4A+QFW1sV1QvaY6nTyqwXOmGL5811GKYIjVBATRKBAQ8OiZ08UQM
+X-Gm-Gg: AZFdTZcsnNFsyZRqB0KKWg8YB7iRbHn+iaVBXvO7thaPFugoxyIsG9m/rnCmzDsAlx8
+	MQZOyOPI5mlcWNS01jiY2q+uL3Vyr4PWao9trDi8qoSe3HbnNkHc/dbN6iMIhXXCxw8lY54jbvQ
+	9Mzy5oSl5U09DhsxCBVG2IZpasx0QaXVozffkuT0y1VGf3zLu3Djiwlp9cFo6wW3aA2Cp7VuWYO
+	mTIzTh+kJhEPmqAIYfeqgBqxcOkVr7f/Y68DEliaPc5LhZusyWD7SGTyOIblkVnvcmagD6+h/bQ
+	Yqt+Ly9EkYDPMw6JhavCUV+nWEwMocZH7p0fa75zTstZMoLf+uv/nJqjnVVg7NgfcEwf4TyzJ+D
+	9C9xS1zXwqrw8T7KCUyZOPUNuJYN5Wq/u8dO8yjfZVdv8SFr438VL95mQN0Oy+GtSTgmdo0tZU6
+	JXTZ8pNUlgkrEtMCQGoVrx1hmwu3VLf63ihrBcCxe7CJZrc1hZ2WzqJRKWIhDM9LZfgZv/a3z0x
+	KLx/MLu8hVNO+NnBlFoXU0CvL7YHZ9hsHnSt1/Ugp9nzu/af2GYssNFXIkdJwaamJGA2lNhx3Kc
+	BKoW8dgodLQXamGWGAh0ZPyU9bkKbHYGPzGsk8ZmGfcTppTgAwGBxhWBDinZ67n/qRzKXBKARGU
 	=
-X-Received: by 2002:a05:600c:4f4a:b0:4bd:b570:c596 with SMTP id 5b1f17b1804b1-4bdcf8ba046mr57176675e9.11.1797962605254;
-        Tue, 22 Dec 2026 10:03:25 -0800 (PST)
+X-Received: by 2002:a05:6000:61e:b0:48e:2108:4d28 with SMTP id ffacd0b85a97d-4effee7c914mr4963502f8f.13.1797962607094;
+        Tue, 22 Dec 2026 10:03:27 -0800 (PST)
 Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm3020533f8f.52.2026.12.22.10.03.24
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm15513493f8f.6.2026.12.22.10.03.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 10:03:24 -0800 (PST)
+        Tue, 22 Dec 2026 10:03:26 -0800 (PST)
 From: =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
-Date: Tue, 22 Dec 2026 19:03:07 +0100
-Subject: [PATCH v4 2/7] selftests/landlock: Assert audit_count_records()
- before using its result
+Date: Tue, 22 Dec 2026 19:03:08 +0100
+Subject: [PATCH v4 3/7] selftests/landlock: Use ASSERT for syscall failures
+ before errno checks
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261222-selftests-refactor-v4-2-b1eced66ad41@gmail.com>
+Message-Id: <20261222-selftests-refactor-v4-3-b1eced66ad41@gmail.com>
 References: <20261222-selftests-refactor-v4-0-b1eced66ad41@gmail.com>
 In-Reply-To: <20261222-selftests-refactor-v4-0-b1eced66ad41@gmail.com>
 To: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
@@ -105,892 +105,1171 @@ Cc: linux-security-module@vger.kernel.org, linux-kselftest@vger.kernel.org,
  =?utf-8?q?G=C3=BCnther_Noack?= <gnoack3000@gmail.com>
 X-Mailer: b4 0.15.2
 
-audit_count_records() fills in the record counts that are checked right
-after it, but its return value is checked with EXPECT.  On failure, the
-counts may be left uninitialized and the following checks are
-meaningless.
+In cases where a syscall is expected to fail, but unexpectedly
+succeeds, the resulting errno is undefined and we should not proceed
+to check the errno.  Replace EXPECT* with ASSERT* macros for syscall
+invocations where this is the case, so that we abort the tests early
+in such cases.
 
-In most cases, use ASSERT instead.
+Where an unexpected success leaves something behind that the test
+still needs to clean up, such as a stopped tracee after PTRACE_ATTACH
+or a child created by clone3(), keep EXPECT, check errno only if the
+call failed, and clean up otherwise.
 
-In audit_exec.signal_and_open, we still need to complete necessary
-synchronization work.  Continue to use EXPECT here, but make sure we
-don't access uninitialized memory.
+In the errata test, check errno with EXPECT after the combined VERSION
+and ERRATA flags, since nothing depends on it.
 
 Signed-off-by: Günther Noack <gnoack3000@gmail.com>
 ---
- tools/testing/selftests/landlock/audit_test.c      | 39 ++++++----
- tools/testing/selftests/landlock/cap_test.c        | 16 ++--
- tools/testing/selftests/landlock/fs_test.c         | 86 +++++++++++-----------
- tools/testing/selftests/landlock/net_test.c        | 22 +++---
- tools/testing/selftests/landlock/ns_test.c         | 26 +++----
- tools/testing/selftests/landlock/ptrace_test.c     |  6 +-
- .../selftests/landlock/scoped_abstract_unix_test.c |  4 +-
- 7 files changed, 103 insertions(+), 96 deletions(-)
+ tools/testing/selftests/landlock/audit_test.c      |  8 +--
+ tools/testing/selftests/landlock/base_test.c       | 40 +++++------
+ tools/testing/selftests/landlock/cap_test.c        | 30 ++++----
+ tools/testing/selftests/landlock/fs_test.c         | 50 +++++++-------
+ tools/testing/selftests/landlock/net_test.c        | 24 +++----
+ tools/testing/selftests/landlock/ns_test.c         | 79 ++++++++++++----------
+ tools/testing/selftests/landlock/ptrace_test.c     | 39 ++++++++---
+ .../selftests/landlock/scoped_abstract_unix_test.c | 14 ++--
+ 8 files changed, 154 insertions(+), 130 deletions(-)
 
 diff --git a/tools/testing/selftests/landlock/audit_test.c b/tools/testing/selftests/landlock/audit_test.c
-index aa46a41561fc..df63cfb2e5da 100644
+index df63cfb2e5da..796a4bdbc0b4 100644
 --- a/tools/testing/selftests/landlock/audit_test.c
 +++ b/tools/testing/selftests/landlock/audit_test.c
-@@ -329,7 +329,7 @@ TEST_F(audit, log_subdomains_off_fork)
- 					NULL));
+@@ -100,7 +100,7 @@ TEST_F(audit, layers)
+ 			EXPECT_EQ(0, landlock_restrict_self(ruleset_fd, 0));
  
- 	/* Drains any remaining records (e.g. domain allocation). */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
+ 			/* Creates a denial to get the domain ID. */
+-			EXPECT_EQ(-1, kill(getppid(), 0));
++			ASSERT_EQ(-1, kill(getppid(), 0));
+ 			EXPECT_EQ(EPERM, errno);
+ 			EXPECT_EQ(0,
+ 				  matches_log_signal(_metadata, self->audit_fd,
+@@ -119,7 +119,7 @@ TEST_F(audit, layers)
+ 		}
  
- 	/*
- 	 * Mutes subdomain logs without creating a domain.  The parent's
-@@ -361,7 +361,7 @@ TEST_F(audit, log_subdomains_off_fork)
- 	EXPECT_EQ(-EAGAIN, matches_log_signal(_metadata, self->audit_fd,
- 					      getpid(), NULL));
+ 		/* Checks that we reached the maximum number of layers. */
+-		EXPECT_EQ(-1, landlock_restrict_self(ruleset_fd, 0));
++		ASSERT_EQ(-1, landlock_restrict_self(ruleset_fd, 0));
+ 		EXPECT_EQ(E2BIG, errno);
  
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
+ 		/* Updates filter rules to match the drop record. */
+@@ -711,7 +711,7 @@ TEST_F(audit_flags, signal)
+ 		EXPECT_EQ(0, close(ruleset_fd));
  
- 	EXPECT_EQ(0, close(ruleset_fd));
-@@ -487,7 +487,7 @@ TEST_F(audit, log_subdomains_off_tsync)
- 					child_data.parent_pid, NULL));
+ 		/* First signal checks to test log entries. */
+-		EXPECT_EQ(-1, kill(getppid(), 0));
++		ASSERT_EQ(-1, kill(getppid(), 0));
+ 		EXPECT_EQ(EPERM, errno);
  
- 	/* Drains any remaining records (e.g. domain allocation). */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
+ 		if (!expect_audit) {
+@@ -736,7 +736,7 @@ TEST_F(audit_flags, signal)
+ 		}
  
- 	/*
- 	 * Mutes subdomain logs and propagates to the sibling thread via TSYNC,
-@@ -509,7 +509,7 @@ TEST_F(audit, log_subdomains_off_tsync)
- 	EXPECT_EQ(-EAGAIN, matches_log_signal(_metadata, self->audit_fd,
- 					      child_data.parent_pid, NULL));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 
- 	EXPECT_EQ(0, close(pipe_child[0]));
-@@ -571,7 +571,7 @@ TEST_F(audit, tsync_override_log_subdomains_off)
- 					      child_data.parent_pid, NULL));
- 
- 	/* Drains any remaining records. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 
- 	/*
-@@ -740,7 +740,7 @@ TEST_F(audit_flags, signal)
+ 		/* Second signal checks to test audit_count_records(). */
+-		EXPECT_EQ(-1, kill(getppid(), 0));
++		ASSERT_EQ(-1, kill(getppid(), 0));
  		EXPECT_EQ(EPERM, errno);
  
  		/* Makes sure there is no superfluous logged records. */
--		EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+		ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 		if (!expect_audit) {
- 			EXPECT_EQ(0, records.access);
- 		} else {
-@@ -875,7 +875,7 @@ TEST_F(audit_exec, signal_and_open)
- 	int pipe_child[2], pipe_parent[2];
- 	char buf_parent;
- 	pid_t child;
--	int status;
-+	int status, err;
+diff --git a/tools/testing/selftests/landlock/base_test.c b/tools/testing/selftests/landlock/base_test.c
+index 9a1d5b8aacb8..b1a729b94e7b 100644
+--- a/tools/testing/selftests/landlock/base_test.c
++++ b/tools/testing/selftests/landlock/base_test.c
+@@ -136,7 +136,7 @@ TEST(errata)
+ 			      NULL, 0,
+ 			      LANDLOCK_CREATE_RULESET_VERSION |
+ 				      LANDLOCK_CREATE_RULESET_ERRATA));
+-	ASSERT_EQ(EINVAL, errno);
++	EXPECT_EQ(EINVAL, errno);
  
- 	ASSERT_EQ(0, pipe2(pipe_child, 0));
- 	ASSERT_EQ(0, pipe2(pipe_parent, 0));
-@@ -928,10 +928,13 @@ TEST_F(audit_exec, signal_and_open)
- 	/* Waits for the child. */
- 	EXPECT_EQ(1, read(pipe_child[0], &buf_parent, 1));
+ 	ASSERT_EQ(-1, landlock_create_ruleset(NULL, 0,
+ 					      LANDLOCK_CREATE_RULESET_ERRATA |
+@@ -352,7 +352,7 @@ TEST(restrict_self_fd)
+ 	fd = open("/dev/null", O_RDONLY | O_CLOEXEC);
+ 	ASSERT_LE(0, fd);
  
--	/* Tests that there was no denial until now. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
--	EXPECT_EQ(0, records.access);
--	EXPECT_EQ(0, records.domain);
-+	err = audit_count_records(self->audit_fd, &records);
-+	/* Do not use ASSERT, as child is still waiting on the pipe. */
-+	EXPECT_EQ(0, err);
-+	if (!err) {
-+		EXPECT_EQ(0, records.access);
-+		EXPECT_EQ(0, records.domain);
-+	}
+-	EXPECT_EQ(-1, landlock_restrict_self(fd, 0));
++	ASSERT_EQ(-1, landlock_restrict_self(fd, 0));
+ 	EXPECT_EQ(EBADFD, errno);
  
- 	/*
- 	 * Wait for the child to do a first denied action by layer1 and
-@@ -948,8 +951,10 @@ TEST_F(audit_exec, signal_and_open)
- 	}
+ 	EXPECT_EQ(0, close(fd));
+@@ -369,12 +369,12 @@ TEST(restrict_self_fd_flags)
+ 	 * LANDLOCK_RESTRICT_SELF_LOG_SUBDOMAINS_OFF accepts -1 but not any file
+ 	 * descriptor.
+ 	 */
+-	EXPECT_EQ(-1, landlock_restrict_self(
++	ASSERT_EQ(-1, landlock_restrict_self(
+ 			      fd, LANDLOCK_RESTRICT_SELF_LOG_SUBDOMAINS_OFF));
+ 	EXPECT_EQ(EBADFD, errno);
  
- 	/* Checks that we didn't miss anything. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
--	EXPECT_EQ(0, records.access);
-+	err = audit_count_records(self->audit_fd, &records);
-+	EXPECT_EQ(0, err);
-+	if (!err)
-+		EXPECT_EQ(0, records.access);
+ 	/* LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS requires a ruleset FD. */
+-	EXPECT_EQ(-1, landlock_restrict_self(
++	ASSERT_EQ(-1, landlock_restrict_self(
+ 			      fd, LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS));
+ 	EXPECT_EQ(EBADFD, errno);
  
- 	/*
- 	 * Wait for the child to do a second denied action by layer1 and
-@@ -972,8 +977,10 @@ TEST_F(audit_exec, signal_and_open)
- 	}
+@@ -387,40 +387,40 @@ TEST(restrict_self_flags)
  
- 	/* Checks that we didn't miss anything. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
--	EXPECT_EQ(0, records.access);
-+	err = audit_count_records(self->audit_fd, &records);
-+	EXPECT_EQ(0, err);
-+	if (!err)
-+		EXPECT_EQ(0, records.access);
+ 	/* Tests invalid flag combinations. */
  
- 	/* Waits for the child to terminate. */
- 	EXPECT_EQ(1, write(pipe_parent[1], ".", 1));
-@@ -997,7 +1004,7 @@ TEST_F(audit_exec, signal_and_open)
- 	}
+-	EXPECT_EQ(-1, landlock_restrict_self(-1, last_flag << 1));
++	ASSERT_EQ(-1, landlock_restrict_self(-1, last_flag << 1));
+ 	EXPECT_EQ(EINVAL, errno);
  
- 	/* Checks that we didn't miss anything. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
+-	EXPECT_EQ(-1, landlock_restrict_self(-1, -1));
++	ASSERT_EQ(-1, landlock_restrict_self(-1, -1));
+ 	EXPECT_EQ(EINVAL, errno);
+ 
+ 	/* Tests valid flag combinations. */
+ 
+-	EXPECT_EQ(-1, landlock_restrict_self(-1, 0));
++	ASSERT_EQ(-1, landlock_restrict_self(-1, 0));
+ 	EXPECT_EQ(EBADF, errno);
+ 
+-	EXPECT_EQ(-1, landlock_restrict_self(
++	ASSERT_EQ(-1, landlock_restrict_self(
+ 			      -1, LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF));
+ 	EXPECT_EQ(EBADF, errno);
+ 
+-	EXPECT_EQ(-1,
++	ASSERT_EQ(-1,
+ 		  landlock_restrict_self(
+ 			  -1,
+ 			  LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF |
+ 				  LANDLOCK_RESTRICT_SELF_LOG_SUBDOMAINS_OFF));
+ 	EXPECT_EQ(EBADF, errno);
+ 
+-	EXPECT_EQ(-1,
++	ASSERT_EQ(-1,
+ 		  landlock_restrict_self(
+ 			  -1,
+ 			  LANDLOCK_RESTRICT_SELF_LOG_NEW_EXEC_ON |
+ 				  LANDLOCK_RESTRICT_SELF_LOG_SUBDOMAINS_OFF));
+ 	EXPECT_EQ(EBADF, errno);
+ 
+-	EXPECT_EQ(-1, landlock_restrict_self(
++	ASSERT_EQ(-1, landlock_restrict_self(
+ 			      -1, LANDLOCK_RESTRICT_SELF_LOG_NEW_EXEC_ON));
+ 	EXPECT_EQ(EBADF, errno);
+ 
+-	EXPECT_EQ(-1,
++	ASSERT_EQ(-1,
+ 		  landlock_restrict_self(
+ 			  -1, LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF |
+ 				      LANDLOCK_RESTRICT_SELF_LOG_NEW_EXEC_ON));
+@@ -428,18 +428,18 @@ TEST(restrict_self_flags)
+ 
+ 	/* LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS requires a ruleset FD. */
+ 
+-	EXPECT_EQ(-1, landlock_restrict_self(
++	ASSERT_EQ(-1, landlock_restrict_self(
+ 			      -1, LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS));
+ 	EXPECT_EQ(EBADF, errno);
+ 
+-	EXPECT_EQ(-1, landlock_restrict_self(
++	ASSERT_EQ(-1, landlock_restrict_self(
+ 			      -1, LANDLOCK_RESTRICT_SELF_LOG_SUBDOMAINS_OFF |
+ 					  LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS));
+ 	EXPECT_EQ(EBADF, errno);
+ 
+ 	/* Tests with an invalid ruleset_fd. */
+ 
+-	EXPECT_EQ(-1, landlock_restrict_self(
++	ASSERT_EQ(-1, landlock_restrict_self(
+ 			      -2, LANDLOCK_RESTRICT_SELF_LOG_SUBDOMAINS_OFF));
+ 	EXPECT_EQ(EBADF, errno);
+ 
+@@ -465,7 +465,7 @@ TEST(restrict_self_no_new_privs)
+ 	ASSERT_EQ(0, prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0));
+ 
+ 	/* Checks that a failed call does not set no_new_privs. */
+-	EXPECT_EQ(-1, landlock_restrict_self(
++	ASSERT_EQ(-1, landlock_restrict_self(
+ 			      -1, LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS));
+ 	EXPECT_EQ(EBADF, errno);
+ 	EXPECT_EQ(0, prctl(PR_GET_NO_NEW_PRIVS, 0, 0, 0, 0));
+@@ -596,7 +596,7 @@ TEST(cred_transfer)
+ 	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	/* Checks ruleset enforcement. */
+-	EXPECT_EQ(-1, open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
++	ASSERT_EQ(-1, open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+ 	EXPECT_EQ(EACCES, errno);
+ 
+ 	/* Needed for KEYCTL_SESSION_TO_PARENT permission checks */
+@@ -610,7 +610,7 @@ TEST(cred_transfer)
+ 	ASSERT_LE(0, child);
+ 	if (child == 0) {
+ 		/* Checks ruleset enforcement. */
+-		EXPECT_EQ(-1, open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
++		ASSERT_EQ(-1, open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+ 		EXPECT_EQ(EACCES, errno);
+ 
+ 		/*
+@@ -629,7 +629,7 @@ TEST(cred_transfer)
+ 				     0, 0, 0));
+ 
+ 		/* Re-checks ruleset enforcement. */
+-		EXPECT_EQ(-1, open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
++		ASSERT_EQ(-1, open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+ 		EXPECT_EQ(EACCES, errno);
+ 
+ 		_exit(_metadata->exit_code);
+@@ -641,7 +641,7 @@ TEST(cred_transfer)
+ 	EXPECT_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
+ 
+ 	/* Re-checks ruleset enforcement. */
+-	EXPECT_EQ(-1, open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
++	ASSERT_EQ(-1, open("/", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+ 	EXPECT_EQ(EACCES, errno);
  }
  
 diff --git a/tools/testing/selftests/landlock/cap_test.c b/tools/testing/selftests/landlock/cap_test.c
-index ca648375cfee..1a81d0c06c8e 100644
+index 1a81d0c06c8e..c8cdb6c9fdb1 100644
 --- a/tools/testing/selftests/landlock/cap_test.c
 +++ b/tools/testing/selftests/landlock/cap_test.c
-@@ -1067,7 +1067,7 @@ TEST_F(cap_audit, denied)
+@@ -245,7 +245,7 @@ TEST(add_rule_unknown_no_runtime_effect)
+ 	 * CAP_SYS_ADMIN.
  	 */
- 	EXPECT_EQ(0, matches_log_domain_allocated(self->audit_fd, getpid(),
- 						  &domain_id));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -1244,7 +1244,7 @@ TEST_F(cap_audit, allowed)
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, sethostname("test", 4));
++	ASSERT_EQ(-1, sethostname("test", 4));
+ 	EXPECT_EQ(EPERM, errno);
  	clear_cap(_metadata, CAP_SYS_ADMIN);
- 
- 	/* No records: allowed operations never trigger audit logging. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
  }
- 
-@@ -1270,7 +1270,7 @@ TEST_F(cap_audit, allow_and_quiet_same_member)
- 	/*
- 	 * Quiet is inert for the allowed member: nothing is denied or logged.
+@@ -368,7 +368,7 @@ TEST_F(cap_enforce, use)
+ 	/* Test CAP_SYS_ADMIN via sethostname. */
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+ 	if (variant->expected_sysadmin) {
+-		EXPECT_EQ(-1, sethostname("test", 4));
++		ASSERT_EQ(-1, sethostname("test", 4));
+ 		EXPECT_EQ(variant->expected_sysadmin, errno);
+ 	} else {
+ 		EXPECT_EQ(0, sethostname("test", 4));
+@@ -378,7 +378,7 @@ TEST_F(cap_enforce, use)
+ 	/* Test CAP_SYS_CHROOT via chroot. */
+ 	set_cap(_metadata, CAP_SYS_CHROOT);
+ 	if (variant->expected_chroot) {
+-		EXPECT_EQ(-1, chroot("/"));
++		ASSERT_EQ(-1, chroot("/"));
+ 		EXPECT_EQ(variant->expected_chroot, errno);
+ 	} else {
+ 		EXPECT_EQ(0, chroot("/"));
+@@ -535,7 +535,7 @@ TEST_F(cap_stacking, two_layers)
+ 	/* Test CAP_SYS_ADMIN via sethostname. */
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+ 	if (variant->expected_sysadmin) {
+-		EXPECT_EQ(-1, sethostname("test", 4));
++		ASSERT_EQ(-1, sethostname("test", 4));
+ 		EXPECT_EQ(variant->expected_sysadmin, errno);
+ 	} else {
+ 		EXPECT_EQ(0, sethostname("test", 4));
+@@ -545,7 +545,7 @@ TEST_F(cap_stacking, two_layers)
+ 	/* Test CAP_SYS_CHROOT via chroot. */
+ 	set_cap(_metadata, CAP_SYS_CHROOT);
+ 	if (variant->expected_chroot) {
+-		EXPECT_EQ(-1, chroot("/"));
++		ASSERT_EQ(-1, chroot("/"));
+ 		EXPECT_EQ(variant->expected_chroot, errno);
+ 	} else {
+ 		EXPECT_EQ(0, chroot("/"));
+@@ -589,7 +589,7 @@ TEST(cap_without_nnp)
+ 	 * CAP_SYS_ADMIN is still in effective set but Landlock denies it:
+ 	 * cap_capable() returns 0, then hook_capable() returns -EPERM.
  	 */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- }
- 
-@@ -1314,7 +1314,7 @@ TEST_F(cap_audit, quieted)
- 	EXPECT_EQ(0, matches_log_cap(self->audit_fd, CAP_SYS_ADMIN));
- 	EXPECT_EQ(0, matches_log_domain_allocated(self->audit_fd, getpid(),
- 						  &domain_id));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -1360,7 +1360,7 @@ TEST_F(cap_audit, quiet_youngest_layer_wins)
- 	EXPECT_EQ(0, matches_log_cap(self->audit_fd, CAP_SYS_CHROOT));
- 	EXPECT_EQ(0, matches_log_domain_allocated(self->audit_fd, getpid(),
- 						  &domain_id));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -1392,7 +1392,7 @@ TEST_F(cap_audit, quiet_unknown_bit_no_effect)
- 	EXPECT_EQ(0, matches_log_cap(self->audit_fd, CAP_SYS_CHROOT));
- 	EXPECT_EQ(0, matches_log_domain_allocated(self->audit_fd, getpid(),
- 						  &domain_id));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -1449,7 +1449,7 @@ TEST_F(cap_audit, noaudit_probe_not_logged)
- 	EXPECT_EQ(0, close(fd));
- 
- 	/* The denied noaudit probe leaves no audit record nor denial. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 
- 	/*
-@@ -1464,7 +1464,7 @@ TEST_F(cap_audit, noaudit_probe_not_logged)
- 	EXPECT_EQ(0, matches_log_cap(self->audit_fd, CAP_SYS_ADMIN));
- 	EXPECT_EQ(0, matches_log_domain_allocated(self->audit_fd, getpid(),
- 						  &domain_id));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/selftests/landlock/fs_test.c
-index 26acf6435b27..e2ca70230bad 100644
---- a/tools/testing/selftests/landlock/fs_test.c
-+++ b/tools/testing/selftests/landlock/fs_test.c
-@@ -7591,7 +7591,7 @@ TEST_F(audit_layout1, execute_make)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.execute",
- 				    file1_s1d1));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -7622,7 +7622,7 @@ TEST_F(audit_layout1, execute_read)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
- 				    "fs\\.execute,fs\\.read_file", file1_s1d1));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -7637,7 +7637,7 @@ TEST_F(audit_layout1, write_file)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
- 				    "fs\\.write_file", file1_s1d1));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7652,7 +7652,7 @@ TEST_F(audit_layout1, read_file)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.read_file",
- 				    file1_s1d1));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7667,7 +7667,7 @@ TEST_F(audit_layout1, read_dir)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.read_dir",
- 				    dir_s1d1));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7691,7 +7691,7 @@ TEST_F(audit_layout1, remove_dir)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
- 				    "fs\\.remove_dir", dir_s1d2));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -7707,7 +7707,7 @@ TEST_F(audit_layout1, remove_file)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
- 				    "fs\\.remove_file", dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7725,7 +7725,7 @@ TEST_F(audit_layout1, make_char)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_char",
- 				    dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7744,7 +7744,7 @@ TEST_F(audit_layout1, make_whiteout)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_reg",
- 				    dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7762,7 +7762,7 @@ TEST_F(audit_layout1, make_dir)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_dir",
- 				    dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7780,7 +7780,7 @@ TEST_F(audit_layout1, make_reg)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_reg",
- 				    dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7798,7 +7798,7 @@ TEST_F(audit_layout1, make_sock)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_sock",
- 				    dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7816,7 +7816,7 @@ TEST_F(audit_layout1, make_fifo)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_fifo",
- 				    dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7834,7 +7834,7 @@ TEST_F(audit_layout1, make_block)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
- 				    "fs\\.make_block", dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7852,7 +7852,7 @@ TEST_F(audit_layout1, make_sym)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_sym",
- 				    dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7874,7 +7874,7 @@ TEST_F(audit_layout1, refer_handled)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.refer",
- 				    dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -7896,7 +7896,7 @@ TEST_F(audit_layout1, refer_make)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
- 				    "fs\\.make_reg,fs\\.refer", dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -7916,7 +7916,7 @@ TEST_F(audit_layout1, refer_rename)
- 				    "fs\\.remove_file,fs\\.make_reg,fs\\.refer",
- 				    dir_s2d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -7941,7 +7941,7 @@ TEST_F(audit_layout1, refer_exchange)
- 				    "fs\\.remove_file,fs\\.make_reg,fs\\.refer",
- 				    dir_s2d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -7975,7 +7975,7 @@ TEST_F(audit_layout1, refer_rename_half)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.refer",
- 				    dir_s1d1));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -7991,7 +7991,7 @@ TEST_F(audit_layout1, truncate)
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.truncate",
- 				    file1_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -8012,7 +8012,7 @@ TEST_F(audit_layout1, ioctl_dev)
- 					  "fs\\.ioctl_dev", "/dev/null",
- 					  " ioctlcmd=0xc00ffeee"));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -8047,7 +8047,7 @@ TEST_F(audit_layout1, resolve_unix)
- 	EXPECT_EQ(0, matches_log_fs_extra(_metadata, self->audit_fd,
- 					  "fs\\.resolve_unix", path, NULL));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- 
-@@ -8066,7 +8066,7 @@ TEST_F(audit_layout1, mount)
- 	clear_cap(_metadata, CAP_SYS_ADMIN);
- 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
- 				    "fs\\.change_topology", dir_s3d2));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- }
-@@ -8308,7 +8308,7 @@ void audit_quiet_layout1_test_body(struct __test_metadata *const _metadata,
- 						    blocker, target->target));
- 
- 		/* Check that we see no (other) logs. */
--		EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+		ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 		ASSERT_EQ(0, records.access);
- 
- 		if (target->expect_open_success && fd >= 0) {
-@@ -8352,7 +8352,7 @@ void audit_quiet_layout1_test_body(struct __test_metadata *const _metadata,
- 						     " ioctlcmd=0x541b\\+"));
- 
- 			/* Check that we see no other logs. */
--			EXPECT_EQ(0, audit_count_records(self->audit_fd,
-+			ASSERT_EQ(0, audit_count_records(self->audit_fd,
- 							 &records));
- 			ASSERT_EQ(0, records.access);
- 			ASSERT_EQ(0, close(fd));
-@@ -9753,7 +9753,7 @@ static void simple_quiet_rename(struct __test_metadata *const _metadata,
- 	 * No other logs. records.domain not checked per reasoning in
- 	 * audit_quiet_layout1_test_body.
- 	 */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -9872,7 +9872,7 @@ TEST_F(audit_quiet_rename, handle_all_deny_quiet_refer)
- 	ASSERT_EQ(EXDEV, errno);
- 
- 	/* No logs */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -9913,7 +9913,7 @@ TEST_F(audit_quiet_rename, handle_all_deny_not_quiet_refer)
- 				    dir_s2d1));
- 
- 	/* No other logs */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -9952,7 +9952,7 @@ TEST_F(audit_quiet_rename, handle_all_deny_refer_quiet_source_not_quiet_dest)
- 				    dir_s2d1));
- 
- 	/* No other logs */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -9979,7 +9979,7 @@ TEST_F(audit_quiet_rename, quiet_same_dir)
- 	ASSERT_EQ(-1, renameat(AT_FDCWD, file1_s1d1, AT_FDCWD, file2_s1d1));
- 	ASSERT_EQ(EACCES, errno);
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10019,7 +10019,7 @@ TEST_F(audit_quiet_rename, quiet_flag_on_file_ignored)
- 				    dir_s2d1));
- 
- 	/* No other logs */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10056,7 +10056,7 @@ TEST_F(audit_quiet_rename, quiet_flag_on_file_ignored_same_dir)
- 				 "fs\\.remove_file,fs\\.make_reg", dir_s1d1));
- 
- 	/* No other logs */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10114,7 +10114,7 @@ TEST_F(audit_quiet_rename, two_layers_different_quiet1)
- 	ASSERT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
- 				    "fs\\.remove_file,fs\\.refer", dir_s1d1));
- 	/* No other logs */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10169,7 +10169,7 @@ TEST_F(audit_quiet_rename, two_layers_different_quiet2)
- 	 * The youngest denial will be layer 2, but refer is quieted (and that
- 	 * layer does not handle any other accesses).
- 	 */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10223,7 +10223,7 @@ TEST_F(audit_quiet_rename, two_layers_different_quiet3)
- 	/*
- 	 * The youngest denial will be layer 2, in which everything is quieted.
- 	 */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10269,7 +10269,7 @@ TEST_F(audit_quiet_rename,
- 	ASSERT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
- 				    "fs\\.make_reg,fs\\.refer", dir_s2d1));
- 	/* No other logs. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10320,7 +10320,7 @@ TEST_F(audit_quiet_rename,
- 	ASSERT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
- 				    "fs\\.make_reg,fs\\.refer", dir_s2d1));
- 	/* No other logs. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10353,7 +10353,7 @@ TEST_F(audit_quiet_rename, rename_xchg)
- 				RENAME_EXCHANGE));
- 	ASSERT_EQ(EACCES, errno);
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10382,7 +10382,7 @@ TEST_F(audit_quiet_rename, quiet_on_parent_mount)
- 			       bind_file2_s1d3));
- 	ASSERT_EQ(EACCES, errno);
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10414,7 +10414,7 @@ TEST_F(audit_quiet_rename, quiet_behind_mountpoint_ignored)
- 				    "fs\\.remove_file,fs\\.make_reg",
- 				    bind_dir_s1d3));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10452,7 +10452,7 @@ TEST_F(audit_quiet_rename, quiet_on_parent_mount_disconnected)
- 		  renameat(bind_s1d3_fd, file1_name, bind_s1d3_fd, file2_name));
- 	ASSERT_EQ(EACCES, errno);
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-@@ -10490,7 +10490,7 @@ TEST_F(audit_quiet_rename, quiet_behind_mountpoint_disconnected)
- 		  renameat(bind_s1d3_fd, file1_name, bind_s1d3_fd, file2_name));
- 	ASSERT_EQ(EACCES, errno);
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	ASSERT_EQ(0, records.access);
- }
- 
-diff --git a/tools/testing/selftests/landlock/net_test.c b/tools/testing/selftests/landlock/net_test.c
-index c1b6e288c965..563e2214390b 100644
---- a/tools/testing/selftests/landlock/net_test.c
-+++ b/tools/testing/selftests/landlock/net_test.c
-@@ -3004,7 +3004,7 @@ TEST_F(audit, bind)
- 	EXPECT_EQ(0, matches_auditlog(self->audit_fd, audit_evt, "saddr",
- 				      variant->addr, "src", self->srv0.port));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- 
-@@ -3015,7 +3015,7 @@ TEST_F(audit, bind)
- 	ASSERT_LE(0, sock_fd);
- 	EXPECT_EQ(-EACCES, bind_variant(sock_fd, &self->srv2));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- 
-@@ -3065,7 +3065,7 @@ TEST_F(audit, connect)
- 	EXPECT_EQ(0, matches_auditlog(self->audit_fd, audit_evt, "daddr",
- 				      variant->addr, "dest", self->srv0.port));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- 
-@@ -3075,7 +3075,7 @@ TEST_F(audit, connect)
- 
- 		EXPECT_EQ(0, matches_auditlog(self->audit_fd, "net\\.bind_udp",
- 					      NULL, NULL, NULL, 0));
--		EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+		ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 		EXPECT_EQ(0, records.access);
- 		EXPECT_EQ(0, records.domain);
- 	}
-@@ -3087,7 +3087,7 @@ TEST_F(audit, connect)
- 	ASSERT_LE(0, sock_fd);
- 	EXPECT_EQ(-EACCES, connect_variant(sock_fd, &self->srv2));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- 
-@@ -3136,7 +3136,7 @@ TEST_F(audit, connect_quiet_bind)
- 	EXPECT_EQ(0, matches_auditlog(self->audit_fd, audit_evt, "daddr",
- 				      variant->addr, "dest", self->srv2.port));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 
- 	EXPECT_EQ(0, close(sock_fd));
-@@ -3155,7 +3155,7 @@ TEST_F(audit, connect_quiet_bind)
- 	EXPECT_EQ(-EACCES, connect_variant(sock_fd, &self->srv2));
- 
- 	/* Quieted - no logs expected. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 
- 	EXPECT_EQ(0, close(sock_fd));
-@@ -3226,7 +3226,7 @@ TEST_F(audit, connect_bound)
- 					       variant->addr, self->srv0.port,
- 					       srv_remote.port));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- 
-@@ -3266,7 +3266,7 @@ TEST_F(audit, sendmsg)
- 				      "daddr", variant->addr, "dest",
- 				      self->srv0.port));
- 
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(1, records.domain);
- 
-@@ -3274,7 +3274,7 @@ TEST_F(audit, sendmsg)
- 	EXPECT_EQ(-EACCES, sendto_variant(sock_fd, &self->srv1, "A", 1, 0));
- 	EXPECT_EQ(0, matches_auditlog(self->audit_fd, "net\\.bind_udp", NULL,
- 				      NULL, NULL, 0));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- 
-@@ -3282,7 +3282,7 @@ TEST_F(audit, sendmsg)
- 		  sendto_variant(sock_fd, &self->unspec_srv0, "B", 1, 0));
- 	EXPECT_EQ(0, matches_auditlog(self->audit_fd, "net\\.connect_send_udp",
- 				      "daddr", NULL, "dest", 0));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- 
-diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
-index e9963a464fce..40239b14a854 100644
---- a/tools/testing/selftests/landlock/ns_test.c
-+++ b/tools/testing/selftests/landlock/ns_test.c
-@@ -1988,7 +1988,7 @@ TEST_F(ns_audit, create_denied)
- 	 */
- 	EXPECT_EQ(0, matches_log_domain_allocated(self->audit_fd, getpid(),
- 						  &domain_id));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -2009,7 +2009,7 @@ TEST_F(ns_audit, create_allowed)
- 	clear_cap(_metadata, CAP_SYS_ADMIN);
- 
- 	/* No records: allowed operations never trigger audit logging. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- }
- 
-@@ -2034,7 +2034,7 @@ TEST_F(ns_audit, setns_allowed)
- 	EXPECT_EQ(0, close(ns_fd));
- 
- 	/* No records: allowed setns never triggers audit logging. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- }
- 
-@@ -2072,7 +2072,7 @@ TEST_F(ns_audit, setns_denied)
- 	 */
- 	EXPECT_EQ(0, matches_log_domain_allocated(self->audit_fd, getpid(),
- 						  &domain_id));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -2098,7 +2098,7 @@ TEST_F(ns_audit, create_quieted)
- 	clear_cap(_metadata, CAP_SYS_ADMIN);
- 
- 	/* The denial is suppressed: no access record. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- }
- 
-@@ -2127,7 +2127,7 @@ TEST_F(ns_audit, setns_quieted)
- 	EXPECT_EQ(0, close(ns_fd));
- 
- 	/* The denial is suppressed: no access record. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- }
- 
-@@ -2159,7 +2159,7 @@ TEST_F(ns_audit, quiet_is_per_member)
- 	EXPECT_EQ(0, matches_log_ns_create(self->audit_fd, CLONE_NEWUTS));
- 	EXPECT_EQ(0, matches_log_domain_allocated(self->audit_fd, getpid(),
- 						  &domain_id));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -2191,7 +2191,7 @@ TEST_F(ns_audit, quiet_unknown_bit_no_effect)
- 	EXPECT_EQ(0, matches_log_ns_create(self->audit_fd, CLONE_NEWUTS));
- 	EXPECT_EQ(0, matches_log_domain_allocated(self->audit_fd, getpid(),
- 						  &domain_id));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-@@ -2216,7 +2216,7 @@ TEST_F(ns_audit, allow_and_quiet)
+-	EXPECT_EQ(-1, sethostname("test", 4));
++	ASSERT_EQ(-1, sethostname("test", 4));
  	EXPECT_EQ(EPERM, errno);
  	clear_cap(_metadata, CAP_SYS_ADMIN);
  
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- }
+@@ -657,7 +657,7 @@ TEST(cap_userns_ownership_bypass)
+ 		 * (from user NS creation), so cap_capable() returns 0.  But
+ 		 * Landlock denies because no rule allows CAP_SYS_CHROOT.
+ 		 */
+-		EXPECT_EQ(-1, chroot("/"));
++		ASSERT_EQ(-1, chroot("/"));
+ 		EXPECT_EQ(EPERM, errno);
  
-@@ -2242,7 +2242,7 @@ TEST_F(ns_audit, allow_and_quiet_same_member)
+ 		_exit(_metadata->exit_code);
+@@ -1054,7 +1054,7 @@ TEST_F(cap_audit, denied)
+ 
+ 	/* Deny CAP_SYS_CHROOT (no allow rule). */
+ 	set_cap(_metadata, CAP_SYS_CHROOT);
+-	EXPECT_EQ(-1, chroot("/"));
++	ASSERT_EQ(-1, chroot("/"));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_CHROOT);
+ 
+@@ -1294,7 +1294,7 @@ TEST_F(cap_audit, quieted)
+ 	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	set_cap(_metadata, CAP_SYS_CHROOT);
+-	EXPECT_EQ(-1, chroot("/"));
++	ASSERT_EQ(-1, chroot("/"));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_CHROOT);
+ 
+@@ -1303,7 +1303,7 @@ TEST_F(cap_audit, quieted)
+ 	 * denial IS logged.  This proves quieting is per-member, not global.
+ 	 */
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, sethostname("test", 4));
++	ASSERT_EQ(-1, sethostname("test", 4));
+ 	EXPECT_EQ(EPERM, errno);
  	clear_cap(_metadata, CAP_SYS_ADMIN);
  
- 	/* Nothing denied, nothing logged. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- }
+@@ -1350,7 +1350,7 @@ TEST_F(cap_audit, quiet_youngest_layer_wins)
+ 	EXPECT_EQ(0, close(ruleset_fd));
  
-@@ -2276,7 +2276,7 @@ TEST_F(ns_audit, quiet_youngest_layer_wins)
+ 	set_cap(_metadata, CAP_SYS_CHROOT);
+-	EXPECT_EQ(-1, chroot("/"));
++	ASSERT_EQ(-1, chroot("/"));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_CHROOT);
  
- 	/* The child layer denies and does not quiet: logged. */
- 	EXPECT_EQ(0, matches_log_ns_create(self->audit_fd, CLONE_NEWUTS));
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- }
+@@ -1384,7 +1384,7 @@ TEST_F(cap_audit, quiet_unknown_bit_no_effect)
+ 	EXPECT_EQ(0, close(ruleset_fd));
  
-@@ -2311,7 +2311,7 @@ TEST_F(ns_audit, quiet_parent_only_denying_layer)
+ 	set_cap(_metadata, CAP_SYS_CHROOT);
+-	EXPECT_EQ(-1, chroot("/"));
++	ASSERT_EQ(-1, chroot("/"));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_CHROOT);
+ 
+@@ -1457,7 +1457,7 @@ TEST_F(cap_audit, noaudit_probe_not_logged)
+ 	 * domain IS logged.  This proves the empty record set above is caused
+ 	 * by CAP_OPT_NOAUDIT, not by an always-allow or always-silent bug.
+ 	 */
+-	EXPECT_EQ(-1, sethostname("test", 4));
++	ASSERT_EQ(-1, sethostname("test", 4));
+ 	EXPECT_EQ(EPERM, errno);
  	clear_cap(_metadata, CAP_SYS_ADMIN);
  
- 	/* The parent quiets and is the youngest denying layer: suppressed. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- }
+@@ -1669,12 +1669,12 @@ static void exercise_cap_trace_denial(struct __test_metadata *const _metadata,
+ 		EXPECT_EQ(0, close(fd));
  
-@@ -2656,7 +2656,7 @@ TEST_F(ns_proc_open, open_unrestricted)
+ 		/* Control: an ordinary denial in the same domain is traced. */
+-		EXPECT_EQ(-1, chroot("/"));
++		ASSERT_EQ(-1, chroot("/"));
+ 		EXPECT_EQ(EPERM, errno);
+ 		clear_cap(_metadata, CAP_SYS_ADMIN);
+ 		clear_cap(_metadata, CAP_SYS_CHROOT);
+ 	} else {
+-		EXPECT_EQ(-1, chroot("/"));
++		ASSERT_EQ(-1, chroot("/"));
+ 		EXPECT_EQ(EPERM, errno);
+ 		clear_cap(_metadata, CAP_SYS_CHROOT);
+ 	}
+diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/selftests/landlock/fs_test.c
+index e2ca70230bad..857210c6e300 100644
+--- a/tools/testing/selftests/landlock/fs_test.c
++++ b/tools/testing/selftests/landlock/fs_test.c
+@@ -671,7 +671,7 @@ TEST_F_FORK(layout0, rule_with_unknown_access)
+ 
+ 	for (access = 1ULL << 63; access != ACCESS_LAST; access >>= 1) {
+ 		path_beneath.allowed_access = access;
+-		EXPECT_EQ(-1, landlock_add_rule(ruleset_fd,
++		ASSERT_EQ(-1, landlock_add_rule(ruleset_fd,
+ 						LANDLOCK_RULE_PATH_BENEATH,
+ 						&path_beneath, 0));
+ 		EXPECT_EQ(EINVAL, errno);
+@@ -705,7 +705,7 @@ TEST_F_FORK(layout1, rule_with_unhandled_access)
+ 		if (access == ruleset_attr.handled_access_fs) {
+ 			EXPECT_EQ(0, err);
+ 		} else {
+-			EXPECT_EQ(-1, err);
++			ASSERT_EQ(-1, err);
+ 			EXPECT_EQ(EINVAL, errno);
+ 		}
+ 	}
+@@ -2062,7 +2062,7 @@ TEST_F_FORK(layout1, umount_sandboxer)
+ 
+ 	/* Tests that the sandboxer is tied to its mount point. */
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, umount(dir_s3d2));
++	ASSERT_EQ(-1, umount(dir_s3d2));
+ 	EXPECT_EQ(EBUSY, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+@@ -2257,7 +2257,7 @@ TEST_F_FORK(layout1, rename_whiteout_denied)
+ 	 * file1_s3d3 is in dir_s3d2 (tmpfs), so it supports RENAME_WHITEOUT.
+ 	 * Denied, because whiteout creation is guarded with MAKE_REG.
+ 	 */
+-	EXPECT_EQ(-1, renameat2(AT_FDCWD, file1_s3d3, AT_FDCWD,
++	ASSERT_EQ(-1, renameat2(AT_FDCWD, file1_s3d3, AT_FDCWD,
+ 				TMP_DIR "/s3d1/s3d2/s3d3/f2", RENAME_WHITEOUT));
+ 	EXPECT_EQ(EACCES, errno);
+ }
+@@ -2347,7 +2347,7 @@ TEST_F_FORK(layout1, rename_whiteout_reparenting)
+ 	 * there, even though it is granted in the destination directory
+ 	 * dir_s3d3.
+ 	 */
+-	EXPECT_EQ(-1, renameat2(AT_FDCWD, file1_s3d4, AT_FDCWD,
++	ASSERT_EQ(-1, renameat2(AT_FDCWD, file1_s3d4, AT_FDCWD,
+ 				TMP_DIR "/s3d1/s3d2/s3d3/f2", RENAME_WHITEOUT));
+ 	EXPECT_EQ(EACCES, errno);
+ 
+@@ -2397,7 +2397,7 @@ TEST_F_FORK(layout1, rename_whiteout_exchange)
+ 	 * dir_s3d4, even though it is granted in the whiteout object's own
+ 	 * directory dir_s3d3.
+ 	 */
+-	EXPECT_EQ(-1, renameat2(AT_FDCWD, file1_s3d4, AT_FDCWD, whiteout_s3d3,
++	ASSERT_EQ(-1, renameat2(AT_FDCWD, file1_s3d4, AT_FDCWD, whiteout_s3d3,
+ 				RENAME_EXCHANGE));
+ 	EXPECT_EQ(EACCES, errno);
+ 
+@@ -2684,11 +2684,11 @@ TEST_F_FORK(layout1, refer_mount_root_deny)
+ 	enforce_fs(_metadata, LANDLOCK_ACCESS_FS_MAKE_DIR, NULL);
+ 
+ 	/* Link denied by Landlock: EACCES. */
+-	EXPECT_EQ(-1, linkat(root_fd, ".", root_fd, "does_not_exist", 0));
++	ASSERT_EQ(-1, linkat(root_fd, ".", root_fd, "does_not_exist", 0));
+ 	EXPECT_EQ(EACCES, errno);
+ 
+ 	/* renameat2() always returns EBUSY. */
+-	EXPECT_EQ(-1, renameat2(root_fd, ".", root_fd, "does_not_exist", 0));
++	ASSERT_EQ(-1, renameat2(root_fd, ".", root_fd, "does_not_exist", 0));
+ 	EXPECT_EQ(EBUSY, errno);
+ 
+ 	EXPECT_EQ(0, close(root_fd));
+@@ -5449,14 +5449,14 @@ TEST_F_FORK(layout1_bind, path_disconnected_rename)
+ 		 * Tests that access widening checks indeed prevents us from renaming it
+ 		 * back.
+ 		 */
+-		EXPECT_EQ(-1, rename(dir_s4d2, dir_s1d3));
++		ASSERT_EQ(-1, rename(dir_s4d2, dir_s1d3));
+ 		EXPECT_EQ(EXDEV, errno);
+ 
+ 		/*
+ 		 * Including through the now disconnected fd (but it should return
+ 		 * EXDEV).
+ 		 */
+-		EXPECT_EQ(-1, renameat(bind_s1d3_fd, file1_name, AT_FDCWD,
++		ASSERT_EQ(-1, renameat(bind_s1d3_fd, file1_name, AT_FDCWD,
+ 				       file1_s2d2));
+ 		EXPECT_EQ(EXDEV, errno);
+ 		_exit(_metadata->exit_code);
+@@ -7681,12 +7681,12 @@ TEST_F(audit_layout1, remove_dir)
+ 
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+ 
+-	EXPECT_EQ(-1, rmdir(dir_s1d3));
++	ASSERT_EQ(-1, rmdir(dir_s1d3));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
+ 				    "fs\\.remove_dir", dir_s1d2));
+ 
+-	EXPECT_EQ(-1, unlinkat(AT_FDCWD, dir_s1d3, AT_REMOVEDIR));
++	ASSERT_EQ(-1, unlinkat(AT_FDCWD, dir_s1d3, AT_REMOVEDIR));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
+ 				    "fs\\.remove_dir", dir_s1d2));
+@@ -7702,7 +7702,7 @@ TEST_F(audit_layout1, remove_file)
+ 
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+ 
+-	EXPECT_EQ(-1, unlink(file1_s1d3));
++	ASSERT_EQ(-1, unlink(file1_s1d3));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
+ 				    "fs\\.remove_file", dir_s1d3));
+@@ -7720,7 +7720,7 @@ TEST_F(audit_layout1, make_char)
+ 
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+ 
+-	EXPECT_EQ(-1, mknod(file1_s1d3, S_IFCHR | 0644, makedev(7, 0)));
++	ASSERT_EQ(-1, mknod(file1_s1d3, S_IFCHR | 0644, makedev(7, 0)));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_char",
+ 				    dir_s1d3));
+@@ -7739,7 +7739,7 @@ TEST_F(audit_layout1, make_whiteout)
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+ 
+ 	/* Whiteout creation is denied and logged as fs.make_reg. */
+-	EXPECT_EQ(-1, mknod(file1_s1d3, S_IFCHR | 0644, makedev(0, 0)));
++	ASSERT_EQ(-1, mknod(file1_s1d3, S_IFCHR | 0644, makedev(0, 0)));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_reg",
+ 				    dir_s1d3));
+@@ -7757,7 +7757,7 @@ TEST_F(audit_layout1, make_dir)
+ 
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+ 
+-	EXPECT_EQ(-1, mkdir(file1_s1d3, 0755));
++	ASSERT_EQ(-1, mkdir(file1_s1d3, 0755));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_dir",
+ 				    dir_s1d3));
+@@ -7775,7 +7775,7 @@ TEST_F(audit_layout1, make_reg)
+ 
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+ 
+-	EXPECT_EQ(-1, mknod(file1_s1d3, S_IFREG | 0644, 0));
++	ASSERT_EQ(-1, mknod(file1_s1d3, S_IFREG | 0644, 0));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_reg",
+ 				    dir_s1d3));
+@@ -7793,7 +7793,7 @@ TEST_F(audit_layout1, make_sock)
+ 
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+ 
+-	EXPECT_EQ(-1, mknod(file1_s1d3, S_IFSOCK | 0644, 0));
++	ASSERT_EQ(-1, mknod(file1_s1d3, S_IFSOCK | 0644, 0));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_sock",
+ 				    dir_s1d3));
+@@ -7811,7 +7811,7 @@ TEST_F(audit_layout1, make_fifo)
+ 
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+ 
+-	EXPECT_EQ(-1, mknod(file1_s1d3, S_IFIFO | 0644, 0));
++	ASSERT_EQ(-1, mknod(file1_s1d3, S_IFIFO | 0644, 0));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_fifo",
+ 				    dir_s1d3));
+@@ -7829,7 +7829,7 @@ TEST_F(audit_layout1, make_block)
+ 
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+ 
+-	EXPECT_EQ(-1, mknod(file1_s1d3, S_IFBLK | 0644, 0));
++	ASSERT_EQ(-1, mknod(file1_s1d3, S_IFBLK | 0644, 0));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
+ 				    "fs\\.make_block", dir_s1d3));
+@@ -7847,7 +7847,7 @@ TEST_F(audit_layout1, make_sym)
+ 
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+ 
+-	EXPECT_EQ(-1, symlink("target", file1_s1d3));
++	ASSERT_EQ(-1, symlink("target", file1_s1d3));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.make_sym",
+ 				    dir_s1d3));
+@@ -7865,7 +7865,7 @@ TEST_F(audit_layout1, refer_handled)
+ 
+ 	enforce_fs(_metadata, LANDLOCK_ACCESS_FS_REFER, NULL);
+ 
+-	EXPECT_EQ(-1, link(file1_s1d1, file1_s1d3));
++	ASSERT_EQ(-1, link(file1_s1d1, file1_s1d3));
+ 	EXPECT_EQ(EXDEV, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.refer",
+ 				    dir_s1d1));
+@@ -7889,7 +7889,7 @@ TEST_F(audit_layout1, refer_make)
+ 		   LANDLOCK_ACCESS_FS_MAKE_REG | LANDLOCK_ACCESS_FS_REFER,
+ 		   NULL);
+ 
+-	EXPECT_EQ(-1, link(file1_s1d1, file1_s1d3));
++	ASSERT_EQ(-1, link(file1_s1d1, file1_s1d3));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.refer",
+ 				    dir_s1d1));
+@@ -7986,7 +7986,7 @@ TEST_F(audit_layout1, truncate)
+ 
+ 	enforce_fs(_metadata, ACCESS_ALL, NULL);
+ 
+-	EXPECT_EQ(-1, truncate(file1_s1d3, 0));
++	ASSERT_EQ(-1, truncate(file1_s1d3, 0));
+ 	EXPECT_EQ(EACCES, errno);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd, "fs\\.truncate",
+ 				    file1_s1d3));
+@@ -8061,7 +8061,7 @@ TEST_F(audit_layout1, mount)
+ 	enforce_fs(_metadata, LANDLOCK_ACCESS_FS_EXECUTE, NULL);
+ 
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, mount(NULL, dir_s3d2, NULL, MS_RDONLY, NULL));
++	ASSERT_EQ(-1, mount(NULL, dir_s3d2, NULL, MS_RDONLY, NULL));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 	EXPECT_EQ(0, matches_log_fs(_metadata, self->audit_fd,
+diff --git a/tools/testing/selftests/landlock/net_test.c b/tools/testing/selftests/landlock/net_test.c
+index 563e2214390b..51bcb4740dde 100644
+--- a/tools/testing/selftests/landlock/net_test.c
++++ b/tools/testing/selftests/landlock/net_test.c
+@@ -1361,11 +1361,11 @@ TEST_F(protocol, tcp_fastopen)
  	}
  
- 	/* No Landlock denial. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
+ 	if (restricted) {
+-		EXPECT_EQ(-1, read(client_fd, &buf, 1));
++		ASSERT_EQ(-1, read(client_fd, &buf, 1));
+ 		EXPECT_EQ(ENOTCONN, errno);
+ 	} else if (self->srv0.protocol.domain == AF_UNIX &&
+ 		   self->srv0.protocol.type == SOCK_STREAM) {
+-		EXPECT_EQ(-1, read(client_fd, &buf, 1));
++		ASSERT_EQ(-1, read(client_fd, &buf, 1));
+ 		EXPECT_EQ(EINVAL, errno);
+ 	} else {
+ 		EXPECT_EQ(1, read(client_fd, &buf, 1));
+@@ -2261,7 +2261,7 @@ TEST_F(mini, ruleset_with_unknown_access)
+ 			.handled_access_net = access_mask,
+ 		};
  
- 	EXPECT_EQ(0, close(fd));
+-		EXPECT_EQ(-1, landlock_create_ruleset(&ruleset_attr,
++		ASSERT_EQ(-1, landlock_create_ruleset(&ruleset_attr,
+ 						      sizeof(ruleset_attr), 0));
+ 		EXPECT_EQ(EINVAL, errno);
+ 	}
+@@ -2284,7 +2284,7 @@ TEST_F(mini, rule_with_unknown_access)
+ 
+ 	for (access = 1ULL << 63; access != ACCESS_LAST; access >>= 1) {
+ 		net_port.allowed_access = access;
+-		EXPECT_EQ(-1,
++		ASSERT_EQ(-1,
+ 			  landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
+ 					    &net_port, 0));
+ 		EXPECT_EQ(EINVAL, errno);
+@@ -2316,7 +2316,7 @@ TEST_F(mini, rule_with_unhandled_access)
+ 		if (access == ruleset_attr.handled_access_net) {
+ 			EXPECT_EQ(0, err);
+ 		} else {
+-			EXPECT_EQ(-1, err);
++			ASSERT_EQ(-1, err);
+ 			EXPECT_EQ(EINVAL, errno);
+ 		}
+ 	}
+@@ -2349,12 +2349,12 @@ TEST_F(mini, inval)
+ 	ASSERT_LE(0, ruleset_fd);
+ 
+ 	/* Checks unhandled allowed_access. */
+-	EXPECT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
++	ASSERT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
+ 					&tcp_bind_connect, 0));
+ 	EXPECT_EQ(EINVAL, errno);
+ 
+ 	/* Checks zero access value. */
+-	EXPECT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
++	ASSERT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
+ 					&tcp_denied, 0));
+ 	EXPECT_EQ(ENOMSG, errno);
+ 
+@@ -2414,15 +2414,15 @@ TEST_F(mini, tcp_port_overflow)
+ 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
+ 				       &port_max_bind, 0));
+ 
+-	EXPECT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
++	ASSERT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
+ 					&port_overflow1, 0));
+ 	EXPECT_EQ(EINVAL, errno);
+ 
+-	EXPECT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
++	ASSERT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
+ 					&port_overflow2, 0));
+ 	EXPECT_EQ(EINVAL, errno);
+ 
+-	EXPECT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
++	ASSERT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
+ 					&port_overflow3, 0));
+ 	EXPECT_EQ(EINVAL, errno);
+ 
+@@ -2430,7 +2430,7 @@ TEST_F(mini, tcp_port_overflow)
+ 	ASSERT_EQ(0, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
+ 				       &port_max_connect, 0));
+ 
+-	EXPECT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
++	ASSERT_EQ(-1, landlock_add_rule(ruleset_fd, LANDLOCK_RULE_NET_PORT,
+ 					&port_overflow4, 0));
+ 	EXPECT_EQ(EINVAL, errno);
+ 
+@@ -2549,7 +2549,7 @@ TEST_F(ipv4_tcp, with_fs)
+ 	EXPECT_EQ(0, close(dir_fd));
+ 
+ 	dir_fd = open("/", O_RDONLY);
+-	EXPECT_EQ(-1, dir_fd);
++	ASSERT_EQ(-1, dir_fd);
+ 	EXPECT_EQ(EACCES, errno);
+ 
+ 	/* Tests port binding. */
+diff --git a/tools/testing/selftests/landlock/ns_test.c b/tools/testing/selftests/landlock/ns_test.c
+index 40239b14a854..e4f85c3bbaee 100644
+--- a/tools/testing/selftests/landlock/ns_test.c
++++ b/tools/testing/selftests/landlock/ns_test.c
+@@ -296,7 +296,7 @@ TEST(add_rule_unknown_no_runtime_effect)
+ 	 * CLONE_NEWUTS is a real, known CLONE_NEW* type but was not authorised
+ 	 * by the rule above; deny-by-default applies.
+ 	 */
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ }
+@@ -346,7 +346,7 @@ TEST(add_rule_unknown_no_runtime_effect_setns)
+ 	 * CLONE_NEWUTS is a real, known CLONE_NEW* type but was not authorised
+ 	 * by the rule above; deny-by-default applies at the install hook.
+ 	 */
+-	EXPECT_EQ(-1, setns(ns_fd, CLONE_NEWUTS));
++	ASSERT_EQ(-1, setns(ns_fd, CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 	EXPECT_EQ(0, close(ns_fd));
+@@ -707,7 +707,7 @@ TEST_F(ns_create, unshare)
+ 
+ 	err = unshare(variant->namespace_types);
+ 	if (variant->expected_result) {
+-		EXPECT_EQ(-1, err);
++		ASSERT_EQ(-1, err);
+ 		EXPECT_EQ(variant->expected_result, errno);
+ 	} else {
+ 		EXPECT_EQ(0, err);
+@@ -753,10 +753,14 @@ TEST_F(ns_create, clone3)
+ 		_exit(EXIT_SUCCESS);
+ 
+ 	if (variant->expected_result) {
++		/* Do not ASSERT, as we still need to wait() later. */
+ 		EXPECT_EQ(-1, pid);
+-		EXPECT_EQ(variant->expected_result, errno);
++		if (pid == -1)
++			EXPECT_EQ(variant->expected_result, errno);
+ 	} else {
+ 		ASSERT_LE(0, pid);
++	}
++	if (pid > 0) {
+ 		ASSERT_EQ(pid, waitpid(pid, &status, 0));
+ 		ASSERT_EQ(1, WIFEXITED(status));
+ 		ASSERT_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
+@@ -821,7 +825,7 @@ TEST_F(ns_create, setns)
+ 
+ 	err = setns(ns_fd, variant->namespace_types);
+ 	if (expected) {
+-		EXPECT_EQ(-1, err);
++		ASSERT_EQ(-1, err);
+ 		EXPECT_EQ(expected, errno);
+ 	} else {
+ 		EXPECT_EQ(0, err);
+@@ -949,7 +953,7 @@ TEST_F(ns_stacking, two_layers)
+ 	if (expect_success) {
+ 		EXPECT_EQ(0, unshare(CLONE_NEWUSER));
+ 	} else {
+-		EXPECT_EQ(-1, unshare(CLONE_NEWUSER));
++		ASSERT_EQ(-1, unshare(CLONE_NEWUSER));
+ 		EXPECT_EQ(EPERM, errno);
+ 	}
+ }
+@@ -997,7 +1001,7 @@ TEST(combined_cap_ns)
+ 
+ 	/* CAP_SYS_CHROOT denied (not in allowed capability rules). */
+ 	set_cap(_metadata, CAP_SYS_CHROOT);
+-	EXPECT_EQ(-1, chroot("/"));
++	ASSERT_EQ(-1, chroot("/"));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_CHROOT);
+ 
+@@ -1007,7 +1011,7 @@ TEST(combined_cap_ns)
+ 	 * to pass, so that Landlock's hook is actually reached.
+ 	 */
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+@@ -1040,7 +1044,7 @@ TEST(ns_create_partial)
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+ 	/* User namespace should be denied (no rule). */
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUSER));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUSER));
+ 	EXPECT_EQ(EPERM, errno);
+ }
+ 
+@@ -1117,7 +1121,7 @@ TEST_F(ns_mount_fd, open_tree_clone)
+ 	fd = sys_open_tree(AT_FDCWD, "/",
+ 			   OPEN_TREE_CLONE | OPEN_TREE_CLOEXEC | AT_RECURSIVE);
+ 	if (variant->expected_errno) {
+-		EXPECT_EQ(-1, fd);
++		ASSERT_EQ(-1, fd);
+ 		EXPECT_EQ(variant->expected_errno, errno);
+ 	} else {
+ 		ASSERT_LE(0, fd);
+@@ -1152,7 +1156,7 @@ TEST_F(ns_mount_fd, open_tree_namespace)
+ 			   OPEN_TREE_NAMESPACE | OPEN_TREE_CLOEXEC |
+ 				   AT_RECURSIVE);
+ 	if (variant->expected_errno) {
+-		EXPECT_EQ(-1, fd);
++		ASSERT_EQ(-1, fd);
+ 		EXPECT_EQ(variant->expected_errno, errno);
+ 	} else {
+ 		ASSERT_LE(0, fd);
+@@ -1189,7 +1193,7 @@ TEST_F(ns_mount_fd, fsmount_default)
+ 
+ 	mnt_fd = sys_fsmount(fs_fd, FSMOUNT_CLOEXEC, 0);
+ 	if (variant->expected_errno) {
+-		EXPECT_EQ(-1, mnt_fd);
++		ASSERT_EQ(-1, mnt_fd);
+ 		EXPECT_EQ(variant->expected_errno, errno);
+ 	} else {
+ 		ASSERT_LE(0, mnt_fd);
+@@ -1225,7 +1229,7 @@ TEST_F(ns_mount_fd, fsmount_namespace)
+ 
+ 	mnt_fd = sys_fsmount(fs_fd, FSMOUNT_CLOEXEC | FSMOUNT_NAMESPACE, 0);
+ 	if (variant->expected_errno) {
+-		EXPECT_EQ(-1, mnt_fd);
++		ASSERT_EQ(-1, mnt_fd);
+ 		EXPECT_EQ(variant->expected_errno, errno);
+ 	} else {
+ 		ASSERT_LE(0, mnt_fd);
+@@ -1297,7 +1301,7 @@ TEST_F(ns_create_multi_flag, unshare)
+ 
+ 		err = unshare(CLONE_NEWUSER | CLONE_NEWUTS);
+ 		if (variant->expected_errno) {
+-			EXPECT_EQ(-1, err);
++			ASSERT_EQ(-1, err);
+ 			EXPECT_EQ(variant->expected_errno, errno);
+ 		} else {
+ 			EXPECT_EQ(0, err);
+@@ -1363,7 +1367,7 @@ FIXTURE_TEARDOWN(setns_cross_process)
+  */
+ TEST_F(setns_cross_process, setns)
+ {
+-	int ruleset_fd, ns_fd, status;
++	int ruleset_fd, ns_fd, status, err;
+ 	pid_t child;
+ 	int pipe_parent[2], pipe_child[2];
+ 	char buf, path[64];
+@@ -1425,8 +1429,11 @@ TEST_F(setns_cross_process, setns)
+ 
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+ 	if (variant->expected_setns) {
+-		EXPECT_EQ(-1, setns(ns_fd, CLONE_NEWUTS));
+-		EXPECT_EQ(variant->expected_setns, errno);
++		err = setns(ns_fd, CLONE_NEWUTS);
++		/* Do not ASSERT, as we still need to wait() later. */
++		EXPECT_EQ(-1, err);
++		if (err == -1)
++			EXPECT_EQ(variant->expected_setns, errno);
+ 	} else {
+ 		EXPECT_EQ(0, setns(ns_fd, CLONE_NEWUTS));
+ 	}
+@@ -1480,7 +1487,7 @@ TEST(setns_and_create)
+ 	ASSERT_EQ(0, unshare(CLONE_NEWUTS));
+ 
+ 	/* IPC unshare: denied by NS rule (type not allowed). */
+-	EXPECT_EQ(-1, unshare(CLONE_NEWIPC));
++	ASSERT_EQ(-1, unshare(CLONE_NEWIPC));
+ 	EXPECT_EQ(EPERM, errno);
+ 
+ 	/* setns into current UTS: allowed by NS rule. */
+@@ -1495,7 +1502,7 @@ TEST(setns_and_create)
+ 	 * needed (no capable() call from the kernel for user NS).  Denied
+ 	 * because CLONE_NEWUSER is not in the allowed namespace types.
+ 	 */
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUSER));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUSER));
+ 	EXPECT_EQ(EPERM, errno);
+ }
+ 
+@@ -1542,7 +1549,7 @@ TEST(two_permissions_cap_denied)
+ 	 * fails before the namespace hook is reached.
+ 	 */
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 
+ 	/*
+@@ -1553,7 +1560,7 @@ TEST(two_permissions_cap_denied)
+ 	 */
+ 	ns_fd = open("/proc/self/ns/uts", O_RDONLY);
+ 	ASSERT_LE(0, ns_fd);
+-	EXPECT_EQ(-1, setns(ns_fd, CLONE_NEWUTS));
++	ASSERT_EQ(-1, setns(ns_fd, CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	EXPECT_EQ(0, close(ns_fd));
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+@@ -1605,7 +1612,7 @@ TEST(two_permissions_combined_unshare_denied)
+ 	 * created.
+ 	 */
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUSER | CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUSER | CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+@@ -1712,7 +1719,7 @@ TEST(two_permissions_ns_denied)
+ 	 * in the allowed namespace types, so the Landlock namespace hook denies
+ 	 * it.
+ 	 */
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ }
+@@ -1764,7 +1771,7 @@ TEST(two_permissions_mnt_setns)
+ 	 */
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+ 	set_cap(_metadata, CAP_SYS_CHROOT);
+-	EXPECT_EQ(-1, setns(ns_fd, CLONE_NEWNS));
++	ASSERT_EQ(-1, setns(ns_fd, CLONE_NEWNS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 	clear_cap(_metadata, CAP_SYS_CHROOT);
+@@ -1785,7 +1792,7 @@ TEST(two_permissions_mnt_setns)
+ 	 */
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+ 	set_cap(_metadata, CAP_SYS_CHROOT);
+-	EXPECT_EQ(-1, setns(ns_fd, CLONE_NEWNS));
++	ASSERT_EQ(-1, setns(ns_fd, CLONE_NEWNS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 	clear_cap(_metadata, CAP_SYS_CHROOT);
+@@ -1880,7 +1887,7 @@ TEST(setns_inherited_fd)
+ 		EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 		set_cap(_metadata, CAP_SYS_ADMIN);
+-		EXPECT_EQ(-1, setns(ns_fd, CLONE_NEWUTS));
++		ASSERT_EQ(-1, setns(ns_fd, CLONE_NEWUTS));
+ 		EXPECT_EQ(EPERM, errno);
+ 		clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+@@ -1975,7 +1982,7 @@ TEST_F(ns_audit, create_denied)
+ 	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+@@ -2057,7 +2064,7 @@ TEST_F(ns_audit, setns_denied)
+ 	ASSERT_EQ(0, ioctl(ns_fd, NS_GET_ID, &ns_id));
+ 
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, setns(ns_fd, CLONE_NEWUTS));
++	ASSERT_EQ(-1, setns(ns_fd, CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 	EXPECT_EQ(0, close(ns_fd));
+@@ -2093,7 +2100,7 @@ TEST_F(ns_audit, create_quieted)
+ 	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+@@ -2121,7 +2128,7 @@ TEST_F(ns_audit, setns_quieted)
+ 	ASSERT_LE(0, ns_fd);
+ 
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, setns(ns_fd, CLONE_NEWUTS));
++	ASSERT_EQ(-1, setns(ns_fd, CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 	EXPECT_EQ(0, close(ns_fd));
+@@ -2151,7 +2158,7 @@ TEST_F(ns_audit, quiet_is_per_member)
+ 	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+@@ -2183,7 +2190,7 @@ TEST_F(ns_audit, quiet_unknown_bit_no_effect)
+ 	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+@@ -2212,7 +2219,7 @@ TEST_F(ns_audit, allow_and_quiet)
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+ 	EXPECT_EQ(0, unshare(CLONE_NEWNET));
+ 	/* Quieted member: denied but not logged. */
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+@@ -2270,7 +2277,7 @@ TEST_F(ns_audit, quiet_youngest_layer_wins)
+ 	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+@@ -2306,7 +2313,7 @@ TEST_F(ns_audit, quiet_parent_only_denying_layer)
+ 	EXPECT_EQ(0, close(ruleset_fd));
+ 
+ 	set_cap(_metadata, CAP_SYS_ADMIN);
+-	EXPECT_EQ(-1, unshare(CLONE_NEWUTS));
++	ASSERT_EQ(-1, unshare(CLONE_NEWUTS));
+ 	EXPECT_EQ(EPERM, errno);
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
+ 
+@@ -2502,7 +2509,7 @@ static void test_ns_trace_denial(struct __test_metadata *const _metadata,
+ 		ret = setns(ns_fd, CLONE_NEWUTS);
+ 	else
+ 		ret = unshare(CLONE_NEWUTS);
+-	EXPECT_EQ(-1, ret);
++	ASSERT_EQ(-1, ret);
+ 	EXPECT_EQ(EPERM, errno);
+ 
+ 	clear_cap(_metadata, CAP_SYS_ADMIN);
 diff --git a/tools/testing/selftests/landlock/ptrace_test.c b/tools/testing/selftests/landlock/ptrace_test.c
-index 1553011b0ed1..4fd2b440aa45 100644
+index 4fd2b440aa45..9ae2967b7357 100644
 --- a/tools/testing/selftests/landlock/ptrace_test.c
 +++ b/tools/testing/selftests/landlock/ptrace_test.c
-@@ -345,7 +345,7 @@ TEST_F(audit, trace)
- 	struct audit_records records;
+@@ -205,7 +205,8 @@ TEST_F(scoped_domains, trace)
+ 			EXPECT_EQ(0, ret);
+ 		} else {
+ 			EXPECT_EQ(-1, ret);
+-			EXPECT_EQ(EPERM, errno);
++			if (ret == -1)
++				EXPECT_EQ(EPERM, errno);
+ 		}
+ 		if (ret == 0) {
+ 			ASSERT_EQ(parent, waitpid(parent, &status, 0));
+@@ -219,7 +220,8 @@ TEST_F(scoped_domains, trace)
+ 			EXPECT_EQ(0, ret);
+ 		} else {
+ 			EXPECT_EQ(-1, ret);
+-			EXPECT_EQ(EPERM, errno);
++			if (ret == -1)
++				EXPECT_EQ(EPERM, errno);
+ 		}
  
- 	/* Makes sure there is no superfluous logged records. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- 
-@@ -383,7 +383,7 @@ TEST_F(audit, trace)
- 		EXPECT_EQ(0, matches_log_ptrace(_metadata, self->audit_fd,
- 						getpid()));
- 
--		EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+		ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 		EXPECT_EQ(0, records.access);
- 		/* Checks for a domain creation. */
- 		EXPECT_EQ(1, records.domain);
-@@ -432,7 +432,7 @@ TEST_F(audit, trace)
- 		_metadata->exit_code = KSFT_FAIL;
- 
- 	/* Makes sure there is no superfluous logged records. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- }
-diff --git a/tools/testing/selftests/landlock/scoped_abstract_unix_test.c b/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
-index 33339910dce9..df41da5f2ab0 100644
---- a/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
-+++ b/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
-@@ -363,7 +363,7 @@ TEST_F(scoped_audit, connect_to_child)
- 		!(variant->quiet_scoped & LANDLOCK_SCOPE_ABSTRACT_UNIX_SOCKET);
- 
- 	/* Makes sure there is no superfluous logged records. */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
- 	EXPECT_EQ(0, records.domain);
- 
-@@ -432,7 +432,7 @@ TEST_F(scoped_audit, connect_to_child)
+ 		/*
+@@ -259,8 +261,10 @@ TEST_F(scoped_domains, trace)
+ 		ASSERT_EQ(0, ptrace(PTRACE_DETACH, child, NULL, 0));
+ 	} else {
+ 		/* The child should not be traced by the parent. */
+-		EXPECT_EQ(-1, ptrace(PTRACE_DETACH, child, NULL, 0));
+-		EXPECT_EQ(ESRCH, errno);
++		ret = ptrace(PTRACE_DETACH, child, NULL, 0);
++		EXPECT_EQ(-1, ret);
++		if (ret == -1)
++			EXPECT_EQ(ESRCH, errno);
  	}
  
- 	/* No other logs */
--	EXPECT_EQ(0, audit_count_records(self->audit_fd, &records));
-+	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
- 	EXPECT_EQ(0, records.access);
+ 	/* Tests PTRACE_MODE_READ on the child. */
+@@ -277,7 +281,8 @@ TEST_F(scoped_domains, trace)
+ 		EXPECT_EQ(0, ret);
+ 	} else {
+ 		EXPECT_EQ(-1, ret);
+-		EXPECT_EQ(EPERM, errno);
++		if (ret == -1)
++			EXPECT_EQ(EPERM, errno);
+ 	}
  
- 	ASSERT_EQ(1, write(pipe_parent[1], ".", 1));
+ 	if (ret == 0) {
+@@ -343,6 +348,7 @@ TEST_F(audit, trace)
+ 	int yama_ptrace_scope;
+ 	char buf_parent;
+ 	struct audit_records records;
++	long ret;
+ 
+ 	/* Makes sure there is no superfluous logged records. */
+ 	ASSERT_EQ(0, audit_count_records(self->audit_fd, &records));
+@@ -377,8 +383,10 @@ TEST_F(audit, trace)
+ 		ASSERT_EQ(1, read(pipe_parent[0], &buf_child, 1));
+ 
+ 		/* Tests child PTRACE_TRACEME. */
+-		EXPECT_EQ(-1, ptrace(PTRACE_TRACEME));
+-		EXPECT_EQ(EPERM, errno);
++		ret = ptrace(PTRACE_TRACEME);
++		EXPECT_EQ(-1, ret);
++		if (ret == -1)
++			EXPECT_EQ(EPERM, errno);
+ 		/* We should see the child process. */
+ 		EXPECT_EQ(0, matches_log_ptrace(_metadata, self->audit_fd,
+ 						getpid()));
+@@ -414,12 +422,21 @@ TEST_F(audit, trace)
+ 	ASSERT_EQ(1, read(pipe_child[0], &buf_parent, 1));
+ 
+ 	/* The child should not be traced by the parent. */
+-	EXPECT_EQ(-1, ptrace(PTRACE_DETACH, child, NULL, 0));
+-	EXPECT_EQ(ESRCH, errno);
++	ret = ptrace(PTRACE_DETACH, child, NULL, 0);
++	EXPECT_EQ(-1, ret);
++	if (ret == -1)
++		EXPECT_EQ(ESRCH, errno);
+ 
+ 	/* Tests PTRACE_ATTACH on the child. */
+-	EXPECT_EQ(-1, ptrace(PTRACE_ATTACH, child, NULL, 0));
+-	EXPECT_EQ(EPERM, errno);
++	ret = ptrace(PTRACE_ATTACH, child, NULL, 0);
++	EXPECT_EQ(-1, ret);
++	if (ret == -1) {
++		EXPECT_EQ(EPERM, errno);
++	} else {
++		ASSERT_EQ(child, waitpid(child, &status, 0));
++		ASSERT_EQ(1, WIFSTOPPED(status));
++		ASSERT_EQ(0, ptrace(PTRACE_DETACH, child, NULL, 0));
++	}
+ 	EXPECT_EQ(0, matches_log_ptrace(_metadata, self->audit_fd, child));
+ 
+ 	/* Signals that the parent PTRACE_ATTACH test is done. */
+diff --git a/tools/testing/selftests/landlock/scoped_abstract_unix_test.c b/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
+index df41da5f2ab0..4c7f9c102d50 100644
+--- a/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
++++ b/tools/testing/selftests/landlock/scoped_abstract_unix_test.c
+@@ -122,7 +122,7 @@ TEST_F(scoped_domains, connect_to_parent)
+ 		if (can_connect_to_parent) {
+ 			EXPECT_EQ(0, err);
+ 		} else {
+-			EXPECT_EQ(-1, err);
++			ASSERT_EQ(-1, err);
+ 			EXPECT_EQ(EPERM, errno);
+ 		}
+ 		EXPECT_EQ(0, close(stream_client));
+@@ -132,7 +132,7 @@ TEST_F(scoped_domains, connect_to_parent)
+ 		if (can_connect_to_parent) {
+ 			EXPECT_EQ(0, err);
+ 		} else {
+-			EXPECT_EQ(-1, err);
++			ASSERT_EQ(-1, err);
+ 			EXPECT_EQ(EPERM, errno);
+ 		}
+ 		EXPECT_EQ(0, close(dgram_client));
+@@ -417,7 +417,7 @@ TEST_F(scoped_audit, connect_to_child)
+ 	ASSERT_EQ(1, read(pipe_child[0], &buf, 1));
+ 	err_dgram = connect(dgram_client, &self->dgram_address.unix_addr,
+ 			    self->dgram_address.unix_addr_len);
+-	EXPECT_EQ(-1, err_dgram);
++	ASSERT_EQ(-1, err_dgram);
+ 	EXPECT_EQ(EPERM, errno);
+ 
+ 	if (should_audit) {
+@@ -762,7 +762,7 @@ TEST_F(outside_socket, socket_with_different_domain)
+ 		if (variant->child_socket) {
+ 			EXPECT_EQ(0, err);
+ 		} else {
+-			EXPECT_EQ(-1, err);
++			ASSERT_EQ(-1, err);
+ 			EXPECT_EQ(EPERM, errno);
+ 		}
+ 		EXPECT_EQ(0, close(client_socket));
+@@ -939,7 +939,7 @@ TEST_F(various_address_sockets, scoped_pathname_sockets)
+ 			      &stream_abstract_addr.unix_addr,
+ 			      stream_abstract_addr.unix_addr_len);
+ 		if (variant->domain == SCOPE_SANDBOX) {
+-			EXPECT_EQ(-1, err);
++			ASSERT_EQ(-1, err);
+ 			EXPECT_EQ(EPERM, errno);
+ 		} else {
+ 			EXPECT_EQ(0, err);
+@@ -954,7 +954,7 @@ TEST_F(various_address_sockets, scoped_pathname_sockets)
+ 			     &dgram_abstract_addr.unix_addr,
+ 			     dgram_abstract_addr.unix_addr_len);
+ 		if (variant->domain == SCOPE_SANDBOX) {
+-			EXPECT_EQ(-1, err);
++			ASSERT_EQ(-1, err);
+ 			EXPECT_EQ(EPERM, errno);
+ 		} else {
+ 			EXPECT_EQ(1, err);
+@@ -965,7 +965,7 @@ TEST_F(various_address_sockets, scoped_pathname_sockets)
+ 			      &dgram_abstract_addr.unix_addr,
+ 			      dgram_abstract_addr.unix_addr_len);
+ 		if (variant->domain == SCOPE_SANDBOX) {
+-			EXPECT_EQ(-1, err);
++			ASSERT_EQ(-1, err);
+ 			EXPECT_EQ(EPERM, errno);
+ 		} else {
+ 			EXPECT_EQ(0, err);
 
 -- 
 2.56.1
