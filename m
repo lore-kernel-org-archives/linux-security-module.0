@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797959810;
-	b=3bcCiOQldJwBdBTzMjTPabYwClOngi1yytmcI0luYk6j2LVUxNYHvfN0CvdvGbCuD9Uh
-	 nLzZSy3v46YCxU4tPu896nrVKD+GkP/VCzQxZvwNP1+hg9MPI7SWy7C7AVquO6WxvfcDl
-	 YUMFWsiFqvzdB7uffZX4ydhiuB0GEssKIDDqSvKtymTAWkCAZCkOKvaWLqtYVUdfTlHm/
-	 4EsimvBBfZjPaVAvtLk3UrglnSma6Nz3/WP98DXryY19xWaT+UE9PKT2D6RK385HKtNLN
-	 SD6TbMrSMdXs3l2HgnrgnBAm0aDnuJO3gMUhBFdo8QyHsNViSn/dpCW6u+6T602eS/w==
+	t=1797960132;
+	b=ulR1C7UNE6RP8YpMaV3xqUF1WZZJP1bxyNU/JfqEyL//fLcbt00KfXWq+iXi+Bx2pXhV
+	 HAow5XDbaDWkJrW1A4MU6wBDrHHOqKW4BiAci1Xt3kJLji1js5RFRGvuu13zKZp244QDY
+	 I0YKEu7YcREui+WpqTC5Tfma4qnEQytVtYJJAyNTJQ3H5l/SNxYIURRm3xQZ4DrmQTzFW
+	 OwHekzbPpJlAYrFKKGaHQx0q1GdHtLLdxCsRDklIPIvG5UvicZf9POfaYZCMwqqfAXIlc
+	 XmtojRSylXBUXX2l+nJL32Tcm8Zv/zHgwVi2QsFhMqMH9un49DdhIqXVA22NpWSAEqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797959810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960132;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=aMo7/trgsT8GbOPiBvgE+PcUfF3HJU3KP7sPpngzr3Q=;
-	b=tG18HAUb3HbY0hzqL1V1mmjSG9H0I/aVQStTH0UhVcy5V1dMbT1KXubUkbnSAhjOdaUC
-	 nMnZVCxuzcQotPHjoUOkdHJkAEyQeAmJXOcYsEMhVVL1vN0DxRT9ZdVvha0E7+gKX/YHX
-	 Hrw6FGBcPI8DmgxawIOtMnu+1m9jfrv57Yay97fJwYYah8N/1yYTHoAZaEfSvhpcEc2aw
-	 T4B6fjU3h4gluu4oYjtaePbIhdqT/uBeZKwOczfnT9F+/lXOWdCTJ8nMdOBBuswVcprbX
-	 73RViaQfN8Sri6I89KL8HUH6mRWyTn90Idx7SVHjN2iHiTjMxCt2w3qwlbm9vAMSTGQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=dhBCAw1BJesZ4vneOOfr1BtJPvIabSOA/RBCENXFyNA=;
+	b=oUr5TGKwqDBZ8mCNlYGQs7JknVhRqgSY6jhZvaDx1TQxQy2vJVMfwUouAv2CCbNJ9sHL
+	 3jofyXJPh7vQxYUojtz02QvS8aV99trthVCM6huCKwplPvIkD0fpSp0LMakl7SXQRGo2H
+	 W2wzih+2Z5qNbk1cmgAzpbhc8yKUvVFhU9BdtZ5hpzTxi98QgNI13e3UMoBmyesUJhmJQ
+	 6JcnSDvDzCq/fBWgz5mPs7jVtAO4qDYe5swNP8uxznG2ORN+dvbCNbUlOjgZRVC9tDnkb
+	 an0gElD57ctcfLE5f/QCUSyN0NPm4iRvxwxakcppIkStOYMEHs02gRijT3h3tPBDXsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9j8pSqI;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CqjHQnG4;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F07606A339
-	for <linux-security-module@vger.kernel.org>; Tue, 22 Dec 2026 17:16:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30F07606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B11606A68B
+	for <linux-security-module@vger.kernel.org>; Tue, 22 Dec 2026 17:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B11606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9j8pSqI
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso7250615e9.2
-        for <linux-security-module@vger.kernel.org>; Tue, 22 Dec 2026 09:16:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CqjHQnG4
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so8697935e9.3
+        for <linux-security-module@vger.kernel.org>; Tue, 22 Dec 2026 09:22:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797959808; x=1798564608; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797960131; x=1798564931; darn=vger.kernel.org;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aMo7/trgsT8GbOPiBvgE+PcUfF3HJU3KP7sPpngzr3Q=;
-        b=M9j8pSqIPybVVeeILASjHn1cKDG1gLH28fY+jrcpcQo0qQBTOBTmWNxDbs15yadwNT
-         wBSZN/7F/uuCRvtUu2EPYCNHMiv8jJZyV0QccjzwDxF9eStFhf5HloHTu3OEAeq12Lnd
-         bG31BWdN49/3wVYk6uCmao1pmfqtuBuQpFO1ZSzodgXRH24Yt5HMX4g9peuQDCthb0sc
-         o7Sk/LpKkljJ+WN55qySNSI0h4jSnfYbxbA2wHYyglWRV4mc0q6kPLLPi53Ks+W+g+IS
-         kwoD8Z2y77OvKYnSyTuSfRcI86LfNkD2Lq1UTxEdw7D6OiYH4ZEdXt8frgvWFlCx2slB
-         v2Cw==
+        bh=dhBCAw1BJesZ4vneOOfr1BtJPvIabSOA/RBCENXFyNA=;
+        b=CqjHQnG4/sd4U+Kirpl/UAOYSQoJXS+BDeXfxSmnaSn55x5scl/ya53tq/hzCVm/Ed
+         ct07kdlx0oZkCMoVGKVljhpspvY7bOziWWOb+o/h9MVylaITVUzY2eVppzhYltmdKcpD
+         NSjlsMw6Y1rUWrO9sOZ0kJdui4zz2wqJoBnc3VGFL7Tcu4oz2idVyfepzRiOpli3+fAk
+         myrcNw5dQVL7+Z9+hI+qp4IFYkjzUxwTsUJZHw3QmH2YehBZ+5iSYrDwtF2K1/QepjRg
+         ijMrRVc7vAQd45F2pxOPzzweF8kqm4FxrixW4LCSC2TDzfrLlmpt8J7fp1fcMcBB+kc/
+         Q3pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797959808; x=1798564608;
+        d=1e100.net; s=20260707; t=1797960131; x=1798564931;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=aMo7/trgsT8GbOPiBvgE+PcUfF3HJU3KP7sPpngzr3Q=;
-        b=Hd1C+woGsZn9wOINJYrBgPHWOzQ2lXcDmXwb5cIrK+eV5KzIMkcj1OtcR2ICe8hk1z
-         vtEd1/0EDIsDuVHssw7UzHKArXJK3OndFqjkz6IBE2YHAdTyH7mr8/qAWqyiKbJdC/35
-         mExRWVgBGA/tN3UZuqQZ+XXkssuQEM0fDoTb8edXOBzmr36YGLOWOfH829gZdflXKWim
-         bTqyf8jBYm+hv2jW5YKzHckWzOAZgPvC1EETFSpaopdKQldIbmkMWxrYpKP7CPhKx+cu
-         3SgS9Xz97Wk7UmjGKW0ScCNpwyfffagMCXRltd0qntIJfzc/cMg3tMDss9hkoAgA3O8j
-         Ev4g==
-X-Forwarded-Encrypted: i=1; AL+hErG3QC0iDcyeVcT1PD721CGr5DutgAGT7gRY5+j3zFFW5aojAm41nfp6UgQ/ih2Rz9KrCw4+FNYyo7Pu77YaObFh8Nxc7DI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmN0rl/7T4TucCm9znc41LGj7JdXFuBkHxTD+d/bxsaNLQCthp
-	x1qzrpYaDKc0Jph58d0iWQNVnrO8uS7XPrSSZrCarhGPt/P2AYvKBiWI
-X-Gm-Gg: AZFdTZdxfE+r7OgIaKTLit+3cpUVdSoZ4+ZMNiA7fAHWMzRVl95+sL3HIho4E889G8W
-	ABm6FxGgJgrHNIR2Q5norz5VsnLYEXO6+pBVbYAH+84mNUzyv2IjBluDd+3qjnACrCjSFeYcXdt
-	6BH592d3ywS71VJlJFvriUh7koER29h/VWkC9oWWJDoxj7iatYqe5NpJtyugrYTe3sMeyBprNj1
-	2BVnM2riiuw0UJtqnFHlxRlCPETYGjU/9u/JtfwlAGrUmaTGAqQ0HIrQ+A898j6laRTgRVqATRk
-	wVxLBZjVXY6WhKGwXRuKZZ/z8KM36ck8goJeSh0d0Clg/1CdANZtvuqwnrlATy/VCqCFjplqnpr
-	Mj9b30+ad+L2SBCc31Jjd9G0szTLn5dW8dbc3OPfXGJP/bJ+T4U9x5VllKXiFhOOkQhm8/Vh01l
-	IetEFjDCTLB2j0cpGjxKnPed9qOpPFMG/A4lDBOpbh0kh4KkyzmIqmNZzwgP4hYhtQ3lvvHyOWV
-	RaJ2sokSDQ+hYQ0xr4j2szWKXSz6GHbLzBKnb4+6hRKfFr//A20e3VhTMiujxsGCy5il50M8azl
-	EGhp269SBOJGCTDVRmgulng2rW5K8s4U/KAG7tgspFrzQxNGTDw6TKHpq2kPFdJYl5SXZt66C4U
+        bh=dhBCAw1BJesZ4vneOOfr1BtJPvIabSOA/RBCENXFyNA=;
+        b=BPFWcNQXuZrbe4Lp3LMOWizc3qa9IS/T32BsbtqeS+CJQFMAub1eSqStXA7Tr3wz0l
+         1dxjMjxeK2wogcicerJT/JLw85JaO3ysLE+bdRNIPTqKYM1gov8HudCVS7p+3EsNolhV
+         U9FSQ6l3iw7ptUwjjElu/jzedYgnJJBI4Em71kJnYFd1MtaEIxOxQsyKGopnmgdDLHBs
+         puHx6mkzRMB/hC1HoDkH31gxRF9CED0ByO40P0oeMsLS1/zjDTq0vdMOT+aY8IiCko1c
+         5v3WPI4DuO4Sr1Rcmg3T78eMujUkwwUNoo4wyADLlVLTNthHW+pLiaKhEinIQwS0NeG7
+         l6ug==
+X-Gm-Message-State: AB4q+uHkDjHfs0W2ThArD7JQLimVjrCWieNoVUIys1r3ogH07ZqrhsH3
+	WwSWRy9qfz8w+DLvpS1CjlwD8//hY+TY8r0qCpGaikvIimy+n44MyYvK
+X-Gm-Gg: AZFdTZdW4l5R1TNRTspwSOmErcLsw0n4Fb8vlBYGAKONidErSk+CvGXjijKySNYYXE+
+	GF7raZdGp/WvN4djgLjhKQ+D60YjWi/iHefLofjubY6MH6DnGrSwz1BArLHpUOyLGPiQBe4DdkV
+	FOKOpfZy/X6HMDTMZnt1CQj/bk4hBUkfTYwV8ADoBmf1pncLJoMi2NmMDpqD68wSYQy6Fzinrnj
+	ZGgDvJvLNAJTazVkYg+z/mHG/2I+Do7MJ3Au67y76vdZAhO2/pAmpi9mHMR3aYd3P6q9d6TETt0
+	6td9FisbRTtLPvVMjgGjaqT+WbGjoPnGpWYDhSvMZzSlDknmh+gTAtuc7zTMb6uy1cuZEi19FwK
+	pvw7PnkHqIY0Cm+ZCRB6RTwSZiqU/0l+yddvGOiNePFFjuhW4G4ALeZaC5Qj4M22X6rxWa9zvOl
+	PdVHv6ioK07c29oK4hSMCzC3mvRkPbCmc3EPxXmwwrzCfB8dZs677VOQAD4RpHag6+Nd3/uHsgI
+	DV3zdX58To7KQDn3Kjcv/pcDZ4HIW1UfjuXIooPEZpDR0McxJUCSNF24ZCp6ayWH1h8SnYjCIfG
+	r1AFBUcP3yxw8g9KJMCv3tWWtCZ874k878MrXzJG21ZExo6riWmCVUm902QoZFRXbBm5rPjC4G0
 	=
-X-Received: by 2002:a05:600c:4ecc:b0:4bd:b9c9:557 with SMTP id 5b1f17b1804b1-4bdcf8d71damr56231725e9.23.1797959808360;
-        Tue, 22 Dec 2026 09:16:48 -0800 (PST)
+X-Received: by 2002:a05:600c:4e54:b0:4bd:c354:387f with SMTP id 5b1f17b1804b1-4bdcf8be555mr47625955e9.27.1797960130554;
+        Tue, 22 Dec 2026 09:22:10 -0800 (PST)
 Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm300639805e9.14.2026.12.22.09.16.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm197883055e9.1.2026.12.22.09.22.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:16:48 -0800 (PST)
-Date: Tue, 22 Dec 2026 18:16:46 +0100
+        Tue, 22 Dec 2026 09:22:10 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:22:08 +0100
 From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
-To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>
-Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-security-module@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org
 Subject: Re: [PATCH v2 26/27] selftests/landlock: Use EXPECT for closing FDs
  and stopping threads
-Message-ID: <20261222.ab2965209a8b@gnoack.org>
+Message-ID: <20261222.ff55a343d80e@gnoack.org>
 References: <20261104-selftests-refactor-v2-0-c52f23f7ce33@gmail.com>
  <20261104-selftests-refactor-v2-26-c52f23f7ce33@gmail.com>
- <20261204.iJah2viiboov@digikod.net>
+ <sashiko-outbox-198097@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -106,12 +101,11 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204.iJah2viiboov@digikod.net>
+In-Reply-To: <sashiko-outbox-198097@kernel.org>
 
-On Fri, Dec 04, 2026 at 06:08:14PM +0100, Mickaël Salaün wrote:
-> On Wed, Nov 04, 2026 at 10:09:12PM +0100, Günther Noack wrote:
+On Wed, Nov 04, 2026 at 09:19:56PM +0000, sashiko-bot@kernel.org wrote:
 > > diff --git a/tools/testing/selftests/landlock/tsync_test.c b/tools/testing/selftests/landlock/tsync_test.c
-> > index 2b53596c986e..aff973ba4735 100644
+> > index 2b53596c986e0..aff973ba4735b 100644
 > > --- a/tools/testing/selftests/landlock/tsync_test.c
 > > +++ b/tools/testing/selftests/landlock/tsync_test.c
 > > @@ -152,10 +152,10 @@ TEST_F(multi_threaded, restrict)
@@ -126,12 +120,14 @@ On Fri, Dec 04, 2026 at 06:08:14PM +0100, Mickaël Salaün wrote:
 > > +	EXPECT_EQ(0, pthread_cancel(t2));
 > > +	EXPECT_EQ(0, pthread_join(t1, NULL));
 > > +	EXPECT_EQ(0, pthread_join(t2, NULL));
+> >  
+> >  	/* Checks the no_new_privs state of the sibling threads. */
+> >  	EXPECT_EQ(variant->expected_no_new_privs, no_new_privs1);
 > 
-> Could you leave the ASSERTs here? If cancellation fails, the join can
-> wait forever. If the join fails, we can't safely check the no_new_privs
-> value written by the worker.
+> [Severity: Medium]
+> In TEST_F(multi_threaded, restrict), no_new_privs1 and no_new_privs2 are
+> declared uninitialized on the stack and passed to the idle() threads:
 
-OK, undoing that for the cases in tsync_test.c (which all use
-phtread_cancel()).
+(Gets addressed with Mickaël's suggestion on the parallel thread)
 
 –Günther
