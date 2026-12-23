@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.32.46.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027422;
-	b=V2NR40XrP8P+FHqep+pw0jUFdwOgwhGYx1L7TVGJxXwxefwG03QLEGCXDx2rjnfk98r7
-	 +theCYuTe9wDr33L56pFADndtKt59rVHJlIQx/2slbRKA+idM7ZmBQ17yWU1OEd2K/gOH
-	 0KkBTf942QNLe6l3DiE9WOVL6hlYSc0tblfg+ycQsAEA2jk4ztvGxLodTxpwp75d3SH6e
-	 gSUA0CnBrldNpphZP7Yc06L5vocHfCj671BHBPeD78RbEgvgIP33HAzqdutyZ9D1cb9ot
-	 Ft0OF2+hPUAOYN4DNhM0KzNi6DjuUdKIDVSVuUSyP+qr/0RqrBaZ4Q/LTVZpkQIk+UQ==
+	t=1798027911;
+	b=KbsRfhOKjQhmy5KdK+v4Rslfdr2+EBdYduQXzgAQjp1lrUTKN3aNkOwjOEJOgwOPJCo1
+	 Hf6hbXLKHubbkKuV4s7HBRkqoaJCv7NhQV+QOcNDScANK2tXZWcT3mgyTwauJ+y9NJp3t
+	 44uo/MNOdemiU2aTs0eYzfvp2M3ZGoS0c9SO7UCZrQ2C+ya9wXwjPdc9XaubZEsWgX7iG
+	 MYZ0ldZHcNbF/C2EnJA2upJkKzIba0IAcbZCQVEYC6ptlf6wwtVV4VQA+XZhjGsFBqI5p
+	 Azeo/PHJEs/s4wq32laSU1W43tJho1Dx0j+SZXVSv9PIF1tnN9mPyJ43CsqdAnNrt9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027422;
-	h=DMARC-Filter:Received:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy:DKIM-Signature:x-ovh-tracer-id:
-	 X-VR-SPAMSTATE:X-VR-SPAMSCORE:X-VR-SPAMCAUSE;
-	bh=yvlxMeH+u0Wv1f++GQsbgVfntc+p6z38EMi7EFTMQQ8=;
-	b=EAh7B7EywsB38dubmGcUJUs9PBjNnoToswtLiaBJCVCAB/a6AHLr/5D4LhX7Px7iMTnK
-	 0I1a5yzj28SsC8utKZuT6+goOkBkCgoNmcd+bIDlgi7LDVaeI4/sNKaxTg6CviQGpXM+9
-	 ixHZ15H5Qi1+tSUKy616dTyvBZz+Nw4pjGidF5jPY60qjMhEa7eNkrtgOagIZFWMQmzwD
-	 8lgSrCeVX6MfVUtK1+eYNYEwL8d388kbmDQmtrShOyTIAkWw39jTy2fKwn50ho+fK+Mgu
-	 q+d7pk0/zRIrC19uMT3cYc+vkEOgLyXR37DWWcLOag3kygZPziLmW3T1BUp8ZtlokEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027911;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wZXvywUbzatccBFN9igBfg04uHTy2GWMN9wgdIuk9r4=;
+	b=d3yBRRprf6KYMvV+NrL0bxNEF6ZaiXwcHCo6A69znG2rn7LzRlbMN6DQeHQK8z/jkTN4
+	 R92TUFu+fpxuIArn/otFwX9mKnUMESNA6OLeBQCw6x0FYuGuTVhJAYuCcK6QnxQzDr4qH
+	 FqdpEnMWCk7zMtyjHBtS95hqO2sqiJ8gLzAut4tdMbrGscOe9tt20IFbQlyVVQrAwikse
+	 iEy61O880If5eDfZqWD4sqAUa7fd4BF+HCnboFy9A2WqzX3c6UjdtLp1FFnFuQHnL07sX
+	 dSnGIUsjq3PR9Z3MOWqJjjWGD/uRYmRqcJkSKxs4PVCj0yDU9FrNf1rGbiFJyUUYY0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=buffet.re;
-	spf=pass smtp.mailfrom=buffet.re;
-	dkim=pass header.d=buffet.re header.i=@buffet.re header.a=rsa-sha256 header.s=ovhemp1250268-selector1 header.b=nEM6c07V;
-	arc=none smtp.remote-ip=213.32.46.72
-Received: from 5.mo17.mail-out.ovh.net (5.mo17.mail-out.ovh.net [213.32.46.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JNHXdOal;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89FC606A333
-	for <linux-security-module@vger.kernel.org>; Wed, 23 Dec 2026 12:03:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C89FC606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buffet.re
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buffet.re
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413D6606A339
+	for <linux-security-module@vger.kernel.org>; Wed, 23 Dec 2026 12:11:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 413D6606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=buffet.re header.i=@buffet.re header.a=rsa-sha256 header.s=ovhemp1250268-selector1 header.b=nEM6c07V
-Received: from director4.derp.mail-out.ovh.net (director4.derp.mail-out.ovh.net [79.137.60.37])
-	by mo17.mail-out.ovh.net (Postfix) with ESMTPS id 4jvVyC1M2zz81nx;
-	Wed, 23 Dec 2026 12:03:30 +0000 (UTC)
-Received: from director4.derp.mail-out.ovh.net (director4.derp.mail-out.ovh.net. [127.0.0.1])
-        by director4.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
-        for <davem@davemloft.net>; Wed, 23 Dec 2026 12:03:30 +0000 (UTC)
-Received: from DAG5EX1.emp3.local (unknown [10.108.54.89])
-	by director4.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jvVyB2TCcz1xyd;
-	Wed, 23 Dec 2026 12:03:30 +0000 (UTC)
-Received: from [10.0.1.3] (88.142.38.18) by DAG5EX1.emp3.local (172.16.2.51)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 23 Dec
- 2026 13:03:29 +0100
-Message-ID: <93a30b4b-b0d0-405c-9e73-2c52e8d140df@buffet.re>
-Date: Wed, 23 Dec 2026 13:03:28 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JNHXdOal
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-58688320465so2129462b6e.1
+        for <linux-security-module@vger.kernel.org>; Wed, 23 Dec 2026 04:11:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798027910; x=1798632710; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wZXvywUbzatccBFN9igBfg04uHTy2GWMN9wgdIuk9r4=;
+        b=JNHXdOalM9nAGoqCnZMMhMQF42ioCyRvtlhK0kF2l6EI0eF7unehu13rOwqoa7txik
+         q7u2lylsBvpP2zMfqLfs1B2XHnQM0AMF76YdUymZKjk71QS9HGj5xT4QuZIu6YQRSBDY
+         xiY8R1+bz/rx/zqnwR2q7pKXHXj1qiQiIyguHhqxETFICJxwqvlWEP2D6KwfPuVU3IOh
+         HeMfdcoCp5tRMC66cxLIX1kz0nXoYsadZvqG7APlm/2/nyzqTTF+dl+pKgiMKW8T2W+2
+         sRv7mjeziQT5cSprirZAcYi6Vd53UR3RP2Wu4+KCfUBfYY0A6Vb5hwkKv4BaVAddHjfS
+         0DzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798027910; x=1798632710;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wZXvywUbzatccBFN9igBfg04uHTy2GWMN9wgdIuk9r4=;
+        b=TsBOplSZkmVkkRkgMfqBYB9M7mf9fAtYV9UMIHUS4bq5ABecWVzJwZiydLUlnxAPdH
+         ANtTAwmP7zuLF/akzyYHGHqfbwLSI1B9smb4GFFhWBzOlmyC2UZ2OvMMFFqunWn+90Ti
+         eA34Ia4+i2g0BUJ2df7Kn0USG/1Yo0W6QR3aXHGYgB1wN+dJpif1593K61vVJuJExJDx
+         NC4p4SYXIUWmDLTEVA1P8/CoucHBlIydp6apElZEt6y15Kf/pqISPUgW8fs9Y8Pf0CAF
+         xNZXYfAD8iBtJlHxKPNjjGciFN+rGCeEa7mZHqWtE0J2wfku5V3526JBCmuCzYCxHbyH
+         OTqw==
+X-Forwarded-Encrypted: i=1; AL+hErFOBctNHJhtnlKhJLUei95HhFbT/uuQqmHE4wul1ZVmb/ck2VEQ3eUakB4ub+s31bE16OAx6Qt4bCBma/b6JBU34TqVWic=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8iPARuvN/c4nQAJvnlV5u+sEU0C9GdEsSTMBL6ZlGL2JF+sYm
+	M5J+3YVeuARq2Bo8kO7YVqxBpkLQn1+AAzeEWkizm57+p8OKH4VX1zl8dMxR3OSaUvoWRRiufFB
+	zj7XS7aWLT9u7dHmBrISJyMR6rOGMvg==
+X-Received: from iowa7.prod.google.com ([2002:a05:6602:1487:b0:9ea:d3e5:958d])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:3084:b0:574:54c:4dfb with SMTP id 5614622812f47-5899d7b3ff0mr4013143b6e.15.1798027909856;
+ Wed, 23 Dec 2026 04:11:49 -0800 (PST)
+Date: Wed, 23 Dec 2026 12:11:47 +0000
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,88 +75,136 @@ List-Subscribe: <mailto:linux-security-module+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 2/2] selftests/landlock: Add UDP autobind race
- regression test
-To: Beomseok Kim <dilddream31@gmail.com>, <mic@digikod.net>,
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>
-CC: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge
- E. Hallyn" <serge@hallyn.com>, "David S. Miller" <davem@davemloft.net>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	<linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<netdev@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<edumazet@kernel.org>
-References: <20261213014811.637568-1-dilddream31@gmail.com>
- <20261213014811.637568-3-dilddream31@gmail.com>
- <CAGC3ukT8POOEXwMASE4+Ld6fjksK2cTUSw6GUU28vC2NouZVdg@mail.gmail.com>
-Content-Language: en-US
-From: Matthieu Buffet <matthieu@buffet.re>
-In-Reply-To: <CAGC3ukT8POOEXwMASE4+Ld6fjksK2cTUSw6GUU28vC2NouZVdg@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CAS3.emp3.local (172.16.1.3) To DAG5EX1.emp3.local
- (172.16.2.51)
-DKIM-Signature: v=1; a=rsa-sha256; d=buffet.re; s=ovhemp1250268-selector1;
- c=relaxed/relaxed; t=1798027410; h=from:to:subject:date;
- bh=yvlxMeH+u0Wv1f++GQsbgVfntc+p6z38EMi7EFTMQQ8=;
- b=nEM6c07VVpnAQi/KS/MgQr07LKMPt/PqCD07sqNUDGR+fjJslqY3kThMjaAjvIqH7IP0rb1G4u6TjlYxqPd4tsoHK/sepzr7Lv/LdnEdZLmU3w1zB+jGe9lM+Ndgn8kxYQnJbd/jUxpc3nsgjLXvmEjffRHCmdbxR+tJonB6IWFsr8GFPjEP/1nVwOH0WtDDNK2xzxkTMqeH9arL9jf3HmX9BMLyNQIm4k+U02aALx3hT6I2wTRQM2KSWEpZozzMZfo4HDx3k/0yFr7N7Fpwy2QuG8KO7jTqkDOLsqW2zl+8F2i4pf0wfNpSuKPxwArE2GOym8ud4PVn/SkIW1v2QQ==
-x-ovh-tracer-id: 13299692650068992702
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTF9SGJjxmphrF2voVa28ZM/uXXrqHD4KtEHewnnuGkSEvtmy4QXX9LME9NkWmKEBw+iMJr2p+jV2wniUWPQJG4Dw40yziJyBqurAm3AMSnOaZYtm7G/UW/6/7Ke6USeCPeWwtUJNfweg0KNPEIewoBEQAUuPpeyqjQDt3urB5sw52ZLggFYbus49wBN172oRWZ8jqVADiifyXt1vr08TWvvoI8Oo9MYi/qKDvR7Mo/IrK7d3OP0EUuJnT7gVIrObx9XDd28HqX40GmipMhZ98JoIGpsM80uAnLvI8uK8zkzvKEcxXA/kCY3wlqw6BKpeZvn1kO50tlMg1sObaDxaYBnSDIuX7Fru7GyfiHuhAXJ42fiHnsJAAR4ctEgW4BS0bsprSsqRXWINen0PI67Qs5mtq3RPZT+Yyomv3x3tBc32234vuJkq3UesQveLV7p5h+O44P2gTZxC5FmySf/RgNdA732cYu10ubNrgNNx5thVTcKKKjfpAJUM3BgvaQUvCZWw7aEZ2tKtdkawbdCVKtuX2JD6T6xHFcJBZtUfTzGcYasLyNloR/Uz+fKlHYC+d8LzIKE1l6JYu8ISYfE26vvq3C1zirs/CJmSmugvysLcjbPzjqQ1fe5J1Dg/tNKebaPxWylmmAohHGSJTikQfCa/PG8uhdDRhsKpOOF0ElEWQ
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261223121147.757194-1-zhenwenliang@google.com>
+Subject: [PATCH] apparmor: refuse loads into and namespaces under a removed namespace
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: apparmor@lists.ubuntu.com, John Johansen <john.johansen@canonical.com>, 
+	linux-security-module@vger.kernel.org
+Cc: Georgia Garcia <georgia.garcia@canonical.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	"=?UTF-8?q?Maxime=20B=C3=A9lair?=" <maxime.belair@canonical.com>, 
+	Fabrice Derepas <fabrice.derepas@canonical.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+An open .load or .replace file, or an open fd on its namespaces
+directory, outlives the removal of its policy namespace, but
+destroy_ns() has already cleared ns->dents[]. A load through such a
+file then creates its directories under a NULL parent dentry and
+oopses (also for a ":ns:" profile, in aa_prepare_ns()), and a mkdir in
+the old namespaces directory creates a child of the removed namespace.
+Return -ENOENT when the namespace, or the parent of a new namespace,
+has been removed; destroy_ns() marks this by making its unconfined
+label stale.
 
-On 12/13/26 3:44 AM, Beomseok Kim wrote:
-> The fix in 1/2 is unchanged, so review of 1/2 is still welcome; v2, with
-> both changes and a changelog, to follow.
+Reproduced on next-20261218 with KASAN: after removing namespace X, a
+write to an open X/.load oopsed in aafs_create() (also with a ":ns:"
+profile), and mkdirat() in the old X/namespaces created a namespace;
+with this patch all three fail with ENOENT.
 
-Thanks for this patch! Indeed, trying to use only the pre-existing hooks 
-made the check complicated and racy, and I don't see any way to fix it 
-without adding another hook.
+This problem was found with AI-assisted search for siblings of recent
+fixes; I have reviewed the analysis and the patch.
 
-Another angle could be to "downgrade" the guarantees offered by 
-LANDLOCK_ACCESS_NET_BIND_UDP, to only restrict binding to non-ephemeral 
-ports (and always allow binding to ephemeral ones). But the best outcome 
-is if we can get a proper hook added.
+Fixes: b7fd2c0340ea ("apparmor: add per policy ns .load, .replace, .remove interface files")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+The AA_BUG() in ns_mkdir_op() is made NULL-tolerant because it runs
+before the new check and would dereference the cleared namespaces dentry
+with CONFIG_SECURITY_APPARMOR_DEBUG_ASSERTS.
 
-I just found a small issue: you updated the IPv4 call site of 
-inet_send_prepare() but not the IPv6 one, so it still propagates a 
-EAGAIN instead of EACCES (an errno consistency check in selftests would 
-be useful) :
+This conflicts textually with "apparmor: mediate policyns namespace
+creation" (posted 2026-07-24) in __aa_create_ns() and ns_mkdir_op();
+the removed-parent check should stay ahead of its permission check.
+"apparmor: check admin rights on the parent ns in ns mkdir/rmdir"
+(posted 2026-12-13) touches the same lines of ns_mkdir_op().
 
---- a/net/ipv6/af_inet6.c
-+++ b/net/ipv6/af_inet6.c
-@@ -629,10 +629,12 @@ EXPORT_SYMBOL_GPL(inet6_compat_ioctl);
-  int inet6_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
-  {
-         struct sock *sk = sock->sk;
-+       int err;
-         const struct proto *prot;
+ security/apparmor/apparmorfs.c        |  6 +++++-
+ security/apparmor/include/policy_ns.h | 11 +++++++++++
+ security/apparmor/policy.c            |  7 +++++++
+ security/apparmor/policy_ns.c         |  2 ++
+ 4 files changed, 25 insertions(+), 1 deletion(-)
 
--       if (unlikely(inet_send_prepare(sk)))
--               return -EAGAIN;
-+       err = inet_send_prepare(sk);
-+       if (unlikely(err))
-+               return err;
+diff --git a/security/apparmor/apparmorfs.c b/security/apparmor/apparmorfs.c
+index 3cfb2a418626..18ed9b408d57 100644
+--- a/security/apparmor/apparmorfs.c
++++ b/security/apparmor/apparmorfs.c
+@@ -2102,7 +2102,7 @@ static struct dentry *ns_mkdir_op(const struct mnt_idmap *idmap, struct inode *d
+ 		return ERR_PTR(error);
+ 
+ 	parent = get_ns_common_ref(dir->i_private);
+-	AA_BUG(d_inode(ns_subns_dir(parent)) != dir);
++	AA_BUG(ns_subns_dir(parent) && d_inode(ns_subns_dir(parent)) != dir);
+ 
+ 	/* we have to unlock and then relock to get locking order right
+ 	 * for pin_fs
+@@ -2113,6 +2113,10 @@ static struct dentry *ns_mkdir_op(const struct mnt_idmap *idmap, struct inode *d
+ 	inode_lock_nested(dir, I_MUTEX_PARENT);
+ 	if (error)
+ 		goto out;
++	if (__aa_ns_removed(parent)) {
++		error = -ENOENT;
++		goto out_pin;
++	}
+ 
+ 	error = __aafs_setup_d_inode(dir, dentry, mode | S_IFDIR,  NULL,
+ 				     NULL, NULL, NULL);
+diff --git a/security/apparmor/include/policy_ns.h b/security/apparmor/include/policy_ns.h
+index 4f8359875476..f85beeb9610d 100644
+--- a/security/apparmor/include/policy_ns.h
++++ b/security/apparmor/include/policy_ns.h
+@@ -83,6 +83,17 @@ extern const char *aa_hidden_ns_name;
+ 
+ #define ns_unconfined(NS) (&(NS)->unconfined->label)
+ 
++/*
++ * A removed namespace has had its interface dentries cleared, so nothing
++ * may be loaded into or created under it.  destroy_ns() marks it, under
++ * ns->lock, by redirecting its unconfined label, the only way that label
++ * becomes stale.  Requires ns->lock.
++ */
++static inline bool __aa_ns_removed(struct aa_ns *ns)
++{
++	return label_is_stale(ns_unconfined(ns));
++}
++
+ bool aa_ns_visible(struct aa_ns *curr, struct aa_ns *view, bool subns);
+ const char *aa_ns_name(struct aa_ns *parent, struct aa_ns *child, bool subns);
+ void aa_free_ns(struct aa_ns *ns);
+diff --git a/security/apparmor/policy.c b/security/apparmor/policy.c
+index 63f7821b4dff..74fc21597cff 100644
+--- a/security/apparmor/policy.c
++++ b/security/apparmor/policy.c
+@@ -1241,6 +1241,13 @@ ssize_t aa_replace_profiles(struct aa_ns *policy_ns, struct aa_label *label,
+ 		ns = aa_get_ns(policy_ns ? policy_ns : labels_ns(label));
+ 
+ 	mutex_lock_nested(&ns->lock, ns->level);
++	if (__aa_ns_removed(ns)) {
++		mutex_unlock(&ns->lock);
++		info = "namespace removed";
++		error = -ENOENT;
++		ent = NULL;
++		goto fail;
++	}
+ 	/* check for duplicate rawdata blobs: space and file dedup */
+ 	if (!list_empty(&ns->rawdata_list)) {
+ 		list_for_each_entry(rawdata_ent, &ns->rawdata_list, list) {
+diff --git a/security/apparmor/policy_ns.c b/security/apparmor/policy_ns.c
+index 7d5c768493e8..5bcc37e04ddb 100644
+--- a/security/apparmor/policy_ns.c
++++ b/security/apparmor/policy_ns.c
+@@ -223,6 +223,8 @@ static struct aa_ns *__aa_create_ns(struct aa_ns *parent, const char *name,
+ 	AA_BUG(!name);
+ 	AA_BUG(!mutex_is_locked(&parent->lock));
+ 
++	if (__aa_ns_removed(parent))
++		return ERR_PTR(-ENOENT);
+ 	if (parent->level > MAX_NS_DEPTH)
+ 		return ERR_PTR(-ENOSPC);
+ 	ns = alloc_ns(parent->base.hname, name);
 
-         prot = READ_ONCE(sk->sk_prot);
-         return INDIRECT_CALL_2(prot->sendmsg, tcp_sendmsg, udpv6_sendmsg,
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-Side note: given the two pre-existing (data_race(!inet->inet_num) && 
-inet_autobind(sk)) optimisations, it looks like it's accepted that 
-processes can send datagrams with a 0 source port (I had to try it to 
-convince myself it works[1]). So even with your patch and 
-LANDLOCK_ACCESS_NET_BIND_UDP denying port 0, processes will still be 
-able to send datagrams with source port 0 (and never getting a reply, of 
-course). Looks like a pre-existing implementation quirk well outside the 
-scope of what the access right is meant to enforce.
-
-Thanks again and happy holidays!
-
-Matthieu
-
-[1]
-Link: https://gist.github.com/mtth-bfft/1827a3ec7a4dd1e5082ad7b4777229b1
