@@ -1,54 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102538;
-	b=BQulkrg5kaQlv4m+oCXTdmZgBPTcACQclRkEMBs8laewSPpYmKJj5CiMEi2k51IHgApF
-	 bf9daJi8sYyjEgV1M/SuuBLZBI6QRe8I5qDKfN7PytvnK/Znhmc78UobrFSgDWUvmeyul
-	 oZhqg0bhMKSefcTLygYLcGxYiYyo5O/Kd+Fqh4o2LBTU1G5JNvQDsNQaURxCDsL0PHTpT
-	 qfGx9luA+syjGvjh1sfcvF3tzVvqJtTJV9ai0GnWxfJGW0ZB0LaLhrQxunzhtg9crY89I
-	 63SgHEJ44gfaRzHCj0CRT1kNy+vQ7w+ERfI0HKtCKlM+fM65Ihls6I3GU2zgmGSIbJQ==
+	t=1798119796;
+	b=y+HENR+rqxN0l5sK8GImPNOLx1M9YowxeNzEUbrS7gsLtPx7azqRbl2ns0lPUskQ+5hW
+	 MutHKHqeJ3cO+cV6XYiyPLQK/yFX5GtiVpH/xQSFNqhY3Z4UsMRTuYnDY6jFkk8X3bgTp
+	 hh8j7lGcC1J4nm84q8RSoAFsIOrV1lX3YOQoZSJa5B7g/sW4GOi3MFG+eydiYus+TTS1T
+	 0GrHUZQj7diD/CP1QwtWZDvYZLxBL0STstu6ozA/KxVwA8KRX6zt1IeUK0XGNrAwGQWJO
+	 3mocl2xT4bZBNpACF68ArOJfmDmYSk15oOImzC8V4GUOcXr6Cjh0WtkjgGY+XKJQgvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102538;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=QfKH6lKFt8K0UpsawKEYFBJWgSzQUhpLZJXTbWsUlkg=;
-	b=hdFFcx+tbcWzRu5VWpEc27t8IEDb2NHHz7GNuvd9sYf69iyYsQBM28Oqo/FOzUtZ5q5M
-	 wxxl6xWeQ4qsH6oUgshPR7gcsUpmCuY4G6vI5lu93zKHZh2LZjFj4um50wH8aXuaj6zYS
-	 Jm1CKpMcppPlvlysjx3uYUL5NhKz30//8X6L0d7/nMzsNlclCLHpB/bRCbGhCWR5QEK3Y
-	 PGiloY+iNCUQl9rOFAvR2gLXmEUzJEUp4xPjpQGWycC0J1pGRjKFd1Xw7JbB1JuEwbK1W
-	 lExZVUWR7jQlAInVjBYDAVMtB5DfltS5jb1Ssq3Y1viNau4NDod4bWIb0UyWDRcwWwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119796;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=jEEidZl0G6+PETmMu8PfOpwN9H4YnyqCjRVSM6kUYCA=;
+	b=O0plbs5foUbhwd6EllcvmZ0DEkxAYEBgtLjh1O03PfahqmhqLv8dOAhwHN5ZAiwO/biV
+	 riAwiyPuRk9OEE0x0WEpEyskjwuoQeskS5m+w13u2EioXqeMNdIJoMU1oFE2M1ArvhjWT
+	 1DanMDZCsScXTBQGVkCLciml1cXsJk0+MVYIA1X0i1KyyrDQjZyLLV7Px+WmwruyDtt5c
+	 mWqBDE+otonndogVfr3Vg6IQMGSTX11eh7AQlM2dTSGSGbpzPWwrC1G+XqitwQeR+S4/t
+	 tNhbTs4Z0uvG5wR1BU4wHbjd+GDbye2mmxSk98a/DEGji6ZtmFbw3uJGbdMqz+RlxxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=hallyn.com;
+	spf=pass smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=sjIezhuS;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF53A606A321
-	for <linux-security-module@vger.kernel.org>; Thu, 24 Dec 2026 08:55:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF53A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4cc89e86e4dso3068039b6e.2
-        for <linux-security-module@vger.kernel.org>; Thu, 24 Dec 2026 00:55:37 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798102537; x=1798707337;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=QfKH6lKFt8K0UpsawKEYFBJWgSzQUhpLZJXTbWsUlkg=;
-        b=H6K2SLcAMtWBDEQSAMqUdZ45sBslhWOwvDZbY4ZWlM5ylunb1bwdWoFcHzN12SOZnC
-         OQ6lGiEdbxhlwXHZdsYqhwW9qyhD35TNQlcN6RHSnZjHRoxOkTKloQRIb8MOokrJUTLN
-         tRG1gd/iSR0c7UYZQWqKZcelUkbVc0OzOgP+FXbtgZ6tspfgtHEW9GzRU90T27HO6tKl
-         IUtHdFnHgRRMwGMq3QMqHDfJ40SJn3L+xBFMKuzIi04I3BuXcixJdOcRMOEcDYPAs896
-         ScKA5A+q7qAKBCRn3OYG1chBvWncP14Uyn2h7EmtsZQwzaKdEnFjk2YRQ9wvvsB+diVU
-         s85Q==
-X-Forwarded-Encrypted: i=1; AL+hErGsT6a2f/odkavSIvJUv5VJV1D5LFqeE3HFwwS0YrgPU9wUazvtivLv6QP920c4XB/cQvVT/jTcAlsNDTOU/8z4Jnjj/d0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdTGnHfi56+nf3FdsZhdLMsNWnGSGSSMHT6vQz+X+F4Wbu7wVq
-	1jtRx5zJg487BIOaQvBGDC0Xghb/MpRsuJL3QH5JbQCiHJIiVnKWItGsq0Dc8k1AzukXPbLqdom
-	hLmZK76xmTYm2yqwuhvmG0sVKosVy2geN1ImBoehhGwqTK1m2Jsb0phwdkzo=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA2B606A31A;
+	Thu, 24 Dec 2026 13:43:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA2B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=sjIezhuS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1798119786; bh=j9ka2+mpM/L05tqjUqg6VgJEd2maYaVKJUzzUVDQRTw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=sjIezhuSnSmEI/4LpboPO9D2Tc3f/4KtOh2KscKquL197bppphBwLFiEyU0r4xA/n
+	 gRCywUSZK+MBj0HVWb0FfEWaZdI6j2Ahtt49iPT+uHLMIZaANr3388IdeoN1yBqau+
+	 P/zgB8Xw1TTN2qIitqG0j4UqRObiXkBpnJAaZVYsbRjvQ7Vt8fgMCwHHvLOw8XDTsR
+	 uYOIoq7l8EVX+dK6JPR+kGy2Cmqawj6bJdZvRPdiebvSpvx4o4FCuoIg3ewZfkjw+c
+	 N0ZBCPVKIFzR42LvYvbJQgrMq3qkQ3qC1fPdfIlG7jrO7avXw6I0k9J7mrSiNaqP2r
+	 yCloN01ivCWJA==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id 90ECA3FE; Thu, 24 Dec 2026 07:43:06 -0600 (CST)
+Date: Thu, 24 Dec 2026 07:43:06 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Paul Moore <paul@paul-moore.com>
+Cc: Babanpreet Singh <bbnpreetsingh@gmail.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Bradley Morgan <brads@mainlining.org>,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+ee58b040032d8bed63d9@syzkaller.appspotmail.com,
+	syzbot+557fdc985d6ac3831e14@syzkaller.appspotmail.com
+Subject: Re: [PATCH v2] cred: annotate data race on non_rcu when copying a
+ cred
+Message-ID: <ay0hammnP1q+Vlts@hallyn.com>
+References: <20261114052900.7-1-bbnpreetsingh@gmail.com>
+ <awCgjAHgzJi5Wn4+@hallyn.com>
+ <CAHC9VhQkAt0G9nHBeFJnuOkGg1_z9mzpUZRcy3uM+f=jmP10dw@mail.gmail.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,221 +68,66 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1907:b0:573:d802:fb0 with SMTP id
- 5614622812f47-589a2a2abe3mr6938304b6e.13.1798102536727; Thu, 24 Dec 2026
- 00:55:36 -0800 (PST)
-Date: Thu, 24 Dec 2026 00:55:36 -0800
-In-Reply-To: <6b2cc929.649a30c8.2d8e6e.055b.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2cde08.2b5b5d80.356c7.0a23.GAE@google.com>
-Subject: Re: [syzbot] [nvme?] [lsm?] [integrity?] possible deadlock in
- process_measurement (7)
-From: syzbot <syzbot+b1fbeeb94ad1e9725112@syzkaller.appspotmail.com>
-To: chaitanya.kulkarni@wdc.com, hch@lst.de, kch@nvidia.com, 
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-nvme@lists.infradead.org, linux-security-module@vger.kernel.org, 
-	sagi@grimberg.me, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHC9VhQkAt0G9nHBeFJnuOkGg1_z9mzpUZRcy3uM+f=jmP10dw@mail.gmail.com>
 
-syzbot has found a reproducer for the following issue on:
+On Fri, Nov 20, 2026 at 05:37:51PM -0500, Paul Moore wrote:
+> On Fri, Nov 20, 2026 at 2:33 PM Serge E. Hallyn <serge@hallyn.com> wrote:
+> > On Sat, Nov 14, 2026 at 05:29:00AM +0000, Babanpreet Singh wrote:
+> > > prepare_creds() copies the current cred while another task can be in
+> > > get_cred() on it, clearing non_rcu. KCSAN reports:
+> > >
+> > >   BUG: KCSAN: data-race in io_prep_async_work / prepare_creds
+> > >
+> > >   write to 0xffff8881046cea68 of 4 bytes by task 3646 on cpu 1:
+> > >    get_cred_many include/linux/cred.h:222 [inline]
+> > >    get_cred include/linux/cred.h:238 [inline]
+> > >    io_prep_async_work+0x9b/0x3c0 io_uring/io_uring.c:367
+> > >
+> > >   read to 0xffff8881046ce9c0 of 184 bytes by task 3645 on cpu 0:
+> > >    prepare_creds+0x71/0x550 kernel/cred.c:192
+> > >
+> > > The race is harmless. non_rcu and usage are the only fields that change
+> > > on a published cred, and both are reset on the new cred right after the
+> > > copy.
+> > >
+> > > Annotate the copy with data_race(). prepare_kernel_cred() makes the
+> > > same copy, so annotate it too and switch it to memcpy() to match.
+> > >
+> > > Reported-by: syzbot+ee58b040032d8bed63d9@syzkaller.appspotmail.com
+> > > Closes: https://syzkaller.appspot.com/bug?extid=ee58b040032d8bed63d9
+> > > Reported-by: syzbot+557fdc985d6ac3831e14@syzkaller.appspotmail.com
+> > > Closes: https://syzkaller.appspot.com/bug?extid=557fdc985d6ac3831e14
+> > > Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
+> >
+> > Reviewed-by: Serge Hallyn <serge@hallyn.com>
+> >
+> > At the moment this seems correct.
+> >
+> > I do worry that if struct cred changes/evolves, then this solution
+> > may mask newly introduced regressions.  But I don't have a better
+> > idea.  I mean, I guess we could keep usage at front and nonrcu at
+> > back, and memcpy just the parts in between...  In a clearly
+> > named new helper function that wouldn't be so bad, e.g.
+> >
+> > static inline void cred_memcpy(new, old), and let cred_mempy do
+> > the offset and size calculation.
+> 
+> The __randomize_layout annotation will likely make that tricky.
+> 
+> Alternatively we could have a private dup_creds() function which would
+> copy over the individual non-pointer fields through direct assignment
+> as opposed to a memcpy(), skipping the rcu and usage fields of course.
+> It's in that awkward number of fields where it is somewhat practical,
+> but it would be fairly ugly.  I do wonder what the difference would be
+> from a performance / compiled-code perspective; if it is slower it is
+> probably a non-starter.
 
-HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=106241ff980000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b944fa01dfa41a84
-dashboard link: https://syzkaller.appspot.com/bug?extid=b1fbeeb94ad1e9725112
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=146241ff980000
+Hi Paul,
 
-The issue was bisected by AI to:
+so do you want to merge this as is into the lsm tree, or would you
+rather wait for a better idea?
 
-commit d5eff33ee6f80864d889d64fd3f6ea7b78dd1b24
-Author: Chaitanya Kulkarni <chaitanya.kulkarni@wdc.com>
-Date:   Wed May 23 04:34:39 2018 +0000
-
-    nvmet: add simple file backed ns support
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=96e9dc7a-00f8-4679-a4bc-af90e19979d7
-
-AI-generated root cause summary:
-A circular locking dependency exists among &ima_iint_mutex_key[depth]
-(iint->mutex), &p->frag_sem (configfs_fragment->frag_sem), and &subsys->lock
-(nvmet_subsys->lock) when a custom IMA policy measures configfs files.
-nvmet_ns_enable() holds subsys->lock (and is invoked from
-nvmet_ns_enable_store() holding down_read(&frag->frag_sem) and
-down_write(&nvmet_config_sem)) across nvmet_file_ns_enable() ->
-filp_open(ns->device_path, ...), which triggers ima_file_check() ->
-process_measurement() and locks iint->mutex before file_check_backing()
-validates the file type. Meanwhile, when a non-readable configfs file is opened,
-process_measurement() holds iint->mutex while ima_calc_file_hash() calls
-dentry_open(..., O_RDONLY) -> __configfs_open_file() ->
-down_read(&frag->frag_sem), and nvmet_ns_device_path_store() acquires
-subsys->lock under down_read(&frag->frag_sem). With a waiting
-down_write(&frag->frag_sem) from configfs_rmdir() or
-configfs_unregister_group(), the same frag_sem and iint->mutex instances can
-form a real 3-way deadlock.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b1fbeeb94ad1e9725112
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+b1fbeeb94ad1e9725112@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: d5eff33ee6f8 ("nvmet: add simple file backed ns support")
-
-nvmet: adding nsid 1 to subsystem testsubsys
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor586/6084 is trying to acquire lock:
-ffff888035af09a8 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
-
-but task is already holding lock:
-ffff88803233a868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x8c0 drivers/nvme/target/core.c:746
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #2 (&subsys->lock){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       nvmet_ns_device_path_store+0x53/0x1b0 drivers/nvme/target/configfs.c:547
-       flush_write_buffer fs/configfs/file.c:207 [inline]
-       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x6af/0x1040 fs/read_write.c:672
-       ksys_write+0x12a/0x250 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #1 (&p->frag_sem){.+.+}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       down_read+0x94/0x4c0 kernel/locking/rwsem.c:1584
-       __configfs_open_file+0xe8/0x9c0 fs/configfs/file.c:304
-       do_dentry_open+0x674/0x1470 fs/open.c:1010
-       vfs_open+0x8a/0x400 fs/open.c:1117
-       dentry_open+0x71/0xd0 fs/open.c:1159
-       ima_calc_file_hash+0xe1/0x380 security/integrity/ima/ima_crypto.c:269
-       ima_collect_measurement+0xa8b/0xcd0 security/integrity/ima/ima_api.c:309
-       process_measurement+0xea8/0x23c0 security/integrity/ima/ima_main.c:427
-       ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
-       security_file_post_open+0xc4/0x210 security/security.c:2810
-       do_open fs/namei.c:4975 [inline]
-       path_openat+0x16af/0x2640 fs/namei.c:5138
-       do_file_open+0x20e/0x430 fs/namei.c:5167
-       do_sys_openat2+0x163/0x1d0 fs/open.c:1501
-       do_sys_open fs/open.c:1507 [inline]
-       __do_sys_openat fs/open.c:1523 [inline]
-       __se_sys_openat fs/open.c:1518 [inline]
-       __x64_sys_openat+0x12d/0x210 fs/open.c:1518
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}:
-       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
-       ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
-       security_file_post_open+0xc4/0x210 security/security.c:2810
-       do_open fs/namei.c:4975 [inline]
-       path_openat+0x16af/0x2640 fs/namei.c:5138
-       do_file_open+0x20e/0x430 fs/namei.c:5167
-       file_open_name+0x1eb/0x490 fs/open.c:1459
-       filp_open+0x2e/0x50 fs/open.c:1476
-       nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
-       nvmet_ns_enable+0x5f7/0x8c0 drivers/nvme/target/core.c:764
-       nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:792
-       flush_write_buffer fs/configfs/file.c:207 [inline]
-       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x6af/0x1040 fs/read_write.c:672
-       ksys_write+0x12a/0x250 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
-Chain exists of:
-  &ima_iint_mutex_key[depth] --> &p->frag_sem --> &subsys->lock
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(&subsys->lock);
-                               lock(&p->frag_sem);
-                               lock(&subsys->lock);
-  lock(&ima_iint_mutex_key[depth]);
-
- *** DEADLOCK ***
-
-locks held by syz-executor586/6084: 5, on CPU#1:
- #0: ffff888023cd4478 (sb_writers#14){.+.+}-{0:0}, at: ksys_write+0x12a/0x250 fs/read_write.c:724
- #1: ffff888038421880 (&buffer->mutex){+.+.}-{4:4}, at: configfs_write_iter+0x76/0x4e0 fs/configfs/file.c:226
- #2: ffff888025656570 (&p->frag_sem){.+.+}-{4:4}, at: flush_write_buffer fs/configfs/file.c:205 [inline]
- #2: ffff888025656570 (&p->frag_sem){.+.+}-{4:4}, at: configfs_write_iter+0x218/0x4e0 fs/configfs/file.c:229
- #3: ffffffff913b4da8 (nvmet_config_sem){+.+.}-{4:4}, at: nvmet_ns_enable_store+0xa5/0x160 drivers/nvme/target/configfs.c:790
- #4: ffff88803233a868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x8c0 drivers/nvme/target/core.c:746
-
-stack backtrace:
-CPU: 1 UID: 0 PID: 6084 Comm: syz-executor586 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
- check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
- check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
- lock_acquire kernel/locking/lockdep.c:5942 [inline]
- lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
- process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
- ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
- security_file_post_open+0xc4/0x210 security/security.c:2810
- do_open fs/namei.c:4975 [inline]
- path_openat+0x16af/0x2640 fs/namei.c:5138
- do_file_open+0x20e/0x430 fs/namei.c:5167
- file_open_name+0x1eb/0x490 fs/open.c:1459
- filp_open+0x2e/0x50 fs/open.c:1476
- nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
- nvmet_ns_enable+0x5f7/0x8c0 drivers/nvme/target/core.c:764
- nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:792
- flush_write_buffer fs/configfs/file.c:207 [inline]
- configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x6af/0x1040 fs/read_write.c:672
- ksys_write+0x12a/0x250 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fd90378d077
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffe21417e80 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 0000555572670400 RCX: 00007fd90378d077
-RDX: 0000000000000002 RSI: 00007fd9037c8181 RDI: 0000000000000003
-RBP: 00007fd9037caaf0 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 00007fd9037c8161
-R13: 00007fd9037c8181 R14: 00007fd9037c8171 R15: 0000000000000002
- </TASK>
+-serge
