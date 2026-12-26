@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798266345;
-	b=TFWO/7o7y3Q2bn/inkcyr3FW7Kyl9DLYeZjxzCP+hBOyQ1+5eDXW99iKHKeX1vnOrttx
-	 +hadgRLvboQeNAdYFvhQI2fewg0MXFZbGJ/zwj+dLFXG6Uy24FLwFaXdNhwhFE1vagSSX
-	 QcliK0cRMfMBhNds1fEAVzPcEnrT5pDc42rG0k7zhdlGwWkVLvbRUnus/obaASmHrpuVk
-	 z8lSaTCqvZBzpk0E7tdtOZgq1AFATXzHQsbleIOBZlzZOIj3VjsVJAUR+lSvGNlqTyucE
-	 JG7Kxc/auX80YXMQpZJf491hyEptqtRyfXV86E9BCyXCIgxaAxOMbIhqRP41PG9pXmA==
+	t=1798269599;
+	b=JzytP19nEFvQJTzE241HkndFkBUJ84qDXwD3PZhAr/7VBEdxs5/cGXZhTqrtvVORax0N
+	 FlNkfCmCSzBFe+TP1iFI54TsAWaW1rkfwyzlXMrzYjZfhgS/q1qbDXhYdj+X6IUxhk+/1
+	 EY8TqLMYZNteuVYeB7KUloSDgDQCwWRmZ3gW2zkHYWg4su90rmxHCqxicCmP/h0pO5UsD
+	 JpURBXgLKECMmAVSfK6MkC5vpd4wZMRYf+cTfguRGx+Uk2C7GhZ5taJRF5IbpKh9z02Pb
+	 a3RM+1N4ehQCIyOdxWOCm/njJiKJifT57/vf2+orV9tuzX5SlCwpDsfhokKc4ogtRCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798266345;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=N8nLbva2MEOsQRAJztlgUm6Rvc7aZQOMAkkrn9n3iQ8=;
-	b=PSn5vpVmGl79tqfGnr9ko6rw/VNtxIn/p2yEhqe+3+BgtwwL5NpvdnMOZ9nvhMwGyFqs
-	 T11fES7KXRIANy7W5WozbZgmebAEJ2XGsqhpC0ZMyD9TI8Il9gXiCNiErhpGv54kgRcrv
-	 /K94GN1119YQlPiFTLh0fV53T77/HyJ4tXePShBEi3zrESYEdh5rc0JPyaJ/x/L+C7y0K
-	 OLYyH/wKdaxktJ+6T6klu/oD/UDbBJppa/zlOxj7yqbJKelJcD8Ck5W3ZBw2MV9GRjmfk
-	 BN1BQHYD6H2pXuioEuHD0H064Tl94betuqmdLUI7xGaPMOeIBwjv96AeI10xy5HDvOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798269599;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OpLmdeSbcn0Tw+CI02we1yLdizDUvBZc5rEmNA9lLGY=;
+	b=H6cC7TyuJK1/CRIorW/yK84v1p90Eb5Y0kN85Yo+a5VmDnvpUOGl20kFyTfNbDyYg3Xj
+	 ETIcnnKK8Pmr9w/ho8+R2eqnhyGww/ILjKtjo56CvWt+oizxp/MIfkQXcIR/BMKk7vu6T
+	 C/tkTbN9X0NItwhu9oX4HRao5QNS3Y/VMShnYUeVUNQ5CkP2J+r1JD3LYgUUyE4IAT9a1
+	 RMixN2IrsekN4y37ccy01E8KovF69FFVr4QK9ZGZuY18vr+e54SnaArKng+3w/3vlUtvp
+	 bn2zzQjkaS15g/60H+KeuWVitHEmIz+DsR3oRClfcVDQe7kemGfd0uc+ZYxIsvbLgrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.202
-Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6+iSd5O;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784CD606A320
-	for <linux-security-module@vger.kernel.org>; Sat, 26 Dec 2026 06:25:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 784CD606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-5803be34d75so1468429b6e.0
-        for <linux-security-module@vger.kernel.org>; Fri, 25 Dec 2026 22:25:45 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB9EE606A31A
+	for <linux-security-module@vger.kernel.org>; Sat, 26 Dec 2026 07:19:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB9EE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6+iSd5O
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8f22638ba4dso2622159b3a.2
+        for <linux-security-module@vger.kernel.org>; Fri, 25 Dec 2026 23:19:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798269598; x=1798874398; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OpLmdeSbcn0Tw+CI02we1yLdizDUvBZc5rEmNA9lLGY=;
+        b=F6+iSd5O4pWPsmUtDaQzEKkbmusdgrY954HuFhqwDoBO/6o5c/lVGvbT+r58Sl28Ap
+         lC1D3cajCdphMKPBkXkri+0YBxdCgt6QeG8dYA0UPz+7uiz6Q1EhOJLVVLx3hLSBAYch
+         yVNcwIuqyGCP6GrorEI0VToqrbKVBM47+FaxeL9QYht6J/jTX3NGtq7lYgrNBPMwQuf0
+         Kn0gWdaWsTF69Ds5oNyr3Wn4iucj+bRgqLbcsmoWVmVNNv3YQQIkX1chef/B06JuDGXp
+         k7KPBqf7hDQBbqtIxWPrLKQAx+RMil67tzBFPKrIYGlMnsXg7pmMQY7Z4yHQpzDgOHzo
+         Z+Cg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798266344; x=1798871144;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N8nLbva2MEOsQRAJztlgUm6Rvc7aZQOMAkkrn9n3iQ8=;
-        b=kOKkV1ENu/SQmk+oVsYhkapdJ8l5vXuLHkcUNOI+qfF9EFS/g5vh2/fmYX/52bOq8t
-         fENs1OG6T3YLOQE9B5Xq0Hf5Ce8Eb0/SCtisZa2xCS6rHQXsr2KHkzOxhwd0aGxrP2Yz
-         hbzAdBR0qEfGzOeiEeRA6yiKum53XKEBjMTt7Pti2nuRwLFDlYtPs+sBemU8T3cVY5iS
-         kMHaVi8EdtZIeu1lzGuLMRMpZtwEPRx/cot7hG5HNqkuy5ff23cf72hwIdqZJP25mrQ1
-         8h39XmtWhONWuaVBGb3aqNb0HhxUhV7O6k5EKY1hN7C479HFKOQlBVUq2sYLH33TJRmf
-         Tz6A==
-X-Forwarded-Encrypted: i=1; AL+hErFUvOZ9EJxUVefbKMratfC8vKkaP2q3GhN7gnZaFHehx3Vn4SoZ9mMJFu3MlAJnnrzWuY74AL1KAYEo67R9vvTQ9c4pJdM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8py5TIMQZorTr47ikUjm0drQTj0MFAi2LPuOFYbiiMFXq/RNa
-	XdN489SMG9U7UDSvF0H14oRlpcz6L5RCf8GhPtYvx3uc8d9LDsD2nUrkzUruTRbTI1JlIWvPEoc
-	sXob8junc9ab+cNvpKIV9YrJt0XEU4oSuCVQMmyIt4a/jrrgpEFp4VTtQQ9M=
+        d=1e100.net; s=20260707; t=1798269598; x=1798874398;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OpLmdeSbcn0Tw+CI02we1yLdizDUvBZc5rEmNA9lLGY=;
+        b=c5ap6HuqR6i6+a/NAj6cfWxTku2BTVjn9AMlKfec9XCOz0VYZKkN1hLwI+RI75sZm5
+         e48wAgW1En3jKa3EnxbzJpQM084LBTwfFwNg9Ki5taOiT5hehXhjCHPpiS0jcuoxyUPt
+         aFGx5a8c8O/ssh7aWEvIjK/SVbpZ1/pOqn43vkp4alsUxUJq1Yt47BamdbItoNMc8u1p
+         xhOXodrzjhUZsVnwXbau2B+LgkigzxAciZxV906t4mIQ/JJFd1jRQt5Hy+dn5ITajp7o
+         iTcgMkLvnBVo61zyII+0qYZOD+vJeK98AQidIlg0eKRSdkc7QcDFHvYckb1YlqiT1qeY
+         xTlg==
+X-Forwarded-Encrypted: i=1; AL+hErGnIBVeuBRsyjlJ6y+khxHokfZki7YntPKRJq78fAwg46d9YeLXujK/Axyv0fkAMG+lYVsQWdUmFd0d08A4L03JEmfnaso=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAlYQvQItwGfwtJRStiKpBXa2n/R45x34KKqAz7FN8qlkbLhEb
+	l2TuPnLqdAoKAGSXA8HyCiYcKi6QXnAKq3QLJbuDIRm0S33jFa68ZgnlzZYgzoY=
+X-Gm-Gg: AZFdTZceEv3hSjscUzJbiNML+HrhtauKb4TipECROuhxOqKfcAOhPfZf8ktMC7e9uFL
+	3YKJJB7ATz8tc6OemetSlfhH0mu8hTgdmATVjhjhOM1RjzZpD2BdkRk3nr7jpD3T8NttESlq8mi
+	V4glV9lNs5kUy+dEZf9Bd04VRZ3HJzxyqBcofuG6tgtVSjcemecXuetGFVADQYTSlx6rOF4TBn9
+	YaL0Db7DHFx5NnNSeKDeRYZErzSGjskbtq/GxyX/986bDFd7dF+5XdE17qXjDDkMciIZGmlNPQ4
+	gNU+Uu1W1kNexCeuaRmnrMRJpZ9kT5ZfzcPm2BuHgMo42fKQWN5J7WPcrLNfFSLoaqn4jZRbKSf
+	eFqlGlnZBbRSPlrBZ+FOAjbBW4pMj8BXcdL8ENUZXPZLuuwHlQlQj67tYDsoiNOdBBS9C7y13Kv
+	dn+hqaBv6fjMD+7HYfbzWhHpxTzNKNjKA9e9mWlkv2leEzubIgTT1uedx8zurHlqK4r51ctEGMj
+	ygVL85cEXZ+r5YxcAnRfsOK49bTUxAXXPW1AYzU2VKMK2hTaopVLZIXriPv3K88FFw8ZfDjvu6y
+	ui9xCncls48dtp1AWCEBe82eHTNdoJPMLpYaZNEglKi0qpDxGP/8NjUYHLeORXH0/rCKl16oXi9
+	vYCZmK4RuZRQH
+X-Received: by 2002:a05:6a00:2b98:b0:8e1:3062:d2c2 with SMTP id d2e1a72fcca58-8f274d7998cmr9718579b3a.27.1798269598338;
+        Fri, 25 Dec 2026 23:19:58 -0800 (PST)
+Received: from MalHyuk.localdomain ([211.201.32.99])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462529c6sm16070648b3a.24.2026.12.25.23.19.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 23:19:57 -0800 (PST)
+From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+To: Guicai Ma <maguicai@kylinos.cn>
+Cc: John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E . Hallyn" <serge@hallyn.com>,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] apparmor: fix use-after-free in find_attach() after the xattr check
+Date: Sat, 26 Dec 2026 16:19:53 +0900
+Message-ID: <20261226071953.2045968-1-malhyuk97@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261226023209.117129-1-maguicai@kylinos.cn>
+References: <20261226023209.117129-1-maguicai@kylinos.cn>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,115 +104,38 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:164c:b0:4ab:230c:5faa with SMTP id
- 5614622812f47-5899d7b3f6cmr12075780b6e.18.1798266344477; Fri, 25 Dec 2026
- 22:25:44 -0800 (PST)
-Date: Fri, 25 Dec 2026 22:25:44 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2f5de8.0ec92fba.aa95.003b.GAE@google.com>
-Subject: [syzbot] [fs?] KCSAN: data-race in capable_wrt_inode_uidgid / setattr_copy
-From: syzbot <syzbot+84ec296457910c4b95c7@syzkaller.appspotmail.com>
-To: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, serge@hallyn.com, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+On Fri, 25 Dec 2026 21:32:09 -0500, Guicai Ma wrote:
+> This also applies to sub-namespaces: destroy_ns() removes them via
+> __ns_list_release(&ns->sub_ns) without bumping their revisions
 
-syzbot found the following issue on:
+Right. The patch checks the list instead of the revision, so it should
+cover sub-namespaces too. I only tested removing the namespace the task
+was in.
 
-HEAD commit:    8e6c3adc3a61 Merge tag 'asm-generic-7.5' of git://git.kern..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=145b4fb5580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=d17aba6382fc8aa1
-dashboard link: https://syzkaller.appspot.com/bug?extid=84ec296457910c4b95c7
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> restart: does not reset candidate, candidate_len, candidate_xattrs or
+> conflict.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Agreed, and with only my patch the new restart can end up using that
+stale candidate. Weiming Shi's patch from November fixes this. It takes a
+reference on the candidate and resets all four at restart:
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/424c69c7d3e3/disk-8e6c3adc.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/abb939e9c599/vmlinux-8e6c3adc.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/a654af07e5d9/bzImage-8e6c3adc.xz
+https://lore.kernel.org/linux-security-module/20261107183514.1575928-2-bestswngs@gmail.com/
 
-AI-generated root cause summary:
-In `vfs_setxattr()` (`fs/xattr.c`), `cap_convert_nscap()` is called before
-acquiring `inode_lock(inode)`, so its permission check in
-`capable_wrt_inode_uidgid()` -> `privileged_wrt_inode_uidgid()` reads
-`inode->i_gid` (and `inode->i_uid`) without holding `inode->i_rwsem`.
-Concurrently, `chown_common()` -> `notify_change()` -> `ext4_setattr()` ->
-`setattr_copy()` holds `inode_lock_killable(inode)` and updates `inode->i_gid`
-via `i_gid_update()`. Because `i_gid_into_vfsgid()` and `i_gid_update()` (and
-their `i_uid` counterparts) in `include/linux/fs.h` also perform plain unmarked
-accesses without `READ_ONCE()`/`WRITE_ONCE()`, KCSAN reports a 4-byte data race
-on `inode->i_gid`. Calling `cap_convert_nscap()` outside `inode_lock(inode)`
-also leaves a TOCTOU window relative to `chown` because `cap_inode_setxattr()`
-skips checking `XATTR_NAME_CAPS` once the lock is held.
+Both patches are needed. I tested them together with the three cases from
+my changelog and KASAN was quiet, but none of those tests had an earlier
+candidate when the walk restarted.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=84ec296457910c4b95c7
+John, would you prefer the two as one series? I can resend mine on top of
+Weiming's patch.
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+84ec296457910c4b95c7@syzkaller.appspotmail.com
+> If this moves to a counter under ns->lock, note that
+> __replace_profile() calls list_splice_init_rcu(..., synchronize_rcu)
+> while holding ns->lock
 
-==================================================================
-BUG: KCSAN: data-race in capable_wrt_inode_uidgid / setattr_copy
+Thanks, I will keep that in mind. The current version does not take
+ns->lock there.
 
-read to 0xffff888107054514 of 4 bytes by task 9381 on cpu 1:
- i_gid_into_vfsgid include/linux/fs.h:1501 [inline]
- privileged_wrt_inode_uidgid kernel/capability.c:477 [inline]
- capable_wrt_inode_uidgid+0x12d/0x190 kernel/capability.c:496
- cap_convert_nscap+0x121/0x340 security/commoncap.c:662
- vfs_setxattr+0xb0/0x2b0 fs/xattr.c:358
- do_setxattr fs/xattr.c:698 [inline]
- filename_setxattr+0x1c4/0x410 fs/xattr.c:726
- path_setxattrat+0x2c1/0x320 fs/xattr.c:770
- __do_sys_lsetxattr fs/xattr.c:811 [inline]
- __se_sys_lsetxattr fs/xattr.c:807 [inline]
- __x64_sys_lsetxattr+0x71/0x90 fs/xattr.c:807
- x64_sys_call+0x22c1/0x2550 arch/x86/include/generated/asm/syscalls_64.h:190
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-write to 0xffff888107054514 of 4 bytes by task 9412 on cpu 0:
- i_gid_update include/linux/fs.h:1538 [inline]
- setattr_copy+0x108/0x4a0 fs/attr.c:348
- ext4_setattr+0x7ad/0xc80 fs/ext4/inode.c:7281
- notify_change+0x91f/0x990 fs/attr.c:560
- chown_common+0x2df/0x450 fs/open.c:829
- do_fchownat+0x100/0x210 fs/open.c:857
- __do_sys_lchown fs/open.c:882 [inline]
- __se_sys_lchown fs/open.c:880 [inline]
- __x64_sys_lchown+0x4a/0x60 fs/open.c:880
- x64_sys_call+0x1670/0x2550 arch/x86/include/generated/asm/syscalls_64.h:95
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Reported by Kernel Concurrency Sanitizer on:
-CPU: 0 UID: 0 PID: 9412 Comm: syz.7.10458 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-==================================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Thanks,
+JongHyuk
