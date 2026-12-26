@@ -1,85 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798252344;
-	b=Vk6vtADmpbkJ5mfGBA7wzlc0PXB/0fSMQsR0BL7inE+eECD2QfRLYdOi9+H63kk/aI4r
-	 cMuvQuCRGp62MXGZXRH757FDyV+VujYsfZmCnf+bI3eQRpVivc3LP50YlTWCyn4BVTRdy
-	 m1TtOziUo5O9pycXyaP58WmqjwLVxHJb2X1O/DytiNNUnMd6axkyOFzgD51vXz9Di2ab2
-	 6u4zsb6i4R8bMrshtyGIRGtnz3RmDfppuCtBJTQcTdxMGGfmiLMPKOGF/KVEhFisVr7Uk
-	 Z0RmCx3AZONvLycs+SN8BBSsg7C8N6rVCrZmKfAjYYvMAdDnWfQ71VhzHF0VJqDJliA==
+	t=1798254892;
+	b=k5kku4uh88AfksNWDB+Z9ry8+qDJ5XI1/LwJHGkCEBwXUaIwYZckQbQeJjtAP7xSqSDm
+	 7Q2UChqUB5MH7tDcWJXng7t/Oq/B5JI2o6moCbIcZjKB7i+rjKdeFBR9oEhSKHpiMkG4C
+	 3bpbfNAa/Z5C4iIor7YnrXdeUyk3ihRHQfoq0MqhR6CLDRWxVyEJ0LpwvyqfRu5B5Dd1A
+	 Vt8Hpc1DJhHplzO2pvqCy66tMFGy6X0RLcLrs+Ev611L1P24Vplw9JmU6Nv19Fg4uxHec
+	 GO7U+DTf8bwcGIBARjJ2mDg7oWZ3hX7UZlNa+H7CqOzXClgn6CVRUuQ5dLNXikITeAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798252344;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=23Z9IzLXRG8OPqbf7QeiWvozS+qF7OJt3g4i2EDTTqw=;
-	b=BrS7CnrOSwbSUk0fMl1rrVfL41leAvp5f5lKJpA5Z1O08SO5Kv9TFYXL9UwZPBqIZ+b7
-	 I3miJY2nqef07ud0QxQwq+KlzimbXWTSQn8SyQ1/EO8XN6LCbgnYM3lRpJucSoFTJo6Vd
-	 TlFo5zCSXT8+8CF2z7GYSyB9tRlG3XdFc53YfU9Ukf0qVXTB0YYHmAWGt72fAutF50bnb
-	 JLEJb1z9H+xy5qtwfdJPyt/ioSTFzNc03AurNFjk/JM8z4eaVBbOCYrGWSgxgfXjxy+OQ
-	 wMKaA7CJiRQt4nfHwGzJQ30FSOBerugGkwdoNorwtwCjOWUcNVeYzsME4m8E9hQy0Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254892;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
+	b=0yM5NWOembkmLkdwOIWgF4xGzs8uarj6c0SSLcJUBJDNxG0WZB3R2xNOqOCZNLrn3Ijf
+	 uvLO3eypkOli/UQWlqH8YNfuP8suH8bhkbfik+kupGjdR9EP9DoQ1++vj1frvfelpLUGA
+	 oXf1SWt6eLk1Pk48r4mS6Gi0KE4wDPMG8mrqXTPWmitfCGPqjRnSF3+OSOSqCoKuu+53W
+	 9olZYZHDHrGtcr4OFOBZXz2ATrdFXRWqO8HI3tV0AFDBogWM2WTNd/w2W+uObIULBrzTZ
+	 wYSB8sQo8IoSnS3n9A8TbcDLy7ezRrOkXJg5KifcRQoG3PeUXHJnV7R5A4Vd9X7Sl/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNHlLD6q;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1367606A329;
-	Sat, 26 Dec 2026 02:32:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1367606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 8e0664ac00d411f29a56ed5b684f684d-20261226
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_PRE_RE, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NAME, IP_UNTRUSTED, SRC_UNTRUSTED, IP_LOWREP, SRC_LOWREP
-	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
-	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF
-	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:d81cc212-c5ce-4423-b5fc-0c62aca2caa3,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:d81cc212-c5ce-4423-b5fc-0c62aca2caa3,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:ae95d378a70b652c02c5861b35d9f344,BulkI
-	D:261226103216AN6SLG4Z,BulkQuantity:0,SF:17|19|64|66|78|80|81|82|83|102|12
-	7|153|841|850|865|898|915,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,Fil
-	e:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,D
-	KR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 8e0664ac00d411f29a56ed5b684f684d-20261226
-X-User: maguicai@kylinos.cn
-Received: from localhost.localdomain [(36.106.123.253)] by mailgw.kylinos.cn
-	(envelope-from <maguicai@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 613987077; Sat, 26 Dec 2026 10:32:11 +0800
-From: Guicai Ma <maguicai@kylinos.cn>
-To: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-Cc: John Johansen <john.johansen@canonical.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38868606A32C
+	for <linux-security-module@vger.kernel.org>; Sat, 26 Dec 2026 03:14:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38868606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNHlLD6q
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f47a86637fso20112655ad.1
+        for <linux-security-module@vger.kernel.org>; Fri, 25 Dec 2026 19:14:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798254891; x=1798859691; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
+        b=uNHlLD6qMJyNo+u5VCajsybNKZI9BuPypB2ybuq0Cwf7tdlJGWFrIki85P/fu7NSm6
+         SodBNM4XP31VHJZSK/MrB+Lxhd7rloJ7iwMwEisQiItXq+AYpQ2DKJuW2+sJN96urMXw
+         bBF+5hxcQq3ZZwTQhBmIcIWGgqIITBOZwcuFWriX6OiYREFjBWv6gIVA8XsfTX33l1GZ
+         V3jXxp+4zyKiGVTZOOsteuBeNKTJW5Ae6mEhqm6lfsCQmkB/PrYBKT9LnL2lTWa3yzaw
+         9iquR8dnSIk+hKsBE/aoNEdTMVPdjMnfNJ2ZMXPka6UWh4bCvrY1dbGy4RFdkNErJKo/
+         z5Mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798254891; x=1798859691;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
+        b=Wo7Ps83yv6ZiOVnKiT5lTY3Yw2/+mKScZZlJh4/GVN3X2yP7IjPIgo2IrPSZIZGuRP
+         G3bO7DnsTzOYqdj01otzmEk2KEkwqu4YKABJH4w8aGMd18X1MfTwwlPIIRZ6CQE1ipEu
+         DWkurDsGEcl/wOHqWh66LAm17I0/RFzkPEyVpNLLBm/4JoZG3YNAbM2f6FfaKFneFPUp
+         oiVdp+S6621viaqoMZEiqBjdcC6h9Rdods4xEABYvm7CvQsh9J5zqXpQFqj1F2KNNkiD
+         PB5uRbc3ouItZbgnO8seLX1t272IxXBM5mxlWzxmxYSB2QpN3F3l2rZiD5A4LvVQnLdk
+         NKLg==
+X-Forwarded-Encrypted: i=1; AL+hErEd2wi2bWIo52VS/H7L3P/FBFquh8gWGyLSon9ziyj+UdbZFIJ8zNIUBf6huh1BmIHDJTlzIFc68rCSKuhYxp2RMSpRHrQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHY95NPot1IseN9prRFQX33d7vz6TyquyR6LM6Q5WrPcRLZHYqC
+	dP8U9jsyLvHH7bW+wm0YaI9D8XhKe5LxfUn5uyxgq6Uxknb1uaqKcSaRjpxKk5oyh4g=
+X-Gm-Gg: AZFdTZdTqdpRzg5XN7oOPFA8CH2AHT5IVp8XD9QWtkMfOFpTJnGRN5gPHAxsl/ATEZU
+	5NpQs7N4A0Tv/BF0Dw8Nta3a8ybVwKvyv4COwWrCUjngHMv1TFeOYwg5qkqGS1P5bw0zpcYrwN5
+	uTYzoD9z9ha7sD92oS0cQM3UZ1udDEYYqB3IfXWuyAzZFmWWeVUd4meQ716jYArhGoc1MtxdPdT
+	gzq9kpYu4kiYaCkOavjC8WMk49OgNTuQ3H4AZFqUT+FyubdZ1o3dVOkzWJ3ZEJBiACuyNG83PIQ
+	8uDzQjlEBuKJRTyKnD1x0Si0tvld1JchC47PUOxV/v7W8O4tlqRa95xCjyXtxoMK9AThp3mWN0G
+	t7qXBts31MA5/6QFGlj9LeuSXhrsKWesX2jY6wEHdlU2Dny+yzU4YmSv2ehzVi3Z0htoqtARmQN
+	sXCpTUB8Z9DQZNYqYEAP6LllEGpgGpyQmj4mcSkE3RQ8r8ZsBGqsVBk31SasvKPwXO48ix0QXu/
+	QyEfxSKGRvovviVLXn1vrqa1sHGR3gZ7tdEPNVe6lpdOwcOIRF3DPZXh3ObDpc+kcxSWCTObIal
+	gjUUL7YvdxAQt3gx6FKL5Uh+9JodpeLob/T+ZpRR7y7rfOLiAd2YQL1o2wysdSe4I/7T4clLh5R
+	bwz9104vuFg94
+X-Received: by 2002:a17:903:46c8:b0:2f5:3f6f:128 with SMTP id d9443c01a7336-2f7722fcdcfmr99442755ad.13.1798254891447;
+        Fri, 25 Dec 2026 19:14:51 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f793fa385esm62993875ad.71.2026.12.25.19.14.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 19:14:50 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
 	Georgia Garcia <georgia.garcia@canonical.com>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E . Hallyn" <serge@hallyn.com>,
+	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	selinux@vger.kernel.org,
 	apparmor@lists.ubuntu.com,
 	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Guicai Ma <maguicai@kylinos.cn>
-Subject: Re: [PATCH] apparmor: fix use-after-free in find_attach() after the xattr check
-Date: Fri, 25 Dec 2026 21:32:09 -0500
-Message-ID: <20261226023209.117129-1-maguicai@kylinos.cn>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261225193307.970107-1-malhyuk97@gmail.com>
-References: <20261225193307.970107-1-malhyuk97@gmail.com>
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user namespace
+Date: Sat, 26 Dec 2026 08:44:40 +0530
+Message-ID: <20261226031440.23761-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <ay6fx9dg6zbMnvzT@hallyn.com>
+References: <20261225024254.88465-1-danishkhateeb03@gmail.com> <ay6fx9dg6zbMnvzT@hallyn.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -89,44 +112,21 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 26, 2026 at 04:33:07 +0900, JongHyuk Kim(MalHyuk) wrote:
->  - ns_rmdir_op() removes a namespace and all its profiles without
->    changing ns->revision.
+On Fri, 25 Dec 2026 10:54:31 -0600, Serge E. Hallyn wrote:
+> > > Can skipping cred_has_capability() when ns == &init_user_ns let a confined
+> > > root process bypass an SELinux capability setfcap denial?
+[...]
+> Yeah see this is weird.  The CAP_OPT_USERNS_CREATE is in the wrong place,
+> isn't it?  It is not actually gating the namespace creation.  It's only being used
+> to check parent_could_setfcap.  That check should NOT have CAP_OPT_USERNS_CREATE.
 
-This also applies to sub-namespaces: destroy_ns() removes them via
-__ns_list_release(&ns->sub_ns) without bumping their revisions,
-including on the namespace-removal path of aa_remove_profiles() (which
-bumps only the removed namespace, not its children).
+The bot is right, so v2 will only skip the check if the parent isn't
+init_user_ns. The Fedora login screen still works with that.
 
-> @@ -448,8 +475,9 @@ restart:
->  					ret = aa_xattrs_match(path, profile,
->  							      state);
->  					rcu_read_lock();
-> +					on_list = on_profile_list(profile, head);
->  					aa_put_profile(profile);
-> -					if (rev !=
-> +					if (!on_list || rev !=
->  					    READ_ONCE(ns->revision))
->  						/* policy changed */
->  						goto restart;
+But SELinux needs the flag to tell this check from a normal CAP_SETFCAP
+one. Would you do it differently?
 
-restart: does not reset candidate, candidate_len, candidate_xattrs or
-conflict.  On rmdir (or when __replace_profile() splices away the child
-list), the new !on_list restart can walk an empty list and fall straight
-through to aa_get_newest_profile(candidate) with an unreferenced
-candidate from before the sleep.  On a restart where the old candidate
-remains on the list, it can match itself, set conflict, and make
-find_attach() return NULL (unconfined execs stay unattached,
-x_to_label() falls back for ix/ux, and plain named transitions fail
-with -EACCES in enforce mode).  The existing revision restart already
-has this, so a separate fix is fine.
-
-If this moves to a counter under ns->lock, note that
-__replace_profile() calls list_splice_init_rcu(..., synchronize_rcu)
-while holding ns->lock, so waiting or retrying while holding
-rcu_read_lock() can stall synchronize_rcu().
-
-Thanks,
-Guicai
+Danish
