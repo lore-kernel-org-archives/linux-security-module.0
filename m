@@ -1,108 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254892;
-	b=k5kku4uh88AfksNWDB+Z9ry8+qDJ5XI1/LwJHGkCEBwXUaIwYZckQbQeJjtAP7xSqSDm
-	 7Q2UChqUB5MH7tDcWJXng7t/Oq/B5JI2o6moCbIcZjKB7i+rjKdeFBR9oEhSKHpiMkG4C
-	 3bpbfNAa/Z5C4iIor7YnrXdeUyk3ihRHQfoq0MqhR6CLDRWxVyEJ0LpwvyqfRu5B5Dd1A
-	 Vt8Hpc1DJhHplzO2pvqCy66tMFGy6X0RLcLrs+Ev611L1P24Vplw9JmU6Nv19Fg4uxHec
-	 GO7U+DTf8bwcGIBARjJ2mDg7oWZ3hX7UZlNa+H7CqOzXClgn6CVRUuQ5dLNXikITeAg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254892;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798255853;
+	b=xKV+OKJFoFDMs0mkGZF26ZtBed6GSI9oITuJl+tqkvQCvDD44MG2v7hXiB30Ls3i2HWh
+	 2Tx/pNtQpYFiTN22DBsuNF1mKCLcj0Ub/XoOjL8G3o/lzIZWIL3cQw33hUjdNJwkGbszO
+	 400QqxKEhbirz81hgFuoIIePabS4qIf1+B8opLWGMUFNeIQy4FJQG0IbuxkxkhfEY9FcV
+	 t0fSgCNqfvdvP/4rgDpeQZzMt+Lq/hJvlo9swxut3MOY3IBsWDVSS27BX73FC/berhx6Q
+	 K5zx2iOfOZfcdDeYq48k4VFFx3eFdzFP/1HpTw348wjKMOyYsoZvlV+yGXQIjieSqiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798255853;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
-	b=0yM5NWOembkmLkdwOIWgF4xGzs8uarj6c0SSLcJUBJDNxG0WZB3R2xNOqOCZNLrn3Ijf
-	 uvLO3eypkOli/UQWlqH8YNfuP8suH8bhkbfik+kupGjdR9EP9DoQ1++vj1frvfelpLUGA
-	 oXf1SWt6eLk1Pk48r4mS6Gi0KE4wDPMG8mrqXTPWmitfCGPqjRnSF3+OSOSqCoKuu+53W
-	 9olZYZHDHrGtcr4OFOBZXz2ATrdFXRWqO8HI3tV0AFDBogWM2WTNd/w2W+uObIULBrzTZ
-	 wYSB8sQo8IoSnS3n9A8TbcDLy7ezRrOkXJg5KifcRQoG3PeUXHJnV7R5A4Vd9X7Sl/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNHlLD6q;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qlZgXjqj26IXasts7Ka7+K9lIpUs8+yixP7qRtdtAPA=;
+	b=cqbbByHnvXf1Fy1Y67Lc5ncd6szdD+k2T5NkbDvOM+o3q/Ag0CSPptVvi4xt8Gzj9PNH
+	 tZj91B82WsCL4xyNnNOXRP+1DN8VbH32refHSGQibhNekpNjDkq20YBy4/scO4ybNyQX+
+	 6khyLIif9gRXg4iBuDopaZF6MrGSYSgz0Aa6ii8/2bQs7pBlhs8GiCEdXgKFy+OijnF5s
+	 5/tLo/EgFVNpBxUVwRiazrZvMMQDLLju1yWHZPfGEi4EoH44AMBejvg9seL16nO6hoXS6
+	 cq9Zi/nKx6xmvuZVMNne0TCsHRpPXT/WaJPlGhRy577Of39O55xuKrwY17nxedd9NTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=northecho.dev;
+	spf=none smtp.mailfrom=northecho.dev;
+	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CTCbcn5f;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38868606A32C
-	for <linux-security-module@vger.kernel.org>; Sat, 26 Dec 2026 03:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38868606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6748D606A31A
+	for <linux-security-module@vger.kernel.org>; Sat, 26 Dec 2026 03:30:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6748D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNHlLD6q
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f47a86637fso20112655ad.1
-        for <linux-security-module@vger.kernel.org>; Fri, 25 Dec 2026 19:14:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CTCbcn5f
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-48e5cee008bso78931fac.2
+        for <linux-security-module@vger.kernel.org>; Fri, 25 Dec 2026 19:30:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798255852; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CDYG3nf9/10slpnit2Pwdn+q5UwLy8MKAvM/F9wefsRTpAbllWerN8iEZcOxUznGqr
+         5uH6Yz0fncS16Rcd26UdglvUlmuNAgY7uuHk9HYKVjuacwpPSFaT/x0Gh5TN6u7nwFgj
+         C5dW+anscnq/pdmofyhDKobGkcVk29mzXwVHONOfXY9dPrkuaCuOeuuvLLT8+xlc3JBT
+         5BSyuFZVLf4GuUrJaV4s7EVBIYe+Zbf9Z0UnON5qKaREqj31MtZ/o7GVHSYtTk/Xayv5
+         t4UA6Wqs/YIDbxOR2R512ZRhROmjUMPvXKZfUeFHlYgqCHlsY/G4u8J194MllV3sCgne
+         B3Zg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=qlZgXjqj26IXasts7Ka7+K9lIpUs8+yixP7qRtdtAPA=;
+        fh=IwgosJoeCH7CzLVZxpZrvZFsYDrlpZqA7QnswYQl2fg=;
+        b=Hc+TyHwWUZgZQdiYIeU9rFWVObSry1Jh9apgcyg7l54nw6tC8t9wQBLJjOUJgUmbb/
+         PDsFLOhCtZpUG+PVZoa/EZT71YXieokMqBwMF6PckdwOB9OkkN8O9hDWpg3P2MuP+EG8
+         WJrIdlmhlm0N/GSmvtXOvr5Yw37qTzsYKFxFIBnV9d1qff4DpgzxlBRt2K2LEkP98WHV
+         m99XoLB2EaAParAqhaptXp4ZBIiaf+wh5qqVNY1whuz2mKxfwvRt+EpJBQrJt0Ei4b94
+         eCZRkpedTb6D6OiT9ytAHUoHxjM0cj0BB/9Eo9FCWm7UkA7zQlPtBPdccaOksmX8AbZ5
+         X+zw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798254891; x=1798859691; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
-        b=uNHlLD6qMJyNo+u5VCajsybNKZI9BuPypB2ybuq0Cwf7tdlJGWFrIki85P/fu7NSm6
-         SodBNM4XP31VHJZSK/MrB+Lxhd7rloJ7iwMwEisQiItXq+AYpQ2DKJuW2+sJN96urMXw
-         bBF+5hxcQq3ZZwTQhBmIcIWGgqIITBOZwcuFWriX6OiYREFjBWv6gIVA8XsfTX33l1GZ
-         V3jXxp+4zyKiGVTZOOsteuBeNKTJW5Ae6mEhqm6lfsCQmkB/PrYBKT9LnL2lTWa3yzaw
-         9iquR8dnSIk+hKsBE/aoNEdTMVPdjMnfNJ2ZMXPka6UWh4bCvrY1dbGy4RFdkNErJKo/
-         z5Mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254891; x=1798859691;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1798255852; x=1798860652; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
-        b=Wo7Ps83yv6ZiOVnKiT5lTY3Yw2/+mKScZZlJh4/GVN3X2yP7IjPIgo2IrPSZIZGuRP
-         G3bO7DnsTzOYqdj01otzmEk2KEkwqu4YKABJH4w8aGMd18X1MfTwwlPIIRZ6CQE1ipEu
-         DWkurDsGEcl/wOHqWh66LAm17I0/RFzkPEyVpNLLBm/4JoZG3YNAbM2f6FfaKFneFPUp
-         oiVdp+S6621viaqoMZEiqBjdcC6h9Rdods4xEABYvm7CvQsh9J5zqXpQFqj1F2KNNkiD
-         PB5uRbc3ouItZbgnO8seLX1t272IxXBM5mxlWzxmxYSB2QpN3F3l2rZiD5A4LvVQnLdk
-         NKLg==
-X-Forwarded-Encrypted: i=1; AL+hErEd2wi2bWIo52VS/H7L3P/FBFquh8gWGyLSon9ziyj+UdbZFIJ8zNIUBf6huh1BmIHDJTlzIFc68rCSKuhYxp2RMSpRHrQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHY95NPot1IseN9prRFQX33d7vz6TyquyR6LM6Q5WrPcRLZHYqC
-	dP8U9jsyLvHH7bW+wm0YaI9D8XhKe5LxfUn5uyxgq6Uxknb1uaqKcSaRjpxKk5oyh4g=
-X-Gm-Gg: AZFdTZdTqdpRzg5XN7oOPFA8CH2AHT5IVp8XD9QWtkMfOFpTJnGRN5gPHAxsl/ATEZU
-	5NpQs7N4A0Tv/BF0Dw8Nta3a8ybVwKvyv4COwWrCUjngHMv1TFeOYwg5qkqGS1P5bw0zpcYrwN5
-	uTYzoD9z9ha7sD92oS0cQM3UZ1udDEYYqB3IfXWuyAzZFmWWeVUd4meQ716jYArhGoc1MtxdPdT
-	gzq9kpYu4kiYaCkOavjC8WMk49OgNTuQ3H4AZFqUT+FyubdZ1o3dVOkzWJ3ZEJBiACuyNG83PIQ
-	8uDzQjlEBuKJRTyKnD1x0Si0tvld1JchC47PUOxV/v7W8O4tlqRa95xCjyXtxoMK9AThp3mWN0G
-	t7qXBts31MA5/6QFGlj9LeuSXhrsKWesX2jY6wEHdlU2Dny+yzU4YmSv2ehzVi3Z0htoqtARmQN
-	sXCpTUB8Z9DQZNYqYEAP6LllEGpgGpyQmj4mcSkE3RQ8r8ZsBGqsVBk31SasvKPwXO48ix0QXu/
-	QyEfxSKGRvovviVLXn1vrqa1sHGR3gZ7tdEPNVe6lpdOwcOIRF3DPZXh3ObDpc+kcxSWCTObIal
-	gjUUL7YvdxAQt3gx6FKL5Uh+9JodpeLob/T+ZpRR7y7rfOLiAd2YQL1o2wysdSe4I/7T4clLh5R
-	bwz9104vuFg94
-X-Received: by 2002:a17:903:46c8:b0:2f5:3f6f:128 with SMTP id d9443c01a7336-2f7722fcdcfmr99442755ad.13.1798254891447;
-        Fri, 25 Dec 2026 19:14:51 -0800 (PST)
-Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f793fa385esm62993875ad.71.2026.12.25.19.14.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:14:50 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	John Johansen <john.johansen@canonical.com>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Christian Brauner <brauner@kernel.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	"Dr. David Alan Gilbert" <linux@treblig.org>,
-	Adam Williamson <adamwill@fedoraproject.org>,
-	selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	linux-security-module@vger.kernel.org,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user namespace
-Date: Sat, 26 Dec 2026 08:44:40 +0530
-Message-ID: <20261226031440.23761-1-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <ay6fx9dg6zbMnvzT@hallyn.com>
-References: <20261225024254.88465-1-danishkhateeb03@gmail.com> <ay6fx9dg6zbMnvzT@hallyn.com>
+        bh=qlZgXjqj26IXasts7Ka7+K9lIpUs8+yixP7qRtdtAPA=;
+        b=CTCbcn5fVev++ZbLLt4/HQlmbdtN/SioMeoh1rcVYB/PfDk4O8aio4s7XkP3OP57vV
+         3EYJV7WkN7+BGulgDDPguNwX7HinSQmZmd/4b3rbyNiseDJoWH0G/O1E/hnNcDZSdSTS
+         9+WpGkqAhgOYToY8o5eM2WRlW35X9bsZexb95isIAH3kKaGKp7N8Y6yteblfSEdKy876
+         cvSrKKrm/sleIxVDTJxBRQ0XCdBUU16t34Q6Fg9j2MUBOIorPASlieNAGWvOIom6MV5u
+         R4w+WKwYbHkF4wA17KQ1iP/vYlo6PDViNIf828mLyHL0dVHElSMSPj5ItM18WeY2Hb0q
+         R/Cw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798255852; x=1798860652;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qlZgXjqj26IXasts7Ka7+K9lIpUs8+yixP7qRtdtAPA=;
+        b=GbfKyfg1BvxHYsYAPnuOBfRu05aavdFz/kamihY57q4FiRt7mO92Tj1C9TBA4bEwjE
+         bNVLYhMK6nbEtGGJ010zGtoAu8tw8GETOMm8BRxSVYGxzwyL/KDb6sX1ivyEOUK3U+ir
+         Gd9964EJkkXXmXE3rCtcbIirf29ZkAPen6oPKTopSio/ODqRNRbejdjeuhCMmMO88hq1
+         vsbaZxjl/RHNu4MZ5YOvKN4zGpYXmAoCTzlMH0qJoq9Z4temyIjDEJYqi9vlmB80euuk
+         PqY2EjFsnVkhTY6JDALBUEiLsQykTFDMDXP3QZu0ni1d8WjaqA3gHLYvju05fa9FdCun
+         5lMg==
+X-Forwarded-Encrypted: i=1; AL+hErFIWSlMKE/mshFrt8JjtSd3gIXvOQ6L0AqcEp40LWl9B4TGfcmgRCrK5sLUOrdTlsvCg8h+uopJL7PjoduLXE06Ghqupz0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEw7sxhK68s4nljz8VzHTvfAjtZXQqDCyvPQGKwMD9GMChRRdmc
+	+BK+XbN7JD483aLb7GPTP/BnY5/bfteRQbkT3l2dHCD7ekwDmJ8UV2rLvl+168Avp6kYtzDyMRB
+	rL/48LJ+kH6VbhrJ82P8dlzV4imXq1N872NZ+V0sZ3yY=
+X-Gm-Gg: AZFdTZdmd2MWPCEnJYyPpAHNkAOH/nNn4tcCqF55/iZBVDcdBjnab0y9CUZWHQHimkL
+	EfKfeQ5vtKMrBOSIGpsq00X/P7V/qdzD2VrAYu2WxYt9zmoghspBMoV3B/rFKhTOPxMuNQ4C66t
+	l84Xn21KiG5A1srOMT+AGlVpbqmg1w5Pd1mO1b4c/tdiThBIs8BlsUl6L4I70PP46hnYqWYIMDs
+	j1vbBmAmScx4tHX9Tp8phsq/9ShjNgpWL+F9ssD5hyPAmfDS/qch5os9OnB3jTj/rQLsPPy27mi
+	PKSRInh+jcnq2m36SAYik3IVMWM5n5EwnSWfZaoK7nXUys8+Y6AIxB3wT+phzIcGqueXqCUV0d1
+	TRp7gF+Opd/gyBV3rYDExQqNjLZWQPUziOGgSzmsJ5RdT/jlPw7VHOgI9
+X-Received: by 2002:a05:6871:4391:b0:441:21b4:c9ee with SMTP id
+ 586e51a60fabf-51a72c8a4cbmr20204430fac.1.1798255852188; Fri, 25 Dec 2026
+ 19:30:52 -0800 (PST)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -112,21 +103,45 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Christopher Lusk <clusk@northecho.dev>
+Date: Fri, 25 Dec 2026 22:30:41 -0500
+X-Gm-Features: Aa3M54rV73RkSjys5eiP0ZrTrAupwuIKS4TLZEcD-hH9qSzgLkxoeweXTYcho2Y
+Message-ID: <CALgo1C8EVgicLX8asW3D44carsBQencDMJ1vsgmK6qcLJuJuhQ@mail.gmail.com>
+Subject: Landlock network rights and cgroup sock_addr BPF rewrites
+To: =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>
+Cc: matthieu@buffet.re, linux-security-module@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 25 Dec 2026 10:54:31 -0600, Serge E. Hallyn wrote:
-> > > Can skipping cred_has_capability() when ns == &init_user_ns let a confined
-> > > root process bypass an SELinux capability setfcap denial?
-[...]
-> Yeah see this is weird.  The CAP_OPT_USERNS_CREATE is in the wrong place,
-> isn't it?  It is not actually gating the namespace creation.  It's only being used
-> to check parent_could_setfcap.  That check should NOT have CAP_OPT_USERNS_CREATE.
+Hi Micka=C3=ABl, G=C3=BCnther,
 
-The bot is right, so v2 will only skip the check if the parent isn't
-init_user_ns. The Fedora login screen still works with that.
+Landlock checks addresses in socket_bind, socket_connect and
+socket_sendmsg, but cgroup sock_addr BPF programs run later, in the
+protocol code, and can rewrite user_ip4, user_ip6 and user_port. With
+a ruleset that allows port 60000 but not 60001, a program that
+rewrites 60000 to 60001 lets a confined task (UID 65534, no
+capabilities) reach 60001 through TCP connect, TCP Fast Open, UDP
+connect and sendto, and TCP and UDP bind. Direct requests to 60001
+are still denied. Attaching the program needs privilege. Reproduced
+over IPv4 in QEMU. The task cannot choose the rewritten port, so this
+is a semantics question, not a bypass report.
 
-But SELinux needs the flag to tell this check from a normal CAP_SETFCAP
-one. Would you do it differently?
+Which port should the network rights govern?
 
-Danish
+1. The requested port, treating the rewrite as administrator policy.
+   SELinux name_connect also checks the port before the rewrite.
+
+2. The port actually used. Landlock would then need a check after the
+   rewrite, which would likely deny connections that work today for
+   sandboxed workloads behind socket-level load balancing (e.g.
+   Cilium), much like the MPTCP compatibility concern.
+
+If (1), I can send a documentation patch. If (2), how should
+compatibility be handled? I have a prototype for (2); it would build
+on Beomseok Kim's socket_autobind series.
+
+Found with AI assistance (DeepSeek v4.1 Flash).
+
+Thanks,
+Christopher
