@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798406613;
-	b=QB7N7Y+7nPX67H3BZEj5JgZI3XyNrg8Yu9OwYFwM/C0FnXK18SyduVzdkGdlus9fPrRb
-	 HJp52Mn4D2pjkfHID0iUl+qZcswC1KfQk07HbAXN9iYRzB+KlBlGP8YEtEy9gw8+FVkzt
-	 FNKaQTZ4EhOyIk+ya3kJycukFLVSl7us2Dor78rnOUvGjniJPHV2xmrvBobBT4L93TFvz
-	 UJWeRmFZ5LnoK9X3CeC24nhNb1dzMD7mfXXy8Q608qZFHDMxOYK4wBJeb3vQn6NiSEFU1
-	 CJ0pQYHI3xHJb57Cu+CpbnGXedE7auASbrX3v//0UOtZDRYoSXqNhglCNPW5iQNl6hQ==
+	t=1798447779;
+	b=wKWsiDenC6L153/PdESnwuYgYAPHtFPbWlp4bfr88pPlPu9XrRuA3mhAY1DBpXqznIFh
+	 C/Qh1PJ0v7Q+6Zi/GDBTf3WYkfXYF+VoPomxmTFfKohs0FQuSdLMuHhD7eX2Ws5Roo1Si
+	 AtbPFfcE0xqULx86Bi27Z4gdzQU6IC/N8uaSAn8RVjCsh7zeDDfXgAuVjJN8N5loVcBUH
+	 oniT1+cxZB/n84Kya9fdN2yjxdIAymSV3wn5lJPUQvbDuxXLyiA97HpI87fPp1g4r3Fw1
+	 eoYyc/OgOsXLodWYgJY+B5c2E+UC3gswZloEIquIX2PlfP8bTYTjUw5TAA8Vh88t3vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798406613;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BvOHgfK3dBrVCCSgeeo2SZGHfv3UK1rIl/NFU21p7nk=;
-	b=sXOwGUsj9Sw0cjE0Pfvr+glr+1Rsb0CLkQ/JxbtPaoh7ta4mphx00Qkd6tkQ60qaqvIc
-	 xwVhMUrrDGfZniqWnJHJkWcucVWZGbUeGcTbqXtu5R4MqHoJRwmlUr99/5iiD3uj/9FUd
-	 O7VOf2a+0+teQBKQmICLGHd0MTNzWOOrce4MvE7mMHD4KPuMwXj/HCGQ0FolXp5ey0N//
-	 IeU61QhQyfWZL9g/JN4fiRUegYDFGHSZ84L0fGBNTqUx6LH7aFSQeERvJsRPilHxLzD7L
-	 Eti4BwuYN+MgThWBeXa2cbYG0NcKclsjGwz6TujrUwo7VqGJaRc05Na9tBKl3VFmz8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447779;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x6sSeY0v7FVkzY8R2X5EJYPznywszx8ILrd7a7tiS08=;
+	b=YvFCgnGf1eLAu5frXQFTWdlsOfsNby2aF1/VlVoLWns/TtZC7V8FCPnidL6q+TRDbcWt
+	 AQHasrDemgPhL9vz3XtCFdH7YSYdv/YrXpOLOF+JVHh5epon2XJzRDOzyv8QeUDEssv0x
+	 uMTE9SSQhs9DgsS0sO2czPLNI6ZKvWBHvcvnh8gIkWaBgBpMFctfAEvK2tg/OCMkyceN6
+	 UMZ7BpCMD4mPV6ZBk4gUAxyInFGEhp2mqKGlRwqYIDHL4gsl7aCM1nUK2cR/4vcC94Xaa
+	 fEh54M0CYY+ENTBnABtfurhHvTme3LS2dd5AjdHLgQNtixymEGzpx2iFmSPFkdXnwkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.win;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	dmarc=pass header.from=cbcicada.com;
+	spf=pass smtp.mailfrom=cbcicada.com;
+	dkim=pass header.d=cbcicada.com header.i=@cbcicada.com header.a=rsa-sha256 header.s=google header.b=KqdJgTYO;
+	arc=none smtp.remote-ip=209.85.210.48
+Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E4FE606A32A
-	for <linux-security-module@vger.kernel.org>; Sun, 27 Dec 2026 21:23:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E4FE606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.win
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-865d82bfaecso3020042a34.1
-        for <linux-security-module@vger.kernel.org>; Sun, 27 Dec 2026 13:23:33 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA78606A684
+	for <linux-security-module@vger.kernel.org>; Mon, 28 Dec 2026 08:49:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FA78606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cbcicada.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbcicada.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=cbcicada.com header.i=@cbcicada.com header.a=rsa-sha256 header.s=google header.b=KqdJgTYO
+Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-86672d0af34so2330825a34.3
+        for <linux-security-module@vger.kernel.org>; Mon, 28 Dec 2026 00:49:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cbcicada.com; s=google; t=1798447777; x=1799052577; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x6sSeY0v7FVkzY8R2X5EJYPznywszx8ILrd7a7tiS08=;
+        b=KqdJgTYOt5R8gIbYnpdA7YC+lLFuwpkyLi4fTBqkPiTUE+JrdAMVxf+hPsRgOIqTym
+         ZszhO9t8hTNov6hHjWWvlD0juSiSrfPALy99EqG128BkfTZ6s3ZQqsx43OLY95Cu36VO
+         Gm9NxZGZqIVyQUwN5bzipW0hu9I5w/WT05r36KByVvThojdqfg6LACQtGuKATs6E4cyD
+         se05PvwxxFNtF1TOefIlgm9axJ/221HxCF3E3vpTHgxVCjZuLeyS7dLs8cmT/ek2Rwmz
+         lMb+HrM8TbtEFPGZbZSGfxVep3X0bgksDmRAH6Q/aqdSwqpTlXXAkt4/eaNpkjsLVlOh
+         8fGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798406612; x=1799011412;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BvOHgfK3dBrVCCSgeeo2SZGHfv3UK1rIl/NFU21p7nk=;
-        b=EwtxRld02JTSUNZSx3Imp43QKWVr2Nc4qjf6jJj+R+LNtNVMNXk7sYXtPafTNZjkpt
-         HLJlxCItQ5IOnJgcQWv2ojBWgR3xtdIRkRbkeXyQQx9l8iveY0atKyqwkDHFJhLNQsHt
-         H4XxiSJ2/lmITsjyH3TZMooL4j5uTIxZjYM/PoVDrb2jyychYCiI1hRM1MObdIABg0PF
-         vWl/DHF2bPy1s/j3LqRrFkOF1QAH33S09E+QThT1JuE/b0QV46awUgbFyUa+rSyctzDa
-         tmQfOAY5+lR4jBCNnFJj0tdrY84NSQzdufTeRvCvymOfnfOrogEU/GnKR9KvRYMKn5Fz
-         epew==
-X-Forwarded-Encrypted: i=1; AL+hErGxnrlwjPIQUGeZa7CnSKN8XjzmQ4+NTuQlJ+IpV1U5uEf7SLW9pD625NZCkUgxdWd9njond4gVo/I0qDWa14LDrzfQq+w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfPCDOlYggiQqCHz3obmAmtPEPRsWcmY6qr/A8J/CvnBhwE3vH
-	Sd2M7mbkcSvwnwBfLJ+eXyu1LWuqsNFERnsaUv+uxAHgYuBCIYvOWkzsNEsGDh55UlXd+w==
-X-Gm-Gg: AZFdTZciz5C8qdWn2fL+kb9G9BbhomgHm16fPP/MZ9r0IE1PQjLtAQSNjQHGMTT/K5A
-	51TS+qGxoiGgHBeH5Xq0kU/l6mI8hytVLddbLPHNjPY/mvhcRtwymKEJWxD2lX3V+Uj/R5tzAkQ
-	WqKMnWYBCzkLuELzfpg13AcFc8R6JuWa19jjTr/PdOyEYeY4etHGBJ7AAMtnH1xh//Ht/4N3az4
-	uca06xivoJxQo1p7LDx5rd3NKVbNQEQ2mrNazmnUQfT1JM+rnBy6jHjrNkh7itD/GASpCjYHtB2
-	U/5IbslU1rzvBkl2YrjrV6WNFRL7EWvBxVoQTGo7wL7XPlhg+e/izsYjVD7jhyGWp7RU/UPFqsZ
-	xerqv7tt3K+HrotqhkY07wDum00rI0I1YpW0XXxZW1YN+4H7B42f77QEvYIxaGpouJwcG2M2xhC
-	/VFEaO268gALpY2hTzb60lkeNS7gUOxMugnjOK6UsHNzUwZnlOaJRQLqYY4Wmszn5brEgWhZqGz
-	mnKdh6ypqp8fxebj9rrdGM7YZhvFFIF+r/sd2+mx2KS7sq17njJjIByF5kpNmi6WHKAVmgeJejT
-	HguPs8GJN1PYdRQVH9WR/nnPp6CGOC5FB7F/n5zXHu0piZefRFjjQhuSl56baSaHjKoweXDv6u5
-	Xd+y5Rw==
-X-Received: by 2002:a05:6830:270b:b0:862:8364:7962 with SMTP id 46e09a7af769-8668405873bmr16015176a34.23.1798406612118;
-        Sun, 27 Dec 2026 13:23:32 -0800 (PST)
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com. [209.85.161.51])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665a34eb0csm23355858a34.11.2026.12.27.13.23.31
-        for <linux-security-module@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 13:23:31 -0800 (PST)
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-7255d0d41ccso2464493eaf.0
-        for <linux-security-module@vger.kernel.org>; Sun, 27 Dec 2026 13:23:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGD3S280OHrolE01xN00WOcTN2ErMht4r0jtvHATRsyx+VFrCealPwsn4ImUDiWMWBHPsA35WfMOlDdc+kt8FYlMogawCE=@vger.kernel.org
-X-Received: by 2002:a4a:d0b6:0:b0:71b:911f:ae01 with SMTP id
- 006d021491bc7-73ac5dd15ccmr9743410eaf.55.1798406611362; Sun, 27 Dec 2026
- 13:23:31 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798447777; x=1799052577;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x6sSeY0v7FVkzY8R2X5EJYPznywszx8ILrd7a7tiS08=;
+        b=F2AARYMJF4D7zvznDxaZxsChkt2OmQxxLqlgAWBwCeCEdQLCuyvjsy/s02m6q9PUPE
+         WvGukSSwQzPJ3uiB4FpRGQJ4NqyydjwtSxactpxiJEyYYT/+YKLMo3z8AhB4zZEauwmI
+         9grt5afLkTU65TX2DigPkctK+/OWU0hM21+VoYohRK03r3hE07OJZxfyDq8H0aKwP7d8
+         faKhZereTwaCcR4t030ldvIFX6xIeywaT3ADhT3QBxIOxBcKBv5slZOiX260EZWtlgcx
+         Jm85QHZrN4/QgQu0JXjEsBwyi2jHoqGinlESS2lYxyEsho49o5T2/myBuZ3Y+PfDqyPN
+         5Wdg==
+X-Forwarded-Encrypted: i=1; AL+hErHQT4bvo0ddv36jGXckbvgm8A+oFle6iJ+H1x8wxZ4Fl8ojdbESwWZG55YwrvekIQwhz5Ff4iGrg4EKiRmrWj/Tw3k17OU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjsj7kIGep6nRYhbQ4ZTS8yYaOVWdpy8OKRrAu+z8MksSgPodP
+	Wk7vU06ENoZhJJlrwojSChho9W8Hnf6giQwBpcKEoIXnzSmmq6uQbJLZEIkJoxk4lwTa
+X-Gm-Gg: AZFdTZfR5iWrQ7aMYKfYjNPtvHGxIApd69QWFaVWdM4lf0736mLPC4YZGINO37IV6An
+	Au4iYPxgtEqCICuUl4Ofq78rczHW2ek1M+ZyMaOknQN0eUpRztdUuApzLna1NluGSv8K4rBEbg7
+	QszwzhO/soYsqWDdE6f/87ooVRn6BTzAFb4Uckit0wDiIUYrPF0RWeuMISeGxo9z0R6wKLEGFaP
+	ZV7ywXUpOfVbqdcOrDqA+G8KfrE/3joDXj8fki7OJpYMJ9htXCriIuiBiE0gOjmAbLSPmIJk+bh
+	3RfVBfwAdoXfzz4y9TYZxJhQQ5RUP/cqp1ku448y7stU2OS/uVlXmYW0uGoYVFgrMEIfEACrA+X
+	XlY/TTuS9020lC5I2Yn+bOAZ3/dVkWEf0qPPHQ6SiWOIH3M6Vc39yni3nJUJ2mkRe0Ifra2VQvi
+	1hYhErBQAT0H5zpCjhbvE+2kt3yBGxxHi4ZOd/+1vIbguPYvFQW2++YH0g1wUX5TsJLeZeyl/Hz
+	KV3oVfsBlQVa2FX38gwlOJ6vinWw1IiM2/kLQXJeYi0VSrgc7yomj2PCzkPYF622JKpicQOzhJ8
+	97SMfK8RBqZUoLiUwFApI2RjnfhhquHG97WVNI0zlGZ2pzikl4BaJD8AX7ZChrrw/gFJXmIALCn
+	CAhM=
+X-Received: by 2002:a05:6830:2707:b0:85e:f43c:48ac with SMTP id 46e09a7af769-86684074522mr17083171a34.17.1798447777198;
+        Mon, 28 Dec 2026 00:49:37 -0800 (PST)
+Received: from fedora (sigpwny-purple3.acm.illinois.edu. [192.17.239.79])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8685088346bsm4430779a34.25.2026.12.28.00.49.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 00:49:36 -0800 (PST)
+From: Henry Qiu <linux@cbcicada.com>
+To: linux-integrity@vger.kernel.org
+Cc: linux@cbcicada.com,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: [RFC PATCH] ima: measure BPF program load attempts as critical data
+Date: Mon, 28 Dec 2026 02:48:16 -0600
+Message-ID: <20261228084816.60894-1-linux@cbcicada.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -82,389 +104,276 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212232652.4115402-1-jarkko@kernel.org>
-In-Reply-To: <20261212232652.4115402-1-jarkko@kernel.org>
-From: Ignat Korchagin <ignat@linux.win>
-Date: Sun, 27 Dec 2026 21:23:20 +0000
-X-Gmail-Original-Message-ID: <CAOs+rJV-vv=_ZENn1d9NS6EsHb45aTvnYrgg98P2EPGp8CMjYA@mail.gmail.com>
-X-Gm-Features: Aa3M54qXQKBw632RF-SOggJm5GkLK4Wj_3FpS-2WHvIQz5xNc4VGtu5s-JUg_84
-Message-ID: <CAOs+rJV-vv=_ZENn1d9NS6EsHb45aTvnYrgg98P2EPGp8CMjYA@mail.gmail.com>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional CONFIG_ASYMMETRIC_KEY_PKEY
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	David Howells <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, James Morris <jmorris@namei.org>, 
-	Lukas Wunner <lukas@wunner.de>, =?UTF-8?B?TWFyZWsgQmVow7pu?= <kabel@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Eric Biggers <ebiggers@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 11:29=E2=80=AFPM Jarkko Sakkinen <jarkko@kernel.org=
-> wrote:
->
-> Many kernels need in-kernel signature verification but do not need to
-> expose KEYCTL_PKEY_* operations on asymmetric keys to unprivileged
-> processes. Enabling CONFIG_ASYMMETRIC_KEY_TYPE currently does both.
->
-> Make these operations opt-in through CONFIG_ASYMMETRIC_KEY_PKEY, which
-> depends on CONFIG_ASYMMETRIC_KEY_TYPE and selects CONFIG_KEYCTL_PKEY.
-> Require the new option for the PKCS#8 private key parser. When it is
-> disabled, omit the keyctl() callbacks and stop selecting CRYPTO_AKCIPHER
-> from the public key subtype. In-kernel verification uses CRYPTO_SIG.
->
-> The Turris Omnia and MOX drivers use their own signing key type. Let
-> TURRIS_SIGNING_KEY select KEYCTL_PKEY so neither driver needs
-> ASYMMETRIC_KEY_TYPE.
->
-> Cc: keyrings@vger.kernel.org
-> Cc: linux-crypto@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-security-module@vger.kernel.org
-> Cc: David Howells <dhowells@redhat.com>
-> Cc: "David S. Miller" <davem@davemloft.net>
-> Cc: Herbert Xu <herbert@gondor.apana.org.au>
-> Cc: Ignat Korchagin <ignat@linux.win>
-> Cc: James Morris <jmorris@namei.org>
-> Cc: Jarkko Sakkinen <jarkko@kernel.org>
-> Cc: Lukas Wunner <lukas@wunner.de>
-> Cc: "Marek Beh=C3=BAn" <kabel@kernel.org>
-> Cc: Paul Moore <paul@paul-moore.com>
-> Cc: "Serge E. Hallyn" <serge@hallyn.com>
-> Suggested-by: Eric Biggers <ebiggers@kernel.org>
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> ---
-> v2: https://lore.kernel.org/keyrings/20261212212049.3904104-1-jarkko@kern=
-el.org/
-> v1: https://lore.kernel.org/keyrings/20261211181216.963169-1-jarkko@kerne=
-l.org/
-> ---
->  crypto/asymmetric_keys/Kconfig           | 20 ++++++++++++++-
->  crypto/asymmetric_keys/asymmetric_keys.h |  3 ---
->  crypto/asymmetric_keys/asymmetric_type.c | 25 +++++++++++++++++--
->  crypto/asymmetric_keys/public_key.c      |  4 +++
->  crypto/asymmetric_keys/signature.c       | 31 ------------------------
->  drivers/firmware/Kconfig                 |  1 -
->  drivers/platform/cznic/Kconfig           |  3 +--
->  include/crypto/public_key.h              |  3 ---
->  security/keys/Kconfig                    |  3 +++
->  security/keys/Makefile                   |  2 +-
->  security/keys/internal.h                 |  2 +-
->  security/keys/keyctl.c                   |  2 +-
->  12 files changed, 53 insertions(+), 46 deletions(-)
->
-> diff --git a/crypto/asymmetric_keys/Kconfig b/crypto/asymmetric_keys/Kcon=
-fig
-> index ca2c11f82e32..9a5f0dab74ff 100644
-> --- a/crypto/asymmetric_keys/Kconfig
-> +++ b/crypto/asymmetric_keys/Kconfig
-> @@ -10,11 +10,28 @@ menuconfig ASYMMETRIC_KEY_TYPE
->
->  if ASYMMETRIC_KEY_TYPE
->
-> +config ASYMMETRIC_KEY_PKEY
-> +       bool "Asymmetric key operations via keyctl()"
-> +       select KEYCTL_PKEY
-> +       help
-> +         Allow unprivileged processes to query asymmetric keys and use t=
-hem
+BPF programs can change kernel behavior at runtime, yet the IMA
+measurement list contains no record of BPF program load attempts.
+An attestation verifier cannot tell from the list which instructions
+were submitted or whether BPF verified a signature for them.
 
-The patch completely disables asymmetric key callbacks, not only for
-unprivileged processes, so the description might need a tweak.
+This patch records the instruction digest and signature verdict at the
+existing security_bpf_prog_load() hook. The digest uses IMA's configured
+hash algorithm. Loads rejected before this hook, including those that fail
+signature verification, are not recorded. The hook runs before the BPF
+safety verifier, so the verifier can still reject a program after IMA
+records the load attempt. The measurement uses only data already
+available at this hook so that no changes to BPF are needed.
 
-> +         to encrypt, decrypt, sign and verify data through keyctl().
-> +
-> +         Private-key operations are supported only with RSA and are not
-> +         hardened against timing attacks. This interface is not suitable
-> +         for security-critical use.
-> +
-> +         Say Y if you use the iwd wireless daemon. In-kernel signature
-> +         verification, such as module and kexec signature verification,
-> +         does not require this option.
-> +
-> +         If unsure, say N.
-> +
->  config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
->         tristate "Asymmetric public-key crypto algorithm subtype"
->         select MPILIB
->         select CRYPTO_HASH_INFO
-> -       select CRYPTO_AKCIPHER
-> +       select CRYPTO_AKCIPHER if ASYMMETRIC_KEY_PKEY
->         select CRYPTO_SIG
->         select CRYPTO_HASH
->         help
-> @@ -37,6 +54,7 @@ config X509_CERTIFICATE_PARSER
->  config PKCS8_PRIVATE_KEY_PARSER
->         tristate "PKCS#8 private key parser"
->         depends on ASYMMETRIC_PUBLIC_KEY_SUBTYPE
-> +       depends on ASYMMETRIC_KEY_PKEY
->         select ASN1
->         select OID_REGISTRY
->         help
-> diff --git a/crypto/asymmetric_keys/asymmetric_keys.h b/crypto/asymmetric=
-_keys/asymmetric_keys.h
-> index dc854cb737fb..4510260250ce 100644
-> --- a/crypto/asymmetric_keys/asymmetric_keys.h
-> +++ b/crypto/asymmetric_keys/asymmetric_keys.h
-> @@ -12,6 +12,3 @@ extern struct asymmetric_key_id *asymmetric_key_hex_to_=
-key_id(const char *id);
->  extern int __asymmetric_key_hex_to_key_id(const char *id,
->                                           struct asymmetric_key_id *match=
-_id,
->                                           size_t hexlen);
-> -
-> -extern int asymmetric_key_eds_op(struct kernel_pkey_params *params,
-> -                                const void *in, void *out);
-> diff --git a/crypto/asymmetric_keys/asymmetric_type.c b/crypto/asymmetric=
-_keys/asymmetric_type.c
-> index 16a7ae16593c..0ff8073dc908 100644
-> --- a/crypto/asymmetric_keys/asymmetric_type.c
-> +++ b/crypto/asymmetric_keys/asymmetric_type.c
-> @@ -565,8 +565,26 @@ static struct key_restriction *asymmetric_lookup_res=
-triction(
->         return ret;
->  }
->
-> -int asymmetric_key_eds_op(struct kernel_pkey_params *params,
-> -                         const void *in, void *out)
-> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
-> +static int query_asymmetric_key(const struct kernel_pkey_params *params,
-> +                               struct kernel_pkey_query *info)
-> +{
-> +       const struct asymmetric_key_subtype *subtype;
-> +       struct key *key =3D params->key;
-> +
-> +       if (key->type !=3D &key_type_asymmetric)
-> +               return -EINVAL;
-> +       subtype =3D asymmetric_key_subtype(key);
-> +       if (!subtype || !key->payload.data[0])
-> +               return -EINVAL;
-> +       if (!subtype->query)
-> +               return -EOPNOTSUPP;
-> +
-> +       return subtype->query(params, info);
-> +}
-> +
-> +static int asymmetric_key_eds_op(struct kernel_pkey_params *params,
-> +                                const void *in, void *out)
->  {
->         const struct asymmetric_key_subtype *subtype;
->         struct key *key =3D params->key;
-> @@ -603,6 +621,7 @@ static int asymmetric_key_verify_signature(struct ker=
-nel_pkey_params *params,
->
->         return verify_signature(params->key, &sig);
->  }
-> +#endif
->
->  struct key_type key_type_asymmetric =3D {
->         .name                   =3D "asymmetric",
-> @@ -614,9 +633,11 @@ struct key_type key_type_asymmetric =3D {
->         .destroy                =3D asymmetric_key_destroy,
->         .describe               =3D asymmetric_key_describe,
->         .lookup_restriction     =3D asymmetric_lookup_restriction,
-> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
->         .asym_query             =3D query_asymmetric_key,
->         .asym_eds_op            =3D asymmetric_key_eds_op,
->         .asym_verify_signature  =3D asymmetric_key_verify_signature,
-> +#endif
->  };
->  EXPORT_SYMBOL_GPL(key_type_asymmetric);
->
-> diff --git a/crypto/asymmetric_keys/public_key.c b/crypto/asymmetric_keys=
-/public_key.c
-> index d71747d93b2c..06e33c075c54 100644
-> --- a/crypto/asymmetric_keys/public_key.c
-> +++ b/crypto/asymmetric_keys/public_key.c
-> @@ -167,6 +167,7 @@ static u8 *pkey_pack_u32(u8 *dst, u32 val)
->         return dst + sizeof(val);
->  }
->
-> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
->  /*
->   * Query information about a key.
->   */
-> @@ -371,6 +372,7 @@ static int software_key_eds_op(struct kernel_pkey_par=
-ams *params,
->         pr_devel("<=3D=3D%s() =3D %d\n", __func__, ret);
->         return ret;
->  }
-> +#endif
->
->  /*
->   * Verify a signature using a public key.
-> @@ -464,8 +466,10 @@ struct asymmetric_key_subtype public_key_subtype =3D=
- {
->         .name_len               =3D sizeof("public_key") - 1,
->         .describe               =3D public_key_describe,
->         .destroy                =3D public_key_destroy,
-> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
->         .query                  =3D software_key_query,
->         .eds_op                 =3D software_key_eds_op,
-> +#endif
->         .verify_signature       =3D public_key_verify_signature_2,
->  };
->  EXPORT_SYMBOL_GPL(public_key_subtype);
-> diff --git a/crypto/asymmetric_keys/signature.c b/crypto/asymmetric_keys/=
-signature.c
-> index a5ac7a53b670..784cada449e4 100644
-> --- a/crypto/asymmetric_keys/signature.c
-> +++ b/crypto/asymmetric_keys/signature.c
-> @@ -12,7 +12,6 @@
->  #include <linux/export.h>
->  #include <linux/err.h>
->  #include <linux/slab.h>
-> -#include <linux/keyctl.h>
->  #include <crypto/public_key.h>
->  #include <keys/user-type.h>
->  #include "asymmetric_keys.h"
-> @@ -35,36 +34,6 @@ void public_key_signature_free(struct public_key_signa=
-ture *sig)
->  }
->  EXPORT_SYMBOL_GPL(public_key_signature_free);
->
-> -/**
-> - * query_asymmetric_key - Get information about an asymmetric key.
-> - * @params: Various parameters.
-> - * @info: Where to put the information.
-> - */
-> -int query_asymmetric_key(const struct kernel_pkey_params *params,
-> -                        struct kernel_pkey_query *info)
-> -{
-> -       const struct asymmetric_key_subtype *subtype;
-> -       struct key *key =3D params->key;
-> -       int ret;
-> -
-> -       pr_devel("=3D=3D>%s()\n", __func__);
-> -
-> -       if (key->type !=3D &key_type_asymmetric)
-> -               return -EINVAL;
-> -       subtype =3D asymmetric_key_subtype(key);
-> -       if (!subtype ||
-> -           !key->payload.data[0])
-> -               return -EINVAL;
-> -       if (!subtype->query)
-> -               return -ENOTSUPP;
-> -
-> -       ret =3D subtype->query(params, info);
-> -
-> -       pr_devel("<=3D=3D%s() =3D %d\n", __func__, ret);
-> -       return ret;
-> -}
-> -EXPORT_SYMBOL_GPL(query_asymmetric_key);
-> -
->  /**
->   * verify_signature - Initiate the use of an asymmetric key to verify a =
-signature
->   * @key: The asymmetric key to verify against
-> diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
-> index a3399b6c5b37..290e9c7df5c9 100644
-> --- a/drivers/firmware/Kconfig
-> +++ b/drivers/firmware/Kconfig
-> @@ -225,7 +225,6 @@ config TURRIS_MOX_RWTM_KEYCTL
->         bool "Turris Mox rWTM ECDSA message signing"
->         default y
->         depends on KEYS
-> -       depends on ASYMMETRIC_KEY_TYPE
->         select CZNIC_PLATFORMS
->         select TURRIS_SIGNING_KEY
->         help
-> diff --git a/drivers/platform/cznic/Kconfig b/drivers/platform/cznic/Kcon=
-fig
-> index 61cff5f7e02e..850319fb8c67 100644
-> --- a/drivers/platform/cznic/Kconfig
-> +++ b/drivers/platform/cznic/Kconfig
-> @@ -80,7 +80,6 @@ config TURRIS_OMNIA_MCU_KEYCTL
->         bool "Turris Omnia MCU ECDSA message signing"
->         default y
->         depends on KEYS
-> -       depends on ASYMMETRIC_KEY_TYPE
->         depends on TURRIS_OMNIA_MCU_GPIO
->         select TURRIS_SIGNING_KEY
->         help
-> @@ -93,6 +92,6 @@ endif # TURRIS_OMNIA_MCU
->  config TURRIS_SIGNING_KEY
->         tristate
->         depends on KEYS
-> -       depends on ASYMMETRIC_KEY_TYPE
-> +       select KEYCTL_PKEY
->
->  endif # CZNIC_PLATFORMS
-> diff --git a/include/crypto/public_key.h b/include/crypto/public_key.h
-> index 4c5199b20338..96473f3f6605 100644
-> --- a/include/crypto/public_key.h
-> +++ b/include/crypto/public_key.h
-> @@ -103,9 +103,6 @@ static inline int restrict_link_by_digsig(struct key =
-*dest_keyring,
->  }
->  #endif
->
-> -extern int query_asymmetric_key(const struct kernel_pkey_params *,
-> -                               struct kernel_pkey_query *);
-> -
->  extern int verify_signature(const struct key *,
->                             const struct public_key_signature *);
->
-> diff --git a/security/keys/Kconfig b/security/keys/Kconfig
-> index 3f64d60d0f8a..c0cd894d306c 100644
-> --- a/security/keys/Kconfig
-> +++ b/security/keys/Kconfig
-> @@ -22,6 +22,9 @@ menuconfig KEYS
->
->  if KEYS
->
-> +config KEYCTL_PKEY
-> +       bool
-> +
->  config KEYS_REQUEST_CACHE
->         bool "Enable temporary caching of the last request_key() result"
->         help
-> diff --git a/security/keys/Makefile b/security/keys/Makefile
-> index 5f40807f05b3..aafd28f7ee2f 100644
-> --- a/security/keys/Makefile
-> +++ b/security/keys/Makefile
-> @@ -22,7 +22,7 @@ obj-$(CONFIG_PROC_FS) +=3D proc.o
->  obj-$(CONFIG_SYSCTL) +=3D sysctl.o
->  obj-$(CONFIG_PERSISTENT_KEYRINGS) +=3D persistent.o
->  obj-$(CONFIG_KEY_DH_OPERATIONS) +=3D dh.o
-> -obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) +=3D keyctl_pkey.o
-> +obj-$(CONFIG_KEYCTL_PKEY) +=3D keyctl_pkey.o
->
->  #
->  # Key types
-> diff --git a/security/keys/internal.h b/security/keys/internal.h
-> index 4cf6b8070227..1821ba1165c1 100644
-> --- a/security/keys/internal.h
-> +++ b/security/keys/internal.h
-> @@ -316,7 +316,7 @@ static inline long compat_keyctl_dh_compute(
->  #endif
->  #endif
->
-> -#ifdef CONFIG_ASYMMETRIC_KEY_TYPE
-> +#ifdef CONFIG_KEYCTL_PKEY
->  extern long keyctl_pkey_query(key_serial_t,
->                               const char __user *,
->                               struct keyctl_pkey_query __user *);
-> diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
-> index 22cdec278768..8a905e6d54a7 100644
-> --- a/security/keys/keyctl.c
-> +++ b/security/keys/keyctl.c
-> @@ -28,7 +28,7 @@ static const unsigned char keyrings_capabilities[2] =3D=
- {
->         [0] =3D (KEYCTL_CAPS0_CAPABILITIES |
->                (IS_ENABLED(CONFIG_PERSISTENT_KEYRINGS)  ? KEYCTL_CAPS0_PE=
-RSISTENT_KEYRINGS : 0) |
->                (IS_ENABLED(CONFIG_KEY_DH_OPERATIONS)    ? KEYCTL_CAPS0_DI=
-FFIE_HELLMAN : 0) |
-> -              (IS_ENABLED(CONFIG_ASYMMETRIC_KEY_TYPE)  ? KEYCTL_CAPS0_PU=
-BLIC_KEY : 0) |
-> +              (IS_ENABLED(CONFIG_KEYCTL_PKEY)          ? KEYCTL_CAPS0_PU=
-BLIC_KEY : 0) |
->                (IS_ENABLED(CONFIG_BIG_KEYS)             ? KEYCTL_CAPS0_BI=
-G_KEY : 0) |
->                KEYCTL_CAPS0_INVALIDATE |
->                KEYCTL_CAPS0_RESTRICT_KEYRING |
-> --
-> 2.47.3
->
+Hashing the instructions directly would make the digest depend on
+transient FD numbers for some programs, as two loads of the same
+program can refer to the same map or BTF object through different FDs.
+bpf_prog_calc_tag() already clears map FDs when computing the program
+tag. IMA applies the same principle when measuring instructions: it
+hashes a copy with direct map FDs set to zero. For BTF references, zero
+is reserved for vmlinux, so IMA preserves zero and sets every nonzero
+BTF FD to one. All other instruction bytes, including map-value offsets
+and FD-array indices, are unchanged.
+
+When the hook runs, IMA records the event as "bpf_load" if the policy
+selects it for measurement. Since BPF events are critical data, the rule
+"measure func=CRITICAL_DATA" covers them, as does the
+ima_policy=critical_data boot option. To select only BPF events, use
+"measure func=CRITICAL_DATA label=bpf".
+
+For example, the most recent bpf_load payload can be decoded with:
+
+  log=/sys/kernel/security/integrity/ima/ascii_runtime_measurements
+  grep ' bpf_load ' "$log" | tail -n 1 | cut -d' ' -f6 | xxd -r -p; echo
+
+For a cgroup egress program whose signature was verified using a key
+in the .bpf keyring, the decoded version 1 ima-buf payload is:
+
+  version=1;name=egress_filter;prog_type=8;expected_attach_type=1;
+  insn_digest=sha256:<hex>;sig=verified;keyring=bpf;
+
+Program and expected attach types are recorded as numeric UAPI values.
+For a caller-supplied key or keyring, the record includes its resolved
+serial:
+
+  sig=verified;keyring=user;keyring_serial=12345;
+
+To generate a reference value for the insn_digest field shown above, use
+the instruction array the loader is about to submit via the bpf()
+syscall with the BPF_PROG_LOAD command, after any relocations.
+Normalize its FD operands as described above, then hash the array with
+IMA's configured algorithm.
+
+Two limitations are worth noting for signed BPF loaders. First, the
+signature verdict applies only to the program being loaded. If a signed
+loader submits a child without its own signature, the child is recorded
+as sig=unsigned.
+
+Second, the instruction digest does not cover map contents. When a
+signed BPF program binds frozen, exclusive array maps through fd_array,
+its signature also covers their value bytes, but the existing hook does
+not expose those bytes to IMA.
+A future BPF change could expose their digest so that measurements could
+distinguish programs with identical instructions but different signed
+map data.
+
+The broader IMA-BPF prototype, including appraisal and revocation, was
+presented at the 2026 Linux Plumbers Conference.
+
+Link: https://lpc.events/event/20/contributions/2591/
+Signed-off-by: Henry Qiu <linux@cbcicada.com>
+---
+ security/integrity/ima/Makefile   |   1 +
+ security/integrity/ima/ima.h      |   8 ++
+ security/integrity/ima/ima_bpf.c  | 141 ++++++++++++++++++++++++++++++
+ security/integrity/ima/ima_main.c |   1 +
+ 4 files changed, 151 insertions(+)
+ create mode 100644 security/integrity/ima/ima_bpf.c
+
+diff --git a/security/integrity/ima/Makefile b/security/integrity/ima/Makefile
+index b376d38b4ee6..6d4585ecabb8 100644
+--- a/security/integrity/ima/Makefile
++++ b/security/integrity/ima/Makefile
+@@ -8,6 +8,7 @@ obj-$(CONFIG_IMA) += ima.o ima_iint.o
+ 
+ ima-y := ima_fs.o ima_queue.o ima_init.o ima_main.o ima_crypto.o ima_api.o \
+ 	 ima_policy.o ima_template.o ima_template_lib.o
++ima-$(CONFIG_BPF_SYSCALL) += ima_bpf.o
+ ima-$(CONFIG_IMA_APPRAISE) += ima_appraise.o
+ ima-$(CONFIG_IMA_APPRAISE_MODSIG) += ima_modsig.o
+ ima-$(CONFIG_HAVE_IMA_KEXEC) += ima_kexec.o
+diff --git a/security/integrity/ima/ima.h b/security/integrity/ima/ima.h
+index b502854f28ee..1aa22d3b92f1 100644
+--- a/security/integrity/ima/ima.h
++++ b/security/integrity/ima/ima.h
+@@ -278,6 +278,14 @@ void ima_load_kexec_buffer(void);
+ static inline void ima_load_kexec_buffer(void) {}
+ #endif /* CONFIG_HAVE_IMA_KEXEC */
+ 
++#ifdef CONFIG_BPF_SYSCALL
++void __init init_ima_bpf_lsm(const struct lsm_id *lsmid);
++#else
++static inline void __init init_ima_bpf_lsm(const struct lsm_id *lsmid)
++{
++}
++#endif
++
+ #ifdef CONFIG_IMA_MEASURE_ASYMMETRIC_KEYS
+ void ima_post_key_create_or_update(struct key *keyring, struct key *key,
+ 				   const void *payload, size_t plen,
+diff --git a/security/integrity/ima/ima_bpf.c b/security/integrity/ima/ima_bpf.c
+new file mode 100644
+index 000000000000..836b7ee4b0a0
+--- /dev/null
++++ b/security/integrity/ima/ima_bpf.c
+@@ -0,0 +1,141 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <linux/filter.h>
++#include <linux/ima.h>
++#include <linux/lsm_hooks.h>
++#include <linux/seq_buf.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++
++#include "ima.h"
++
++#define IMA_BPF_RECORD_VERSION 1U
++
++static const char *ima_bpf_keyring_name(enum bpf_sig_keyring keyring)
++{
++	switch (keyring) {
++	case BPF_SIG_KEYRING_BUILTIN:
++		return "builtin";
++	case BPF_SIG_KEYRING_SECONDARY:
++		return "secondary";
++	case BPF_SIG_KEYRING_PLATFORM:
++		return "platform";
++	case BPF_SIG_KEYRING_BPF:
++		return "bpf";
++	case BPF_SIG_KEYRING_USER:
++		return "user";
++	default:
++		return "unknown";
++	}
++}
++
++static struct bpf_insn *ima_bpf_normalized_copy(const struct bpf_prog *prog)
++{
++	struct bpf_insn *copy;
++	unsigned int i;
++
++	copy = kvmemdup(prog->insnsi, bpf_prog_insn_size(prog),
++			GFP_KERNEL_ACCOUNT);
++	if (!copy)
++		return NULL;
++
++	for (i = 0; i + 1 < prog->len; i++) {
++		struct bpf_insn *insn = &copy[i];
++
++		if (insn->code != (BPF_LD | BPF_IMM | BPF_DW) ||
++		    insn[1].code || insn[1].dst_reg || insn[1].src_reg ||
++		    insn[1].off)
++			continue;
++
++		switch (insn->src_reg) {
++		case BPF_PSEUDO_MAP_FD:
++		case BPF_PSEUDO_MAP_VALUE:
++			insn->imm = 0;
++			break;
++		case BPF_PSEUDO_BTF_ID:
++			/* Keep zero for vmlinux; set any supplied FD to one. */
++			if (insn[1].imm != 0)
++				insn[1].imm = 1;
++			break;
++		}
++	}
++
++	return copy;
++}
++
++/**
++ * ima_bpf_prog_load() - Measure a BPF program load attempt as critical data
++ * @prog: BPF program being loaded
++ * @attr: BPF load attributes
++ * @token: BPF token used for the load, or NULL
++ * @kernel: true if the load originated in the kernel
++ *
++ * If selected by IMA policy, record the FD-normalized instruction digest and
++ * the BPF signature verdict. The verifier can still reject the program.
++ *
++ * Return: Always 0.
++ */
++static int ima_bpf_prog_load(struct bpf_prog *prog, union bpf_attr *attr,
++			     struct bpf_token *token, bool kernel)
++{
++	/* Allow 256 bytes for the other fields and the algorithm name. */
++	DECLARE_SEQ_BUF(data, 256 + 2 * IMA_MAX_DIGEST_SIZE);
++	const struct bpf_prog_aux *aux = prog->aux;
++	struct ima_max_digest_data hash;
++	struct ima_digest_data *hash_hdr =
++		container_of(&hash.hdr, struct ima_digest_data, hdr);
++	struct bpf_insn *copy;
++	int rc;
++
++	/* IMA initializes hashing before activating its policy. */
++	if (!ima_policy_flag)
++		return 0;
++
++	copy = ima_bpf_normalized_copy(prog);
++	if (!copy)
++		return 0;
++
++	hash_hdr->algo = ima_hash_algo;
++	rc = ima_calc_buffer_hash(copy, bpf_prog_insn_size(prog), hash_hdr);
++	kvfree(copy);
++	/* On a hash error, skip measurement without denying the load. */
++	if (rc)
++		return 0;
++
++	/* Construct the bpf_load measurement payload. */
++	seq_buf_printf(&data, "version=%u;", IMA_BPF_RECORD_VERSION);
++	seq_buf_printf(&data, "name=%s;prog_type=%u;expected_attach_type=%u;",
++		       aux->name, prog->type, prog->expected_attach_type);
++	seq_buf_printf(&data, "insn_digest=%s:%*phN;",
++		       hash_algo_name[hash_hdr->algo], hash_hdr->length,
++		       hash_hdr->digest);
++	switch (aux->sig.verdict) {
++	case BPF_SIG_UNSIGNED:
++		seq_buf_puts(&data, "sig=unsigned;");
++		break;
++	case BPF_SIG_VERIFIED:
++		seq_buf_printf(&data, "sig=verified;keyring=%s;",
++			       ima_bpf_keyring_name(aux->sig.keyring_type));
++		if (aux->sig.keyring_type == BPF_SIG_KEYRING_USER)
++			seq_buf_printf(&data, "keyring_serial=%d;",
++				       aux->sig.keyring_serial);
++		break;
++	default:
++		seq_buf_puts(&data, "sig=unknown;");
++	}
++
++	if (WARN_ON(seq_buf_has_overflowed(&data)))
++		return 0;
++
++	ima_measure_critical_data("bpf", "bpf_load", data.buffer,
++				  seq_buf_used(&data), false, NULL, 0);
++	return 0;
++}
++
++static struct security_hook_list ima_bpf_hooks[] __ro_after_init = {
++	LSM_HOOK_INIT(bpf_prog_load, ima_bpf_prog_load),
++};
++
++void __init init_ima_bpf_lsm(const struct lsm_id *lsmid)
++{
++	security_add_hooks(ima_bpf_hooks, ARRAY_SIZE(ima_bpf_hooks), lsmid);
++}
+diff --git a/security/integrity/ima/ima_main.c b/security/integrity/ima/ima_main.c
+index fed80da3ee09..74034469f5f9 100644
+--- a/security/integrity/ima/ima_main.c
++++ b/security/integrity/ima/ima_main.c
+@@ -1386,6 +1386,7 @@ static int __init init_ima_lsm(void)
+ 	ima_iintcache_init();
+ 	security_add_hooks(ima_hooks, ARRAY_SIZE(ima_hooks), &ima_lsmid);
+ 	init_ima_appraise_lsm(&ima_lsmid);
++	init_ima_bpf_lsm(&ima_lsmid);
+ 	return 0;
+ }
+ 
+-- 
+2.98.0
+
