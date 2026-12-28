@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798448499;
-	b=Mw4R3WXY8dp+G3Fhl1YddaHHuD0Qd4xGGMl0WdtIzLpa2Kmo46wzLxBrullLk1bf0pSN
-	 Eu0iVVa3XlV2HXguoBAzKUVniJ0qQZv7keKOVTt6kG2m3OaKmoEqfklWgTJ8lG9aVk+24
-	 p6jFdVpq/WTudAfYonwhrzvW0ea83flTWGxggGuZnwXJuuEq8S7GqJAXa+8Fbzq2rvCSw
-	 lLewRIvMp7UBLd6DLLv+lLeobk1sL++3DdZGNPE3+Y68qyQqc2v1XF0jTaZ11cnuHXga8
-	 dEPQCcBWLccem7vB8bo2OUu9S09KeWxJZq33ktHMT1tIy/b6BEATk4Nd9IS/3Tx/Z0w==
+	t=1798498617;
+	b=DMpvqG4I1ZWG1cWDs4l/kUyg38nZ8TZApK3QP9CUPG3cztTfUZszIcc3NsxH+Lxbb1yc
+	 0ZXzKbGCoXLRGmsJnbCu5KsqnjiT1F11et+C2uwSvyKjBT79iYZ63o7Ob0FUqTb4K52kq
+	 joO6PG3LLf2J4ktXh6ntW4PAit82gzpu3x2i8JS3Rk4NvUDJ81ST/sMUi0LkvEAgJUFvE
+	 fQHMhTyY5MTTQpVnio0WWa3HVGhWfCXhfuPkEtrPHwVm4zz8jfUq37st4q9hOR9Lh1XO7
+	 9Ou0ay57Pn01Nv2Vi8lMiq/Ym6yVn3DJe818AtE/4ysePb9l16ns0LIqtutbviHBsqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798448499;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jr7hxvO8arHZ+THCsQW+d0xJ/bAtthfz7sEZbGAy1oQ=;
-	b=ZiqnBLb76lcciXjZNWMMsvsSea/9LHilFzNacR/qlaLf73qogF+QvXJwhjICUImAYjPe
-	 CWsD80b0zMcNBf8XWC3NkxlZALZxM1Ciqn8cSDGDvDjeUVW13plgwSOwxcGzht+lJKFF+
-	 JPbeqVoR25k90Zydgb8qhkLF7hziUqXrAKHqVwkrOsgvuRPYXnNo19rM5N5ygpTSf1QXD
-	 BpfVGQJ6dyzmnSM0N23FCBxQL6ym+BmsaG/EgQRtzfZQgSbwn5LtW3Ij+IrFcR6k/hE38
-	 HZsJ78lRN2Yf/gucKXdWgIWlRdILlJZm5YC9MhWXTBQXAmyv5p7tncMZiJaPrWDp/1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498617;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=rZ3qsDhxsB19rKF59RttisFJqZ4RVTflG0OSa2LRxCA=;
+	b=osK2qrBd5XY09cyUihm2HBr8Kqx8YUZHrs782hkLqxaPkaAZWOuC2f6ZpJNHpQCpGu3+
+	 IMiv6UBIdY39qkeuBV2r+Z5ntWg2h9oxRvC6bSZ3XiI/Oi7UBWrsARXHtstb6kaTl3zP/
+	 nu4GHJdcf6UMsu8ao54NjhLHui+4tSsP094zQXipu9L46b44uW7Odqtt5BYYdymEY0fQv
+	 9LhEEAiZXVCF8sRNK59I6SbZCCilQ1wnmbVZuuseknSAZixldxfca+zLF55r27b2NjOoE
+	 Eu03oqUqrymeDgV2GScT8miermLIjgH59L+VUyHfQ43yDeiS2ozhXwSOOYfuwiOY4CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1kIu2vS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYmPvZ1n;
+	arc=none smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E1A5606A31F;
-	Mon, 28 Dec 2026 09:01:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6149606A682
+	for <linux-security-module@vger.kernel.org>; Mon, 28 Dec 2026 22:56:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6149606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1kIu2vS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D14611F000DA;
-	Mon, 28 Dec 2026 09:01:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798448499;
-	bh=jr7hxvO8arHZ+THCsQW+d0xJ/bAtthfz7sEZbGAy1oQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q1kIu2vSt0jTQb8fia5KzlA43MKUh1HZbLX2hgEfn0Q0XFBxba16bmVbt8xK9dWsk
-	 STcPkZozIu/h35gNknbl1UN7dUoPdK9KsZ3u2cd1a05PxfYcA01X95+KcxtniN5oVm
-	 57fzRF2Ar5gqWM8djvdhH07KxAxrW5IqayoCXq+yR6h92L/HKrIJj1Rv3pNNtX/7wQ
-	 SymPRA2TZr6LCFslZBRFRVtPOyB04aHaZYi6K+rSkc+pPWDdQ18nn8FPvFvhmzlpWW
-	 KT6f1ljHsH6B6ccojrKHwi8VPuduvkPvGs2OO5CT9rzxNRNyf5VNLZbrKAwaMm3sJI
-	 1Ksqu8lkJpU1g==
-Message-ID: <sashiko-outbox-290175@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYmPvZ1n
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f21cc3a4b0so562651e0c.2
+        for <linux-security-module@vger.kernel.org>; Mon, 28 Dec 2026 14:56:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798498616; x=1799103416; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rZ3qsDhxsB19rKF59RttisFJqZ4RVTflG0OSa2LRxCA=;
+        b=XYmPvZ1nU/q600R+ESgz35baM5dvXYjaSNTVdapC41wL9r0c/pMYscUhnXDZUE5X77
+         Y9zmguvv3hREy9pkGBePZlzi/WPaFUxemVWiH1VZU9uUAkNsEjER0QOBxnmHGvYbRAqZ
+         0cI0E4Je/hbh+FgsPFxcs5UmrSX7fpMFlhHf12r1qQ6gQRd+vd2aiudjFPC3AlgcR65c
+         zZgg67ERZuPPhL3qpdkKGU5x1qrCzmqsq9o1XmtWPXEj+R2C5NQru8hTAhJV1EngGf5T
+         zxA/nYRi0wbdz37qveGs//1kq54Wug6ZIQ11X/j3iL09KwRKP9CXjd0hQR+U57wjHHJ0
+         desQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798498616; x=1799103416;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rZ3qsDhxsB19rKF59RttisFJqZ4RVTflG0OSa2LRxCA=;
+        b=LqjTfuucex5Tk7hV9DKp+9QFzPp4C9TO0Ghpon8oKAVXVLtVl3tDJ0T6xtkZuImhkG
+         pphprWv1mVGGJD58UQ2fEehULnZqQLrBBaL4ku6jdlzpIH0wX5Vw/wn7JVKdkxe0jEF6
+         TmSJt+7HaTOzmEArOmiVq2dtAlEdEOy+rDYrChOU7l8UfbrruEQxEbhmMqw+9x0oIoj6
+         4AFlpu2a124dwg8IW6x89QppX0IF1NMhlU6tFqX2a3/Hm8nwSlB+wFKc4I7S8eRWYKDe
+         u2KRr16YwkbWnMdYldrNsfnZ2QQh+3Ky05gYb3fUUMYUXwf6eUW203l9qXrFcNV1oLFZ
+         1rbg==
+X-Forwarded-Encrypted: i=1; AL+hErG7MoHpRfB1dpHT4xvLjxhKQseZ6IFgMcNrnBgKuw+YWAmjDMTquIsFtoyYqID5ShmMb3zbkPtGemqxPpgmHsbqXqDeFMg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCroEmmtE6WKkgqLFMQjc7rE8UGRuHSvWuBsSJpuC6Fr6oVq8w
+	L/KcQQP88UM2E62miedfRIOQRIpcPxLo6Ne+FXuqtip6hrSdlSRuckt+
+X-Gm-Gg: AZFdTZdiiMt9elkr7Hp+X4EWwnxiF7tH/pLr7Get/DwaiGbDqDEvc1tkav0o4sqjx2T
+	7mY4tOVJ7+xYuKqnqmWmc7Lkx/iSp33StRJhaS2yEiv06cj+VT3WaozERQxa2G/WRItSOAxXFqu
+	ALlNOcXdjEp5MDtZv0wAcwZ+LxPulEHywYs/FTtq3DAPP2XbZoSqD1mvrPFT8belSEgu1V6qGo3
+	gopB2NS0P2VQL4CmGawqgCvAsbTk1ciDMPbGsdKR7n5fEhq2zYtDnlmTjOnOa53YgEaCZTwPwpo
+	JLr8rUo5vEehwWIFZi8R4aKM4wpl7hPpz4GmySShyfzDqg2IlX7KLQR4CofMAAeBpNw+uUG216c
+	YtG2Ynhqy/GMles6znLZYgoJ6391UBcA1LfXjB8GO7hp2auBsMAAdIwFrPUFhDVoDvfUSsAiotS
+	8+J+9UTyN5jDPWUnk6vTjrYakTkltiiizLXVdOBw1G5Uwe6asHK8PJCRygOEdLGMXe1OQwhDPm0
+	TgSf0D/Li9ZM8Z4eEbAYfcT+os/6nvTFZsjyVGnzeEqUMAXTNDJhZYS3lnr4DS+awJSAz2u+h5E
+	YtFQ/ZfRxFMbrUafrjuz6wA1TaFQFvEv4qHr04wsNlgtV5oAJ8O/O6tdN3t9qSJKnLTQyBu0f8h
+	UssgcQXSGIRMLND0rIATwqyzcX5SeECISDJYr/+kPj8F7x56S+2xQZcO2xdY6RBn+i/p+Xw8nBg
+	==
+X-Received: by 2002:a05:6122:e225:b0:5f0:42e1:d0b3 with SMTP id 71dfb90a1353d-5f1f4b88ad3mr5645189e0c.11.1798498615695;
+        Mon, 28 Dec 2026 14:56:55 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f20cbb2595sm3457408e0c.3.2026.12.28.14.56.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 14:56:54 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 28 Dec 2026 14:56:50 -0800
+Message-Id: <DNWQJRNPT0CT.2QEBDYQEBAQBV@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Henry Qiu" <linux@cbcicada.com>, <linux-integrity@vger.kernel.org>
+Cc: "Mimi Zohar" <zohar@linux.ibm.com>, "Roberto Sassu"
+ <roberto.sassu@huawei.com>, "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>,
+ "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul Moore"
+ <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, <linux-kernel@vger.kernel.org>,
+ <linux-security-module@vger.kernel.org>, <bpf@vger.kernel.org>
 Subject: Re: [RFC PATCH] ima: measure BPF program load attempts as critical
  data
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Henry Qiu" <linux@cbcicada.com>
-Cc: linux-security-module@vger.kernel.org, bpf@vger.kernel.org
 In-Reply-To: <20261228084816.60894-1-linux@cbcicada.com>
 References: <20261228084816.60894-1-linux@cbcicada.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -60,133 +106,67 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 09:01:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ima: undeclared BPF_SIG_KEYRING_BPF breaks build in
-  ima_bpf_keyring_name()
-- [High] ima: unbounded ima_measurements growth via unprivileged
-  BPF_PROG_LOAD
-- [Medium] ima: silent measurement and audit skip on error in
-  ima_bpf_prog_load()
-- [Medium] ima: missing BPF policy pre-check in ima_bpf_prog_load()
---
+On Mon, Dec 28, 2026 at 12:48 AM Henry Qiu <linux@cbcicada.com> wrote:
+> bpf_prog_calc_tag() already clears map FDs when computing the program
+> tag. IMA applies the same principle when measuring instructions: it
+> hashes a copy with direct map FDs set to zero. For BTF references, zero
 
-commit 56634cf32fa4fde89a83a3daae762baa4a3dc9fe
-Author: Henry Qiu <linux@cbcicada.com>
+Nack.
+LSMs should not parse bpf insns or keep their own copy of
+bpf_prog_calc_tag(). That's a layering violation.
 
-ima: measure BPF program load attempts as critical data
+> When the hook runs, IMA records the event as "bpf_load" if the policy
+> selects it for measurement. Since BPF events are critical data, the rule
+> "measure func=CRITICAL_DATA" covers them, as does the
+> ima_policy=critical_data boot option. To select only BPF events, use
 
-This commit registers an IMA LSM hook on security_bpf_prog_load() to hash
-an FD-normalized copy of the BPF instructions and record the digest and
-signature verdict via ima_measure_critical_data().
+sashiko is right about the cost.
+It hits hosts that didn't ask to measure bpf.
 
-Link: https://lpc.events/event/20/contributions/2591/
+With ima_policy=critical_data a container with a bpf token can now
+OOM the host. Every load with a new prog name adds a record, even when
+the verifier rejects the prog. IMA keeps the record and doesn't charge
+it to memcg.
 
-> diff --git a/security/integrity/ima/ima_bpf.c b/security/integrity/ima/im=
-a_bpf.c
-> new file mode 100644
-> index 0000000000000..836b7ee4b0a0d
-> --- /dev/null
-> +++ b/security/integrity/ima/ima_bpf.c
-> @@ -0,0 +1,141 @@
+With ima_policy=tcb IMA copies and hashes the insns on every load.
+Then it finds no rule for bpf and drops the digest.
 
-[ ... ]
+> To generate a reference value for the insn_digest field shown above, use
+> the instruction array the loader is about to submit via the bpf()
+> syscall with the BPF_PROG_LOAD command, after any relocations.
 
-> +static const char *ima_bpf_keyring_name(enum bpf_sig_keyring keyring)
-> +{
-> +	switch (keyring) {
-> +	case BPF_SIG_KEYRING_BUILTIN:
-> +		return "builtin";
-> +	case BPF_SIG_KEYRING_SECONDARY:
-> +		return "secondary";
-> +	case BPF_SIG_KEYRING_PLATFORM:
-> +		return "platform";
-> +	case BPF_SIG_KEYRING_BPF:
-> +		return "bpf";
-> +	case BPF_SIG_KEYRING_USER:
-> +		return "user";
-> +	default:
-> +		return "unknown";
-> +	}
-> +}
+This digest doesn't identify the prog.
+libbpf patches CO-RE offsets and kfunc ids into the insns,
+so the same prog has a different digest on another kernel.
 
-[Severity: High]
-Where is BPF_SIG_KEYRING_BPF defined?
+Different progs can have the same digest too.
+Take an unsigned xdp prog and add one BPF_CORE_TYPE_ID_LOCAL relo:
 
-enum bpf_sig_keyring in include/linux/bpf.h only defines NONE, BUILTIN,
-SECONDARY, PLATFORM, and USER, and bpf_classify_keyring() in
-kernel/bpf/verifier.c has no .bpf keyring classification.  This breaks
-compilation whenever CONFIG_IMA and CONFIG_BPF_SYSCALL are both enabled,
-and the commit message example showing keyring=3Dbpf also does not match the
-tree.
+  bpf_check()
+    security_bpf_prog_load()   r0 = XDP_DROP; exit   <- IMA hashes this
+    bpf_check_core_relo()      r0 = XDP_PASS; exit   <- this runs
 
-[ ... ]
+libbpf loads progs that share a subprog as entries.
+Every entry gets a record with the digest of one insn:
 
-> +	/* IMA initializes hashing before activating its policy. */
-> +	if (!ima_policy_flag)
-> +		return 0;
+  bpf_prog_alloc_entries()
+    eattr.insn_cnt = 1;
+    entry = bpf_prog_alloc_attr(&eattr, uattr);
+    security_bpf_prog_load(entry, ...);      <- entry->len == 1
 
-[Severity: Medium]
-Should ima_bpf_prog_load() check whether the active IMA policy actually
-measures bpf events before duplicating and hashing the program?
+> A future BPF change could expose their digest so that measurements could
+> distinguish programs with identical instructions but different signed
+> map data.
 
-ima_policy_flag is non-zero whenever any IMA rule is loaded, including
-default UEFI Secure Boot sb_arch_rules[] that do not measure label=3Dbpf.
-Every BPF_PROG_LOAD then allocates and hashes up to 8 MiB of instructions
-before process_buffer_measurement() calls ima_get_action() and discards
-the work with -ENOENT.
+No need. A light skeleton embeds the loader insns, the map data and
+the signature in the binary.
+IMA can measure that binary and the signing keys today:
 
-Checking !(ima_policy_flag & IMA_MEASURE) and querying ima_get_action()
-for CRITICAL_DATA with label "bpf" first would avoid this overhead.
+  measure func=BPRM_CHECK
+  measure func=KEY_CHECK keyrings=.bpf
 
-> +	copy =3D ima_bpf_normalized_copy(prog);
-> +	if (!copy)
-> +		return 0;
-> +
-> +	hash_hdr->algo =3D ima_hash_algo;
-> +	rc =3D ima_calc_buffer_hash(copy, bpf_prog_insn_size(prog), hash_hdr);
-> +	kvfree(copy);
-> +	/* On a hash error, skip measurement without denying the load. */
-> +	if (rc)
-> +		return 0;
+Use these rules instead, and let bpf-lsm reject unsigned loads.
+See Documentation/bpf/signing.rst.
 
-[Severity: Medium]
-Should allocation, hashing, or seq_buf overflow failures emit an
-AUDIT_INTEGRITY_PCR record instead of silently returning 0?
-
-Existing IMA paths such as process_buffer_measurement() and
-ima_measure_policy() log AUDIT_INTEGRITY_PCR on ENOMEM or hash errors and
-use GFP_KERNEL rather than GFP_KERNEL_ACCOUNT.  Because
-ima_bpf_normalized_copy() charges the full copy to the caller's memcg, a
-caller near its cgroup memory limit (for instance with a delegated
-bpf_token) can force kvmemdup() to fail while letting the BPF load proceed
-with neither a measurement nor an audit failure record.
-
-[ ... ]
-
-> +	ima_measure_critical_data("bpf", "bpf_load", data.buffer,
-> +				  seq_buf_used(&data), false, NULL, 0);
-> +	return 0;
-> +}
-
-[Severity: High]
-Can an unprivileged caller exhaust host memory and stall TPM extensions by
-repeatedly triggering this measurement?
-
-Unlike existing ima_measure_critical_data() callers, which are restricted
-to initial-namespace privileged operations or boot, security_bpf_prog_load()
-is reachable from an unprivileged user namespace with a delegated bpf_token
-(or any unprivileged user when kernel.unprivileged_bpf_disabled is 0) and
-runs in bpf_check() before instruction verification.
-
-Under ima_policy=3Dcritical_data or a label=3Dbpf rule without a uid filter,
-looping on trivially invalid 1-instruction programs with distinct
-immediates consumes no BPF FDs or cgroup memory, yet appends permanent
-memcg-unaccounted entries to ima_measurements and runs synchronous
-tpm_pcr_extend() calls under ima_extend_list_mutex until host OOM.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228084816.6089=
-4-1-linux@cbcicada.com?part=3D1
+pw-bot: cr
