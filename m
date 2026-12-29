@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562015;
-	b=EiHSZe7vtnKkVWDdErR1mNPZgNnwsfAIU2VvbCzRGAoCScAOP8QD8e+jeFeyr22Jbr58
-	 /3SDIysdEE0bGTEZt85hTR2NrUZYYPc397+OcTIjZoMWupTTgLPjLYg43BZ6rl6dyGWeI
-	 kVpaQ5LKOJBT3/RAfajUnqZl9hvDyfTKbSVyyBmCuyEW/li2fWD22Vir1GYRpYjlUCthA
-	 Dkjk2W9h0Eg8Mrlc1wp4JAxAG6fa4M+Oiv7Z+kFFrxuBspNZrr7lx6kPmYDMMGXqjvkdM
-	 up8tDKUGimuC2uWpKYAepN/zpR8OhPoxBKJHxwK8cSr2ic85Li8hG2GZiNKKfkdrBNw==
+	t=1798562020;
+	b=caHvDWELM+NB+uyBbRcaZiaZZQcaHNBRU1f+nLjtMPuGJ7bHLSYt/k7dK9XGwqxr2lYV
+	 FrUZmGUxRmNUa/CXrU1hSgG7DDDpLn1C8A9Dyu0OCKNMy1FGynJQBswTSg1nhoiK+MyJv
+	 s/0FAPfUf6pTRiCjmAvKK/rAJiLkuEOJHJIK8rRjCqmvxtzfZNQda5gTpTLOL3JjJeX+J
+	 TRKXdcUOIJtxxgD/9wUv3SimAX2QYFE+LZyzjs2Fv749y+v9h4uxCVlscO/BmQ4K42akt
+	 nM/Mdp/a88i+h3FL8aCfHSMhE5bfNhYHCXIemukfVJSyVBLlnoaFBZlPx3/qdE3DpyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hLPAcX2iTJi+fkNd5ysY0b5ou3bA1SvsFX0lLUrY5zU=;
-	b=ebm3aVgzgzEqfKNT3Lu1+W0RtioZNKKQFdUO7ah73eBUNeqCRuzlcAm9un3HF3UOJmZY
-	 AcVDCe3NrtxfrPhmRaRv9GrJt+ZjmCfW+wSpmN7MaND5TJcO4spQtQPfQ+FnzZ1614+MG
-	 I9vVz81by0ojxGE55eFjcGGQUScIYHLB62SYVGCZiR+fwX2Qny0VeDzdF+WO/wegI43sX
-	 Y48e9hvqWmY1vUsG9GPoFPmAp5j9Fr2Xr1qOOILWukQkMR3cyKJ8FVJ5dlh91sFivNaQe
-	 obRrRob/K79gJuOFEgN0C65syC9cK9RTP6paucj/4UKVhEdWKlPvGWCkFQdor00hvqA==
+	bh=aKVoHai3rQvA2mkdc3Wbf4T3q4s/rstCELYIn65R8Xs=;
+	b=zW5XvA/aFalauBFIy4U2HKt4LpRJiUqN6q88An4tgvTxoAz1kaOCN3b87CSuHpIuoEiA
+	 grpVAmlqA+RvF/wvaupv+Cmdu4ek8nucZpPzDpK7ATaoWOHV4djsacP0FKviIp8mFiYR5
+	 swx1CpxW4OMuFZ6lRmgEj30WV1xNyZ6UWpBVsLX3HFWMaVrxON0wXLT2f9fdRRoIUxSym
+	 budTxTQheUuwlPkRb+UV8ZbcZLGicUWzy7VlZcAHyIDPkqLlBCgO6CvAZ4Yp3+3Xv1Bam
+	 5qx5aVqSqUqOGStugbPvmN3XgKHRisCshpfJTAMRMifp213iLHGWzH1+tr4HCH57cag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mAC4Ik0h;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WvHlOKKg;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF01A606A682
-	for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 16:33:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF01A606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 938B8606A31F
+	for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 16:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 938B8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mAC4Ik0h
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so4256485a91.3
-        for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 08:33:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WvHlOKKg
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bca4bb8f23so801234a91.0
+        for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 08:33:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798562014; x=1799166814; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798562019; x=1799166819; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hLPAcX2iTJi+fkNd5ysY0b5ou3bA1SvsFX0lLUrY5zU=;
-        b=mAC4Ik0h6YFgnhcFfODe1w0vgfGoFPcBfNCUmQEE+BIwrtj++OxWrIyq5WPhyYMzbh
-         hKUmk9eKzyCjekNhXmYbcMTMWHmCX7hqe9I2yI6KuEGx2dDW/lfOjE2Z2rJuoBEOvd8b
-         RuP1cgfq6+4JNEkyaU46c8BGTHmDNfCymI502vzQbBlQqx8VyrkQUlgBaB7GEYq7hZLs
-         iDKVq1B7giNVqsb4oDlNzBvhBNYdTWXm6rJZXYe4o9bEIb4/9WVRIc3gSU93YcdNy7No
-         fjtVO3xxK1dlSMKv6m228cjaFZhDeQ+Guz4lXp79RLlE0s9q8bQuhY/1lIVbdbFIs1Bu
-         v9UQ==
+        bh=aKVoHai3rQvA2mkdc3Wbf4T3q4s/rstCELYIn65R8Xs=;
+        b=WvHlOKKgkeIHSy4rStCgyJEgVXwKJIBB7jvcZ3mQscG8ioe0i/VETbA7xzSn0qEQlI
+         vbTO2zM9DJoo3Ph7CjMtjr6Symn2DjMbwxuf6H0m06gDR/JuFz11FHxK6tkITXjq1vum
+         92BPhkicwjS1t2dwm2TZDGlaeTYJwaT0dzSwDgNIYLJ/7uXlZt4BTRVEDLlHMey6YJoE
+         NznnAuHgkXErR62Dk4w/AsAPA7hc/EPr77isvcAhznt/a0AGPuu/9jkR3RW3LsfGv7s5
+         x0XBs5pvcEh4T0MeRG7ap96ELnhnsGyvrDlzXiPKtww7DWJ5NEn891Id1MAw68Y5Leeu
+         zDLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798562014; x=1799166814;
+        d=1e100.net; s=20260707; t=1798562019; x=1799166819;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hLPAcX2iTJi+fkNd5ysY0b5ou3bA1SvsFX0lLUrY5zU=;
-        b=lcaKgsozYnxa0eZqG7QRpWA4IgBMkNV/xaDauluNszDZeKn3ICn/dDSGw1izO9IKt7
-         9CBicy4mZ3Gjnh6nAYIanKz6h6mK16KTok4wTYbeH1bxFx0eVBYFJ58a4WttAinkKXD3
-         tFhkqF1fRQiLzNwQabSLaluTJwfZKByyf0Zogq3cvq8aA2k7fW3O9pOAaY92ND+RnLne
-         S7r/02X4ONE2zzGppys6hkniXhGXT5G6ecgT9v3HmVG7APmzxx2m1tO9ST1CygmbGZez
-         QE/xXBxr4Yt+fjUMl8+TzO7Nx2R26Vmp3hnI3s4qJb4n8cWJmEN502N4lxYxwQmzeLT3
-         4kJw==
-X-Forwarded-Encrypted: i=1; AL+hErEJ1O6kAtlD9WPJRnoDRRCCyskA1yefi9M+JEtKI9AF+O3DUAH+Bv18rMCQriVNEY9l3SAJxscb8cmbQ/VPpbcEDX31bQk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNlU2ecOMnta9BWcfupEDo/4zts7T6ilC3MCMuiXp+KvwXMpU2
-	k9IF0zLbz5y8+mMlUEiaZxPQwpsuG825vY158X3icGaK6ZStTQLdXdbP
-X-Gm-Gg: AZFdTZfwgEiJ/Wp2WueOIZJ/3+ag2V6lfImzZXJpBa0FNkl3uR4ofYNhSZ1jxwlyEUt
-	Rvo46//UPmAIX2IOq7uIt8ectRVBn0YSVcbgXNsXCg/j13M5bG65pBt28UDZd3rRsGnxjT/ccHd
-	mctV2wSyIP2ozcrahSmkGt0zT4rYoqkPpHxoaiKKNgRD50Dx7CIdTLC5IzfU52s7HKsVfnA7oj3
-	/SE2nFBmIfygagGyrjpsDbvht3pWSfGPaxlUmZtjUjdCWL7m28rNZ7FfP360W241rEgIb4La1Ir
-	5FAAJ1Q0q4DYZSI/wxI3UVBGHUyONBIyD6HQg+62CzkoyZ+RrAzh2cZnUiQQcGoy+HI1PjF1MEa
-	0eJC1vuvdSQOiEPP9ZZVKY7noKEIpaytNJB7Dt0huDojgb8TKiJkHv0prqhiL25SalDyksh7V7L
-	GOWvDkaFO3TFWYWcXkkrC9N/UTwbENDRwSCDubxjKFMyBeHf5id413DJJNQtnxZidsBdcTAZnGq
-	4yhYljlMy+1pkyfO3hollXtRPY3HGRx0NYsj4upVemhEhYKAEePwOiTnmWa6Hc1+hpWReeBrLao
-	jWL6XoiRkIqJf8KJugXeTV3wQR7mmIkUQczqtklYweekUelWZfWKCL9wIHIC2gKQW+H1DUOA3CI
-	VPrppBvoIDfBREevEqtcHEmg7CdZkj12sYve6bRuUYuVqETylfPIiA76DCWS76QSHr0ns+zEycX
-	UvMITSbnsoJigGgknT/Tza
-X-Received: by 2002:a17:90b:2b50:b0:3b7:e55d:a1a5 with SMTP id 98e67ed59e1d1-3bbbb6b58e0mr21073727a91.29.1798562013933;
-        Tue, 29 Dec 2026 08:33:33 -0800 (PST)
+        bh=aKVoHai3rQvA2mkdc3Wbf4T3q4s/rstCELYIn65R8Xs=;
+        b=zVtGK8RNiiis05LHZtxZRv1Se9MqBZCyVziFlUahFogxUnIBjr340tOXtWuvwfwOAZ
+         xCpBTzyytx7an5+75AFbS8sd53M2K+ZhrQr4Hp6eAiRBdfUOTn4U+26EDJ6eZg4a7OTw
+         0MpDQd7pp2jVzYKQec8LBcEr/imGgX1qBistMB8Fv0VUbG982m6+NR0wBvjTZ8D6iFQl
+         Nqv4ntcfIfbEXMm4RSQC8RZB2rVgDTbcO4n9prV6P1NIYaSKIIJCTBN+9ydw6Y2RpZeX
+         Y30gVYBhVNgwZj36Nm/TFTul0uURfaX7EURv3wnjItOcxOMnB9XyY3xl5gFQge2UT2jI
+         P9sA==
+X-Forwarded-Encrypted: i=1; AL+hErFWr20huy8sgzvcgJLb6iniG8036rr08Tf8rYtm/f9wJcN4v9eq7ncv7yvoyEyxbWghva3iFHapFgeP6ZwM7Ho11lMfk6w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENgiUy/5dIR3aj4QVK2+TKdAJqF3K6As4G+/vCjt5N/5FblW3M
+	dd9/GAZIEgNpsooQkJR7Hcxjwjv9w/kC0vJBBsg4nt+KdZSNkNPjkTR5
+X-Gm-Gg: AZFdTZeCUz2TeRkwxmfNEclTkjO9I/PkVCD8175CsFbTypjzG2Y9n49/UFiUH5vtT0j
+	g03yL9VeVBdN9zcvopdd7QO9co02ouTl1pxuaW4vGezJ3CTC0au1h1pkRTPyxrByBCMF0mH+zjT
+	1JJQjatv5NSSwdF6HjzbQZzrJf5ljU6r7O4KZFDPbeg+4vw7ZnM5GCOoHvuN8YvK9TL14tMf5gF
+	+pKGIIbZz20au48Tjei6YUHqc78wZZK7GCendC/DwjC8mCYo5s3UJ1TYdoG4tfgTK4R6uWpFrlK
+	XtPma/RfoH+pbzKPjzV+pVmV7qtstDQ9d7pid4quWrJsKTH4jMb1M/Y/tak6yx9uHXHO4hWcu9E
+	Ae15efvlQywZ3f9lQZ1TEnzVm/idzcjxPsVl7diBBH24Uu25uWIApORI0GC9uOQKQf29TWuZzPC
+	yQD7X/gLaWjbcjFmx5QT88On9ZmyL+CksAGymNKSKwDX1CoLScTV8nx2/TBehriCaukXF9O0mIJ
+	lzk57jo6H0AHD4OVsM8JcT6IDVDGAaaEXrca3wdDWinnT101tSGXf7TGs4DZ8de7P7EIFLM9qWN
+	59KDNzqQ+Uuys0d9bmxNsCzxh0MGtUM5aYcngotGGieo/TbuyPuq44DZtAnirDP2gWijv/wwwuN
+	yIxSHS3+R3Ohu1HEC629v93TQCol8qt0YGHa2uEP62S+yQLFVZtSuoFhSokJ5zpRYPzi1RzGPr2
+	g=
+X-Received: by 2002:a17:90b:28c6:b0:3b8:70b2:456f with SMTP id 98e67ed59e1d1-3bbbb6be043mr11616729a91.29.1798562018595;
+        Tue, 29 Dec 2026 08:33:38 -0800 (PST)
 Received: from fedora (n49-177-87-40.rdl1.qld.optusnet.com.au. [49.177.87.40])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm5184322a91.7.2026.12.29.08.33.29
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm5184322a91.7.2026.12.29.08.33.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:33:33 -0800 (PST)
+        Tue, 29 Dec 2026 08:33:38 -0800 (PST)
 From: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 To: linux-nfs@vger.kernel.org
 Cc: Chuck Lever <cel@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Chuck Lever <cel@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	selinux@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 13/14] Documentation: Describe Full Mode Labeled NFS on the client
-Date: Wed, 30 Dec 2026 02:32:21 +1000
-Message-ID: <20261229163222.2650404-14-ronniesahlberg@gmail.com>
+Subject: [PATCH 14/14] Documentation: Describe Full Mode Labeled NFS on the server
+Date: Wed, 30 Dec 2026 02:32:22 +1000
+Message-ID: <20261229163222.2650404-15-ronniesahlberg@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
 References: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
@@ -106,277 +106,277 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Describe the gss3label mount option, what it needs from rpc.gssd, how the
-client's and the server's policies interact, and its limitations.
+Add an admin guide page on setting up Full Mode Labeled NFS on the
+server, the LSM policy it needs and its limitations.
 
 Signed-off-by: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 ---
+ .../admin-guide/kernel-parameters.txt         |   2 +
  Documentation/admin-guide/nfs/index.rst       |   1 +
- .../admin-guide/nfs/nfs-labeled-nfs.rst       | 243 ++++++++++++++++++
- 2 files changed, 244 insertions(+)
- create mode 100644 Documentation/admin-guide/nfs/nfs-labeled-nfs.rst
+ .../admin-guide/nfs/nfs-labeled-nfs.rst       |   2 +-
+ .../admin-guide/nfs/nfsd-labeled-nfs.rst      | 208 ++++++++++++++++++
+ 4 files changed, 212 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/admin-guide/nfs/nfsd-labeled-nfs.rst
 
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 3bc798148b98..26d4bca51bc1 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -638,6 +638,7 @@ Kernel parameters
+ 			   label, so it is for testing only: it needs
+ 			   CONFIG_SUNRPC_GSS3_LABEL_TESTING and can only be
+ 			   set at boot or when the module loads.
++			See Documentation/admin-guide/nfs/nfsd-labeled-nfs.rst.
+ 
+ 	auth_rpcgss.gss3_trusted_hosts=
+ 			[NFS] The client hosts the NFS server trusts to
+@@ -4443,6 +4444,7 @@ Kernel parameters
+ 			module, loaded after the LSM's policy.
+ 			Format: <string>, an LSM context, such as
+ 			system_u:system_r:nfsd_unlabeled_t:s0 for SELinux
++			See Documentation/admin-guide/nfs/nfsd-labeled-nfs.rst.
+ 
+ 	nfsd.inter_copy_offload_enable=
+ 			[NFSv4.2] When set to 1, the server will support
 diff --git a/Documentation/admin-guide/nfs/index.rst b/Documentation/admin-guide/nfs/index.rst
-index 3601a708f333..66b93ccb6676 100644
+index 66b93ccb6676..fc1892c19665 100644
 --- a/Documentation/admin-guide/nfs/index.rst
 +++ b/Documentation/admin-guide/nfs/index.rst
-@@ -9,6 +9,7 @@ NFS
-     nfsroot
+@@ -10,6 +10,7 @@ NFS
      nfs-rdma
      nfsd-admin-interfaces
-+    nfs-labeled-nfs
+     nfs-labeled-nfs
++    nfsd-labeled-nfs
      nfs-idmapper
      pnfs-block-server
      pnfs-scsi-server
 diff --git a/Documentation/admin-guide/nfs/nfs-labeled-nfs.rst b/Documentation/admin-guide/nfs/nfs-labeled-nfs.rst
-new file mode 100644
-index 000000000000..72029ff1d300
---- /dev/null
+index 72029ff1d300..304da2298157 100644
+--- a/Documentation/admin-guide/nfs/nfs-labeled-nfs.rst
 +++ b/Documentation/admin-guide/nfs/nfs-labeled-nfs.rst
-@@ -0,0 +1,243 @@
+@@ -8,7 +8,7 @@ In Full Mode Labeled NFS (RFC 7204) the NFS server enforces mandatory
+ access control (MAC) on each request with its own LSM policy, applied
+ to the LSM subject label of the client process the request is made for.
+ The client tells the server that label with an RPCSEC_GSSv3 (RFC 7861)
+-label assertion.
++label assertion. See nfsd-labeled-nfs.rst for the server side.
+ 
+ 
+ Mount option
+diff --git a/Documentation/admin-guide/nfs/nfsd-labeled-nfs.rst b/Documentation/admin-guide/nfs/nfsd-labeled-nfs.rst
+new file mode 100644
+index 000000000000..4db7bdcf36ac
+--- /dev/null
++++ b/Documentation/admin-guide/nfs/nfsd-labeled-nfs.rst
+@@ -0,0 +1,208 @@
 +.. SPDX-License-Identifier: GPL-2.0
 +
 +====================================
-+Full Mode Labeled NFS on the client
++Full Mode Labeled NFS on the server
 +====================================
 +
-+In Full Mode Labeled NFS (RFC 7204) the NFS server enforces mandatory
-+access control (MAC) on each request with its own LSM policy, applied
-+to the LSM subject label of the client process the request is made for.
-+The client tells the server that label with an RPCSEC_GSSv3 (RFC 7861)
-+label assertion.
++With Labeled NFS in "Limited Server" mode (RFC 7204), the NFS server
++stores and returns file labels (the NFSv4.2 ``sec_label`` attribute,
++enabled with the ``security_label`` export option), but only the
++client enforces mandatory access control (MAC). In "Full Mode" the
++server enforces it too: it learns the LSM subject label of the client
++process each request is made for, and performs the request as that
++subject, so its own LSM policy decides what the process may do.
++
++The client conveys the subject with an RPCSEC_GSSv3 (RFC 7861) label
++assertion: it asks the server to create a child of its RPCSEC_GSS
++context, bound to the label, and makes the process's requests with the
++child. RPCSEC_GSSv3 needs Kerberos (``sec=krb5i`` or ``sec=krb5p``).
++
++The Linux NFS client asserts labels with the ``gss3label`` mount
++option (see nfs-labeled-nfs.rst, which also covers what happens when
++the client's and the server's policies differ). libnfs supports it too.
 +
 +
-+Mount option
-+============
-+
-+``gss3label=none|user|host``
-+	With ``user`` or ``host``, every request asserts the label of the
-+	process it is made for. With ``user`` the label is asserted with
-+	the user's own Kerberos context; with ``host`` the client host's
-+	machine credential vouches for it (multi-principal
-+	authentication), which servers that only believe labels from
-+	trusted hosts require. ``user`` needs ``sec=krb5i`` or
-+	``sec=krb5p``, and ``host`` needs ``sec=krb5p``. The default is
-+	``none``: no label is asserted. The option cannot be changed by a
-+	remount. Mounts of one export with different ``gss3label``
-+	options do not share a superblock, and so no caches.
-+
-+For example::
-+
-+	mount -t nfs -o vers=4.2,sec=krb5p,gss3label=host server:/export /mnt
-+
-+The option needs an rpc.gssd that sets up RPCSEC_GSS version 3 contexts
-+when the kernel asks for them (``rpcsec_gss_version=3`` in the upcall),
-+built with a libtirpc that has ``rpc_gss_seccreate_version()``. With an
-+older rpc.gssd every labelled request fails with ``EACCES``.
-+
-+If the server does not accept a label, the requests made for that
-+process fail with ``EACCES``: a refused label is never replaced by no
-+label, since the server would then judge the request as another
-+subject. If the server refuses the label of the process doing the
-+mount, the mount fails with "access denied by server".
-+
-+
-+Which label is asserted
++Which labels to believe
 +=======================
 +
-+The label belongs to the credential a request is made with, which is
-+not always the task that sends it:
++A label is only worth believing from a client host trusted to enforce
++it: a user must not be the one to say which subject the user is. With
++RPCSEC_GSSv3 multi-principal authentication the client host makes the
++request on its own context, authenticated with its host key, and
++proves the user's part with the user's context. The child then acts as
++the user, with the label the host asserted. Multi-principal
++authentication needs ``sec=krb5p``.
 +
-+- Requests a process makes directly (lookups, OPEN, GETATTR, ACCESS,
-+  SETATTR, ...) carry that process's label.
++The ``auth_rpcgss`` module decides which labels to believe:
 +
-+- Writeback and other requests made for an open file carry the label of
-+  the process that opened the file, at the time it opened it.
++``gss3_label_policy``
++	0 refuses every label assertion; this is the default. 2 believes
++	a label only with multi-principal authentication from a host
++	listed in ``gss3_trusted_hosts``. 1 believes a label asserted by
++	anyone; any user who can get a Kerberos ticket can then claim any
++	label, so it is only for testing. It needs
++	``CONFIG_SUNRPC_GSS3_LABEL_TESTING``, can only be set when the
++	module loads, and logs a warning when it is.
 +
-+- Requests made while mounting carry the label of the process that
-+  calls mount(2), normally ``mount.nfs``.
++``gss3_trusted_hosts``
++	The host principals trusted to assert labels, separated by spaces
++	or ``;``. Each entry is ``principal[=label]``, both glob(7)
++	patterns: ``principal`` is matched against the host's Kerberos
++	principal (``name@REALM``) and ``label`` against the label it
++	asserts. Without ``=label`` the host may assert any label.
 +
-+- Requests made with the client's machine credential carry no label:
-+  setting up the client ID and session, lease renewal, and, when the
-+  server grants ``SP4_MACH_CRED`` state protection, the cleanup
-+  operations CLOSE, OPEN_DOWNGRADE, LOCKU, DELEGRETURN, TEST_STATEID and
-+  FREE_STATEID, with any GETATTR in the same compound. The server treats
-+  these as unlabelled requests (its ``default_label``, if it has one).
-+  Opens and locks reclaimed after a server reboot carry the label of the
-+  process that opened the file.
++	The principal is matched as the server's GSS daemon reports it.
++	gss-proxy, which current distributions use, reports
++	``name@REALM``. The legacy ``rpc.svcgssd`` reports a host-based
++	principal such as ``nfs/web1.example.com@EXAMPLE.COM`` as
++	``nfs@web1.example.com``, without the realm, so that a host of
++	that name in any realm the server trusts would match, and a
++	principal with no instance, such as the Active Directory machine
++	account ``WEB1$@EXAMPLE.COM``, not at all; trusting hosts needs
++	gss-proxy.
 +
-+- NFSv3 mounts and locks (the MOUNT and NLM protocols) are separate
-+  services, whose requests carry no label.
++For example, to let the web servers ``WEB1`` and ``WEB2`` assert only
++``httpd_t``::
 +
-+Open files, NFSv4 state owners and the access cache are kept per label
-+as well as per user on such mounts, so two processes of one user with
-+different labels do not share them.
++	options auth_rpcgss gss3_label_policy=2 gss3_trusted_hosts=WEB?$@EXAMPLE.COM=*:*:httpd_t:*
 +
++A label is turned into an LSM subject with the LSM's own context
++syntax; only label format specifier 0, which carries the context
++string unchanged, is supported.
 +
-+Labels must exist in the server's policy
-+========================================
++Setting the parameters
++----------------------
 +
-+A label is sent as the client's context string (label format specifier
-+0) and the server interprets it with its own policy. The client's
-+policy plays no part in what the label means on the server. RFC 7204
-+assumes the client and the server share one MAC policy; nothing in the
-+protocol checks that they do.
++Set the parameters when the module loads, in a file in
++``/etc/modprobe.d/``::
 +
-+A label the server's policy does not define is refused
-+------------------------------------------------------
++	options auth_rpcgss gss3_label_policy=2 gss3_trusted_hosts=WEB?$@EXAMPLE.COM=*:*:httpd_t:*;DB1$@EXAMPLE.COM
 +
-+For SELinux, the whole context must be valid in the server's policy:
-+the type must exist, the role must be allowed the type, the user the
-+role, and the MLS/MCS range must be valid. If it is not, the server
-+answers RPCSEC_GSS_LABEL_PROBLEM and that process gets ``EACCES`` for
-+every request on the mount. This happens whether the server is
-+enforcing or permissive, since it cannot act as a subject it cannot
-+represent.
++Separate the entries with ``;`` there, or put the whole value in double
++quotes if it has spaces; ``$`` is not special. ``modprobe -c | grep
++auth_rpcgss`` shows how the options were read. If ``auth_rpcgss`` is
++loaded from an initramfs, rebuild the initramfs after changing them.
 +
-+Different policies define different types. Debian's reference policy,
-+for instance, runs mount(8) started from an unconfined shell as
-+``unconfined_mount_t``, which Fedora's policy does not have. A Debian
-+client mounting from such a shell is refused by a Fedora server
-+however the server trusts the client, while the same client's
-+``unconfined_t`` and ``httpd_t`` processes, whose types both policies
-+define, work.
++An invalid value at load time, such as a policy that does not exist,
++policy 1 without ``CONFIG_SUNRPC_GSS3_LABEL_TESTING``, or a list that
++is too long, makes ``auth_rpcgss`` fail to load. nfsd depends on it and
++does not start either, and no Kerberos NFS works on the host until the
++options are fixed. The kernel log says which parameter was refused.
 +
-+What the process sees
-+---------------------
++While the module is loaded, root can change both parameters in
++``/sys/module/auth_rpcgss/parameters/`` (quote the value in the shell,
++since principals contain ``$``)::
 +
-+- Every operation fails with ``EACCES`` (``Permission denied``),
-+  including path lookups and ``stat()`` of files whose attributes the
-+  client has cached: walking the path needs an ACCESS decision for the
-+  process's own label, which the server never gives.
++	echo 'WEB?$@EXAMPLE.COM=*:*:httpd_t:*;DB1$@EXAMPLE.COM' > /sys/module/auth_rpcgss/parameters/gss3_trusted_hosts
 +
-+- The client logs (rate limited)::
++A value that is refused leaves the old one in place. Changes made this
++way are lost when the module is reloaded or the host reboots. They
++apply to RPCSEC_GSS_CREATE calls made afterwards: a child handle already
++created keeps its label until its client destroys it or its context
++expires. To drop the existing contexts at once, flush the context
++cache; clients then set up new contexts, and new children are checked
++against the new settings::
 +
-+	RPC: RPCSEC_GSSv3 label <label> for uid <uid> not asserted: -13
++	echo $(date +%s) > /proc/net/rpc/auth.rpcsec.context/flush
 +
-+  and the ``sunrpc:rpc__gss3_refused`` tracepoint reports
-+  ``auth_stat=LABEL_PROBLEM``.
-+
-+- Refusals are not cached: each new attempt asks rpc.gssd for contexts
-+  and makes an RPCSEC_GSS_CREATE call again. A process that keeps
-+  retrying costs a round trip per attempt.
-+
-+Same name, other meaning
-+------------------------
-+
-+A type both policies define is accepted, and the server then applies
-+its own rules for that type, which may not be the rules the client's
-+administrator had in mind: ``httpd_t`` in one distribution's policy is
-+not the same set of permissions as ``httpd_t`` in another's. The
-+server's rules are what count for every request that reaches it.
-+
-+Policy changes on either side
-+-----------------------------
-+
-+Renaming or removing a type in the server's policy makes every client
-+process running in that type fail on the mount at once. A policy update
-+on the client that runs a program in a new domain does the same until
-+the server's policy defines it.
-+
-+File labels go the other way
-+----------------------------
-+
-+With the ``security_label`` export option, file labels come from the
-+server's policy and the client interprets them with its own. A type the
-+client's policy does not define shows as ``unlabeled_t`` on the client,
-+which the client's policy then enforces for local access, and the
-+client logs::
-+
-+	nfs_setsecurity() <label> <len> security_inode_notifysecctx() -22
-+	SELinux:  Context <label> is not valid (left unmapped).
-+
-+Trust
-+-----
-+
-+A host the server trusts to assert any label can assert any context the
-+server's policy defines, including unconfined ones. List the labels
-+each host may assert in the server's ``gss3_trusted_hosts``.
-+
-+What to do
-+----------
-+
-+- Run the same policy on the clients and the server (same distribution
-+  and policy version), or one written for both.
-+
-+- Check that a context is valid on the server before relying on it::
-+
-+	printf %s 'system_u:system_r:httpd_t:s0' > /sys/fs/selinux/context
-+
-+  fails with ``Invalid argument`` if the server's policy does not
-+  define it. ``seinfo -t <type>`` lists a type, when setools is
-+  installed.
-+
-+- Mount from a domain the server's policy defines. Mounts made by
-+  systemd from fstab usually run as ``system_u:system_r:mount_t:s0``;
-+  a mount unit can choose its context with ``SELinuxContext=``
-+  (systemd.exec(5)), and an interactive mount with ``runcon``::
-+
-+	runcon system_u:system_r:mount_t:s0 mount -t nfs -o sec=krb5p,gss3label=host server:/export /mnt
-+
-+- Restrict which labels each client host may assert on the server.
++``gss3_label_policy`` takes a single value. ``gss3_trusted_hosts`` holds
++at most 1023 characters; a longer value is refused with ``ENOSPC`` and
++the log message ``gss3_trusted_hosts: string doesn't fit in 1023
++chars.`` Within that, there is no limit on the number of entries.
++Each entry has one principal pattern and at most one label pattern: to
++let a host assert several labels, list it once per label, or use one
++pattern that matches them all. A label is believed if any entry matches
++both the host and the label. glob(7) patterns let one entry cover many
++hosts, such as ``WEB?$@EXAMPLE.COM`` or ``*$@EXAMPLE.COM``.
 +
 +
-+Caching
-+=======
++Requests without a label
++========================
 +
-+The server checks each request that reaches it, but the client answers
-+many accesses from its caches without asking the server:
++A request whose client asserts no label, such as one with ``sec=sys``
++or from a client without RPCSEC_GSSv3, is performed as nfsd's own
++subject. For SELinux that is ``kernel_t``, which is unconfined, so MAC
++then only applies to clients that choose it. The ``nfsd`` module
++parameter ``default_label`` enforces labels on all exports: such
++requests act as the subject it names instead::
 +
-+- File data in the page cache, including mmap()ed pages, is read
-+  without a READ. Buffered writes go to the page cache and reach the
-+  server later, as writeback made with the opener's label.
++	options nfsd default_label=system_u:system_r:nfsd_unlabeled_t:s0
 +
-+- Attributes and directory entries are served from the attribute and
-+  lookup caches while they are valid.
++It applies to every export, every security flavor and every NFS
++version, and to local clients using LOCALIO, where the local process's
++own subject also needs the LSM's permission to act as it; without it,
++the client's I/O goes to nfsd over the network protocol instead. If the
++LSM does not recognize the subject, or it is nfsd's own, nfsd does not
++load. SELinux recognizes no label until its policy is loaded, so nfsd
++has to be a module that loads after that, not built into the kernel.
++When it loads, it logs::
 +
-+- With a delegation the client handles opens itself, without an OPEN.
-+  With a directory delegation the server tells the client about new
-+  entries, with their attributes, and the client answers ``stat()``
-+  from them.
++	nfsd: labels enforced on all exports: requests without an RPCSEC_GSSv3 label assertion act as system_u:system_r:nfsd_unlabeled_t:s0
 +
-+What keeps a process from data cached for another is that it has to
-+open the file first, and the open asks the server: an OPEN made with
-+the process's label or, when the client holds a delegation, an ACCESS
-+check made with its label (the access cache is kept per label), which
-+checks reading and writing but not SELinux's separate ``open``
-+permission. Path lookups likewise need an ACCESS decision for the
-+process's label on each directory. The server's policy therefore
-+decides who may open a file, and every read and write that reaches the
-+server is checked again, but the server does not see the reads and
-+writes the client serves from its caches. In particular:
 +
-+- A process that receives an open file descriptor, by inheritance or
-+  over a socket, uses it without the server knowing its label. Requests
-+  made through it carry the opener's label. The client's own policy
-+  checks the use of the descriptor (``fd use``) and access to the file
-+  with the file's label.
++LSM policy
++==========
 +
-+- After the server's policy changes or a file is relabelled on the
-+  server, files already open keep working from the client's caches
-+  until the data is read from the server again. Relabelling a file
-+  recalls its delegations, and the Linux server recalls all delegations
-+  when its policy changes, so that new opens ask it again.
++nfsd must be allowed to act as each subject. For SELinux, nfsd runs as
++``kernel_t`` and needs the ``kernel_service use_as_override``
++permission on each domain clients may assert, and on the
++``default_label`` domain::
 +
-+The client host is trusted to enforce its own processes' labels for
-+what it caches, as it is trusted to label them truthfully in the first
-+place. To have more accesses reach the server, mount with ``noac`` and
-+``lookupcache=none``, disable delegations on the server (``sysctl
-+fs.leases-enable=0``), or use ``O_DIRECT``.
++	allow kernel_t httpd_t:kernel_service use_as_override;
++
++The policy for the asserted domains then governs what their requests
++may do: opening, reading and writing files, creating files and the
++labels they get, relabelling with ``sec_label``, and taking byte-range
++locks (the ``file lock`` permission).
++
++Denials are logged as usual, with ``comm="nfsd"`` and the asserted
++domain as the source context.
++
++The LSM has to check what nfsd, a kernel thread, does as another
++subject. Of the LSMs in the kernel only SELinux does: Smack does not
++restrict kernel threads, and AppArmor cannot make them act as another
++subject. Without SELinux, nfsd does not load with a ``default_label``,
++and it refuses every request that asserts a label, rather than perform
++it with nothing enforced, and logs once::
++
++	nfsd: labels are only enforced with SELinux: refusing requests that assert one
++
++A client asserting nfsd's own subject is refused too, and that is logged
++once as well.
 +
 +
 +Limitations
 +===========
 +
-+- A version 1 and a version 3 downcall for the same user can cross on
-+  a pipe rpc.gssd shares between them, which costs a retry.
++- A client holding a delegation opens the file for its processes
++  without an OPEN. The server only answers the ACCESS calls the client
++  makes with each process's label, which check reading, writing and
++  executing, but not SELinux's separate ``open`` permission. With a
++  directory delegation the server sends the client the names,
++  filehandles and attributes of entries added to the directory without
++  checking ``getattr`` as any subject, and the client answers ``stat()``
++  from them. Data the client caches is not checked by the server at
++  all. The client host is trusted to enforce its processes' labels for
++  what it caches. ``sysctl fs.leases-enable=0`` stops nfsd granting
++  delegations.
 +
-+- pNFS and LOCALIO are not used on a mount that asserts labels, since
-+  I/O that bypasses the NFS server would not carry them.
++- The client caches the server's ACCESS answers for as long as it holds
++  a delegation. So that a change of policy reaches new opens, nfsd
++  recalls every delegation when the LSM reports a policy change, once a
++  request has acted as an asserted subject or as ``default_label``'s.
++  SELinux reports one when policy is loaded, a boolean changes or
++  enforcing mode is switched.
 +
-+- If the server asks for a security flavor that cannot assert labels
-+  (SECINFO), such as ``sec=sys`` on an export below the mount, the
-+  client does not use that flavor, and access there fails.
++- With a pNFS layout, clients read and write the storage or the data
++  servers directly, and this server's LSM sees none of it. A change of
++  policy does not recall layouts. Do not export with the ``pnfs`` option
++  where labels must be enforced.
++
++- While processes with different labels have the same file open over
++  NFSv4, the server opens and closes the file for each read or write of
++  all but the first of them.
++
++- ``gss3_trusted_hosts`` is a single module parameter of at most 1023
++  characters (see "Setting the parameters" above). Glob patterns keep
++  the list short; a site whose trusted hosts and labels do not fit in
++  it cannot list them all.
 -- 
 2.56.0
 
