@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565007;
-	b=vYlBfkaIvTojQ/M77SNe37KrVs/I/zrUccZpnVOf6Ve7vZsIiJKjrOHZt8k0a1TC0Ud6
-	 j+zP2ROR+4Oeepb9dREgalKmmgCAbwt0cNQJX2/3RE7P81XfJum1GXzHUDBS+97tiK+Er
-	 YDrK5c04niwvtDYfDvkmVBJGimDFKoId6oTvBBpH+n1YX/RXf1CIlsI9cHUT+eusaTJfO
-	 /7s0ApTwY9gmQtpK4ACZFr085HWhOhlTRPMSBKOig+tf2WssIFH+x1vC0DKkA0Ac2VH3W
-	 Lvff8kN8phpQFEKmAGbrxge9jQFE41Ss6nZAg8o+jw5gmxLeEymf3nF/m/qpYlb0bcA==
+	t=1798585064;
+	b=AP4k+by1OHJgldqkBLjHsZpNvoZozjqFbXxogj8Vpt44s9WnbOZHis16mhiFMEeWS5p/
+	 MbEEGdnU2ZbnFNMGPjLcZ4BhjU18aYyBE1cUQ0BJplj+lSQpXgjRBpPKwmvdlHf1NqR2e
+	 p1npVnWTWSl8Uz2jloD/Qyqp72wC+cHRl2PNJv/qvGD20U4wYqLarIMcj8PqhQTHGuv+A
+	 XhoqwBrubTElAmW0FOq7JPjScaCFxDLl54HXRYSnhbzshE9wU6eGixcr80uYJZ2IJjAtQ
+	 +C/anSpSUmaynqoSJZOsXVOS9RAIFslnQRPGxxmHtJR87Xn9hEXH8YZHIKvD+46qoFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565007;
-	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
-	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
-	b=yBFRCD0stjfTeBzqgvDgtbVHOgAzkYbyJK0fvx6QvsvHyMACoS8UpQDfb+18TH6dA+bU
-	 wS9UpeI4BgRlYIL33l/W6Gmo4Od7OcEgmvRuU48NcvYdjZ/UtzRD7TLuIspBuxIZfTkF3
-	 IFLE/VUDUqAbJvejilGxLNQuW+ULjb+rASF+z4C/3OfttAt7p3MmVMweVSg02F4fGpcEd
-	 ieE13iyIzP+VZo9SfaUzn6wxXWl5HHI6aSSOIhEXsk8yJQGPR/4NHMqB9nUGq6rUPKlcE
-	 0Kjs5OLofnJ7QUSP7Ia14PcD0XBYDbFB+YyFI0pvTIjJbRXJvzE5fMw3ZhfW3j/D6dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585064;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=1XoMVcZH+gmM6Qj/Nt36CH7eZ5UY3ck0OTCjYVmJwDc=;
+	b=DnPViZa4WPWy7OI7tkJh3dzuzmfivBIcdBCzcG77dCBtAm5lpVzeYaE3d5qQ5Nsde6Lw
+	 MpW3JVDlI4IeiuskptypSHEU7b9fsNHXFdmZOgFiFC2ODxUySzTtNMeT+6CJ9cBRcykXS
+	 fIAnmgIJzgVB5zwreK1dk0BkZ/JW+PhbgkoPBHd65joQ3G6zrIlHDjlA79CtASfeAk92H
+	 VQaYZSk7KA0mxk4hQj19vM0cEE2oVX1mu7B5vQMDjZIJFsBL1JLwP43e916OHcl07Z7DS
+	 zjc97DxdTCNs6nFi2aWUcN6/4Ff0fAhBq6AXww2ACs+ITWEEEZ8pB6/2A07jxMekrhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA;
-	arc=none smtp.remote-ip=195.121.94.184
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.136
+Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B83606A686
-	for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 17:23:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B83606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA
-X-KPN-MessageId: 88c29857-03ac-11f2-98aa-005056994fde
-Received: from mta.kpnmail.nl (unknown [10.31.161.190])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 88c29857-03ac-11f2-98aa-005056994fde;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
-	by mta.kpnmail.nl (Halon) with ESMTP
-	id 88c0649b-03ac-11f2-92cf-0050569977a2;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
-	b=Xf+TGJhAyMZcZegn5d2MGDsl9eIUtBlKdzcu2Sv4Q+dmEr6HJQ1M76Y+fGF4qez8jKTHnNV4KRS3G
-	 VPKt5hOCi59YHreRicSSTh4TJCp9VrQnAIDlkunFaC1XI09it1ydoyapVa8JFYCcV/x3sK/WJRhvPr
-	 hvHjZOuwf8vvPGC7atKkuIUfF7S8ngOqCfGakPw+iaQ39X1mkHUBYiVE5QPhIJceJ0ZSYmt+BmnhWz
-	 fjwKZu+UWXakB2bIWsblEo3ut8XJ0iRV0MiV/PPcOK3q9F76laginY+Lsv7rKL9F2b4OYFbb9Wxy8D
-	 zYp0wqIFfMdN1y6ha1oRSQvgiqJA2/g==
-X-KPN-MID: 33|e+KvAZffzj0dJxWFY3tIRVqHYJGoVXbNjjzNhps9x4tUqoVlfWSkjjhA1MBPrp1
- dinwzEWCm3d6WOMHuPJiqaXxeFW8v2rwE/kZGW1qfUJI=
-X-CMASSUN: 33|hyDJhy729468WSqmaWJxA9Fdj45HEmULnSmScvRRz0/cqGW01Nsw3RVFg9ooC2H
- gSwnX7BF2D89DWFEP9VzHiQ==
-X-KPN-VerifiedSender: Yes
-Received: from cpxoxapps-mh05 (cpxoxapps-mh05.personalcloud.so.kpn.org [10.128.135.211])
-	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id 88b3de4c-03ac-11f2-acfd-00505699eff2;
-	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-Date: Tue, 29 Dec 2026 18:23:16 +0100 (CET)
-From: Jori Koolstra <jkoolstra@xs4all.nl>
-To: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	=?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Eric Dumazet <eric.dumazet@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
-	"linux-api@vger.kernel.org" <linux-api@vger.kernel.org>,
-	"linux-security-module@vger.kernel.org"
- <linux-security-module@vger.kernel.org>,
-	"keyrings@vger.kernel.org" <keyrings@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"io-uring@vger.kernel.org" <io-uring@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Al Viro <viro@zeniv.linux.org.uk>
-Message-ID: <420594150.2520986.1798564996462@kpc.webmail.kpnmail.nl>
-Subject: Re: [PATCH RFC v3 04/15] fs: add F_OFD_SEAL_REOPEN
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 295EA606A31F
+	for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 22:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 295EA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f8.google.com with SMTP id 46e09a7af769-866c959c722so707061a34.1
+        for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 14:57:43 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798585063; x=1799189863;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1XoMVcZH+gmM6Qj/Nt36CH7eZ5UY3ck0OTCjYVmJwDc=;
+        b=mxkhaGeH6f3onBXXQcx7oxbKyw1ZFfmfAg/7jLmEG72+VJAAz/9BigcSVCfNPvzSlj
+         4pEdHo8cwqlZoHRyEWpQxV7lEEsA67nY6H+jjknvMB5lPPB/SG77SXF6b2OA4vqmbczG
+         9mdR4ClxkFZosMjdQk/pO+Tbw/JxAD3lvgjXS9o9QyAwURt7mu4lHBXFvvc5JgMqMcJm
+         +YFk/SdntpNsDE6uA0B+V4/sK3yoQndmcysKv8IkEI1+ZUKDdpObPN5/CNgWrTxNOKC9
+         NgWj/VyXwzNp/USMOuAjwcYKQpuK/0fNb7F6gVLYa6Fg8AXKnM1ZpV5oxCWSFBa1xvsp
+         RqNA==
+X-Forwarded-Encrypted: i=1; AL+hErHrdQhp9Vjcj72bxsmW8pTqdXeeGoazOKkiEfbnhystEST3mMjAH1TIF2/u6XS2g0T7kelFHS8bILBW1RVYicwDpdcG4cs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEykz9rnxZwJv+7nYFYwync6SQGv2b2V/LATzgs7sEjaBkZbHF2
+	g7ndHuLkTo3e2vzB0f+AU/R+BWyUJ2uDoM+OGMpIPCMtCILsgyjhOLxLy8uD1rheMp8cbQSI6Cc
+	MkUG9Te2rCH7mjzIytiuP7IfGYxYQ4cWWv5qeXtA4RRudde/dEXNLAKQRhT4=
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -104,64 +58,163 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
+X-Received: by 2002:a05:6808:1b09:b0:573:5cd9:3111 with SMTP id
+ 5614622812f47-5899b58e0f6mr21886500b6e.9.1798585063099; Tue, 29 Dec 2026
+ 14:57:43 -0800 (PST)
+Date: Tue, 29 Dec 2026 14:57:43 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b343ae7.c835f8c0.2fdb71.003b.GAE@google.com>
+Subject: [syzbot] [fs?] [lsm?] general protection fault in rcu_do_enqueue
+From: syzbot <syzbot+0b5da9db40b0a5879b8d@syzkaller.appspotmail.com>
+To: brauner@kernel.org, jack@suse.cz, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com, viro@zeniv.linux.org.uk
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 18, 2026 at 03:09:37PM +0000, Josef Bacik wrote:
-> Whoever has a file can open it again through /proc/self/fd or with an empty
-> path, and only the mode of the inode decides how.  So the read end of a
-> pipe can become a write end, and a file that was passed read-only can
-> become writable.  The new open file doesn't have the seals either.
-> 
-> Add F_OFD_SEAL_REOPEN, which makes that fail with EPERM.  If a lookup gets
-> to an open file without walking a name, nd_lands_on_file() checks for the
-> seal.  stat(), readlink() and access() with F_OK still work, because they
-> pass LOOKUP_INSPECT.
-> 
-> move_mount(), FUSE_DEV_IOC_CLONE, SIOCKCMCLONE and PR_SET_MM_EXE_FILE don't
-> do a lookup, but can also lead to another open file, so they check for it
-> too.
-> /proc/pid/map_files still works, it needs CAP_CHECKPOINT_RESTORE and
-> tracers use it.
+Hello,
 
-Presumably, when you open a file read-only, you also want to block any
-kind of write action on it, not just through a reopen.
+syzbot found the following issue on:
 
-This specific case has a long history on the LKML. I gave a talk about
-some of it at LPC: https://lpc.events/event/20/contributions/2604/ , if
-you are interested. One of the issues is that there are just so many
-ways that an fd may be used within the kernel to circumvent the
-intention of something like your F_OFD_SEAL_REOPEN restriction.
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console+strace: https://syzkaller.appspot.com/x/log.txt?x=12bbde6b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=b3f1e1c92b3ef8ea
+dashboard link: https://syzkaller.appspot.com/bug?extid=0b5da9db40b0a5879b8d
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=133ace87580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=119d68ed580000
 
-I only took a quick look at the code so far, but you also have to deal
-with truncate(2) and you can do things such as
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/d69a14993349/disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/1e5ad6b8b12d/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/58bcbfa0dea3/bzImage-a79543c1.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/d05c1db9cfec/mount_0.gz
+  fsck result: failed (log: https://syzkaller.appspot.com/x/fsck.log?x=178ca511580000)
 
-  char buf[64];
-  snprintf(buf, sizeof buf, "/proc/self/fd/%d", fd);
-  mount(buf, "target", NULL, MS_BIND, NULL);
+AI-generated root cause summary:
+During `umount2` teardown of a block filesystem (`cleanup_mnt ->
+deactivate_locked_super -> kill_block_super -> generic_shutdown_super ->
+evict_inodes -> evict -> destroy_inode -> __destroy_inode` at `fs/inode.c:362`),
+`security_inode_free()` (`security/security.c:1262`) passes `inode->i_security`
+(`struct inode + 0x38`) to `call_rcu(..., inode_free_by_rcu)`. Although the
+`struct inode` object itself is KASAN-valid and has intact `i_sb` (`+0x28`),
+`i_lock`, `i_state`, `i_lru`, and `i_sb_list`, its `i_security` field contains
+the corrupted non-kernel value `0x0000000c3d0da580`. When `rcu_do_enqueue()`
+(`kernel/rcu/tree.c:3177`) instruments and writes `head->func = func` at
+`0x0000000c3d0da588`, KASAN dereferences the non-canonical shadow address
+`0xdffffc0187a1b4b1` and faults. Because the crash report contains no pre-crash
+logs, reproducer, or filesystem-specific frame in the stack trace, the exact
+upstream writer that corrupted `inode->i_security` remains inconclusive.
 
-or
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=0b5da9db40b0a5879b8d
 
-  int mntfd = open_tree(fd, "", OPEN_TREE_CLONE | AT_EMPTY_PATH);
-  move_mount(mntfd, "", AT_FDCWD, "target", MOVE_MOUNT_F_EMPTY_PATH);
+AI patch candidate, your feedback is welcome:
+jfs: fix dtroot out-of-bounds corruption and lbmRead() race
+https://lore.kernel.org/all/056f09a6-878d-4ad8-9520-6dc4b41abac9@mail.kernel.org/T/
 
-where fd was opened as read-only.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+0b5da9db40b0a5879b8d@syzkaller.appspotmail.com
 
-And worse, fsconfig(2) takes fds through FSCONFIG_SET_FD, so you'd have
-to be sure none of those options suddently break your seal.
+Oops: general protection fault, probably for non-canonical address 0xdffffc01864d1817: 0000 [#1] SMP KASAN PTI
+KASAN: probably user-memory-access in range [0x0000000c3268c0b8-0x0000000c3268c0bf]
+CPU: 1 UID: 0 PID: 5637 Comm: syz-executor256 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:rcu_do_enqueue+0x92/0x880 kernel/rcu/tree.c:3182
+Code: 48 c1 e8 03 42 80 3c 28 00 74 08 48 89 df e8 15 21 a2 00 48 c7 03 50 ce ad 81 e9 ad 05 00 00 48 8d 7b 08 48 89 f8 48 c1 e8 03 <42> 80 3c 28 00 74 05 e8 f2 20 a2 00 4c 89 73 08 48 89 d8 48 c1 e8
+RSP: 0018:ffffc90004067898 EFLAGS: 00010206
+RAX: 00000001864d1817 RBX: 0000000c3268c0b0 RCX: ffffffff9b27da01
+RDX: 0000000000000001 RSI: ffffffff8df1475b RDI: 0000000c3268c0b8
+RBP: 0000000000000000 R08: ffffffff9117dabf R09: 1ffffffff222fb57
+R10: dffffc0000000000 R11: fffffbfff222fb58 R12: dffffc0000000000
+R13: dffffc0000000000 R14: ffffffff84b21390 R15: dffffc0000000000
+FS:  000055557b81a400(0000) GS:ffff888124338000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fffe7cc7ff8 CR3: 0000000038704000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ __call_rcu_common kernel/rcu/tree.c:3305 [inline]
+ call_rcu+0x20e/0x300 kernel/rcu/tree.c:3400
+ __destroy_inode+0x293/0x5c0 fs/inode.c:362
+ destroy_inode fs/inode.c:385 [inline]
+ evict+0x974/0xc20 fs/inode.c:853
+ dispose_list fs/inode.c:871 [inline]
+ evict_inodes+0x844/0x8c0 fs/inode.c:924
+ generic_shutdown_super+0xad/0x2d0 fs/super.c:812
+ kill_block_super+0x44/0xa0 fs/super.c:2142
+ deactivate_locked_super+0xbe/0x110 fs/super.c:658
+ cleanup_mnt+0x204/0x2a0 fs/namespace.c:1420
+ task_work_run+0x1d9/0x260 kernel/task_work.c:233
+ ptrace_notify+0x258/0x290 kernel/signal.c:2578
+ ptrace_report_syscall include/linux/ptrace.h:416 [inline]
+ ptrace_report_syscall_exit+0x2d/0x50 include/linux/ptrace.h:477
+ arch_ptrace_report_syscall_exit include/linux/entry-common.h:240 [inline]
+ syscall_exit_work include/linux/entry-common.h:273 [inline]
+ syscall_exit_to_user_mode_work include/linux/entry-common.h:304 [inline]
+ syscall_exit_to_user_mode include/linux/entry-common.h:341 [inline]
+ do_syscall_64+0x4c4/0x540 arch/x86/entry/syscall_64.c:107
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f4927547217
+Code: bf 41 4d 56 53 b8 9d 00 00 00 0f 05 83 f8 ea 75 a2 c7 05 74 78 09 00 00 00 00 00 eb 96 e8 81 05 00 00 90 b8 a6 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 d8 ff ff ff f7 d8 64 89 02 b8
+RSP: 002b:00007fffe7cc86e8 EFLAGS: 00000206 ORIG_RAX: 00000000000000a6
+RAX: 0000000000000000 RBX: 0000000000014f3a RCX: 00007f4927547217
+RDX: 0000000000000000 RSI: 0000000000000009 RDI: 00007fffe7cc87a0
+RBP: 00007fffe7cc87a0 R08: 00007fffe7cc97a0 R09: 00000000ffffffff
+R10: 0000000000000000 R11: 0000000000000206 R12: 00007fffe7cc9810
+R13: 000055557b81b760 R14: 431bde82d7b634db R15: 00007fffe7cc9830
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:rcu_do_enqueue+0x92/0x880 kernel/rcu/tree.c:3182
+Code: 48 c1 e8 03 42 80 3c 28 00 74 08 48 89 df e8 15 21 a2 00 48 c7 03 50 ce ad 81 e9 ad 05 00 00 48 8d 7b 08 48 89 f8 48 c1 e8 03 <42> 80 3c 28 00 74 05 e8 f2 20 a2 00 4c 89 73 08 48 89 d8 48 c1 e8
+RSP: 0018:ffffc90004067898 EFLAGS: 00010206
+RAX: 00000001864d1817 RBX: 0000000c3268c0b0 RCX: ffffffff9b27da01
+RDX: 0000000000000001 RSI: ffffffff8df1475b RDI: 0000000c3268c0b8
+RBP: 0000000000000000 R08: ffffffff9117dabf R09: 1ffffffff222fb57
+R10: dffffc0000000000 R11: fffffbfff222fb58 R12: dffffc0000000000
+R13: dffffc0000000000 R14: ffffffff84b21390 R15: dffffc0000000000
+FS:  000055557b81a400(0000) GS:ffff888124238000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fffe7cc86fc CR3: 0000000038704000 CR4: 00000000003526f0
+----------------
+Code disassembly (best guess):
+   0:	48 c1 e8 03          	shr    $0x3,%rax
+   4:	42 80 3c 28 00       	cmpb   $0x0,(%rax,%r13,1)
+   9:	74 08                	je     0x13
+   b:	48 89 df             	mov    %rbx,%rdi
+   e:	e8 15 21 a2 00       	call   0xa22128
+  13:	48 c7 03 50 ce ad 81 	movq   $0xffffffff81adce50,(%rbx)
+  1a:	e9 ad 05 00 00       	jmp    0x5cc
+  1f:	48 8d 7b 08          	lea    0x8(%rbx),%rdi
+  23:	48 89 f8             	mov    %rdi,%rax
+  26:	48 c1 e8 03          	shr    $0x3,%rax
+* 2a:	42 80 3c 28 00       	cmpb   $0x0,(%rax,%r13,1) <-- trapping instruction
+  2f:	74 05                	je     0x36
+  31:	e8 f2 20 a2 00       	call   0xa22128
+  36:	4c 89 73 08          	mov    %r14,0x8(%rbx)
+  3a:	48 89 d8             	mov    %rbx,%rax
+  3d:	48                   	rex.W
+  3e:	c1                   	.byte 0xc1
+  3f:	e8                   	.byte 0xe8
 
-This is not saying it can't be done (and LLMs make this easier), but
-just to provide some context for other readers.
 
-Please CC me on next iterations, I am very much interested in this work :)
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-> 
-> All the other seals are going to add this one as well, or it would be easy
-> to get around them.
-> 
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
-Thanks,
-Jori.
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
