@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561972;
-	b=uSxfzYMGbjrGVTVg8fv73s8m/mNFVeccqs+HfsAHxO8Tqnt0IgnToxCdnrygm2/WvEj3
-	 jI/ofE6xE5YZkyrMQ+uD9sZQGmGe8W62VQLbP9lm2ARY7tQsX1aeILr3Ibs9svzigcazd
-	 uNIxRTshJspuRifObA3uCCh/aykSf+lK61MILQXIdOpsBmxGsgIRerhxIbC3kVx5sMc4P
-	 /doQ+Ksi0Om9782UgCIhfmI7/70QunfZ56pJZLqAfeb0MQOU56IO+kiWi/NHp3LQ706De
-	 qWx0sFamdgjyBTEj0emUwzktu1C2HqRwy+yXz+XE/ZSUwkurg0WPIynD4nBVGEnW2mg==
+	t=1798561977;
+	b=MJlDdNUjjo0ztCyFdbKbf9ZWaOQZRRg4v1Wf4T7bOgpZFm+/eYb+0i1UnIBF8wnp17GS
+	 onvWz1S/sEEnyzDneLaFJLJjzMJgABmuihMF3yy/TXQR2060wVnSNmBe8+ubMnCH6ITJG
+	 GuPZtJ1HViUW/YiZLoMaeGd0to/0BKXJT/Qq/Mlq04JSwv6bWa4mL7z9VYDRz9GY333Dr
+	 RxwDIMUM2ky2njPQ2GZ5l6g96DADrSK8Edm66WR/fhme9Hezrolsv2NurdmC09dd7b2q1
+	 mEnxekj9CvEyxzyR8GqAFf/+gxs1t8PJz3f8zq+NIp7Yi0tuhKDoCz49clF3LoHZkFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561977;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FUcBXlfKUP2vYs5Cq0eY2tCLTopmK8uxDWHzQqSdOMc=;
-	b=d1FHhvGd2LERU2lacyUWBk3DkrQ18ei4tqOeIMKwKZoLMs8+ieeKsNSsiBNl53Wn7xuW
-	 2C3tsU12c8jFYojZytmI7eIsRCpWhjk1Kt/YTQwVCWhOk+v0ftrHJlZGApKAAjidLWLge
-	 ScQHGuGsPSSOyhDCyqGhjCTHLla7vCEBKoOADkbXNgx5+G8KPVRoOrfJ8T3z6oZGHhph1
-	 QS1hWPQ4f6KSWf+AZUjnRqaI1HAmhxryp0Xu/lzDL1/0yYmJoDZ11YoAbVPqGu1HiMpYI
-	 L2EoIy8vZppEO+Sna3Ml5agmaq49TVUqPBgOjzJvQhHgbJ3n2e2hJOfIwYPfDL1UpsQ==
+	bh=v0WL296dVpYZvV0piHVDwMT1Ek4WwyOrhjV3dZh6pX8=;
+	b=pJfTGPdqj55OxVV2IY8l96cG+X85OEDkIGRcgSWwSVgZ4e0pFMXn84PxyahZCLwnri46
+	 DjRrZBBc68lE8NxEAw/Rkdc6zNMeClfeEJHq24ivpk79f2geHKDqAsL8oFJ8QpfFuzAPr
+	 +nrRjGh9LSkKbtw1J2UNYjXVLK7PdFmJ7SoV/yZgyrjTo9EK1LnLIdQpUt7OiC2CF9rVY
+	 V6ghTZcMXui0Tw5pQwTO9xQ0R9isNQK+vX3k2dgAJesQbUKNkUibdT0200o3KYm380qdH
+	 l9BJdSmZ+bsCwUJLMF5LCxIMc9Lc3txpe3ScodCTiANkRBMYwKGXEM+hb9/Ha8HwJBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OiIIEhTm;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nbHsdUke;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8343606A335
-	for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 16:32:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8343606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1AA606A335
+	for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 16:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E1AA606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OiIIEhTm
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b9c1371301so2974310a91.3
-        for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 08:32:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nbHsdUke
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so3010146a91.2
+        for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 08:32:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798561971; x=1799166771; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798561976; x=1799166776; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FUcBXlfKUP2vYs5Cq0eY2tCLTopmK8uxDWHzQqSdOMc=;
-        b=OiIIEhTm2MzS+5xOFSfP91tytmosVgwF/iQn5YIwX3RGJizK3wySf43MJr3jRR85Q0
-         sPIhYnGPg9h7wIAkYL0jOL0XS38scYfvaswSWywTM72J0rJ2F5f+oldLJ/YxyaH/VRA7
-         tc5im9d2nNVkKkQGvQJsXrObBvAXwKFGIqSx+I4CcVnaHgtIR+o6uFO2BoBtV9AQiTUz
-         1G92WYieAN+R4sH6jW/U3o6qCKF2vOcGFJJy28TaZFPK1CZ3531Ohhen4ejT0h/+CpqO
-         /plrJYmNiL65cngSLACSZ+TAaXz6ZDAKDtRqq7g8Lp9+r/f0Hi8pI/RtC7GzpeCWyeiW
-         BaOA==
+        bh=v0WL296dVpYZvV0piHVDwMT1Ek4WwyOrhjV3dZh6pX8=;
+        b=nbHsdUkemzZOG4aiAPeINRKmCdNsp5rrmfZW2doQ0g+hIPytt5MrdMjBhVNnk7v8O0
+         PRCgFo8rJAEm4OgwQ2m3NLmFZW7m1AA1DOSYB/HgEy5okAfYkerEj3N3cI7tKhRV7iRx
+         gMTGaRcW4fPsUtIJ8CCcn4AvVmD2FDYd4FIob3RsTUx3NpHuqJmXFhHz26ZKhoSnXaGN
+         lBT4l/lpPgPsqTO9noefjnmMDdsUWiFW4HniJdy8khGnop9hFu16dOpj4EX8PA5wyHT1
+         LTp+wAt2TWCXmbL85nzGu5fgztT/s0CJ3pzZPRMX/4a/AHiGQolrxMj3G2Ow1f/2UzGm
+         EcuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798561971; x=1799166771;
+        d=1e100.net; s=20260707; t=1798561976; x=1799166776;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FUcBXlfKUP2vYs5Cq0eY2tCLTopmK8uxDWHzQqSdOMc=;
-        b=1nNsjM43jMrPU5RBcIJKHcII3RzpgwOmNN9wwMKLffjzqIAWEKciMKrIwue0xnpLIJ
-         F1RnMveNP5u/xHjyF8ZMg52yvSwgw7C3GwVRKoXPrgPHpfvfpNivHqu+NR/7E4Zg3LDc
-         Gja5qlAQBFkg8SUO6KBJLxiYjhkiVC2gZYBmx956zGdf/WsLAlJbXUfxOeFoiT4L81gL
-         vThT4hvEhoQ+7svmcyMuNbZMw1GXZTlgLzzetMzhAWGsGl/FpD4so7mTKRJT+kQT09Av
-         oKdx40rbrR7nLEwds5xe9w8GylXP4WJ0eowvz7wZ+B5/8KAKOL5Ttu6ZixqYVXfwHaBv
-         VvEw==
-X-Forwarded-Encrypted: i=1; AL+hErG6zlmbdJFl6VU72UtZBI5bqLbSaQUoIqQXFtLPvSRHDhxGXAY5jR2MvGbwbSf+laWOeJYd/rtNhxyV1LB/8NE6U+aUiPs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsn6LRpzCSEulTJEU0KbTPUdkcPZa5rqKjoA26K/0xBXc2BR7F
-	UnQDRtIrLw0R0EJZOBzEUieI7zvh6Y/89W1AhrPl/NANgUz3YT4uetGC
-X-Gm-Gg: AZFdTZdQWgIhEQzSRu2VzpoFxcwWTZVL+aUe6DmCdJ7SixFr+Efm/782/zzauE1di6V
-	4pjcNe8SZrfDFJEn5Lpasf+LV7jIHnev8oz5UBnEEZ5Fchs/hz0yy1hul1BGg7YEFrLQ7jyb1+f
-	AKwnP1QnjZI0GCwrH1xMjMeHkxgKYwFXvGCj0qNd5EtHH5cf6FNPo4CKi5eqvAhDBpCgyICZbfM
-	jxn+j3UJLxhs1W7xqXycbm2n6q3WlV2xndF4IQN2zdWKI0MbxkICsCDBmdD7CA/ocNFsbphKyjV
-	fUyxP57xFMxo/mFcBsb5U4rtStgfjwiCDY0fBj81j5b+Bi5A/jJnpsilGH9fU4hLhFajfFkqYZo
-	nIJqtWmEYMBtinPP2sMnsl9aFVC0UelOOzS2kg03MHNDOUg7MRmJBXg/c+VHgb1StrYmvciKuXv
-	2ewDHBJOHdVy1iiFJvHAUQx+u5fypgU4CUxe0nQS/MswkjqwLuqbZC39i6G6pW/r/9ZiNv1Wgl8
-	GkErIjzqzohHOufED/Q+CPVVtepCuDpqv31jDwl2KMIvG1/nUG4syv1nKdkU1N4DGrVHeT3KFGY
-	LeNi0/Djb1GZUg8iR/ao0gxAYB2kSQ+gbp/QleZoAs3KywYec9bU9vfDdagXgTNp2SFM/8cXNY0
-	ctUwq4WkhPD/KuQR7lsg2kHcNKpizo8WDZT3LcwbyqS/hC1GJg8j7szP29Pi8SRHBT4YDBId2cS
-	s=
-X-Received: by 2002:a17:90b:2f45:b0:3b0:e2a9:3466 with SMTP id 98e67ed59e1d1-3bbbb486bd3mr17591790a91.16.1798561971122;
-        Tue, 29 Dec 2026 08:32:51 -0800 (PST)
+        bh=v0WL296dVpYZvV0piHVDwMT1Ek4WwyOrhjV3dZh6pX8=;
+        b=rHGvKKx6dKfnzOS1PKh9pohmVFlqeL3AlvCGFtKFCvUXIdU/786xPYc0zwqBK3rZ7A
+         QtlUIIGIpgjZf0xJ72WXjlp+bxTdNs6be18p1rF0t7mkYpllHI0Gssp2pUGmQsuuWyO7
+         1aXgBTUdsJqR2rH+xb+Vr89dUogaUBtdYw4P+Z2BtmRu4iZYwChfSgT6RIMhZVbwc9Qy
+         hGXZpydf5gfqamZDZRE2CwU86SDTrFKecgJQqbldBUaPfo+iPNfzuDELdnuMTLyGUT5Z
+         i3nWd6R8ZOIf1D1uT1sKJhF9fkFeZz16TxiLpkvZypewiLAUuzYvd8RnU2v30bzRYQjg
+         cx2A==
+X-Forwarded-Encrypted: i=1; AL+hErH4reuZifwydcdSR+hHlrE2ad7RT84N9p9kiYeJkcZ1mm+k0CsGs1t9BbI6dFW3EX6GGQLSXO0UgpNye+1Ou03KxtMuo0g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoR9hWolf7BwFn/GsGfQ93Ixf6+6abqGUDTQNqenlphNzEnb5E
+	enasKdcqFXVWPz8g627m2DY8VpMgA/tMRsdxjQKzeCeW/PxpONLRVmmg1u8kup/M
+X-Gm-Gg: AZFdTZfpAdLqPW0GCT58Ff7PjzNnaUFTVSRapalcCnH5iI3YsZ3kSADJiMvOn80L0Wk
+	lkf1LX4ljn+ZRzrXWI2v//EK7avHgTa++zVGq7cgL3JjafmantMQmaOAVY4X3yY0l2txEznx7Ln
+	PowbFayIf8d7sSLePc/YlV/x8B5+hJW1DMlpSnYVnOyCDE5Yr4UTRx7SdDLm+VD6NOOaNV/ZN99
+	cD01KPP8ESDTWm/aRoD2i9cm5BVatxp6sOWtTzBC/KX7A6EwUA1o+K4wTwcy7CA2QieIZAbZQDv
+	23D9CkBHBbTDaqPAEf4/ie+qZCyCssrHU1DWvqbIBm9/QNTgNY9wRsRygASVDolcBjPBhrNaznH
+	HEThzOBH4BDLrS/lfrC6tJomQ0MeoUg5hFH5XcGAtoeM1lJ4O/bEyRPdNY/KeARPxLVwBNJ2jxK
+	Q5dP0JJUVz0x78/IQ1newYh73bcmpOdpIXIqAllw8V36u0EPa0pE/lHzJablvd8RnpB8DQwqIv0
+	F0kpkz4pSjzzUg5Ivca2aFkGDD2nCbi0k4Ebdv0j0Tp8B4b1xeEK78/kKlSxcmBCtQhRw61zltb
+	7iUquIfNOQZ5Cn8Ivw4aN+SW2ixn2ltBUMRfCDW/jAWsxEH1VsJQdxkm9rPO2KcSYhG0l3yhN5K
+	oQOt376B0sALBauUiqg+qQDKMV7J5UEeCUlPWGfKF0b+JvOuHngGFj9kwBycCfEY32FW3fkK8+f
+	U=
+X-Received: by 2002:a17:90a:b104:b0:3b1:7329:a127 with SMTP id 98e67ed59e1d1-3bbbb48b5eemr13321612a91.20.1798561975734;
+        Tue, 29 Dec 2026 08:32:55 -0800 (PST)
 Received: from fedora (n49-177-87-40.rdl1.qld.optusnet.com.au. [49.177.87.40])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm5184322a91.7.2026.12.29.08.32.47
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm5184322a91.7.2026.12.29.08.32.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:32:50 -0800 (PST)
+        Tue, 29 Dec 2026 08:32:55 -0800 (PST)
 From: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 To: linux-nfs@vger.kernel.org
 Cc: Chuck Lever <cel@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Chuck Lever <cel@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	selinux@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 04/14] nfsd: Don't hand a request a file opened as another LSM subject
-Date: Wed, 30 Dec 2026 02:32:12 +1000
-Message-ID: <20261229163222.2650404-5-ronniesahlberg@gmail.com>
+Subject: [PATCH 05/14] nfsd: Ask the LSM before setting or testing a byte-range lock
+Date: Wed, 30 Dec 2026 02:32:13 +1000
+Message-ID: <20261229163222.2650404-6-ronniesahlberg@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
 References: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
@@ -106,149 +106,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An nfs4_file's open files (fi_fds[]) are shared by everyone who opens the
-inode. If they were opened as another LSM subject, the LSM sees the
-request use that subject's file; for SELinux this is a fd use check,
-which can fail with NFS4ERR_ACCESS.
+vfs_lock_file() and vfs_test_lock() do not call the LSM's file_lock hook,
+so a client could lock a file that its LSM subject may read but not lock.
 
-In nfs4_check_file(), get a file from the file cache instead if the
-nfs4_file's was opened as another subject. LOCK and LOCKU still use the
-nfs4_file's, as a lock keeps a pointer to its file.
-
-Also open the file again in OPEN if it was opened as another subject.
-nfsd_permission() only checks for read and write access, so the LSM was
-not asked whether this subject may open the file.
-
-The cost is that while several subjects have a file open, I/O by all but
-the first opens and closes the file for each request.
+Call security_file_lock() in LOCK and LOCKT, and export it for that. If
+the nfs4_file's file was opened as another subject, ask with a file of
+our own from the file cache, so that the LSM does not see us use the
+other subject's file. The lock is still set through the nfs4_file's
+file, which stays open as long as the lock stateid does. LOCKU needs no
+check.
 
 Signed-off-by: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 ---
- fs/nfsd/filecache.c | 33 ++++++++++++++++++++++++++++-----
- fs/nfsd/filecache.h |  1 +
- fs/nfsd/nfs4state.c | 27 +++++++++++++++++++++++++--
- 3 files changed, 54 insertions(+), 7 deletions(-)
+ fs/nfsd/nfs4state.c | 41 +++++++++++++++++++++++++++++++++++++++++
+ security/security.c |  1 +
+ 2 files changed, 42 insertions(+)
 
-diff --git a/fs/nfsd/filecache.c b/fs/nfsd/filecache.c
-index 3b974fe11697..96f5b6527904 100644
---- a/fs/nfsd/filecache.c
-+++ b/fs/nfsd/filecache.c
-@@ -96,18 +96,41 @@ static struct delayed_work		nfsd_filecache_laundrette;
- static struct rhltable			nfsd_file_rhltable
- 						____cacheline_aligned_in_smp;
- 
-+/*
-+ * A file opened as one LSM subject is not shared with another: the LSM
-+ * would see the second subject use the first one's file (for SELinux, a
-+ * fd use check between the two). nfsd acts as the subject a client
-+ * asserts with RPCSEC_GSSv3.
-+ */
- static bool
--nfsd_match_cred(const struct cred *c1, const struct cred *c2)
-+nfsd_match_subject(const struct cred *c1, const struct cred *c2)
- {
- 	struct lsm_prop p1 = { }, p2 = { };
--	int i;
- 
--	/* The LSM would see one subject use a file another opened */
- 	security_cred_getlsmprop(c1, &p1);
- 	security_cred_getlsmprop(c2, &p2);
--	if (memcmp(&p1, &p2, sizeof(p1)))
--		return false;
-+	return !memcmp(&p1, &p2, sizeof(p1));
-+}
-+
-+/**
-+ * nfsd_file_same_subject - may the current request use an open file
-+ * @nf: the file
-+ *
-+ * Return: true if @nf was opened as the LSM subject the current request
-+ * acts as, so it may use @nf as its own.
-+ */
-+bool nfsd_file_same_subject(const struct nfsd_file *nf)
-+{
-+	return nfsd_match_subject(nf->nf_cred, current_cred());
-+}
- 
-+static bool
-+nfsd_match_cred(const struct cred *c1, const struct cred *c2)
-+{
-+	int i;
-+
-+	if (!nfsd_match_subject(c1, c2))
-+		return false;
- 	if (!uid_eq(c1->fsuid, c2->fsuid))
- 		return false;
- 	if (!gid_eq(c1->fsgid, c2->fsgid))
-diff --git a/fs/nfsd/filecache.h b/fs/nfsd/filecache.h
-index 0ad569277eba..314a3cc9a5b0 100644
---- a/fs/nfsd/filecache.h
-+++ b/fs/nfsd/filecache.h
-@@ -72,6 +72,7 @@ void nfsd_file_cache_shutdown_net(struct net *net);
- void nfsd_file_put(struct nfsd_file *nf);
- struct net *nfsd_file_put_local(struct nfsd_file __rcu **nf);
- struct nfsd_file *nfsd_file_get(struct nfsd_file *nf);
-+bool nfsd_file_same_subject(const struct nfsd_file *nf);
- struct file *nfsd_file_file(struct nfsd_file *nf);
- void nfsd_file_close_inode_sync(struct inode *inode);
- void nfsd_file_close_export(struct net *net, const struct path *path);
 diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 2c81d0200655..e4e759ea3879 100644
+index e4e759ea3879..ff9b4d914e21 100644
 --- a/fs/nfsd/nfs4state.c
 +++ b/fs/nfsd/nfs4state.c
-@@ -7024,7 +7024,8 @@ static __be32 nfs4_get_vfs_file(struct svc_rqst *rqstp, struct nfs4_file *fp,
- 	set_deny(open->op_share_deny, stp);
- 	fp->fi_share_deny |= (open->op_share_deny & NFS4_SHARE_DENY_BOTH);
+@@ -40,6 +40,7 @@
+ #include <linux/pagemap.h>
+ #include <linux/ratelimit.h>
+ #include <linux/sunrpc/svcauth_gss.h>
++#include <linux/security.h>
+ #include <linux/sunrpc/addr.h>
+ #include <linux/jhash.h>
+ #include <linux/string_helpers.h>
+@@ -9831,6 +9832,34 @@ lookup_or_create_lock_state(struct nfsd4_compound_state *cstate,
+ 	return status;
+ }
  
--	if (!fp->fi_fds[oflag]) {
-+	/* Another LSM subject's open does not show that this one may open it */
-+	if (!fp->fi_fds[oflag] || !nfsd_file_same_subject(fp->fi_fds[oflag])) {
- 		spin_unlock(&fp->fi_lock);
- 
- 		status = nfsd_file_acquire_opened(rqstp, cur_fh, access,
-@@ -7064,12 +7065,29 @@ nfs4_upgrade_open(struct svc_rqst *rqstp, struct nfs4_file *fp,
- 		struct svc_fh *cur_fh, struct nfs4_ol_stateid *stp,
- 		struct nfsd4_open *open)
- {
--	__be32 status;
-+	int oflag = nfs4_access_to_omode(open->op_share_access);
- 	unsigned char old_deny_bmap = stp->st_deny_bmap;
-+	struct nfsd_file *nf = NULL;
-+	bool same_subject;
++/*
++ * nfsd sets and tests byte-range locks with vfs_lock_file() and
++ * vfs_test_lock(), which leave the LSM out: ask it whether the request
++ * may lock, as fcntl() does, as the subject the request acts as. @nf
++ * may be an nfs4_file's file, opened as another subject; the LSM is then
++ * asked with one of our own, opened with @may, or it would see us use
++ * that subject's file.
++ */
++static __be32
++nfsd4_lock_permission(struct svc_rqst *rqstp, struct svc_fh *fhp,
++		      struct nfsd_file *nf, int may, unsigned int type)
++{
++	struct nfsd_file *own = NULL;
 +	__be32 status;
- 
- 	if (!test_access(open->op_share_access, stp))
- 		return nfs4_get_vfs_file(rqstp, fp, cur_fh, stp, open, false);
- 
-+	/* Another LSM subject's open does not show that this one may open it */
-+	spin_lock(&fp->fi_lock);
-+	same_subject = !fp->fi_fds[oflag] ||
-+		       nfsd_file_same_subject(fp->fi_fds[oflag]);
-+	spin_unlock(&fp->fi_lock);
-+	if (!same_subject) {
-+		status = nfsd_file_acquire(rqstp, cur_fh,
-+				nfs4_access_to_access(open->op_share_access),
-+				&nf);
-+		if (status != nfs_ok)
-+			return status;
-+		nfsd_file_put(nf);
-+	}
++	int err;
 +
- 	/* test and set deny mode */
- 	spin_lock(&fp->fi_lock);
- 	status = nfs4_file_check_deny(fp, open->op_share_deny);
-@@ -8784,6 +8802,11 @@ nfs4_check_file(struct svc_rqst *rqstp, struct svc_fh *fhp, struct nfs4_stid *s,
- 	__be32 status;
- 
- 	nf = nfs4_find_file(s, flags);
-+	if (nf && !nfsd_file_same_subject(nf)) {
-+		/* Opened by another LSM subject: use one of our own from the file cache */
-+		nfsd_file_put(nf);
-+		nf = NULL;
++	if (!nfsd_file_same_subject(nf)) {
++		status = nfsd_file_acquire(rqstp, fhp, may, &own);
++		if (status)
++			return status;
++		nf = own;
 +	}
- 	if (nf) {
- 		status = nfsd_permission(&rqstp->rq_cred,
- 					 fhp->fh_export, fhp->fh_dentry,
++	err = security_file_lock(nf->nf_file, type);
++	if (own)
++		nfsd_file_put(own);
++	return nfserrno(err);
++}
++
+ /*
+  *  LOCK operation 
+  */
+@@ -9955,6 +9984,12 @@ nfsd4_lock(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 		goto out;
+ 	}
+ 
++	status = nfsd4_lock_permission(rqstp, &cstate->current_fh, nf,
++				       type == F_WRLCK ? NFSD_MAY_WRITE :
++							 NFSD_MAY_READ, type);
++	if (status)
++		goto out;
++
+ 	if ((lock->lk_type == NFS4_READW_LT ||
+ 	     lock->lk_type == NFS4_WRITEW_LT) &&
+ 	    nfsd4_has_session(cstate) &&
+@@ -10086,6 +10121,12 @@ static __be32 nfsd_test_lock(struct svc_rqst *rqstp, struct svc_fh *fhp, struct
+ 	err = nfsd_file_acquire(rqstp, fhp, NFSD_MAY_READ, &nf);
+ 	if (err)
+ 		return err;
++	err = nfsd4_lock_permission(rqstp, fhp, nf, NFSD_MAY_READ,
++				    lock->c.flc_type);
++	if (err) {
++		nfsd_file_put(nf);
++		return err;
++	}
+ 	inode = fhp->fh_dentry->d_inode;
+ 	inode_lock(inode); /* to block new leases till after test_lock: */
+ 	err = nfserrno(nfsd_open_break_lease(inode, NFSD_MAY_READ));
+diff --git a/security/security.c b/security/security.c
+index c50f833d55a6..96d444bba42f 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -2681,6 +2681,7 @@ int security_file_lock(struct file *file, unsigned int cmd)
+ {
+ 	return call_int_hook(file_lock, file, cmd);
+ }
++EXPORT_SYMBOL_GPL(security_file_lock);
+ 
+ /**
+  * security_file_fcntl() - Check if fcntl() op is allowed
 -- 
 2.56.0
 
