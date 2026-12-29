@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563565;
-	b=dr+dIL2z5gvEJpTW0rpNxrSdGmqlZm6hI8/Q7aRR1i0FKmERMzSEaPVINU7wHUyuQJ5X
-	 1UJxrLlRChgnHOs6ZVVw3IPSoqjvLKtK+T6adxfp/vI5r5+yJ+bbpiOZ95zlY1UZvxnRD
-	 JzwxTg42vE3DgSt9+1ftny6M7rMWG+jveeMxUpg7E3ni0/f3kG7695qFrvJg2+bUL51wK
-	 +T2BbddceAGI2I8ibNcz/3rHY/BW8IHtcfV5zaplPRFDpRKzEudLy0QA4kfWxBQ0JqDQ+
-	 Z98qKxJDfa3Xp1bmNfnwBrz3gUrK/WNAAEHMZpi0Qz/gbhdO2ZNrCgOrcW7AAbXnvng==
+	t=1798563652;
+	b=vXiIn2YsmXOEr5Uw5jEDYiMTjvPtBA/+EJBr3jap6peipE0GuqSKjtmPiADYYp/3AVPk
+	 bwEpSEE2rUT0AzMBWgUJmpwGPCgJ9MMIaq27xEIz9/5HjLPu/dR7ODGbFnRNBHc2XxXcg
+	 RlaY5PfHoOqstwjFPaOCQxQ7B5kRPjZPhC2Ho3Es0sJBUMQy1TkXLcObQpgux9r04GxV9
+	 4HE3b/P0qOUjsekSW6ljxFijW9jAWQx2hCcRKlIiNlhypnRDjFNa1Eg0rauzghvwnAq5z
+	 qrQgZUuCQqwbgDiENdIXZi1fpYER+nwZBHKTLo5QQTbmzXjSmRORP2VqsmUYI5vil2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563565;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563652;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3L7fMdCfi4Q4sQw5B1QaUqpC5urbfOfFXn5qEvx9kNU=;
-	b=hdRhp7BkkW359KJNqGvb7bLl3mAsUXCikpwVtmPAirFBSJDkY9yo5mMeR8+OCb8d6/LG
-	 ucc9JyVHjvu3zWdm4te3RzCZ3a2RaacR+eaCpFNX9x4P/XQ4mmKGah7pLLz2GwV/XKFyf
-	 uW9nFWOUc8ZNU658+Ek8rn3T03AJ6G9e6aCZBePRQk8OcpU+jHaseKXYcBjPdfMwXM3RK
-	 ysQfyC68KgiN40hr8mwnAPV9B0MAPiHOlT6v6iDjFmFlnBMNiFjB2qDK9F5gYs4OBDjQt
-	 /sU5K4rZlwvXtfWxkBA+CZV6fyqS0WzzW+1tq/MbeqwhzKOB0xz0bTgB63jTGJBLYqQ==
+	bh=dH7edYAovRLzFdgVE0JyGfDd+5lSEwp3WR11xBaKuAQ=;
+	b=Cq/Eub+BqLli9qKSvI7F9dxqvEQI4kFMT4KCYXB6MGty3/4F7JMVsFPBuPg9I9CJs0Sz
+	 enYen1HKPns1m9Poba/uMgI7BYmYsGKKzTdcVXebmqtMcVdFhf5kTwY4yPLPruP/4bp4f
+	 +8pyy4J/DvtI+aeV24IYi1dAjiBUAJUNYo94K/MDW3fctQuI3c0dluIoqi5QYmlD/4pV8
+	 J8p1AJAeWbk4+3luvXZyvHuRz8x2olv8U91NAmB0plfOqpxeKlDD++EZfh0k1kE4VFcvX
+	 w2Bl7IjoPdhBCmx3WMdUfmLx2/NFLhbKG1ZYKCQ2P/obAi1EZrMGjWzukYTvh3NGLxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UD3XsMPy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZkF+KZ0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FAAF606A31F;
-	Tue, 29 Dec 2026 16:59:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D51606A31F;
+	Tue, 29 Dec 2026 17:00:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UD3XsMPy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB0671F000D9;
-	Tue, 29 Dec 2026 16:59:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZkF+KZ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97F9D1F000D9;
+	Tue, 29 Dec 2026 17:00:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798563564;
-	bh=3L7fMdCfi4Q4sQw5B1QaUqpC5urbfOfFXn5qEvx9kNU=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=UD3XsMPyb5/QxKmiXY3iNbNXOmXpPvKH0DJ807ktN0iuLWBNMT9g3gCJhiOWafWsh
-	 p1jxYMAJiKq8oEs7MJCbNptERTrn4AACuHU08FiwAPTw4yzZMPp1S68TXH4FRTgRSL
-	 89Uagjn0Qcm5YDb9Mxul+IfFLkv0NJFX7LekfLpappEzW0vVU1JN1i8V1RlV6DGd88
-	 ZljoVy8TWbau+s3MtGZBnRV1O+9wGRjuiB9cyZPipJFwnj+2hyqbHkt3DQAWKkuJbk
-	 Gw5DUET+VXfL+w2nPSykX7lP7DIXUTvUQ7zh1aIWKsyMJ8eJuevi2Sl5niyNXeUltr
-	 j3r59SKWJruGQ==
-Message-ID: <sashiko-outbox-291862@kernel.org>
+	s=k20260515; t=1798563652;
+	bh=dH7edYAovRLzFdgVE0JyGfDd+5lSEwp3WR11xBaKuAQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TZkF+KZ0ihCrrLS/iXWLpBnxk8QS6NV+KNeqICbbN4JBBdByuhFhW4whi61IVIbGb
+	 Dq2Yhe4ZGLcels4Zhoev70PSnR3iYAnP7vDAPx3O8guaeR8JLVaOvzPlLcDcHM+VCl
+	 ZCQobpqSLQyoU+aMruX+SpF47rRQq1G0uGVYkCBxw5alG5/ajWBPFTqmMlwYpOWZZ+
+	 eI7vyEW8xUwnsvYd8rt9T0GVVJ9NwsDtBxS/4VrG7hrBks9xRNkbFS1AuoWwfgr9ML
+	 1ln7Lv82P+ziCt+0suScqvUIrjcig4SLJSA9mtQph0sRjFkdMRGxAJFTSnDi9OhwrH
+	 fVbj13yma8wrg==
+Message-ID: <sashiko-outbox-291864@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/14] nfsd: Act as the LSM subject a client asserts
- with RPCSEC_GSSv3
+Subject: Re: [PATCH] KEYS: bound the number of keyrings visited by a nested
+ search
 Reply-To: sashiko-reviews@lists.linux.dev
-Cc: selinux@vger.kernel.org, linux-security-module@vger.kernel.org, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
- Schumaker" <anna@kernel.org>
-In-Reply-To: <20261229163222.2650404-4-ronniesahlberg@gmail.com>
-References: <20261229163222.2650404-1-ronniesahlberg@gmail.com>
- <20261229163222.2650404-4-ronniesahlberg@gmail.com>
+To: "Lee Seong Hyeon" <ihopenre@gmail.com>, dhowells@redhat.com, jarkko@kernel.org
+Cc: paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+In-Reply-To: <20261229164916.46379-1-ihopenre@gmail.com>
+References: <20261229164916.46379-1-ihopenre@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
@@ -62,320 +60,144 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:59:23 +0000
+Date: Tue, 29 Dec 2026 17:00:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] nfsd: nfsd_setuser() leaves root kernel_t creds active on
-  -EACCES/-ENOMEM
-- [High] nfsd: copy_cred() and same_creds() omit cr_label_secid in
-  replay cache
-- [Medium] nfsd: nfsd_match_cred() runs LSM queries before uid/gid on
-  hot filecache path
-- [Medium] nfsd: policy delegation recall permanently sets
-  fp->fi_had_conflict
-- [Medium] nfsd: policy recall scans all cl_stateids under clp->cl_lock
-- [Medium] nfsd: missing barrier after atomic_inc() in
-  nfsd4_policy_change()
-- [Low] nfsd: nfsd_reset_creds() does redundant atomic refcount ops on
-  every RPC
-- [Low] nfsd: data race on dp->dl_recalled in
-  nfsd4_next_deleg_to_recall()
+- [High] keys: search_keyring_tree() visit limit bypassed by uncounted
+  walks
+- [High] keys: per-search nr_visited reset allows /proc/keys spinlock
+  stalls
+- [Medium] keys: search_keyring_tree() -ELOOP masked by -EAGAIN in cred
+  search
+- [Medium] keys: keyring_detect_cycle() allows valid links to hide keys
+  at search
 --
 
-commit 4470d7a3cd43ebde32e580c1ed85bfd162adb317
-Author: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+commit f3151508cbb1b575e7a02b065b21fae981c3009a
+Author: Lee Seong Hyeon <ihopenre@gmail.com>
 
-nfsd: Act as the LSM subject a client asserts with RPCSEC_GSSv3
+KEYS: bound the number of keyrings visited by a nested search
 
-This commit updates nfsd to set the override credentials' LSM subject
-from the RPCSEC_GSSv3 label asserted by a client when SELinux is active,
-separate filecache entries by LSM subject, reset override credentials
-after each request, run async COPY under the request's credentials, and
-recall delegations on LSM policy changes.
+This commit adds a per-search visit counter to struct keyring_search_context
+and aborts search_keyring_tree() with -ELOOP once more than 2^18 keyrings
+have been visited.
 
-> diff --git a/fs/nfsd/auth.c b/fs/nfsd/auth.c
-> index 5ef9a0466eda6..74f876a327742 100644
-> --- a/fs/nfsd/auth.c
-> +++ b/fs/nfsd/auth.c
-
-[ ... ]
-
-> @@ -19,6 +23,81 @@ int nfsexp_flags(struct svc_cred *cred, struct svc_exp=
-ort *exp)
+> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+> index 5080047ae4d71..092280854914f 100644
+> --- a/security/keys/keyring.c
+> +++ b/security/keys/keyring.c
+> @@ -31,6 +31,12 @@
+>   */
+>  #define KEYRING_SEARCH_MAX_DEPTH 6
 > =20
->  }
-> =20
-> +/**
-> + * nfsd_reset_creds - drop the identity a request acted as
-> + *
-> + * nfsd_setuser() installs a request's identity as the thread's override
-> + * credentials. Drop it once the request is done, so that what the
-> + * thread does next without going through nfsd_setuser() does not act as
-> + * that identity, and in particular not as the LSM subject its client
-> + * asserted.
+> +/*
+> + * A keyring can be reached through many paths, so the depth limit alone=
+ does
+> + * not bound the search.  Bound the number of keyrings visited as well.
 > + */
-> +void nfsd_reset_creds(void)
-> +{
-> +	put_cred(revert_creds(get_cred(current_real_cred())));
-> +}
+> +#define KEYRING_SEARCH_MAX_VISITS (1U << 18)
+> +
 
-[Severity: Low]
-Can nfsd_reset_creds() return early when current->cred =3D=3D current_real_=
-cred()?
+[Severity: Medium]
+Can valid key_link() calls now hide previously linked keys at search time?
 
-Because nfsd_dispatch() resets credentials at the end of every RPC, the
-next RPC enters nfsd_set_fh_dentry() on a no_subtree_check export with
-current_real_cred() already active, and RPCs that never install override
-credentials (such as DRC hits or NULL calls) hit this again on exit.  An
-early pointer check avoids redundant atomic refcount updates on every RPC.
+keyring_detect_cycle(A, B) only walks child keyring B during key_link(A, B),
+so linking B succeeds even when the combined DAG under A exceeds
+KEYRING_SEARCH_MAX_VISITS.  Because __key_link() prepends newly linked
+keyrings to index->list via list_add_rcu(), linking such DAG branches pushes
+previously linked keyrings past the 2^18 cutoff.
+
+Subsequent searches then abort with -ELOOP before reaching those keys.  In
+lookup_user_key(), an -ELOOP from search_process_keyrings_rcu() is treated
+as not possessed, causing possessor-only (KEY_POS_*) keys to fail with
+-EACCES even though every key_link() succeeded.
 
 [ ... ]
 
-> @@ -28,7 +107,7 @@ int nfsd_setuser(struct svc_cred *cred, struct svc_exp=
-ort *exp)
->  	int flags =3D nfsexp_flags(cred, exp);
+> @@ -638,6 +644,11 @@ static int search_keyring_tree(struct key *keyring,
+>  			      (1 << KEY_FLAG_REVOKED)))
+>  		return 0;
 > =20
->  	/* discard any old override before preparing the new set */
-> -	put_cred(revert_creds(get_cred(current_real_cred())));
-> +	nfsd_reset_creds();
->  	new =3D prepare_creds();
->  	if (!new)
->  		return -ENOMEM;
-
-[Severity: High]
-Does calling nfsd_reset_creds() up front leave unconfined root kernel_t
-credentials active when nfsd_act_as() or an allocation fails later in
-nfsd_setuser()?
-
-If a mid-COMPOUND SELinux policy reload revokes use_as_override and
-nfsd_act_as() returns -EACCES during nfsd4_create_file() -> fh_verify(),
-nfsd4_create_file() ignores create_status, clears O_CREAT, and calls
-do_lookup_open() -> dentry_open() under current_real_cred(), bypassing
-both DAC and SELinux.  Callers that swallow nfserr_acces such as
-nfsd4_get_dir_delegation() and nfsd4_add_rdaccess_to_wrdeleg() similarly
-leave kernel_t active for later ops in the compound.
-
-Restoring the previous override credentials on error (or keeping them
-installed until override_creds(new) succeeds) would avoid exposing
-current_real_cred().
-
-[ ... ]
-
-> @@ -80,6 +159,17 @@ int nfsd_setuser(struct svc_cred *cred, struct svc_ex=
-port *exp)
->  	else
->  		new->cap_effective =3D cap_raise_nfsd_set(new->cap_effective,
->  							new->cap_permitted);
-> +
-> +	/* Act as the asserted subject; the LSM decides whether nfsd may */
-> +	if (cred->cr_label_secid) {
-> +		int err =3D nfsd_act_as(new, cred->cr_label_secid);
-> +
-> +		if (err) {
-> +			abort_creds(new);
-> +			return err;
-> +		}
+> +	if (++ctx->nr_visited > KEYRING_SEARCH_MAX_VISITS) {
+> +		ctx->result =3D ERR_PTR(-ELOOP);
+> +		return -ELOOP;
 > +	}
 > +
->  	put_cred(override_creds(new));
->  	return 0;
+>  	if (search_keyring(keyring, ctx))
+>  		goto found;
 
 [Severity: High]
-Do copy_cred() and same_creds() in fs/nfsd/nfs4state.c also need to copy
-and compare cr_label_secid?
+Can uncounted walks in search_keyring_tree() still bypass the visit limit?
 
-nfsd4_sequence() relies on replay_matches_cache() -> same_creds() against
-slot->sl_cred to prevent cross-credential session slot replay hits.
-Because copy_cred() omits cr_label_secid and same_creds() ignores it, a
-confined subject sharing a session and UID/GID/principal with another
-subject can replay that slot and receive the other subject's cached
-COMPOUND reply without any SELinux check.
+Invalidated and revoked child keyrings return 0 before ctx->nr_visited is
+incremented.  Since key_task_permission() does not check KEY_FLAG_REVOKED
+and revoked keys stay linked until key_gc_delay, a depth-5 hub can recurse
+into every revoked child without charging the budget, including inside
+keyring_detect_cycle() while holding the global keyring_serialise_link_lock
+mutex.
+
+Two other inner-loop paths are also uncounted: child keyrings that fail
+key_task_permission() skip recursion via continue without incrementing
+ctx->nr_visited, and KEYRING_SEARCH_LOOKUP_ITERATE searches (such as
+KEYCTL_SEARCH on asymmetric keys with id:/ex:/dn:) linearly walk all links
+in keyring_iterate() from search_keyring().
+
+Within the default 200-key / 20 KB quota, an unprivileged user can link ~139
+revoked or non-searchable keyrings into depth-5 hubs to force tens of
+millions of uncounted iterations per search, still triggering multi-second
+RCU stalls, soft lockups, and global keyring_serialise_link_lock stalls.
+
+[Severity: Medium]
+Should the visit limit check KEYRING_SEARCH_DETECT_TOO_DEEP before returning
+-ELOOP, or update callers that do not expect -ELOOP on normal searches?
+
+Unlike the depth check below, this unconditionally sets ctx->result to
+ERR_PTR(-ELOOP).  In search_cred_keyrings_rcu(), -ELOOP falls into the
+default branch (err =3D key_ref) and does not stop the search, so
+key_ref =3D ret ? ret : err silently discards -ELOOP whenever an empty
+searchable thread or process keyring returned -EAGAIN.
+
+In search_process_keyrings_rcu(), the precedence reverses depending on
+whether -ELOOP came from current_cred() or rka->cred.  Downstream in
+request_key_and_link(), unmasked -ELOOP aborts without an upcall and leaks
+an undocumented -ELOOP to KEYCTL_SEARCH/request_key(), whereas masking it
+to -EAGAIN causes construct_alloc_key() to re-run the search under
+key_construction_mutex and allocate a duplicate key.
 
 [ ... ]
 
-> diff --git a/fs/nfsd/filecache.c b/fs/nfsd/filecache.c
-> index 4a73030480d63..3b974fe116975 100644
-> --- a/fs/nfsd/filecache.c
-> +++ b/fs/nfsd/filecache.c
-
-[ ... ]
-
-> @@ -98,8 +99,15 @@ static struct rhltable			nfsd_file_rhltable
->  static bool
->  nfsd_match_cred(const struct cred *c1, const struct cred *c2)
->  {
-> +	struct lsm_prop p1 =3D { }, p2 =3D { };
->  	int i;
+> @@ -717,6 +728,7 @@ static bool search_nested_keyrings(struct key *keyrin=
+g,
+>  	}
 > =20
-> +	/* The LSM would see one subject use a file another opened */
-> +	security_cred_getlsmprop(c1, &p1);
-> +	security_cred_getlsmprop(c2, &p2);
-> +	if (memcmp(&p1, &p2, sizeof(p1)))
-> +		return false;
-> +
->  	if (!uid_eq(c1->fsuid, c2->fsuid))
->  		return false;
+>  	ctx->skipped_ret =3D 0;
+> +	ctx->nr_visited =3D 0;
+> =20
+>  	if (search_keyring_tree(keyring, ctx, 0) <=3D 0) {
 
-[Severity: Medium]
-Should the LSM subject comparison move after the fsuid/fsgid/group checks,
-or be skipped when !nfsd_labels_in_use()?
+[Severity: High]
+Does resetting ctx->nr_visited here allow /proc/keys readers to stall on
+key_serial_lock?
 
-nfsd_match_cred() runs on every candidate in nfsd_file_lookup_locked() on
-the hot per-I/O filecache lookup path.  Calling security_cred_getlsmprop()
-twice up front adds two out-of-line calls, redundant lsmprop_init()
-zeroing, and c->security slab dereferences on every lookup, even on
-unlabeled servers and UID/GID-mismatched entries.
+Because search_nested_keyrings() grants a fresh 2^18 budget on every call
+and search_cred_keyrings_rcu() does not stop on -ELOOP, each
+search_cred_keyrings_rcu() call can perform up to 3 * 2^18 visits (and
+search_process_keyrings_rcu() up to 6 * 2^18) inside a single
+rcu_read_lock().
 
-[ ... ]
+When an unprivileged user reads world-readable /proc/keys, proc_keys_start()
+acquires the global key_serial_lock spinlock and proc_keys_show() calls
+search_cred_keyrings_rcu() for every key with KEY_POS_VIEW.  When possession
+fails and KEY_NEED_VIEW is denied, proc_keys_show() returns 0 with empty
+output, so seq_read_iter() keeps advancing through key_serial_tree without
+calling proc_keys_stop() to release key_serial_lock.
 
-> diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-> index b6dc065862274..2c81d02006551 100644
-> --- a/fs/nfsd/nfs4state.c
-> +++ b/fs/nfsd/nfs4state.c
-
-[ ... ]
-
-> @@ -6567,11 +6571,24 @@ nfsd_break_deleg_cb(struct file_lease *fl)
->  	if (!dp->dl_recalled) {
->  		dp->dl_recalled =3D true;
->  		atomic_inc(&clp->cl_delegs_in_recall);
-> -		if (try_to_expire_client(clp)) {
-> -			nn =3D net_generic(clp->net, nfsd_net_id);
-> -			mod_delayed_work(laundry_wq, &nn->laundromat_work, 0);
-> -		}
-> -		fp->fi_had_conflict =3D true;
-> +	}
-> +
-> +	fp->fi_had_conflict =3D true;
-> +	nfsd_break_one_deleg(dp);
-> +}
-
-[Severity: Medium]
-Should fp->fi_had_conflict stay in nfsd_break_deleg_cb() rather than
-nfsd_recall_deleg()?
-
-fp->fi_had_conflict is never cleared for the lifetime of an nfs4_file, and
-nfs4_set_delegation() refuses new delegations whenever it is set.  Because
-nfsd4_policy_recall_one() calls nfsd_recall_deleg(), an LSM policy reload
-permanently disables file delegations on every affected open file until
-all open and lock stateids on that nfs4_file are closed, even though
-dl_policy_seq already closes the grant race across policy changes.
-
-[ ... ]
-
-> +/* Find clp's next delegation from *id on, not in recall and older than =
-seq */
-> +static struct nfs4_delegation *
-> +nfsd4_next_deleg_to_recall(struct nfs4_client *clp, int seq, unsigned lo=
-ng *id)
-> +{
-> +	struct nfs4_delegation *dp =3D NULL;
-> +	struct nfs4_stid *stid;
-> +
-> +	spin_lock(&clp->cl_lock);
-> +	while ((stid =3D idr_get_next_ul(&clp->cl_stateids, id)) !=3D NULL) {
-> +		(*id)++;
-> +		if (!(stid->sc_type & SC_TYPE_DELEG) || stid->sc_status)
-> +			continue;
-> +		dp =3D delegstateid(stid);
-> +		/* Not hashed yet: its lease may not be set */
-> +		if (dp->dl_recalled || dp->dl_policy_seq - seq >=3D 0 ||
-> +		    !delegation_hashed(dp)) {
-
-[Severity: Low]
-Is this plain read of dp->dl_recalled a data race against
-nfsd_recall_deleg()?
-
-nfsd4_next_deleg_to_recall() reads dp->dl_recalled under clp->cl_lock,
-while nfsd_recall_deleg() writes dp->dl_recalled =3D true under
-ctx->flc_lock.  Using READ_ONCE()/WRITE_ONCE() avoids a KCSAN warning when
-a VFS lease break runs concurrently with an LSM policy reload.
-
-[ ... ]
-
-> +		list_for_each_entry(clp, head, cl_idhash) {
-> +			struct nfs4_delegation *dp;
-> +			unsigned long id =3D 0;
-> +			bool expired;
-> +
-> +			if (is_client_expired(clp))
-> +				continue;
-> +			/* Pin clp as in nfsd4_revoke_states() */
-> +			atomic_inc(&clp->cl_rpc_users);
-> +			spin_unlock(&nn->client_lock);
-> +			while ((dp =3D nfsd4_next_deleg_to_recall(clp, seq, &id))) {
-> +				nfsd4_policy_recall_one(dp);
-> +				nfs4_put_stid(&dp->dl_stid);
-> +				cond_resched();
-> +			}
-> +			spin_lock(&nn->client_lock);
-> +			expired =3D is_client_expired(clp);
-> +			put_client_no_renew_locked(clp);
-> +			/* force_expire_client() unhashed it: there is no next client */
-> +			if (expired)
-> +				goto retry;
-> +		}
-
-[Severity: Medium]
-Can nfsd4_next_deleg_to_recall() stall stateful RPCs by holding
-clp->cl_lock across a full scan of cl_stateids?
-
-A client holding many open or lock stateids and zero delegations still has
-its entire cl_stateids IDR walked linearly under the hot clp->cl_lock on
-every LSM policy change, even though clp->cl_deleg_count and
-clp->cl_delegations already track delegations.  If force_expire_client()
-expires a client concurrently, "goto retry" also restarts the 16-bucket
-conf_id_hashtbl chain from the head and re-scans every preceding client's
-cl_stateids IDR from id 0.
-
-[ ... ]
-
-> +static int nfsd4_policy_change(struct notifier_block *nb,
-> +			       unsigned long event, void *data)
-> +{
-> +	struct nfsd_net *nn =3D container_of(nb, struct nfsd_net,
-> +					   nfsd_policy_nb);
-> +
-> +	if (event !=3D LSM_POLICY_CHANGE)
-> +		return NOTIFY_DONE;
-> +	atomic_inc(&nn->nfsd_policy_seq);
-> +	if (nfsd_labels_in_use())
-> +		queue_work(laundry_wq, &nn->nfsd_policy_work);
-> +	return NOTIFY_DONE;
-> +}
-
-[Severity: Medium]
-Does nfsd4_policy_change() need smp_mb__after_atomic() (or
-atomic_inc_return()) between incrementing nfsd_policy_seq and reading
-nfsd_labels_used?
-
-atomic_inc() provides no memory ordering, and sel_write_enforce(1) calls
-avc_ss_reset(0) without a prior synchronize_rcu() or full store-load
-barrier.  On weakly-ordered architectures, a store-buffering race on the
-first labeled OPEN or GET_DIR_DELEGATION can let a delegation granted in
-permissive mode miss recall when SELinux switches to enforcing:
-
-CPU0 (first labeled OPEN)         CPU1 (sel_write_enforce(1))
-nfsd4_proc_compound()
-  cstate->policy_seq =3D 0
-nfsd_act_as()
-  WRITE_ONCE(nfsd_labels_used, 1)
-                                  enforcing_set(1)
-                                  avc_ss_reset(0) -> ...
-                                    nfsd4_policy_change()
-                                      atomic_inc(&nn->nfsd_policy_seq)
-                                      READ_ONCE(nfsd_labels_used) -> false
-                                        (skips queue_work)
-SELinux check (sees enforcing =3D=3D 0)
-nfs4_set_delegation()
-  atomic_read(&nn->nfsd_policy_seq) -> 0
-  hash_delegation_locked()  <-- misses recall
-
-Using atomic_inc_return(&nn->nfsd_policy_seq) or adding
-smp_mb__after_atomic() orders both enforcing_set(1) and the sequence
-increment before nfsd_labels_in_use().
+Within the default 200-key quota, attaching a ~60-keyring DAG to thread,
+process, and session keyrings alongside ~140 KEY_POS_VIEW-only keys forces
+over 100 million counted visits in one non-preemptible key_serial_lock hold,
+blocking key_alloc(), key_lookup(), and key_gc() system-wide.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229163222.2650=
-404-1-ronniesahlberg@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229164916.4637=
+9-1-ihopenre@gmail.com?part=3D1
