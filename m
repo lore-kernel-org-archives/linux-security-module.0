@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798605140;
-	b=Rzh+CwegHT5frsnE9UMgtbZw1+i5z9KdV82fkZYnwEWFSlJoRf/YiC3TY7WSx1KDAfGS
-	 o9PJUiYDMC7oAY2Gb2FCOC4QmIcJwQT2uaXscw17JBx+JX+AxxgEuHijz6xRcBEEqykZQ
-	 SNkQNM9O/lC4puvBFJRM9PJR20poGezZrMfbieRtcvxOuVhvMwI+U9PigOESaRvmz59yC
-	 hdysL3DSrq0S9XJUfM9rWsC8zcHp33oqum2eqICoFjaZ2ujbOawwnQfFItQ1RPFhqftIZ
-	 16FQYDct/hobligw+6mKQ2rPdRyY14hRctn+uJK+PoeBus8UE6Arskjzr5jbdQqoFRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798605140;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798608696;
+	b=Yp/iI1LUKx1H0Z4/VISaDmq7YbtCKu415+uJlycd5PwfnFzZ30B496W16HzRWoMv5WK2
+	 Z6RPBV1w6xoGV+tezCRckC1dHyIn6PZ4fZvNsjIFLW0oCZB9HV8Np94SAdFbHBbuCeIhn
+	 hSKxnANOQlT8JjYycC6ckvQ7PrkX+j3RsUrvjNaU9nGm1f2TIKgcIzr/hq78W3YzXXMJt
+	 OAP4QI7Jp2JhAnU/e0Y5uyIebnIEjz3agSF87VNZXbZHVf1MkPdO6TeABnfPg/9Os1TIh
+	 bhix1rY1pqU+UcM0DYX4oyJswtLtPzx331b8odHHAFjY+fXXYqIGaajfb1w16mefI4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798608696;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jxn7xpBrbcI73i2SFk+LuVCUBUojjuQOMzlSLRf/6Zw=;
-	b=mNGaelX8h23vOaMKvjofm750pVGuSV1dLIVvEN5FgHFrKBf1FdooLPy1RjwxBjXu/Tpu
-	 s3fDCuYZ0y0aaw8AkzPsnNeGD7Q53gyMvBwWCkpKShdJhAb8RQA/tDJQPNlCL7yXoQP8n
-	 YxFKzkkdAfYF1ECbc3Scu643bwFkpaCSYuRMOsfk6x56yaJoeI3DKN7OYflnf+WaOXhdj
-	 iHweM0xg+SJBkJ6azFQhjB40t1q7nnOYM/yBh427fhqmr115ueClq4p664RO7omuCOxyo
-	 SvURZ4t7ThYsd4GC4T4MC2GWSuC4H10Cf3rNlUggADSYv6Fufje/eyTFhcGCf8au/5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b="MS0wg/Ri";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cfAYQCAoWlRWxVi3iFMM/APy6mXY9ZlaV/2OSmaXmRY=;
+	b=jjzrqQRdHxuHUI9eO5dzMOMX7oDrYLLdE7Xt+rTnj0NlQPHvbIJGyvpvV4lHFWI+zeIR
+	 qDJh6rvNzUxTMFDq2qyD5Jx3lAK4iJ4/OnOdPkJUM9KWNnLpashqpHR83LhV1mJHu4wmr
+	 PjbbcZo0Y7MBMb8GAs9DM2Jolwbk2i/atEXTPpx8Y1oSaM6LUeWLq0JzDZBPzKqfNDTQX
+	 iTXxYnJyegDMFpTu0IXArAc778fwN/QofbfdnxEoSMdo202pXlR23zjPywPNdOGJN5PCI
+	 5JJlJFD9RbBh5rOuDuvpV6lR3rj3PRNW9DomJLimH2OgxXuUc/FRperk0uN036vfXvA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKQynkMk;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEA2606A335
-	for <linux-security-module@vger.kernel.org>; Wed, 30 Dec 2026 04:32:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FEA2606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B863606A335
+	for <linux-security-module@vger.kernel.org>; Wed, 30 Dec 2026 05:31:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B863606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=MS0wg/Ri
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f77259413aso35842025ad.0
-        for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 20:32:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798605139; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iFlpFAmMtBa6qfEwhlWAfvF8l/IAwr3kcAwJK2gt+2YMlzTyxSHFm+28iXB9tAkGKN
-         gNmJUWdJtI9e4fPjp1FOW2yfsFiDrdXWyCWVslGGz6VKw9Lks0uFgwT7S9NLT+szbYvb
-         LNivsBsSol/LocyIy3/qWifZ6Pym5UfLmpagxMiBdTCPcvuYlmUKEiqqGcXHRuetEBnz
-         6QsAInL4AQRGPf3d1EOeztLTUdT8+AFrerUCrEi6ORPzvGlN3kqwBVqmJu6/OC+EtJGS
-         Bn/CwAZyEmIiwnsyx2nuZgNZTU6vQdLJ/YdY0r1e90dKR5ScwLeBeq6s6u0Qss+6avRo
-         bsqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jxn7xpBrbcI73i2SFk+LuVCUBUojjuQOMzlSLRf/6Zw=;
-        fh=xYyMu6RPaxd504lMyP1/MOXlbs047pwYV31dhRSzgsI=;
-        b=T0bKzGy9LsKNEL5RlNitLyuwZO6FCh0e69q8mnYw/em66CNK68qM1xxfxND9GL1LgI
-         R13oUKeh+hxJS9Pd5RL7D8tc7eQaxGOT1gQv5CMLYr7c9wKxdZBSJyhO7Lra5Lzh4ibb
-         wCxhjPERKJDNsjb/dUIe0ykOctuhLFRbYTvpcslm3GmlBI3BwSGaINUcmfTZs2gUV0eN
-         OjVh7fa71kbTWnfIpWrSqxsTzEm4cSA8NhJFNsSe6dTnYNfMncllhjlZKo1bkf3Zoc+H
-         qI8WWnGbJSlFz7fPadnXJrBg7XzeVw9qkLHYxKik3FAJdpfeFTpIZg2AQuHsiOZNQ101
-         cUiA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KKQynkMk
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f7a4fad4a4so37332165ad.1
+        for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 21:31:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1798605139; x=1799209939; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jxn7xpBrbcI73i2SFk+LuVCUBUojjuQOMzlSLRf/6Zw=;
-        b=MS0wg/RiLQsHfFinDdkHbtlWs89hxb3Nh0ENrdpfmNnIhfJHAKfWyeCbl2kUX1QcOM
-         r8cflWlqCgyfoE/oymU3hSr5HnHBS0Web85ElwUrWUksJRtg/YYlomeDpEbt6JDH0sxm
-         ZuIyK2dZovXjiTClHTmZLRq0QWyIU3Af/QIvTMKN5Qj54OR1+6pSlpxYN01gjAsIZGMG
-         IJiNzCX2g80wdwuKq8wE5vW/iT8GvwN5Sq+fEWWZEMjqHcPrDw6tzGJ+k0Fkjh8Pyt74
-         F9K2od+ynbIuX/CVSA585AN6d8/rGm2M5/+d1O174q0xK1bTmLjrb1Z5M8gSrfDCuD7u
-         Beog==
+        d=gmail.com; s=20260707; t=1798608696; x=1799213496; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cfAYQCAoWlRWxVi3iFMM/APy6mXY9ZlaV/2OSmaXmRY=;
+        b=KKQynkMkCfKA3tMW5k+vlXpfxNGueOHG1WbEVRPLdz039UhsjWTHYCRub7fGEIBMUI
+         DjLDgTszK2NqBI6MXxyKQnq6FrYjwBliTg9UMtcgNKOilzC4WJnjC4YU6Qjylietc6v4
+         /tAHV75K7jQSNquvdosdYlDTgMCK+QmhCSy+vlN4nbToFOb2edy2QZ/3LnltBXS91hkG
+         6Ht+8sCy+jjaoO08zbpMVHEWWW/GwRQZ04Z7eT2PfZJYrP5hCjS7HS7wSxFhmOqsoHc/
+         Hd6C2uYAiyme+dxQy3X5VD+qlnOdfgaSntvAiy4sdr6AsA7U4LBPbS4f63CkHSdVi9pt
+         o2aw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798605139; x=1799209939;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jxn7xpBrbcI73i2SFk+LuVCUBUojjuQOMzlSLRf/6Zw=;
-        b=sUnvgLZPXITCmV9qTG/uOdOhNtUpqdMy1G8q8jQtF3RohKvgq+yp4lqNsJ6b6wYU+C
-         ESzULmvDfMnekMNOlhuprxOBcUMSDoHpBDFgzNECm6lEG5MMNU7+WbSSNBNvUvqudcot
-         AH42PPSE4N2E7chNX66ZqLuUtmgZH+3DXnwbGjca6QJLfWZiQ9LyTr4efSBk7knl7prn
-         tdEHAU5Lz0j/z/6blwoMxlvkj9W2mVvXIOcO/uftJPBL3rdUbPDM38ybgwfl5OQmdo96
-         XblauHOA3v4pCMOGRL/IjK3f0nzxtAXDd0iyYdaRQRVbmHKEA15jhaE6lz7bolV1aVr0
-         KeAg==
-X-Forwarded-Encrypted: i=1; AL+hErGMXd987qVBevGmxnHeehDFPfpTF0sLdzfb1rFgSqX6L07c6U58JfwMB22G7El65fozuqypJ/nB4Q5nmwrJ5J5o1T1RlFw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAo9fCMsSctdN72A5U8M67dF2s6xKZbP3LZoXMLBOWUyUa7+h7
-	yonC08tK0wyA6ZLYGijsbu2oUcBXyMczaeVhKow3fcacNQ1OsxYAxbN2elceUtGIm6fb3/Qwi1X
-	MlA9jJFChVIzPPsMf+r/1Y6kdgMPQ5wbJvglysqhm
-X-Gm-Gg: AZFdTZdB97I2qcwrdc+wIifNp88AMyxpUItgmtAV1G1tqaOiEB8bNOofH4tIddI23zi
-	Gg8mJWgZnB+kMpsKh1QBGVyK9Rr6G0uyoNMtUA3zxXFRaQP+rs3JzrNqYBJSXZnKarhvDDVv/Jq
-	eBDI4L+fOv5A1SklTqcMsixqMxq506pqu5c89wPNhyaNPrEWna3pfbU3NkSe5NPQQQXiM/eypfz
-	jEDJm6YuTCzQ3WzPcLtmzvsYN8/XOxwBe9YFxI9G7lywb/k4YzgHXHPfUbAF3NBt3I5ZHG9W7oH
-	IRBD/h8mgD8CTs53lfY7HFE5iJinjTCy/O5+YKPHiP8YDDk3L5YuEOz4R935J6l7xTQQ33WER7c
-	fp4f9YEJ73EGdvg7zQ99+KStbhrPFnifUYaOoi+HT+0UwcHdWAql+2ypxD/MKp4TkJvxHwIVIKf
-	FBZNxdvgBCw1DXb2ScakxSesmIU95YHLb2Ef9/ADlQ5NG4hdjJUQ==
-X-Received: by 2002:a17:90b:3c41:b0:3b4:1997:3495 with SMTP id
- 98e67ed59e1d1-3bbbb6bbedamr19036341a91.57.1798605138611; Tue, 29 Dec 2026
- 20:32:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798608696; x=1799213496;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cfAYQCAoWlRWxVi3iFMM/APy6mXY9ZlaV/2OSmaXmRY=;
+        b=bF4aiCnrCkCcowwDWO+nIVZ/942R/uHse61xnI+XWJU9rKXpVCec6L7htwlgsBblv5
+         I34grcN2+0rkZm9s20BGM59Dt8NMGCDJ4WBc2p71JQ8n/m7KdIRVxHJjbIvTa0WXHV+V
+         2OhSGLRz5cIaobb3lFVVACcmBmcg2h+3YJDb7AgxXVrOh32PYHY6i5P6p+VwPXUK6QHo
+         Z/cwsHnARoK1cak2Mq2RAeaZQB2HQwQjkYxJmgcOxJkaTOsdZDF2r0Ow9Bfew6GIXKTW
+         L5eq0OxejNXXM/4XhNpCFKvgfl7Kp1WYeBBI1Rn7+4lb+55eY1i5ScJTXMQtjZdiyQ2V
+         dEuw==
+X-Forwarded-Encrypted: i=1; AL+hErH0OhQY8Etx9FHpYNieCBwAHQb0Bm88a8aDk6xAg0Ay5SNJfGhXnx3oZK+jsJGH9MmVzTW0hNQHkZEE+bWvOOZ1AD7hOOo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/YcpIALrn+YJKOBVd8FU5NZy4Nomx0cxUxUXop08aymRyIgvp
+	8Mu1/4muTYNPI6QrlUaeGCqKkEbH31pNn0SdD2QNewYLrCv8I088AFTI
+X-Gm-Gg: AZFdTZe++bwJjB7Ap2o+5178PLJIKfN4sbGUeNAVMJp/b5xinesag4x7EFodRGiDhey
+	NbsA2jhKyhKSwI12tn1aL4d5Q8tFGrgM822kn3uP57jRPMihzcU5EphFvoVdAEUDCocBhgFl1x9
+	iV8uSotmxpFIFnVjreLDjSTxkzngCYSfcdNXk/jB6XwT2z8f9OjFvVZxS6JuCDWRRVLJ8bY5JPP
+	uPpp8lUSBXQsakaHGPsi/vCIRmA/xE0x0NBSM3d2Mc1kEpjI+WgZ5FZk+DmheaL+g74WIyCnOwl
+	0VcFhTwuyFvqU+9gJWoqrQ9tYg9WzsRF5UUXmq1vYY/JcjMt7PQp71+uLgFUgsVbUNVm4lTks5q
+	TaSU1X2SRXKdrfBojTTM8f8cprBjIt782RjHb54PY3Y0EPTzDkklduFVVsGTcXpmjO5b70iqRyi
+	eJlzjsVkUWYNwcPTuDZsPJFN0GG+96WOU59RCf/wZzqpSwKgt+nHOrJidvQSgCPhmRnvIcqyvI7
+	0z5rhaJqDQ/2g90UrsvMC0NuMQ9+YRGJMzKvSiii+/q307zaPfxPi9C5Ew5llFfTP0FPwaIBSeW
+	ieymeVocyvITKPEWvbGNPvR/LCLwuhpFxFxcYqQ83IJQ1j46zbuXPCd6+4vGMoc2XPzP524E2wu
+	eVb1NBWXsw/+HaDMJVKz2E+Zr/6MlszvqYu8R7j2zzVMVSiCWxkr6ZQO631AcLRPsUCwnDgOQ/5
+	2ndnJ6F1RkDx04tQgxN13AFHCxFriPphQ=
+X-Received: by 2002:a17:902:e84f:b0:2f7:7797:d05 with SMTP id d9443c01a7336-2f777970e9amr150420705ad.39.1798608695450;
+        Tue, 29 Dec 2026 21:31:35 -0800 (PST)
+Received: from jayce.internal ([116.124.66.130])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm222275065ad.19.2026.12.29.21.31.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 21:31:33 -0800 (PST)
+From: Jechol Lee <mr.jechol@gmail.com>
+To: john.johansen@canonical.com,
+	georgia.garcia@canonical.com
+Cc: paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] apparmor: fix dentry reference leak on namespace mkdir
+Date: Wed, 30 Dec 2026 14:31:28 +0900
+Message-ID: <20261230053128.1083050-1-mr.jechol@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -105,138 +101,60 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230-ceph-security-xattr-wanted-v1-1-f121a04a4e47@clyso.com>
-In-Reply-To: <20261230-ceph-security-xattr-wanted-v1-1-f121a04a4e47@clyso.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Tue, 29 Dec 2026 23:32:05 -0500
-X-Gm-Features: Aa3M54o5rF_YZ40u2vJLW42iJq_Pnb08pGNdhc0PzIj-yMDng9qxz7PRUmn0c1g
-Message-ID: <CAHC9VhRv5pAdNWCh2jk4jQozA8tWWyUW5K6ea_MEvKCRR8HMPQ@mail.gmail.com>
-Subject: Re: [PATCH] ceph: don't treat every LSM as one that uses security xattrs
-To: xiubo.li@clyso.com
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	ceph-devel@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Zhipeng Li <qiuxinyidian@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 10:52=E2=80=AFPM Xiubo Li via B4 Relay
-<devnull+xiubo.li.clyso.com@kernel.org> wrote:
->
-> From: Xiubo Li <xiubo.li@clyso.com>
->
-> ceph_security_xattr_wanted() and ceph_security_xattr_deadlock() take a
-> set inode->i_security as "the LSM reads a security xattr of the inode in
-> d_instantiate()". Only SELinux and Smack do that, but i_security is set
-> as soon as any enabled LSM asks for an inode blob, and Landlock and the
-> BPF LSM do so as well.
->
-> With Landlock enabled and SELinux and Smack off, readdir therefore does
-> not link a new inode to its dentry ("security xattr deadlock"), and the
-> inode and its caps are dropped again. "ls -l" then has to look up every
-> file and get its attributes from the MDS in separate requests. If another
-> client has just written the files, those requests can also wait for the
-> MDS journal, up to 5 seconds each on an MDS that does not flush it for
-> them.
->
-> Ask the LSMs with security_ismaclabel() whether the SELinux or the Smack
-> label is in use. Nothing changes when one of the two is enabled.
->
-> ls -lta (cold cache) of 1200 files of 4k, 3 seconds after another client
-> created them. Ceph 18.2.8, SELinux and Smack off, 3 runs each, seconds:
->
->   MDS            LSMs                 without          with
->   18.2.8         landlock,apparmor    34.3 34.3 34.5   0.72 0.79 0.81
->   18.2.8 + fix   landlock,apparmor    4.2 4.5 8.4      0.62 1.45 1.53
->   18.2.8         apparmor (2 runs)    0.56 0.74        0.75 0.80
->
-> "fix" is the MDS change that flushes the journal for such requests (ceph
-> commit 483c915d482). With it, the number of requests drops from about
-> 2530 to 1600.
->
-> Number of the 300 new dentries that readdir skips, by enabled LSM:
->
->   LSMs                                without   with
->   SELinux (enforcing)                 300       300
->   Smack                               300       300
->   bpf,landlock,ipe (SELinux off)      300       0
->   bpf only                            300       0
->   landlock only                       300       0
->
-> With SELinux in enforcing mode, a confined domain that may read only one
-> of two file types got exactly the right 150 of 300 files, and EACCES for
-> the others, with and without this patch. That was checked after readdir
-> with a cold cache and after another client had changed the labels.
->
-> xfstests (652 ceph and generic tests, 480 of them not run, KASAN and
-> lockdep kernel) gave the same results with and without this patch, both
-> with SELinux enforcing and with SELinux off. ceph/006 fails in all four
-> runs. generic/030 failed once with "umount: target is busy", which also
-> happens without this patch when several tests run in parallel (31 of 238
-> runs without, 28 of 247 with it).
->
-> Fixes: 315f24088048 ("ceph: fix security xattr deadlock")
-> Reported-by: Zhipeng Li <qiuxinyidian@gmail.com>
-> Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
-> ---
-> This was found with "ls -lta" on a directory that another client had just
-> filled: more than 30 seconds for 1200 files with Landlock enabled, less
-> than a second with this patch.
->
-> An LSM that isn't in the tree and reads its own security xattr in
-> d_instantiate() is no longer covered by the workaround for the deadlock.
-> In the tree only SELinux and Smack do that.
-> ---
->  fs/ceph/xattr.c | 11 +++++++++--
->  1 file changed, 9 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/ceph/xattr.c b/fs/ceph/xattr.c
-> index 39634c777c4e..dc3a448eba7d 100644
-> --- a/fs/ceph/xattr.c
-> +++ b/fs/ceph/xattr.c
-> @@ -1381,16 +1381,23 @@ static const struct xattr_handler ceph_other_xatt=
-r_handler =3D {
->  };
->
->  #ifdef CONFIG_SECURITY
-> +/*
-> + * SELinux and Smack read the label xattr of an inode in d_instantiate()=
-.
-> + * A set i_security alone does not mean that: other LSMs, e.g. Landlock,
-> + * attach a blob to every inode without using any security xattr.
-> + */
->  bool ceph_security_xattr_wanted(struct inode *in)
->  {
-> -       return in->i_security !=3D NULL;
-> +       return in->i_security &&
-> +              (security_ismaclabel(XATTR_SELINUX_SUFFIX) ||
-> +               security_ismaclabel(XATTR_SMACK_SUFFIX));
->  }
+__aafs_setup_d_inode() takes a reference on the dentry it initializes.
+For dentries created through aafs_create(), simple_done_creating() now
+drops the lookup reference, leaving exactly one reference owned by
+AppArmor, which aafs_remove() releases.
 
-Aside from the fact that there are other LSMs beyond SELinux and Smack
-that rely on xattrs, we try very hard to abstract away individual LSM
-details in the LSM framework, and I'm not sure this is a case where we
-want to add an exception.  I'd much rather see us add a LSM API to ask
-the framework if there are any LSMs that are enabled which use xattrs,
-something like the following:
+However, ns_mkdir_op() also passes the dentry through __aafs_ns_mkdir(),
+which takes a second reference in the non-NULL dentry path. On rmdir,
+aafs_remove() only releases one of them, leaking one dentry and its
+inode for every namespace created and removed through mkdir/rmdir.
 
- bool security_inode_xattrs_used(void)
- {
-   return (blob_sizes.lbs_xattr_count > 0);
+Make __aafs_setup_d_inode() just initialize the inode and move the
+dentry reference acquisition to aafs_create(), where the returned
+reference is needed. This leaves __aafs_ns_mkdir()'s dget() as the
+single persistent reference for mkdir-created namespaces and keeps the
+existing reference for the root namespace dentry.
+
+Fixes: 5c6c7ae93236 ("Apparmor: Use simple_start_creating() / simple_done_creating()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jechol Lee <mr.jechol@gmail.com>
+---
+Tested on v7.3.11 with QEMU (tinyconfig, AppArmor enabled) by creating
+and removing a policy namespace with 140 profiles each round:
+
+- before the fix, inode and dentry counts increased by 1 per cycle
+  (8 cycles: inode 1393 -> 1400, dentry 1387 -> 1394)
+- after the fix, counts remained constant across 40 cycles
+  (inode 1392, dentry 1386 after every removal)
+
+ security/apparmor/apparmorfs.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/security/apparmor/apparmorfs.c b/security/apparmor/apparmorfs.c
+index 6e5a3cf..6f15ea1 100644
+--- a/security/apparmor/apparmorfs.c
++++ b/security/apparmor/apparmorfs.c
+@@ -316,7 +316,6 @@ static int __aafs_setup_d_inode(struct inode *dir, struct dentry *dentry,
+ 		inode->i_fop = fops;
+ 	}
+ 	d_instantiate(dentry, inode);
+-	dget(dentry);
+ 
+ 	return 0;
  }
+@@ -366,6 +365,8 @@ static struct dentry *aafs_create(const char *name, umode_t mode,
+ 	}
+ 
+ 	error = __aafs_setup_d_inode(dir, dentry, mode, data, link, fops, iops);
++	if (!error)
++		dget(dentry);
+ 	simple_done_creating(dentry);
+ 	if (error)
+ 		goto fail;
+-- 
+2.53.0
 
->  bool ceph_security_xattr_deadlock(struct inode *in)
->  {
->         struct ceph_inode_info *ci;
->         bool ret;
-> -       if (!in->i_security)
-> +       if (!ceph_security_xattr_wanted(in))
->                 return false;
->         ci =3D ceph_inode(in);
->         spin_lock(&ci->i_ceph_lock);
->
-> ---
-
---=20
-paul-moore.com
