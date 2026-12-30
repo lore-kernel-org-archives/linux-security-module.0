@@ -1,83 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798594404;
-	b=Td6pi/m55uQPWNs1fmG0a+OPqceh2Bog9c/tUXDRz0BMRSaLfgHZzqnw4V0YbEAIi4Yx
-	 3drgopQmb+D9CngOmxbq4R4eBiY44GLDcfHqB3k60k0wH2cZJGXYUyImEdcdKfdhu/bQW
-	 dSNqlUXYDrFVU0zQVtCLF+lmPUzibmTgGZ/2S9QNM5Lw6sjvg9NBDWhnRCJyYxQ7snZQt
-	 I9MjtJQgOVEO8cblN4L2nD+Kt5lPANLJ+MMMyJlngGjDnZHr7UBE1XRfqV3eLNTMsv1sM
-	 h0xHreULB1ziTuwrnKXMfFKzQsGXI1ecMdc9ol09cfzqpEIJ65oCIHne9cAa1HrIc2g==
+	t=1798595708;
+	b=wSVyjL0o7rxhG2iD/C6nuM+2kMkqGEPC2mRCa2D7iQL/iFHcjkf2K18BebDv8wTX04n3
+	 toR/a4psLXza9c7FNe8HqVDfNV+wvb+FnfBJT5I0jiT4BPWTGLpnJ5uVY/hWtecYWu7gJ
+	 jN8DUa/RQoU1nRB2pXC3+ZF+9aeAOuouSNvI+CY7P8HQsSL1Wvs7LlYJpkAg/bTPvgnpC
+	 EWHf/9ZXr4icwT7GldYLmNzh+5jJS0HBLy0wTYGug34hkLLu8fwZyg2iymkY9eatZOrg7
+	 eyQPpNl6mbFWVDRWFgASTO859Yl92yvvAAjMa23ZJL9kIo/kqldnlM17zsU8nYrbZhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798594404;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=uL0xc5q3tH6pnExI8FiI+lFNvJ7PIoxIZHpThz5M5ns=;
-	b=atsrA/ZEIizuSMvf0KeJATl/hjO3F3iccnBkABDijIMtpCrwaJUVCefYvts27w0geWXv
-	 B0iwHWyZIZ3SWPaCBhl+THaOAjex8xhIo0YX9IgZb3L5UPDM/jQUReQ6kU1OjourfRTz8
-	 xBfS3yBnJSsmVFfSrEjRBx+wsvHVXJ8c2CiBRgLuRT7A5QmziupcInOk7UixXHnkLxUn7
-	 nzpibpYf73SPZhqJ69usdzYGfE/sXObw70DLTZFfguhuK16kVDDy5TadTUH/dG7MTUxLz
-	 JIYf9uhMuEpk69QdLTZhUF5k8fAWUTMMm5SCpOisO0ijVjYu5V4pChhgVdRZd5WUrDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798595708;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gA0Nn8w9+9Y8uN/7E0q8UPupxrKQ+91Gtv0175MEyss=;
+	b=psf34h9kU1GEqnN4OxnRl2KcHWmqVLfxOcvxIusXIbesz0jyyBaDSo9MFLu+qmzpxPcf
+	 /4b6blzOfvMI2Pflm1vtmvMwUDmjURb3t9OrYKDStJXbHmvcL+nXczcuxHjshcf1Vn9Ib
+	 54tGkcc5BkI6MYNYp+hNF4h/C2X7pKkvl2wiq/bQC19mLWfVHwEEwmF+K7LlpG93ua4si
+	 GLjniLiUeVX/cf8WVJPNhv2Zdmy291hwoVes8osgwoLg55WGLdWonpg01kXjKi6OE/yrj
+	 LtDrfhHtOVO7Jch/KpJjPoIz902qcrgRVXYUjn3Tf8qfW+qIelz3SFHhNklpA0nUlwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbiaQcNb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035C4606A335;
-	Wed, 30 Dec 2026 01:33:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 035C4606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: f5168edc03f011f29a56ed5b684f684d-20261230
-X-CTIC-Tags:
-	HR_CC_CHARSET, HR_CC_CHARSET_NUM, HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME
-	HR_CC_NO_NAME, HR_CHARSET, HR_CHARSET_NUM, HR_CTE_8B, HR_CTT_MISS
-	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_SJ_LANG
-	HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE, HR_SJ_PHRASE_LEN
-	HR_SJ_PRE_RE, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
-	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
-	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF
-	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:39331759-13f3-4039-bfe3-24b9c5edecb5,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:39331759-13f3-4039-bfe3-24b9c5edecb5,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:d641bc263b3f85cb75f0bca17602ebb3,BulkI
-	D:261230093308KO98763L,BulkQuantity:0,SF:17|19|64|66|78|80|81|82|83|102|12
-	7|153|841|850|865|898|915,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,Fil
-	e:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,D
-	KR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: f5168edc03f011f29a56ed5b684f684d-20261230
-X-User: maguicai@kylinos.cn
-Received: from localhost.localdomain [(36.106.123.253)] by mailgw.kylinos.cn
-	(envelope-from <maguicai@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 853983463; Wed, 30 Dec 2026 09:33:04 +0800
-From: Guicai Ma <maguicai@kylinos.cn>
-To: Heath Luke Sims <sims39@hotmail.com>
-Cc: Guicai Ma <maguicai@kylinos.cn>,
-	=?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
-	=?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-security-module@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	landlock@lists.linux.dev
-Subject: Re: [PATCH] selftests/landlock: Avoid overmounting /tmp in cap_test
-Date: Tue, 29 Dec 2026 20:33:01 -0500
-Message-ID: <20261230013301.497894-1-maguicai@kylinos.cn>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <SY7P300MB019826E4796393551CCA3D32C121A@SY7P300MB0198.AUSP300.PROD.OUTLOOK.COM>
-References: <SY7P300MB019826E4796393551CCA3D32C121A@SY7P300MB0198.AUSP300.PROD.OUTLOOK.COM>
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 390BA606A682;
+	Wed, 30 Dec 2026 01:55:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbiaQcNb
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 41A751F000D9;
+	Wed, 30 Dec 2026 01:55:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798595707;
+	bh=gA0Nn8w9+9Y8uN/7E0q8UPupxrKQ+91Gtv0175MEyss=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BbiaQcNbr748oKb4iMnj0uUqlouEse7NFInfRT9pV1bqi0QhMbNGDicA4BN0MLEr8
+	 +LJc8AykmDpYEoL3CNMxXEJqwrjBRR/vxs4+pX2qx/wb2IvywoAIWIvUD8W8cwvIFr
+	 SAanPOM9BuWf/apb+jK96h08j3AvyHGVE8ZVtlMQAJpTgKC/qYpkKbvpYxMSlUgOpC
+	 qjpOh216SaBEVPQoB6Lnjx4kYfAy5tdRUKnCgL/VkrikzhMOsBTprQDMVIvtIud70c
+	 4Uj6FijC31MJCaz3pxjz3iN6XQl0fGQjQGc9cQFEyOjYmvRkRVpA49G+ulo3qzMIk5
+	 phr+DjppcUy8w==
+Date: Wed, 30 Dec 2026 03:55:04 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Ding Feng <dingf3ng@gmail.com>, Sasha Levin <sashal@kernel.org>
+Cc: David Howells <dhowells@redhat.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E . Hallyn" <serge@hallyn.com>, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] KEYS: don't stop at a shortcut when looking for
+ nested keyrings
+Message-ID: <azRkeOHWAMXQqtWg@kernel.org>
+References: <20261214034052.28465-1-dingf3ng@gmail.com>
+ <ayrbb0HcE3ti8lLn@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -87,39 +61,89 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayrbb0HcE3ti8lLn@kernel.org>
 
-On Tue, Dec 29, 2026 at 16:06:43 +1100, Heath Luke Sims wrote:
-> Replace the /tmp overmounts in both cap_audit.noaudit_probe_not_logged
-> and exercise_cap_trace_denial() with a shared
-> create_tmpfs_trusted_xattr_file() helper backed by memfd_create()
-> (MFD_CLOEXEC).  memfd_create() allocates a tmpfs/shmem inode (enabled
-> via CONFIG_TMPFS -> select MEMFD_CREATE and already used unconditionally
-> in fs_test.c), preserving the exact shmem_listxattr() ->
-> simple_xattr_list() -> ns_capable_noaudit(CAP_SYS_ADMIN) test path
-> without modifying the mount namespace or adding headers.  If fsetxattr()
-> fails, the helper logs the error and closes the memfd before asserting.
+On Tue, Dec 22, 2026 at 10:19:59PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 14, 2026 at 11:40:52AM +0800, Ding Feng wrote:
+> > search_nested_keyrings() scans the slots of a keyring's root node for
+> > nested keyrings. When a slot holds a shortcut, it descends into it. On the
+> > way back up to the root it assumes that it came from slot 0 and that
+> > nothing is left to scan, so it ignores the slots after the shortcut. Nested
+> > keyrings in those slots are missed, and so are their keys.
+> > 
+> > About 17 links to keys with similar index hashes are enough to create such
+> > a shortcut. KEYCTL_SEARCH then does not find the keys in a missed keyring,
+> > and operations that need possession of them can fail with EACCES.
+> > 
+> > Keyrings are either in the root node itself or below its slot 0, which is
+> > followed before the scan starts. Skip any other shortcut or node that the
+> > root points to.
+> > 
+> > Fixes: 4a74da044ec9 ("security/keys: fix slab-out-of-bounds in key_task_permission")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+> > ---
+> > v2: Reworded the commit message and dropped its last two paragraphs, as Jarkko
+> > asked. No change to the code.
+> > v1: https://lore.kernel.org/all/20261213005534.9426-1-dingf3ng@gmail.com/
+> > 
+> > This is for v7.4 and stable only. Commit 75b037b3eb6d ("KEYS: Replace
+> > assoc_array with rhashtable") in linux-next removes this loop.
+> > 
+> > Tested on v7.4-rc6 in QEMU with 200 keyrings that each hold a nested keyring
+> > and 17 such links. In three runs the search missed the key in 8, 3 and 13 of
+> > the 200 keyrings without the patch, and in none with it.
+> > 
+> > Our verification tool and the AI coding assistant Claude helped to find this.
+> > Claude was also used to write the patch, the test and this text.
+> 
+> I prefer not to have this because I don't understand what I should
+> make of this. How this should affect on anything?
+> 
+> You have a brief an understandable commit message i.e., I believe
+> (and hope) that you've done also your own thinking too, and that
+> is what matters to me.
+> 
+> Not a fan of AI disclaimers so have to make this statement all
+> the time. I can see when all is slop. It's not in this particular
+> case.
+> 
+> > 
+> >  security/keys/keyring.c | 5 +++--
+> >  1 file changed, 3 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+> > index 357f563..7ed2016 100644
+> > --- a/security/keys/keyring.c
+> > +++ b/security/keys/keyring.c
+> > @@ -785,9 +785,10 @@ ascend_to_node:
+> >  		ptr = READ_ONCE(node->slots[slot]);
+> >  
+> >  		if (assoc_array_ptr_is_meta(ptr)) {
+> > -			if (node->back_pointer ||
+> > -			    assoc_array_ptr_is_shortcut(ptr))
+> > +			if (node->back_pointer)
+> >  				goto descend_to_node;
+> > +			/* Only root slot 0 can lead to keyrings. */
+> > +			continue;
+> >  		}
+> >  
+> >  		if (!keyring_ptr_is_keyring(ptr))
+> > -- 
+> > 2.56.1
+> >
+> 
+> Thank you.
+> 
+> Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+> 
+> Br, Jarkko
 
-Looks good to me.  Both call sites hold CAP_SYS_ADMIN, and the memfd
-still reaches ns_capable_noaudit(CAP_SYS_ADMIN) via shmem_listxattr() ->
-simple_xattr_list().  Avoiding the /tmp overmount lets audit_cleanup()
-delete the exe filter rule again.
+Sasha, I don't think I've ever addressed stable-only patch (will
+not go to mainline).
 
-One nit: checkpatch.pl --strict warns about a From:/Signed-off-by: name
-mismatch ("Heath Luke Sims" vs "Heath Sims").
+How should I proceed with this?
 
-Tested on arm64 KVM (2 vCPU, KASAN, PROVE_LOCKING, UBSAN), base
-19ccdec18fd3, with cap_test run from /tmp/ll/cap_test and the audit
-state read back over NETLINK_AUDIT:
-- before: cap_audit.noaudit_probe_not_logged passes (1/1) but leaves
-  audit_rules=1 behind; a second run (cap_audit.denied) fails with
-  -EEXIST
-- after: both pass, the full cap_test suite passes 37/37, and the
-  audit state is audit_enabled=0 with audit_rules=0 after each run
-- with vm.memfd_noexec=2: cap_audit.noaudit_probe_not_logged and
-  cap_trace.noaudit_probe_not_traced pass 1/1 each, and a full cap_test
-  run passes 37/37, all with audit_rules=0
-- no KASAN/UBSAN/lockdep warnings
-
-Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
-Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Br, Jarkko
