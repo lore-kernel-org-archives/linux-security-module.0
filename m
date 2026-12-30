@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798595708;
-	b=wSVyjL0o7rxhG2iD/C6nuM+2kMkqGEPC2mRCa2D7iQL/iFHcjkf2K18BebDv8wTX04n3
-	 toR/a4psLXza9c7FNe8HqVDfNV+wvb+FnfBJT5I0jiT4BPWTGLpnJ5uVY/hWtecYWu7gJ
-	 jN8DUa/RQoU1nRB2pXC3+ZF+9aeAOuouSNvI+CY7P8HQsSL1Wvs7LlYJpkAg/bTPvgnpC
-	 EWHf/9ZXr4icwT7GldYLmNzh+5jJS0HBLy0wTYGug34hkLLu8fwZyg2iymkY9eatZOrg7
-	 eyQPpNl6mbFWVDRWFgASTO859Yl92yvvAAjMa23ZJL9kIo/kqldnlM17zsU8nYrbZhg==
+	t=1798601454;
+	b=PNmLS4EY0fkCjBgW0D180de3WlRtF/PvC5ZTY4VwRpXlT3toQU7J2xH9ALOsP+AQbFMF
+	 MmQ2TyumnLpQF+1q1r35y3TpV5O+aTN9cvUsFEZDCW4FE+Xl9Bp9VKuSkIt9nh2YH0Yiv
+	 iSI5w6cqaJWb7poGO4ZjeUpAkR4vEltfMKu0r90z0Fe0HBuM6och4+Znd/ps68NRxNtyL
+	 C1GN3S0tL4eJaGgwPHdj/iXEbEW72M0Zcalj3k2zpd7tQZgBdYVWgl4MUlJd5clTW8Ulx
+	 aCKwd9vI3S7AnuFo63lkQy/iQRrsJ2YnNgxktNT6bhXL/dyTm4CtgMN9ysEEoSFaxdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798595708;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gA0Nn8w9+9Y8uN/7E0q8UPupxrKQ+91Gtv0175MEyss=;
-	b=psf34h9kU1GEqnN4OxnRl2KcHWmqVLfxOcvxIusXIbesz0jyyBaDSo9MFLu+qmzpxPcf
-	 /4b6blzOfvMI2Pflm1vtmvMwUDmjURb3t9OrYKDStJXbHmvcL+nXczcuxHjshcf1Vn9Ib
-	 54tGkcc5BkI6MYNYp+hNF4h/C2X7pKkvl2wiq/bQC19mLWfVHwEEwmF+K7LlpG93ua4si
-	 GLjniLiUeVX/cf8WVJPNhv2Zdmy291hwoVes8osgwoLg55WGLdWonpg01kXjKi6OE/yrj
-	 LtDrfhHtOVO7Jch/KpJjPoIz902qcrgRVXYUjn3Tf8qfW+qIelz3SFHhNklpA0nUlwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601454;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
+	bh=3PN9NY/knyR2UIdwGX2UW/wlTdDeZmShUOXX2hgi1Q0=;
+	b=bnF72klOFCOds1QrC9nlWkPHoYmjPMv+r1MbMKwZTV3WIpPC+0Paku0uoMcoXLPnFzUa
+	 1B6yFWh/r0Ps82U6fRE9Ys2dTm7PQcFilJo+NqEcNNMWVcUxYQmjB1+Z8iaEZKkcw4bYK
+	 TknyB6hXGCR44MILVZHN/HoIHHdRtFEN9T7MeG9xjyZAplKXZT/th8UmgaiTjd6/pfa/I
+	 eXNvBE7Yd53AwHinZ4kAepIcd6Wo/Urd0BgC1eBQYsh/svo7fvyI0LxWfHfHHokcidTBv
+	 tFwG149V2wHMxkgqpq/gKvgmLbFhzg6IMXh2R3nN4tU1wfAeS9vYeMXjns+Kh3m+6wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbiaQcNb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.65
+Received: from mail-oa2-f1.google.com (mail-oa2-f1.google.com [74.125.231.65])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 390BA606A682;
-	Wed, 30 Dec 2026 01:55:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbiaQcNb
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 41A751F000D9;
-	Wed, 30 Dec 2026 01:55:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798595707;
-	bh=gA0Nn8w9+9Y8uN/7E0q8UPupxrKQ+91Gtv0175MEyss=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BbiaQcNbr748oKb4iMnj0uUqlouEse7NFInfRT9pV1bqi0QhMbNGDicA4BN0MLEr8
-	 +LJc8AykmDpYEoL3CNMxXEJqwrjBRR/vxs4+pX2qx/wb2IvywoAIWIvUD8W8cwvIFr
-	 SAanPOM9BuWf/apb+jK96h08j3AvyHGVE8ZVtlMQAJpTgKC/qYpkKbvpYxMSlUgOpC
-	 qjpOh216SaBEVPQoB6Lnjx4kYfAy5tdRUKnCgL/VkrikzhMOsBTprQDMVIvtIud70c
-	 4Uj6FijC31MJCaz3pxjz3iN6XQl0fGQjQGc9cQFEyOjYmvRkRVpA49G+ulo3qzMIk5
-	 phr+DjppcUy8w==
-Date: Wed, 30 Dec 2026 03:55:04 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Ding Feng <dingf3ng@gmail.com>, Sasha Levin <sashal@kernel.org>
-Cc: David Howells <dhowells@redhat.com>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E . Hallyn" <serge@hallyn.com>, keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] KEYS: don't stop at a shortcut when looking for
- nested keyrings
-Message-ID: <azRkeOHWAMXQqtWg@kernel.org>
-References: <20261214034052.28465-1-dingf3ng@gmail.com>
- <ayrbb0HcE3ti8lLn@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B00606A335
+	for <linux-security-module@vger.kernel.org>; Wed, 30 Dec 2026 03:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B00606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f1.google.com with SMTP id 586e51a60fabf-523a019c58fso299631fac.0
+        for <linux-security-module@vger.kernel.org>; Tue, 29 Dec 2026 19:30:54 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798601453; x=1799206253;
+        h=content-transfer-encoding:content-type:to:from:subject:message-id
+         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3PN9NY/knyR2UIdwGX2UW/wlTdDeZmShUOXX2hgi1Q0=;
+        b=zilYw6S1GRq8bB9oujEDTg94EQi8Ln/EGYB9PeO+3+zvmwUi6CD9rZKJrIpyQMS69M
+         p2qaz0ik07Pu/MZVUsNiDY2Q05zwkstrIvxvgLWdmhGCAjjtqWzIre0MLWhKHumthJ1O
+         TEOJx7JDl/gUcdtSTIPV+izxox2nRX4zkcNdCq2LfR+6df5rnsNbzegceOmf7ujkHq43
+         iAiVncPB1T10MDEfwFuvSPneFwq1S7vWEvA9eikQhKPbfELyjNfdYE7baWmgktzKWLE+
+         yYvIigWbOV0iS6FzyAaBrt0HXccO2JihyaGHnD+JTSuxOEsEzCBVK1th3nA9Bym0Nc2E
+         S61A==
+X-Forwarded-Encrypted: i=1; AL+hErElHtjTnRxiYaJCJ0sVD/rOQpL9gLwk6+cfxTJ1chNn75G5im0Xmh7+PxM5gpchlMOMIQ7aMZuyWZ1jQFYeRy5A0wPOy0M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0KJMu+gXpdkVSR6G/0ZPJppOjQiClUB8TmwxayHt2y1N/oF6O
+	tm/1dZiSopxLVbJ27ZW3EtXzaWuQ/JzV0qLm6F81/+zDU4QugAG75OIOnniQoNc0jieStS+2x07
+	QBcNo/KktDLapdoba+6RUJkN6DNJFxSqNQnvNdJb1VucXCTOQ1cMcPwrHN0k=
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -61,89 +58,289 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayrbb0HcE3ti8lLn@kernel.org>
+X-Received: by 2002:a05:6808:1b09:b0:573:5cd9:3111 with SMTP id
+ 5614622812f47-5899b58e0f6mr22443951b6e.9.1798601453518; Tue, 29 Dec 2026
+ 19:30:53 -0800 (PST)
+Date: Tue, 29 Dec 2026 19:30:53 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b347aed.00b9346b.be1cf.0772.GAE@google.com>
+Subject: [syzbot] [integrity?] [lsm?] possible deadlock in ima_file_truncate (2)
+From: syzbot <syzbot+a141bfd742fbbae6f128@syzkaller.appspotmail.com>
+To: dhowells@redhat.com, fred@cloudflare.com, linux-integrity@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	netfs@lists.linux.dev, syzkaller-bugs@googlegroups.com, zohar@linux.ibm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 22, 2026 at 10:19:59PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 14, 2026 at 11:40:52AM +0800, Ding Feng wrote:
-> > search_nested_keyrings() scans the slots of a keyring's root node for
-> > nested keyrings. When a slot holds a shortcut, it descends into it. On the
-> > way back up to the root it assumes that it came from slot 0 and that
-> > nothing is left to scan, so it ignores the slots after the shortcut. Nested
-> > keyrings in those slots are missed, and so are their keys.
-> > 
-> > About 17 links to keys with similar index hashes are enough to create such
-> > a shortcut. KEYCTL_SEARCH then does not find the keys in a missed keyring,
-> > and operations that need possession of them can fail with EACCES.
-> > 
-> > Keyrings are either in the root node itself or below its slot 0, which is
-> > followed before the scan starts. Skip any other shortcut or node that the
-> > root points to.
-> > 
-> > Fixes: 4a74da044ec9 ("security/keys: fix slab-out-of-bounds in key_task_permission")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Ding Feng <dingf3ng@gmail.com>
-> > ---
-> > v2: Reworded the commit message and dropped its last two paragraphs, as Jarkko
-> > asked. No change to the code.
-> > v1: https://lore.kernel.org/all/20261213005534.9426-1-dingf3ng@gmail.com/
-> > 
-> > This is for v7.4 and stable only. Commit 75b037b3eb6d ("KEYS: Replace
-> > assoc_array with rhashtable") in linux-next removes this loop.
-> > 
-> > Tested on v7.4-rc6 in QEMU with 200 keyrings that each hold a nested keyring
-> > and 17 such links. In three runs the search missed the key in 8, 3 and 13 of
-> > the 200 keyrings without the patch, and in none with it.
-> > 
-> > Our verification tool and the AI coding assistant Claude helped to find this.
-> > Claude was also used to write the patch, the test and this text.
-> 
-> I prefer not to have this because I don't understand what I should
-> make of this. How this should affect on anything?
-> 
-> You have a brief an understandable commit message i.e., I believe
-> (and hope) that you've done also your own thinking too, and that
-> is what matters to me.
-> 
-> Not a fan of AI disclaimers so have to make this statement all
-> the time. I can see when all is slop. It's not in this particular
-> case.
-> 
-> > 
-> >  security/keys/keyring.c | 5 +++--
-> >  1 file changed, 3 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-> > index 357f563..7ed2016 100644
-> > --- a/security/keys/keyring.c
-> > +++ b/security/keys/keyring.c
-> > @@ -785,9 +785,10 @@ ascend_to_node:
-> >  		ptr = READ_ONCE(node->slots[slot]);
-> >  
-> >  		if (assoc_array_ptr_is_meta(ptr)) {
-> > -			if (node->back_pointer ||
-> > -			    assoc_array_ptr_is_shortcut(ptr))
-> > +			if (node->back_pointer)
-> >  				goto descend_to_node;
-> > +			/* Only root slot 0 can lead to keyrings. */
-> > +			continue;
-> >  		}
-> >  
-> >  		if (!keyring_ptr_is_keyring(ptr))
-> > -- 
-> > 2.56.1
-> >
-> 
-> Thank you.
-> 
-> Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-> 
-> Br, Jarkko
+Hello,
 
-Sasha, I don't think I've ever addressed stable-only patch (will
-not go to mainline).
+syzbot found the following issue on:
 
-How should I proceed with this?
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel..=
+.
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=3D153f4b83580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3De5f22949337dd19=
+4
+dashboard link: https://syzkaller.appspot.com/bug?extid=3Da141bfd742fbbae6f=
+128
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Br, Jarkko
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98f=
+ce4d0b21b/non_bootable_disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/b99e7f0d5a69/vmlinux-=
+a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/5df91d20581f/bzI=
+mage-a79543c1.xz
+
+The issue was bisected by AI to:
+
+commit b80bed5c871a80151351342c065579405ce77145
+Author: Mimi Zohar <zohar@linux.ibm.com>
+Date:   Tue Jul 28 00:39:41 2026 +0000
+
+    ima: Instantiate file_truncate and path_truncate hooks
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=3Db70d57e4-ae5f-4b2=
+e-9722-4314a4836216
+
+AI-generated root cause summary:
+Lockdep reports a circular locking dependency between ima_iint_mutex_key[0]=
+,
+9p's i_mutex_key, and the cachefiles backing filesystem's sb_writers. In
+security/integrity/ima/ima_iint.c, ima_iint_lockdep_annotate() assigns
+iint->mutex a lockdep class from the static array
+ima_iint_mutex_key[IMA_MAX_NESTING] indexed solely by
+inode->i_sb->s_stack_depth, so every non-stacked filesystem (depth 0)=E2=80=
+=94including
+both a 9p mount and the cachefiles backing filesystem=E2=80=94shares the si=
+ngle class
+ima_iint_mutex_key[0]. Combining (0) sb_writers -> iint->mutex during
+do_open(O_TRUNC) / ima_file_truncate() on the backing filesystem type, (1)
+iint->mutex -> 9p i_rwsem during process_measurement() / netfs_start_io_rea=
+d(),
+and (2) 9p i_rwsem -> backing sb_writers during do_truncate() /
+v9fs_vfs_setattr_dotl() / __cachefiles_write() / kiocb_start_write() create=
+s an
+apparent 3-way cycle in lockdep. Because 9p does not implement .tmpfile or
+IOP_XATTR, cachefiles_add_cache() forbids using 9p as its own backing
+filesystem, so the actual lock instances belong to distinct filesystems and
+remain strictly acyclic.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3Da141bfd74=
+2fbbae6f128
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit=
+:
+Reported-by: syzbot+a141bfd742fbbae6f128@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: b80bed5c871a ("ima: Instantiate file_truncate and path_truncate hook=
+s")
+
+loop0: detected capacity change from 0 to 32768
+XFS (loop0): Mounting V5 Filesystem 9f91832a-3b79-45c3-9d6d-ed0bc7357fe4
+XFS (loop0): Ending clean mount
+XFS (loop0): Quotacheck needed: Please wait.
+XFS (loop0): Quotacheck: Done.
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz.0.0/5354 is trying to acquire lock:
+ffff888054299cc0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: ima_reset_ac=
+tion_flags security/integrity/ima/ima_main.c:711 [inline]
+ffff888054299cc0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: ima_file_tru=
+ncate+0xb6/0x170 security/integrity/ima/ima_main.c:726
+
+but task is already holding lock:
+ffff88801432a478 (sb_writers#12){.+.+}-{0:0}, at: mnt_want_write+0x41/0x90 =
+fs/namespace.c:534
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #2 (sb_writers#12){.+.+}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read_freezable include/linux/percpu-rwsem.h:83 [inline]
+       __sb_start_write include/linux/fs/super.h:20 [inline]
+       sb_start_write+0x48/0x1c0 include/linux/fs/super.h:126
+       kiocb_start_write include/linux/fs.h:2839 [inline]
+       kiocb_write_iter include/linux/fs.h:2925 [inline]
+       vfs_iocb_iter_write+0x1f3/0x940 fs/read_write.c:987
+       __cachefiles_write+0x6c9/0xbd0 fs/cachefiles/io.c:355
+       netfs_issue_write fs/netfs/write_issue.c:303 [inline]
+       netfs_advance_write+0x32e/0x4b0 fs/netfs/write_issue.c:344
+       netfs_write_folio fs/netfs/write_issue.c:523 [inline]
+       netfs_writepages+0x15ea/0x28b0 fs/netfs/write_issue.c:620
+       do_writepages+0x39a/0x640 mm/page-writeback.c:2569
+       filemap_writeback mm/filemap.c:391 [inline]
+       filemap_fdatawrite_range mm/filemap.c:416 [inline]
+       filemap_fdatawrite+0x1e9/0x2f0 mm/filemap.c:422
+       v9fs_vfs_setattr_dotl+0x4dc/0xab0 fs/9p/vfs_inode_dotl.c:585
+       notify_change+0xd76/0x10a0 fs/attr.c:560
+       do_truncate+0x1c2/0x250 fs/open.c:68
+       handle_truncate fs/namei.c:4410 [inline]
+       do_open fs/namei.c:4977 [inline]
+       path_openat+0x18f3/0x20e0 fs/namei.c:5138
+       do_file_open+0x23e/0x4a0 fs/namei.c:5167
+       do_sys_openat2+0x115/0x200 fs/open.c:1501
+       do_sys_open fs/open.c:1507 [inline]
+       __do_sys_openat fs/open.c:1523 [inline]
+       __se_sys_openat fs/open.c:1518 [inline]
+       __x64_sys_openat+0x138/0x170 fs/open.c:1518
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #1 (&sb->s_type->i_mutex_key#24){++++}-{4:4}:
+       down_read_interruptible+0x4b/0x3b0 kernel/locking/rwsem.c:1594
+       netfs_start_io_read+0x25/0x180 fs/netfs/locking.c:67
+       netfs_buffered_read_iter+0xd6/0x160 fs/netfs/buffered_read.c:947
+       __kernel_read+0x4ca/0x960 fs/read_write.c:517
+       integrity_kernel_read+0x89/0xd0 security/integrity/iint.c:28
+       ima_calc_file_hash_tfm security/integrity/ima/ima_crypto.c:222 [inli=
+ne]
+       ima_calc_file_hash+0x451/0x890 security/integrity/ima/ima_crypto.c:2=
+80
+       ima_collect_measurement+0x6cb/0xb80 security/integrity/ima/ima_api.c=
+:313
+       process_measurement+0x1394/0x1cb0 security/integrity/ima/ima_main.c:=
+427
+       ima_file_check+0xdc/0x130 security/integrity/ima/ima_main.c:688
+       security_file_post_open+0xb3/0x260 security/security.c:2810
+       do_open fs/namei.c:4975 [inline]
+       path_openat+0x179e/0x20e0 fs/namei.c:5138
+       do_file_open+0x23e/0x4a0 fs/namei.c:5167
+       do_sys_openat2+0x115/0x200 fs/open.c:1501
+       do_sys_open fs/open.c:1507 [inline]
+       __do_sys_openat fs/open.c:1523 [inline]
+       __se_sys_openat fs/open.c:1518 [inline]
+       __x64_sys_openat+0x138/0x170 fs/open.c:1518
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       ima_reset_action_flags security/integrity/ima/ima_main.c:711 [inline=
+]
+       ima_file_truncate+0xb6/0x170 security/integrity/ima/ima_main.c:726
+       security_file_truncate+0x118/0x240 security/security.c:2826
+       handle_truncate fs/namei.c:4408 [inline]
+       do_open fs/namei.c:4977 [inline]
+       path_openat+0x18a1/0x20e0 fs/namei.c:5138
+       do_file_open+0x23e/0x4a0 fs/namei.c:5167
+       do_sys_openat2+0x115/0x200 fs/open.c:1501
+       do_sys_open fs/open.c:1507 [inline]
+       __do_sys_creat fs/open.c:1585 [inline]
+       __se_sys_creat fs/open.c:1579 [inline]
+       __x64_sys_creat+0x8f/0xc0 fs/open.c:1579
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  &ima_iint_mutex_key[depth] --> &sb->s_type->i_mutex_key#24 --> sb_writers=
+#12
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  rlock(sb_writers#12);
+                               lock(&sb->s_type->i_mutex_key#24);
+                               lock(sb_writers#12);
+  lock(&ima_iint_mutex_key[depth]);
+
+ *** DEADLOCK ***
+
+locks held by syz.0.0/5354: 1, on CPU#0:
+ #0: ffff88801432a478 (sb_writers#12){.+.+}-{0:0}, at: mnt_want_write+0x41/=
+0x90 fs/namespace.c:534
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 5354 Comm: syz.0.0 Not tainted syzkaller #0 PREEMPT(full=
+)=20
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16=
+.3-2 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
+ __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+ __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+ ima_reset_action_flags security/integrity/ima/ima_main.c:711 [inline]
+ ima_file_truncate+0xb6/0x170 security/integrity/ima/ima_main.c:726
+ security_file_truncate+0x118/0x240 security/security.c:2826
+ handle_truncate fs/namei.c:4408 [inline]
+ do_open fs/namei.c:4977 [inline]
+ path_openat+0x18a1/0x20e0 fs/namei.c:5138
+ do_file_open+0x23e/0x4a0 fs/namei.c:5167
+ do_sys_openat2+0x115/0x200 fs/open.c:1501
+ do_sys_open fs/open.c:1507 [inline]
+ __do_sys_creat fs/open.c:1585 [inline]
+ __se_sys_creat fs/open.c:1579 [inline]
+ __x64_sys_creat+0x8f/0xc0 fs/open.c:1579
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f9fba9a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 =
+48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff f=
+f 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f9fbb802fe8 EFLAGS: 00000246 ORIG_RAX: 0000000000000055
+RAX: ffffffffffffffda RBX: 00007f9fbac35fa0 RCX: 00007f9fba9a9c99
+RDX: 0000000000000000 RSI: 0000000000000182 RDI: 000020000000b240
+RBP: 00007f9fbaa3e253 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f9fbac36038 R14: 00007f9fbac35fa0 R15: 00007fffafc45f58
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisec=
+tion
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
