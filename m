@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798649396;
-	b=AsTiSv3kUEKNNG2hTO3PYjJXFBFqY5kQeR2FsbjEG6iD9eS1+cMm2hMzWI9ZArl73dbh
-	 HgXIhz82xo6J9s+NL7gKM/q5vDiYbawBBleCWOBtuFljNa4HND3ENQNUTfb7MIgqpBH0x
-	 xmX0XZI2rpRZFp0SoFfqBDAT2ad5Ihq+xWtjBH5xgZjkpQohDaM1FVA+Fm/dZSeX09oUU
-	 UL9E8Fw9jw0BKsGyinuU+7xHcoxptSZTU2nAqz3z6iTyIn8MQwzUCVbNRl0OxMIV1wbaJ
-	 ZeInee0RThDcVo5olwQkIheIZXdlEWPHZHiT5cGKU1MwfKTeiefRIJ+8ZYAe5AQZDzQ==
+	t=1798659877;
+	b=kxua3zWhXf1oSSzXG9F+2hHPrDK6EE09UuJKQ/shjcZ1bmVwmROEl8IHuVrt2kx14y4i
+	 xBEDXag5/7TRswBkJXNWy+Lpi4HtLgbn9I6xt3/X3czIzQpMsDWrwiMpWcMYhpCDyqsEh
+	 FLAeDM6x4uUQFOuGMpsunU1S60HMmQmpQ64C88yJMct0n6iiTA6ChaCqP8M7Y/Yrctw9L
+	 LW7KlXv8YQB5FhiAdqQHtACxiajl3Yb06Tjpsurft2CvCXkkCQO/jGlxOmGo6VP1giOky
+	 JpUM/Km+IaJVVJYe+GMGOzUJYPOzTefPchpSP0P5oOsZ3yXxH9txoBbKhDNvu7KnZvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798649396;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gVmM3kyJWPtbzkuxOHF471yAeJtthAzOnwp8oHMgPuY=;
-	b=g5wd04SzzB29i9CNjWAw5taGGb9bC9ekG78bQA66cVhCVhOeAdnAT7HSXdzdKhVBvRK0
-	 tKwSGz2o9Jxr8B4hLPMXV/5mkNUcz+wssg0DaCI8lIEWaI58vDPnKw94XDJFDX6H1np0E
-	 Cu1QrlHMvSd5gAYa5hrnTBx4uSHQoz79mekCpUOwb1J6gAB2tHiS1OE3X1socs54oPvz2
-	 JJryFeQEyU6fLVashRfgueF6R+NtyZxcIoc5RyPgqkAYX2L7JJ/whD0lD3agPdL3lW6hJ
-	 +dP6w+38ANM56lZtIFFU1z71qryLD37ZzfNk2/YP+YglHkAojq7yIKXLjo32GsLW/Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659877;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=w+oWO0e2hQL7FZwWNxHFpPtatqWV2t+1WuCHPldSIXw=;
+	b=3j5P8dKx+f8iTqdK/orRGZRuayDiE7qNq35vw/J66AsZnCkRWWJrPo9xkjcb2VGGNsqE
+	 ywgvMaOFwW5Sx7txGrfTJfCSXUh6xD1rLhsy4uKinvJqceal217h/mO02QDnu/At+LFBd
+	 hEHcVUK0j7u0YKqyRq5NsmFcApX/Ox+MNkap6cFPf8zG08JoQlbtnlpkQn8RNPDyePWP9
+	 McZypUTMaKnCczMFnnP9FXEgJQbWbxy/lLiNBZybrV+p9RiKycaSfLjIDrtFBPvduE+2v
+	 CepkZtLPiiu+GL99MeYByoC6C17QhCuDaZSA9d4H0QqNRTgNfWOXlv817/TRSyaXojA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opHBFU3y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASatFOi5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F46606A31F;
-	Wed, 30 Dec 2026 16:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 09C3D606A691;
+	Wed, 30 Dec 2026 19:44:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opHBFU3y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007911F000CE;
-	Wed, 30 Dec 2026 16:49:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASatFOi5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 57C091F000DC;
+	Wed, 30 Dec 2026 19:44:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798649396;
-	bh=gVmM3kyJWPtbzkuxOHF471yAeJtthAzOnwp8oHMgPuY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=opHBFU3ygzIpcc3YG9ezcsDpunIhhVfX/FOkt6RXyoQrxr7BT9x+QSY86ujob0IAd
-	 AzoYtM5JVeiDKM7THHiKllJNP8fGl6xODFc0mt8aeukf6NVSbtr8GXSkxZ0eadV4Cl
-	 nS07dDKRXL5djoxKR187HVcioRl93LhceNq6Zh41eub5KHv8eLlSEqKCK6fFocmR8m
-	 PKF+/EF73vo9jS2aEXJ38A6und4sqDETnRX0TRISSe9ZICkkPSnIFvMArKZxuJFeK5
-	 TyQ6JX+/PAcd3blmfDAdyYS/U9nI2ueqrGOOEiBqEZe6RprE3K737ADEqD62eiQiO2
-	 zYB/XHFg5sqXg==
-Message-ID: <sashiko-outbox-293105@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] KEYS: limit the number of links a nested keyring
- search looks at
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Seong Hyeon" <ihopenre@gmail.com>, dhowells@redhat.com, jarkko@kernel.org
-Cc: paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-In-Reply-To: <20261230163102.1899-2-ihopenre@gmail.com>
-References: <20261230163102.1899-1-ihopenre@gmail.com>
- <20261230163102.1899-2-ihopenre@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798659876;
+	bh=w+oWO0e2hQL7FZwWNxHFpPtatqWV2t+1WuCHPldSIXw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ASatFOi59zrnCsrZrwQWBWqBnzy7q6ZWhdGwb9IfM5Xvwq8uNjNb5HhwrPcQAGhpU
+	 6FMgY2lgFuXzJiAOtKcpbJuwFlwtZXQ92t0OjnFo2xi7DfG0azapOmM3F3lQy1ps+J
+	 KMeREfEwP6yu9kVvsaTAWl2u+f3XuaaiEHIGw5Oe/nadPrLKI6jW637/6zknrlczdh
+	 MdSaKlZqdjWEoFhSrrZ5oFv5L51wR2gtroT5Vr+hreBxnBlVvvIEmyou1kgFFP6013
+	 Szxgg9dz6OGOEOWvc2eVK1fKYpp9yvhlwd4jY1fQiNOKwxTc42RITAvwoHY3Outxw5
+	 hygm1zcN+p27g==
+Date: Wed, 30 Dec 2026 21:44:32 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Lee Seong Hyeon <ihopenre@gmail.com>
+Cc: dhowells@redhat.com, paul@paul-moore.com, jmorris@namei.org,
+	serge@hallyn.com, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] KEYS: limit the work done by nested keyring
+ searches
+Message-ID: <azVfIO__RvatexPj@kernel.org>
+References: <20261230131743.1916-1-ihopenre@gmail.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -61,77 +59,26 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 16:49:55 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230131743.1916-1-ihopenre@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] keys: search_cred_keyrings_rcu() keeps searching keyrings
-  after -ELOOP
---
+On Wed, Dec 30, 2026 at 08:17:41PM +0700, Lee Seong Hyeon wrote:
+> A search through nested keyrings has no limit on the total work, so an
+> unprivileged user can keep a CPU busy in the kernel for tens of seconds
+> with a single system call. Patch 1 adds a limit to the search. Patch 2
+> applies it to /proc/keys, which searches once per key with
+> key_serial_lock held.
+> 
+> Tested in a VM on top of ec4bfec84a86, also with PROVE_LOCKING and
+> PROVE_RCU. Finding a key six keyrings deep and in the last of 150 sibling
+> keyrings, searching for a missing key, refusing a cycle and listing nested
+> keys in /proc/keys work as before.
+> 
+> An AI assistant was used to find the problem and to write the patches, the
+> descriptions and the tests. A reproducer is available to the maintainers
+> on request.
 
-commit 70ed557cc382003f0275d52146b3c6bea684a84d
-Author: Lee Seong Hyeon <ihopenre@gmail.com>
+It is available for anyone on LLM prompt request.
 
-KEYS: limit the number of links a nested keyring search looks at
-
-This commit bounds the total number of keyring links examined during a
-nested keyring search to 2^18, failing the search with -ELOOP once the
-limit is reached, and shares that limit across the keyrings searched by
-search_process_keyrings_rcu().
-
-> diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
-> index c878a5f8d47ca..1e62078aed864 100644
-> --- a/security/keys/process_keys.c
-> +++ b/security/keys/process_keys.c
-> @@ -526,6 +526,10 @@ key_ref_t search_process_keyrings_rcu(struct keyring=
-_search_context *ctx)
->  	struct request_key_auth *rka;
->  	key_ref_t key_ref, ret =3D ERR_PTR(-EACCES), err;
-> =20
-> +	/* all the keyrings searched below share one limit */
-> +	ctx->nr_visited =3D 0;
-> +	ctx->too_many =3D false;
-> +
->  	key_ref =3D search_cred_keyrings_rcu(ctx);
->  	if (!IS_ERR(key_ref))
->  		goto found;
-> @@ -557,6 +561,8 @@ key_ref_t search_process_keyrings_rcu(struct keyring_=
-search_context *ctx)
->  	/* no key - decide on the error we're going to go for */
->  	if (err =3D=3D ERR_PTR(-ENOKEY) || ret =3D=3D ERR_PTR(-ENOKEY))
->  		key_ref =3D ERR_PTR(-ENOKEY);
-> +	else if (ctx->too_many)
-> +		key_ref =3D ERR_PTR(-ELOOP);
->  	else if (err =3D=3D ERR_PTR(-EACCES))
->  		key_ref =3D ret;
->  	else
-
-[Severity: Medium]
-Should search_cred_keyrings_rcu() and search_process_keyrings_rcu() stop
-searching as soon as keyring_search_rcu() returns -ELOOP?
-
-Right now search_cred_keyrings_rcu() saves -ELOOP in err and keeps searching
-lower-priority keyrings, and search_process_keyrings_rcu() continues into
-rka->cred.
-
-Because search_keyring_tree() runs search_keyring() at depth 0 before
-checking KEYRING_SEARCH_MAX_VISITS, a direct key in a lower-priority keyring
-can still be returned even though a higher-priority keyring was cut short
-before a shadowing key.
-
-Checking -ENOKEY before ctx->too_many here also lets a negative key in
-another keyring mask -ELOOP, unlike search_keyring_tree() which overwrites
-an earlier negative key with -ELOOP.
-
-Continuing past the limit also lets iterative key types run full
-keyring_iterate() walks on remaining top-level keyrings, and leaves
-search_cred_keyrings_rcu() returning -EAGAIN over -ELOOP when another
-keyring returned -EAGAIN.
-
-Returning ERR_PTR(-ELOOP) immediately from search_cred_keyrings_rcu() and
-stopping before rka->cred in search_process_keyrings_rcu() would avoid these
-issues and remove the need for ctx->too_many.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230163102.1899=
--1-ihopenre@gmail.com?part=3D1
+Br, Jarkko
