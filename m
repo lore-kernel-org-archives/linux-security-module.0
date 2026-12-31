@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798677867;
-	b=y7Ypv00JD2jOdyBOKS9SHM1owoRZ01RTBhPrGzTElpBhNE5tjpok9qZ1K3Z4nk2i/N3d
-	 YAqjr0qCFZoBQhwPRpUfFkNQPgsS32uJnOpSKhMEmoU+5IOMRiJC8iyIQbvaGaMde8Byc
-	 6akbUngfyjDUZr+ta/YJJKyGOF3nAboW1YVyCT3lyb99758v4Y/EAqCWaT4gY0szoO5xg
-	 cNfCgzfmefoQcjx2RDDS14q1anaCTRsvPa4KP+d8vDizB1unXTn2KGnr+oEhpGAK5Yh/9
-	 V9Akdmfzrt7qkk9YahyKwsfcDdPLl+BzvJ0B+1FJlhfAF6b3XCOoej6Fz4PVfWnSnzw==
+	t=1798678266;
+	b=fZSRtILsX5i7NYNdthiPYw5222gtXnzjBWYyZmS91/SGyBQE+RgLm6phgiu7r/9VRzLV
+	 8IVmBXyQBEWqjnKK6shQ99jkNaOOk3tDy49QbsImPAFLQ6ChTPzYjCzThfegUsHeWYAVi
+	 41fMfdwLhyET+DUeWmivSYWbMa71E1xESAPfYCnJZ+92Kxb1bgRguWLfkp7xwqV6wWxwL
+	 VLv1l05wx+1ZtAFhODKI46OWP/tmeQmLi6VCneRn2t6xMhJatNON5IaOa4gVGzKHK3D3L
+	 uE3tphOucjNLaBm47V956buDwm9OO/Rd9QE7DERugGUR6rzZvMs58AYSwICNxXYAtpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798677867;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GCFj++F5xGoESauV6SiQNwiiqMOibMW3PHdbRajke1w=;
-	b=AjU1pbhBQJVQUYVRB9BljInJI84a0d/31m2Fd8weru1EqaKT6HPQ7zrC59orMnqTLktg
-	 e8oLTBMTCi4N8AJ1lkhI66RJG9ANYTAFKKuvJdPrMPiUyRptSyyYZgRH+LVR64bs4+DWK
-	 GC4qp9Q2wSAhogBOZyG9FbiaDQcubpS3YSjqatVEQ4DuLPWLo4V8v9al+BCX87VAdsvCC
-	 tii9B19RAqODvy5hBtcVaAVAu0k+ALf+Nyd6mYpXy6FwJCqwpPnUb1I+DX+Ax37Uc8Hhe
-	 XNHiXAVk6oZRMlSl/5ZLVhXzuoLuwU2lxAN+AckWPhfbAeMYpTCzJAYmpHNeE4fJNZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798678266;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MgU92u+t79IgGagru8NjDFVOgOYXuf0eAnueoXqOcPk=;
+	b=Vj5hsjeZtupMv2gz3TgoC+RRbEaQWULrSliBx5S9q+Yffsj/Jmsv6YdNhBR3N8nOTDpq
+	 z9/XZMKci5J3qRHat+qaM3Oc+YQyNMo3oU/pOlc8lwio2ceRnp5NPKImuobhKdEQ70m2P
+	 AhcC8G3+ktz1AaiuAjG0t+9HzYoJ4u4EfpIm79Tad+zjn+HKypPyW1pTP/m3YrnI8BRtP
+	 8ur0oDdyomGaoLN8M4+VLBChj4IYO4MNDrZCNsNj3f1vH3GWVX+x/hgT6DJSRTsdOUFXL
+	 ci5R28Wzx4Hcoq4YvksJ1+rq/QUhLd9U4w4itnAnrX/QtDzWnniud6Oe48+FENhV5xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULqz5Kup;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTRl01KT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A10606A31F
-	for <linux-security-module@vger.kernel.org>; Thu, 31 Dec 2026 00:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D4290606A31F;
+	Thu, 31 Dec 2026 00:51:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULqz5Kup
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9106B1F000DA
-	for <linux-security-module@vger.kernel.org>; Thu, 31 Dec 2026 00:44:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTRl01KT
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E15571F000DA;
+	Thu, 31 Dec 2026 00:51:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798677866;
-	bh=GCFj++F5xGoESauV6SiQNwiiqMOibMW3PHdbRajke1w=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ULqz5Kupn5Ec/JLiPZ8WyVyW92SBYYAC+ApGkCH5FMEZ8rUSu5cG57nnQOnUKiyDW
-	 EM0BGxu730nrYF56ogQSff/AXaMF3zUN4PNoY+N9stRDp86jWUW3HR1xtNTORs9Ai8
-	 g/k5gbIlC+Ijqb7LkwO3jqPxkgLuA0ZPn877GH3WuaF436XJ1ezH09ZwsWlZEYxR8K
-	 jZp+foV+mfwGfQTmQWzYFA2EFy7Rps3kaF7E0rVeIxZwvKsvRto21Z9/o3MXO2FJ3F
-	 lH/qsqAp6cz1ZpALMB0UPG9zDRb9RqH7TX+d1mnX0wOC/2v3uiwPaTnTv1IhZlnPcO
-	 BCIWGW+mylRyg==
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b7839816d1so11039750c88.1
-        for <linux-security-module@vger.kernel.org>; Wed, 30 Dec 2026 16:44:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFGv/7TFJ2hYu7GrYAbw6cnooouS26lMM7FSMbldK3gDhcZft433BhI9r5oSG9vNM4H16d/wvnSNXj7jI88lCT5B60RhBk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEYVC23d8aXkVKVZDxzkjXtrdtU5lAWFCk+VQtUXbKBX4K/xZf
-	O+VoBZS+qcnDhI7GVpLOdYssWKGngAC4yo6Z8oLBSRjyEaTmyXUq9VcqUTZHRRN/RUZJtXkxGmZ
-	sUNMH+c2A8BKurmjPkOHRlxSu1we+z6g=
-X-Received: by 2002:a05:7022:b190:10b0:1c4:4be5:c872 with SMTP id
- a92af1059eb24-1c9b76f9b75mr28402092c88.10.1798677866140; Wed, 30 Dec 2026
- 16:44:26 -0800 (PST)
+	s=k20260515; t=1798678266;
+	bh=MgU92u+t79IgGagru8NjDFVOgOYXuf0eAnueoXqOcPk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FTRl01KT6SXqAWkllfMB5SxsUp/GdfXTIEdLp0PYAuL2C2Ednt9s9mmVYgr4GXYYP
+	 O8Jdl30qc1/oNzarnmszp+KPo751aREYT52aVAOAqL6s9kmPt/ooG4BsZ95h1wUQiK
+	 hhJ77AoNzgDN/J8iKykIKwbwz95sRpGxOwyHeI0PQLqNRuAjHJPmBv6luD+dPFDwP/
+	 Bt5jY+cCseEW3t1MU+uvlTsSxqq5R7eWEPL4h53KzZt1K74WsKh6ePC2wgwfXqT9Vl
+	 XWKX6WwHVnvevF7/ivdJ1h3KpGk5xedE0oHRJGHjKlrFyK5+ALDaFlkuuHAy17aiMl
+	 JId+jISwdAUKQ==
+Date: Thu, 31 Dec 2026 02:51:02 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Lee Seong Hyeon <ihopenre@gmail.com>
+Cc: dhowells@redhat.com, paul@paul-moore.com, jmorris@namei.org,
+	serge@hallyn.com, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] KEYS: limit the total search work while listing
+ /proc/keys
+Message-ID: <azWm9gaySBWm92wE@kernel.org>
+References: <20261230131743.1916-1-ihopenre@gmail.com>
+ <20261230131743.1916-3-ihopenre@gmail.com>
+ <azV8hZp3mq2hXsoD@kernel.org>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -59,65 +61,49 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230230436.6280-1-wanjay@amazon.com>
-In-Reply-To: <20261230230436.6280-1-wanjay@amazon.com>
-From: Fan Wu <wufan@kernel.org>
-Date: Wed, 30 Dec 2026 16:44:13 -0800
-X-Gmail-Original-Message-ID: <CAKtyLkG-=2HCVPYAKOMge4Qcxn=q4cODwyR3qXMM_ZXAVbiB2A@mail.gmail.com>
-X-Gm-Features: Aa3M54qCp55hCmqsbpykqhq1K4RRHAUwN2ltiAr9QCT5Ic9p-Fm7M7ccV4FGfi0
-Message-ID: <CAKtyLkG-=2HCVPYAKOMge4Qcxn=q4cODwyR3qXMM_ZXAVbiB2A@mail.gmail.com>
-Subject: Re: [PATCH] ipe: copy the whole plain-text policy in ipe_new_policy()
-To: Jay Wang <wanjay@amazon.com>
-Cc: Fan Wu <wufan@kernel.org>, linux-security-module@vger.kernel.org, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E . Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <azV8hZp3mq2hXsoD@kernel.org>
 
-On Wed, Dec 30, 2026 at 3:04=E2=80=AFPM Jay Wang <wanjay@amazon.com> wrote:
->
-> ipe_new_policy() stores textlen for a plain-text policy but duplicates
-> the text with kstrdup(), which stops at the first NUL byte. When the
-> text has a NUL before textlen bytes, p->text is shorter than
-> p->textlen claims, and ipe_parse_policy() then reads past the end of the
-> allocation, because it calls kmemdup_nul(p->text, p->textlen).
->
-> The in-tree KUnit test ipe_parser_widestring_test() does exactly that:
-> it passes a UTF-16 string, whose second byte is NUL, together with the
-> full byte length. With KASAN enabled the test fails:
->
->   BUG: KASAN: slab-out-of-bounds in kmemdup_nul+0x51/0xb0
->   Read of size 116 at addr ffff888002324b80 by task kunit_try_catch/115
->    kmemdup_nul+0x51/0xb0
->    ipe_parse_policy+0xfa/0x840
->    ipe_new_policy+0xca/0x1f0
->    ipe_parser_widestring_test+0x17a/0x280
->   The buggy address belongs to the object at ffff888002324b80
->    which belongs to the cache kmalloc-8 of size 8
->   The buggy address is located 0 bytes inside of
->    allocated 2-byte region [ffff888002324b80, ffff888002324b82)
->
-> The other callers pass either a signed policy, whose text points into
-> the PKCS#7 blob, or the boot policy with strlen(), so only the test
-> reaches this today.
->
-> Copy exactly textlen bytes with kmemdup_nul(), so that p->text and
-> p->textlen agree and a policy with an embedded NUL is rejected by the
-> parser, as the test expects.
->
-> Fixes: 54a88cd25920 ("ipe: add policy parser")
-> Signed-off-by: Jay Wang <wanjay@amazon.com>
-> ---
+On Wed, Dec 30, 2026 at 11:49:57PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 30, 2026 at 08:17:43PM +0700, Lee Seong Hyeon wrote:
+> > For each key that its possessor may view, proc_keys_show() searches the
+> > keyrings of the reader to find out whether the reader possesses the key.
+> > This happens with key_serial_lock held. Keys that the reader may not view
+> > produce no output, so the lock can be held over any number of them.
+> > 
+> > The limit on a single search does not help much here, because it applies
+> > to each key separately. With 130 such keys and a large tree of nested
+> > keyrings, reading /proc/keys still took more than a second in a VM with
+> > 2 vCPUs, and nobody else can allocate or look up a key during that time.
+> > 
+> > Share one limit between all searches done under the same key_serial_lock
+> > section. Once it is used up, only keys linked directly to the thread,
+> > process or session keyring are still recognised as possessed. The others
+> > are listed only if the reader may view them without possession.
+> > 
+> > With this change the same read takes less than 10 ms.
+> > 
+> > Fixes: 06ec7be557a1 ("[PATCH] keys: restrict contents of /proc/keys to Viewable keys")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+> 
+> So these changes IMHO are not a bug fix.
+> 
+> The changes kernel to a different kernel, which does not have that
+> particular regression but changes uAPI behavior. LLM eager fix would be
+> probably appropriate term for something like this.
+> 
+> Honestly I don't know how can a problem that can be stated in a single
+> sentence becomes a novel in these commit messages...
 
-Hi Jay,
+It comes down to this:
 
-Thanks for looking into this!
+	Reproduce does not verify a bug fix.
 
-The IPE KUnit tests are still around for historical reasons. We've
-since switched to testing IPE from userspace.
+It only verifies that the changed kernel tree does not carry the a
+bug that reproduces with the reproducer.
 
-Since neither the built-in policy nor the PKCS7 policy path can
-trigger this issue, I'd prefer to leave things as they are.
+Do you disagree with this?
 
-Thanks,
-Fan
+Br, Jarkko
