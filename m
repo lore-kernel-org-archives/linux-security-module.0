@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798687968;
-	b=y04N+u5O40z0gEt9T3a3QLLzUGot/QMAAYI2BZSfvPAyDyEbKNlU9oXeEGb4VCubpMLI
-	 cy7bCNMMuwLIuF4a2V6dtoBBziqJzerIMM/g9LeWHMVz4eZ3DAlYDCmIUormCgunVu1Jg
-	 SsJjxgnOrYf8kOMUuvnBew0PmldnzvLJk/J+47Bte6enUgqlmbN/pDUPBGrf9Wm0IWs0D
-	 UvVoLR7W4V9OaX+bfpEkgHi4wH8+YN1ePekry3RGIm9Yh42QHWfpLDL60w5h/9z/54Rwp
-	 6lqhOzPNRg/BOIL+NSpHXf9KjNRnk7LJyx48Z6FvNcUIRcJ2M5mCmt6uQlO5VN63plA==
+	t=1798725469;
+	b=fzC1+g7j7/f75RenY76rcz92NEKwDWPn0mVyi7qe2y90YGCTLRsBubbCKoILLjpXH6l7
+	 /pwhrROxlpRHW6vLBZ7/UV4/CYawYs+E1Tu+VjRDIjWhulkf+nIAC4UIG8HTUFUSLi3qw
+	 5gzgLe89ewq3tfkcXMB2kAJDNCyQHHz5rAYdApV59caGOLW/5K1wMV4YKu1HR1Z4ZIHNQ
+	 CXMNKYOVW4XTQx2+sfIjWXHM8UUeIZrrp9SW1Ux7LmjRZdCoY2/q0IPdAdbvDftQv8/lB
+	 NUWT1SH+7l9wpjGyIg5VIg3L0Tm4LY9X22LOqGyb8mti+TiBQkD+cUHAuChLASnZD7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798687968;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hF/dhDOzCS5P4IfzQkCc28it/2uGyvB5UaboQ4ad4tU=;
-	b=tHhxJSciv6okBXZzmnM5bkmRg6Yzsf2Bj9R7lufse7ovVxkHeKq7fmiA1DpQPE0t3Q7S
-	 PZlp2Yf0n0FDwpWpEWaOHMsWpboLxbhga3Rz+JFlpvLLpCg+9+Sr+mpnbH30/Sk2xN0ei
-	 2taX9Sls7BDL3psMIUuEjU2DW9YfopjDqNpAFG6Krb6GHF0kwD5xpP7zRBxh7MRiVYGgo
-	 vAZnoiVl0fb7ABsqA5k/CbljvGxCduY2oxpxtm9QQEoeVd8NJ2NMNIJRr0rUpVsvYFBZM
-	 5kcO3Mz1cozTJ/WPm5GkM9E6xEptUCowz2pKGy7DNRtpttoWd6TWDrYjyvYsiHXYXsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798725469;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=GliGqwYBmBpXHeTSSdKoUMQ49QURunpto0t2RSb4ORI=;
+	b=VBLk5VfBHzy+/FEmBl/IwYg1CwirqSxvOcM6KsjbLQpawBC22MYh6tdkyugkDbDvPU5A
+	 tE4gsGs2LnsYD69JOo1yz8+nD8jeiYt28hZ80jw3zchVPa2vZLwdcoRye+oIyC7xbdar5
+	 8kK39ONU6omNI3LSDOZYZGtdCMyb8hyn8Ecxpr6/uBJaN5za3/ipolRC8r9yKfzNrtGlx
+	 8uQYWUM0La6tuJEjmcjq/5PjXFVjfzzmOZxxK2ygM8/q8KPoVAfjDsxE9bDzl/Wb4AY4f
+	 IlGziisOXfEDnvMddkgGT34TY7sZy9a389mb9K9LXjy1aTYpPqANlCUefYxLb3+39XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuChy59k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbuIlwRd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B15606A31F;
-	Thu, 31 Dec 2026 03:32:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DC748606A31F;
+	Thu, 31 Dec 2026 13:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuChy59k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28A331F000DA;
-	Thu, 31 Dec 2026 03:32:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbuIlwRd
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EBAB91F000DA;
+	Thu, 31 Dec 2026 13:57:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798687968;
-	bh=hF/dhDOzCS5P4IfzQkCc28it/2uGyvB5UaboQ4ad4tU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CuChy59kwO1fjBKfs6CeXXq8F1oFc9yrnjQd+5BGGeAyeXwMgpBC8bxaAdjrRQmPE
-	 qqnw4XiE8I8DOoKsmeH/1cm0qZsfZCZclpOJDco0ycZoK/il+d6Ttp27VhKd9X2kYL
-	 VWeRWB7XWSN2q39u//ZUpiopa83ZR01nCrhEHbSE1LbyGDMCLkMDqQVsdAKJYnWfFS
-	 A5U9zvGKRN1yoa0ReoifvaKw7eqe8mpoIcnzK7PYei85QU9lmQAucLbVlkiP7feGfw
-	 d5O03ECKnfM4rfsz/Vy2cqyZ85WoKm7pM6aDzY6FOhaBT5/dWw00Ll/z+Zr1jykMsg
-	 jbfJ22f6U9svA==
-Message-ID: <sashiko-outbox-293540@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] KEYS: Cache repeated searches by keyring and depth
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-security-module@vger.kernel.org, "David Howells" <dhowells@redhat.com>, "James
- Morris" <jmorris@namei.org>, "Lee Seong Hyeon" <ihopenre@gmail.com>, "Paul
- Moore" <paul@paul-moore.com>, "Serge E. Hallyn" <serge@hallyn.com>
-In-Reply-To: <20261231031959.943157-2-jarkko@kernel.org>
+	s=k20260515; t=1798725469;
+	bh=GliGqwYBmBpXHeTSSdKoUMQ49QURunpto0t2RSb4ORI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LbuIlwRdDX8P2Rnb9XiQmdlGaLN2ZbQlYxa+Fwp/Td6ZLgQRjQ0Z8J2tKTKNZZdJE
+	 wExlAABeQsaVWCH32HXWrwSXuKR5ILiBI2vut39zcYGlxStQiSorOYwyUuxyfZeO13
+	 AmP+SlsRAEePViqn+3CLQ2OTZTf6ToUO3/4SkWUpCfRgh4Vb0LFGvfi0h0AhkBvALU
+	 5FZsIwM5ERtHhapuS98ZA2Fkv1lnUvvEf5RbdtQCHYMffs+bLaV/61nzpvOike1Z7c
+	 n3LU4h5VVb0s42V5HNal1yCSxll48MzOgj5gGg1fiWdaIlKnFd6NsxZcWZJakfgU8i
+	 rJ3YjsAydxBxw==
+Date: Thu, 31 Dec 2026 15:57:45 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: =?utf-8?B?7J207ISx7ZiE?= <ihopenre@gmail.com>
+Cc: keyrings@vger.kernel.org, linux-security-module@vger.kernel.org,
+	dhowells@redhat.com, jmorris@namei.org, paul@paul-moore.com,
+	serge@hallyn.com
+Subject: Re: [PATCH 0/2] KEYS: Cache subtree visits
+Message-ID: <azZfWV4PfzEKQqZT@kernel.org>
 References: <20261231031959.943157-1-jarkko@kernel.org>
- <20261231031959.943157-2-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <CANTrAmzqwFTH9EMT0pQunHASaFEcPVqd5pdtxku6hMzR0Sfxxw@mail.gmail.com>
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -62,174 +59,59 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 03:32:47 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANTrAmzqwFTH9EMT0pQunHASaFEcPVqd5pdtxku6hMzR0Sfxxw@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] keys: unaccounted XArray slab blowup and RCU flood in
-  search_nested_keyrings()
-- [Medium] keys: guaranteed-miss xa_load() on leaf/depth-6 rings in
-  search_keyring_tree()
-- [Medium] keys: callers ignore -ENOMEM from keyring search helpers
-- [Medium] keys: early -ENOMEM abort conflates OOM with ENOMEM-rejected
-  keys
---
+On Thu, Dec 31, 2026 at 08:16:15PM +0700, 이성현 wrote:
+> Hi Jarkko,
+> 
+> I agree that a reproducer does not prove a fix, and caching is better
+> than my limit. Please take this series instead of mine.
+> 
+> I tested it on top of ec4bfec84a86. The stall is gone, and searches in
+> 40 random keyring graphs gave the same results as without the patches.
+> KASAN, PROVE_LOCKING and PROVE_RCU reported nothing.
+> 
+> I found two problems:
+> 
+> 1) Patch 2 holds the RCU read lock for the whole read, so the xarray
+> nodes freed after each search pile up. With 4000 keys that the
+> readers may not view, three unprivileged readers took slab from 4 MB
+> to 1.2 GB. A VM with 512 MB hit the OOM killer. Dropping the RCU read
+> lock in proc_keys_next() kept the peak at 65 MB:
+> 
+> rcu_read_unlock();
+> cond_resched();
+> rcu_read_lock();
+> 
+> 2) With patch 1, a key rejected with ENOMEM in the thread keyring hides
+> a valid key with the same name in the session keyring. Without the
+> patch the valid key is found.
+> 
+> An AI assistant helped with the tests. I can test a v2.
 
-commit e0980c96d15c7565fccfe6ee6e73e697929ed2a4
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+I did not spend too much time on this. I just, instead of yelling wanted
+to prove my point, which is that reproducer does not equal to a bug fix.
 
-KEYS: Cache repeated searches by keyring and depth
+If it did, then a kernel patch that changed kernel to an idle loop would
+formally fix all the bugs entirely. And if you write a novel about this
+particular bug, it only shows that you have really went in-depth
+understanding the root cause of the bug.
 
-This commit caches unsuccessful subtree searches in search_keyring_tree()
-using a stack-local XArray keyed by keyring pointer and depth after 1024
-visits, and propagates -ENOMEM from xa_store() through
-search_cred_keyrings_rcu() and search_process_keyrings_rcu().
+Take a few days of time, and revisit the bug a few times. I'd any day
+ack patch that is sent week or two later, rather than some rushed in
+garbage. There's no any speed run going on over here.
 
-> diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-> index 5080047ae4d71..592361a9c5ced 100644
-> --- a/security/keys/keyring.c
-> +++ b/security/keys/keyring.c
+Since you apparently want to contribute, you can address the issues if
+you want and use co-developed-by:
 
-[ ... ]
+https://docs.kernel.org/process/submitting-patches.html#when-to-use-acked-by-cc-and-co-developed-by
 
-> @@ -624,28 +625,73 @@ static int search_keyring(struct key *keyring, stru=
-ct keyring_search_context *ct
->  	return keyring_iterate(keyring, ctx->iterator, ctx);
->  }
-> =20
-> +/* Number of keyrings to visit before recording completed subtrees. */
-> +#define KEYRING_SEARCH_UNTRACKED 1024
-> +
-> +/* Record the last error (or zero) for each unsuccessful subtree search.=
- */
-> +struct keyring_subtree_cache {
-> +	struct xarray done;
-> +	unsigned int visits;
-> +};
-> +
-> +static unsigned long keyring_cache_index(const struct key *keyring, int =
-depth)
-> +{
-> +	BUILD_BUG_ON(sizeof(struct key) <=3D KEYRING_SEARCH_MAX_DEPTH);
-> +
-> +	return (unsigned long)keyring + depth;
-> +}
-> +
-> +static int keyring_cache_store(struct keyring_subtree_cache *cache,
-> +			       const struct key *keyring, int depth,
-> +			       key_ref_t result)
-> +{
-> +	return xa_err(xa_store(&cache->done, keyring_cache_index(keyring, depth=
-),
-> +			       xa_mk_value(-PTR_ERR(result)),
-> +			       GFP_NOWAIT | __GFP_NOWARN));
-> +}
+So feel free, fill the tags correctly and leave out AI remarks.
 
-[Severity: High]
-Can using raw kernel pointers as keys in an unaccounted XArray cause slab
-exhaustion and RCU callback flooding?
+Br, Jarkko
 
-On 64-bit kernels, bit 63 of (unsigned long)keyring is set, so xas_expand()
-immediately grows the XArray to 11 levels on the first store.  Because
-struct key is cacheline-aligned and larger than XA_CHUNK_SIZE (64), no two
-keyrings share a leaf xa_node, forcing a 576-byte leaf node per keyring
-plus internal nodes and 11-level walks.
 
-search_nested_keyrings() initializes cache.done with xa_init() without
-XA_FLAGS_ACCOUNT, and radix_tree_node_cachep lacks SLAB_ACCOUNT, so these
-unbounded GFP_NOWAIT allocations bypass both memcg accounting and key
-quotas.  On teardown, xa_destroy() disables local IRQs across the walk and
-defers every node free via call_rcu() even though cache.done is stack-local.
 
-An unprivileged user within default key quotas can build a depth-6 keyring
-DAG exceeding 1024 visits and loop on /proc/keys or keyctl(KEYCTL_SEARCH),
-accumulating unaccounted slab memory and RCU backlogs faster than grace
-periods complete and exhausting GFP_NOWAIT reserves.
-
-[ ... ]
-
-> +	if (cache->visits < KEYRING_SEARCH_UNTRACKED) {
-> +		cache->visits++;
-> +	} else {
-> +		entry =3D xa_load(&cache->done, keyring_cache_index(keyring, depth));
-> +		if (entry) {
-> +			if (xa_to_value(entry))
-> +				ctx->result =3D ERR_PTR(-(long)xa_to_value(entry));
-> +			return 0;
-> +		}
-> +
-> +		tracked =3D true;
-> +		prev =3D ctx->result;
-> +		ctx->result =3D NULL;
-> +	}
-
-[Severity: Medium]
-Does this perform a guaranteed-miss xa_load() on every leaf and max-depth
-keyring in KEYRING_SEARCH_LOOKUP_DIRECT mode?
-
-In direct lookup mode, keyring_cache_store() is only called when nested is
-true, which never happens for leaf keyrings or at depth >=3D
-KEYRING_SEARCH_MAX_DEPTH.  On wide hierarchies exceeding 1024 visits, every
-leaf or max-depth visit pays for a multi-level xa_load() walk on top of the
-O(1) search_keyring() lookup without ever being cached.
-
-[ ... ]
-
-> diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
-> index c878a5f8d47ca..549882225e27a 100644
-> --- a/security/keys/process_keys.c
-> +++ b/security/keys/process_keys.c
-
-[ ... ]
-
-> @@ -433,6 +433,8 @@ key_ref_t search_cred_keyrings_rcu(struct keyring_sea=
-rch_context *ctx)
->  		case -ENOKEY: /* negative key */
->  			ret =3D key_ref;
->  			break;
-> +		case -ENOMEM:
-> +			goto found;
->  		default:
->  			err =3D key_ref;
->  			break;
-
-[Severity: Medium]
-Does aborting immediately on -ENOMEM conflate a cache allocation failure
-with a negative key rejected with ENOMEM?
-
-keyctl_reject_key() allows userspace to negatively instantiate a key with
-ENOMEM, and keyring_search_iterator() stores ERR_PTR(-ENOMEM) in
-ctx->result.  Previously that fell into the default arm so later credential
-keyrings and rka->cred in search_process_keyrings_rcu() were still searched.
-
-With this regression, an ENOMEM-rejected key in an earlier keyring aborts
-the search, hiding valid keys in subsequent keyrings and breaking the
-documented success > -ENOKEY > -EAGAIN > other error precedence.  Tracking
-cache OOM via a separate flag in ctx would distinguish the two cases.
-
-[ ... ]
-
-> @@ -527,7 +535,7 @@ key_ref_t search_process_keyrings_rcu(struct keyring_=
-search_context *ctx)
->  	key_ref_t key_ref, ret =3D ERR_PTR(-EACCES), err;
-> =20
->  	key_ref =3D search_cred_keyrings_rcu(ctx);
-> -	if (!IS_ERR(key_ref))
-> +	if (!IS_ERR(key_ref) || key_ref =3D=3D ERR_PTR(-ENOMEM))
->  		goto found;
->  	err =3D key_ref;
-
-[Severity: Medium]
-Are callers of search_process_keyrings_rcu() and search_cred_keyrings_rcu()
-prepared to handle the new -ENOMEM return?
-
-lookup_user_key(), proc_keys_show(), and construct_alloc_key() only check
-if (!IS_ERR(...)) and treat -ENOMEM as key absence.  Under transient memory
-pressure, lookup_user_key() drops possession and can return a false
--EACCES, proc_keys_show() silently omits possessed keys from /proc/keys,
-and construct_alloc_key() links a new uninstantiated key and triggers a
-redundant /sbin/request-key upcall.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231031959.9431=
-57-1-jarkko@kernel.org?part=3D1
