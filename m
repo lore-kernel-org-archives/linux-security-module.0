@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818162;
-	b=A2pa1QlWDRuywv3aZwcwDJMLpXCN01CaCxyuLw21k0WknGvlXQ8RlmOxesVi0s97LXXG
-	 SbNM1hd6PFz2ui258XAMP/7QBP4UiiZ9eikTMY8cG6mRoaTlTLZJzyNuzvJCUm+1oSJPz
-	 HZhDBRuho5JmOSAGVxTbdS9pveC0psEBmva2/pXhYywTWibp74toh1l+4QxGBMsqaD/nX
-	 z2mItvsXVpmZptAUgZCVG13CxnSN1+LziJ5ewr1jp/4jxcPChK/Yws5PX4WMmFhtkh7OY
-	 M1vsGYRxJ4upIim+dYmKPPC8Q4DDsSXTgNODYsWBCK4exMDpripZaXdJXNxIXKKG0JA==
+	t=1798819657;
+	b=Eu0DvuMH/RHUTIPOIZuuxRFJ1IYM3fXvD6JA6xtwI+rCFFwIhCgsMoX4/yo/idrGbG7k
+	 9JK7h7v+L8yO3DBbmS5VxZeTsKKfaK5T1hbxBwYCk5KbO2IhgywPdULwCHT+UHaXoZO7o
+	 VA6A/SMOFX6/EeIJuJI5YEEaL6AeAHU4g/AhLXSiawxFA3MFoXBfWiXV52qPizY6q8U9m
+	 H9BBi5j+lFVP1qBnFt8QxF9mfC8xLXAt3y8VjUiL9YzfjmlUs0VO8skX4g49zUmu2qzCP
+	 L3G+JVhxLYSfEabl0e20n/+aXZe/opAOhDOyCs7oonNgylOEHDU5m/f1gURVUuh3rAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818162;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=Geuh/C53hZDi4AFOu6t5S5GLMIuU0NnjVFkxaRb7xeU=;
-	b=PE5T/ECpGZtvc0ej8/WwIuXRedvqiy0Jnbm1niYWYpvXgf/ROEbYu4ooUSWjhS+xWzkP
-	 wNPQAEqXt7RIKOPN0SjBHaYDflThmeLsPOFLSc6d7G0FjqAjk9qJtkojQQvWNiLlN8jIx
-	 QhSpvUVXAXANgSWRzVHx35+LubJK2N4fyqpfjCgKjFRVrh1Fwdp0NrgdvtUdWCYspLDcq
-	 jKyda0VRRLlkbwy21gagVax0f7TgXF50hSHsRIfJpnTQeq3+M7Qc9pH9dbzBBmb/7u2Iz
-	 FZvUmYZS8m626HK/a+CuGXQl7+7v6guzbw3uuhJi/x6QaVmG0adEmRFs9+fZ/CXf5hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798819657;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=TZJN4pLRJXPE790sCFlYZG75N9LOAB/usT+S7TfO2LU=;
+	b=WkpP3a9eTgf3/MstnDqsy5qKfR8uH9jV3f2f5wegXhLyUc1kHnQyDEw8yIASrHGfEBEq
+	 F1LzQI3kmQNgZ5/IOxMKvWWLaiR3tVAaYIZMG+5NKe9w5T3vugkPB6TsLedjkoBO/EkMV
+	 Bq09Xmu+mrouvkpRIB/dNANUjKzXNNctpkV/iMQvSL5L0PakGrPSvtfCZIlxkzZmR5XzL
+	 rS76u8Gg9opI9HEXKkCJgIeottZGTCR88XM81tHGF48SeoRg75jE1Gb48m/m7MEK8K7Wu
+	 ShSIKzVzI9Ubg5JCuCUcMA70ZnxpcApvmNAwbljQobTjW/SEU0Ymvuehvzph0gOu8rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPVfvN5Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDF1606A684;
-	Fri,  1 Jan 2027 15:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CDF1606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowAB32EFjyTdrgZOWAQ--.28048S6;
-	Fri, 01 Jan 2027 23:42:35 +0800 (CST)
-From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: john.johansen@canonical.com,georgia.garcia@canonical.com
-Cc: paul@paul-moore.com,apparmor@lists.ubuntu.com,linux-security-module@vger.kernel.org,linux-kernel@vger.kernel.org
-Subject:
- [PATCH] apparmor: avoid RCU UAF in find_attach() during policy updates
-Date: Fri, 01 Jan 2027 23:42:27 +0800
-Message-ID: <179881814714.715276.2530017612498808078@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC8D606A31F
+	for <linux-security-module@vger.kernel.org>; Fri,  1 Jan 2027 16:07:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPVfvN5Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85C891F000C4
+	for <linux-security-module@vger.kernel.org>; Fri,  1 Jan 2027 16:07:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798819656;
+	bh=TZJN4pLRJXPE790sCFlYZG75N9LOAB/usT+S7TfO2LU=;
+	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
+	b=iPVfvN5Z3x6laWxI/xwpxIamFA0puRuiPFmhZNR8oyoRMOpuKr9ETpaRa0L2dIuV0
+	 FWAYNt0Htqz3Jd8iQi0Hzc4XY8w5rUZciDAo4nIjcWtd/S2AmgH6jCn2vyLs75prtm
+	 ZWwnxiB73Nu6kV7kt0ejzKpD97ajwCNfKWGNs6yyH2DJeyxYGisuSfFluZ83cEUOzA
+	 V+zWfunYJIuFUN8BkopSqme19lKn42Q3z0inuGel4BZPmo6TltBdh6qUCW57kHcPWY
+	 qw9ipl6DlTE2w3aeIAABxoWgRRc4HPZhBTaq43zqHWGt/0fOdl76ECUknuYsiC8xaq
+	 fvgGJUHdUpFgQ==
+Message-ID: <sashiko-outbox-294845@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] apparmor: avoid RCU UAF in find_attach() during policy
+ updates
+Reply-To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org
+In-Reply-To: <179881814714.715276.2530017612498808078@otcaix.iscas.ac.cn>
+References: <179881814714.715276.2530017612498808078@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -51,192 +59,144 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowAB32EFjyTdrgZOWAQ--.28048S6
-X-Coremail-Antispam: 1UD129KBjvJXoW3XFWxXF43Cr43tw15uw1UGFg_yoWxCrWfpF
-	WagryUK3ykua4kX3WDGay7u3ya93y5C347ZrZxGa43Z3WUKr4rAr1Utr45CF15Zr1kAanI
-	vw4UC395uryUZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r1j6r4UM28EF7xvwVC2z280
-	aVCY1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
-	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0E
-	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262
-	kKe7AKxVWUAVWUtwCY02Avz4vE14v_XrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Y
-	z7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zV
-	AF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4l
-	IxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCw
-	CI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnI
-	WIevJa73UjIFyTuYvjxUkdWFUUUUU
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Date: Fri, 01 Jan 2027 16:07:36 +0000
 
-In aa_replace_profiles() and aa_remove_profiles(),
-__aa_bump_ns_revision() runs before the namespace profile lists are
-modified. find_attach() snapshots ns->revision before dropping
-rcu_read_lock() to sleep in aa_xattrs_match(), then checks whether
-ns->revision changed on return.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] apparmor: missing attach_gen updates in ns_rmdir_op() and
+  destroy_ns()
+- [High] apparmor: busy-spin livelock in find_attach() while
+  attach_writers is set
+- [Medium] apparmor: missing smp_rmb() between attach_writers and
+  attach_gen loads
+--
 
-When a writer bumps ns->revision first, find_attach() can sample the new
-value while visiting P1, sleep in aa_xattrs_match(), and wake up after
-P2 (via P1->base.list.next) or an unpinned earlier candidate has been
-replaced and freed by synchronize_rcu() in __replace_profile(). Since
-ns->revision did not advance again during the sleep, find_attach() skips
-the restart and continues onto freed memory. This happens even under
-sequential consistency on x86-64. The restart label also leaves
-candidate, candidate_len, candidate_xattrs, and conflict holding stale
-values from the previous pass.
+commit 5a5eefb3d01484f38265ffb4a06452b271d8dedf
+Author: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
 
-Track in-flight mutations with atomic_t attach_writers and a monotonic
-atomic_long_t attach_gen on struct aa_ns (zero-initialized by kzalloc).
-Writers increment attach_writers before modifying lists and advance
-attach_gen before clearing attach_writers, avoiding ns->lock in the
-namespace-removal path because destroy_ns() acquires it internally.
-find_attach() resets its local match state and captures attach_gen at
-restart, checks both fields after re-acquiring rcu_read_lock(), and
-calls cond_resched() outside RCU before retrying so synchronize_rcu()
-can finish. The userspace-visible ns->revision ABI is unchanged.
+apparmor: avoid RCU UAF in find_attach() during policy updates
 
-aa_remove_profiles() updates ns->revision under ns->parent->lock while
-aa_replace_profiles() holds ns->lock; that separate lost-increment issue
-is left out of this change.
+This patch replaces the ns->revision check in find_attach() with an
+attach_writers counter and an attach_gen generation counter on struct
+aa_ns, resets local match state at the restart label, and updates the
+new counters around profile replacement and removal in policy.c.
 
-Fixes: 8c62ed27a12c ("apparmor: fix aa_xattrs_match() may sleep while holding a RCU lock")
-Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
----
-Verified against torvalds/linux 4282ca8931bb and checked the
-writer/reader interleaving under a sequential-consistency ordering model
-(before: reader proceeds after pre-loop bump and free; after: restart
-triggered). Not boot-tested on a live AppArmor kernel.
-diff --git a/security/apparmor/domain.c b/security/apparmor/domain.c
-index af9e843..759564e 100644
---- a/security/apparmor/domain.c
-+++ b/security/apparmor/domain.c
-@@ -398,6 +398,7 @@ static struct aa_label *find_attach(const struct path *path,
- 	int candidate_len = 0, candidate_xattrs = 0;
- 	bool conflict = false;
- 	struct aa_profile *profile, *candidate = NULL;
-+	long attach_gen;
- 
- 	AA_BUG(!path);
- 	AA_BUG(!name);
-@@ -405,6 +406,13 @@ static struct aa_label *find_attach(const struct path *path,
- 
- 	rcu_read_lock();
- restart:
-+	candidate_len = 0;
-+	candidate_xattrs = 0;
-+	conflict = false;
-+	candidate = NULL;
-+	attach_gen = atomic_long_read(&ns->attach_gen);
-+	/* Order attach_gen snapshot before list scan; pairs with policy.c. */
-+	smp_rmb();
- 	list_for_each_entry_rcu(profile, head, base.list) {
- 		struct aa_attachment *attach = &profile->attach;
- 
-@@ -440,8 +448,6 @@ restart:
- 					continue;
- 
- 				if (attach->xattr_count) {
--					long rev = READ_ONCE(ns->revision);
--
- 					if (!aa_get_profile_not0(profile))
- 						goto restart;
- 					rcu_read_unlock();
-@@ -449,10 +455,15 @@ restart:
- 							      state);
- 					rcu_read_lock();
- 					aa_put_profile(profile);
--					if (rev !=
--					    READ_ONCE(ns->revision))
--						/* policy changed */
-+					/* Pairs with policy.c updates. */
-+					smp_rmb();
-+					if (atomic_read(&ns->attach_writers) ||
-+					    atomic_long_read(&ns->attach_gen) != attach_gen) {
-+						rcu_read_unlock();
-+						cond_resched();
-+						rcu_read_lock();
- 						goto restart;
-+					}
- 					/*
- 					 * Fail matching if the xattrs don't
- 					 * match
-diff --git a/security/apparmor/include/policy_ns.h b/security/apparmor/include/policy_ns.h
-index 4f83598..5d5d482 100644
---- a/security/apparmor/include/policy_ns.h
-+++ b/security/apparmor/include/policy_ns.h
-@@ -68,6 +68,8 @@ struct aa_ns {
- 	long uniq_id;
- 	int level;
- 	long revision;
-+	atomic_t attach_writers;
-+	atomic_long_t attach_gen;
- 	wait_queue_head_t wait;
- 
- 	struct aa_labelset labels;
-diff --git a/security/apparmor/policy.c b/security/apparmor/policy.c
-index 63f7821..53ad337 100644
---- a/security/apparmor/policy.c
-+++ b/security/apparmor/policy.c
-@@ -1352,6 +1352,9 @@ ssize_t aa_replace_profiles(struct aa_ns *policy_ns, struct aa_label *label,
- 	}
- 
- 	/* Done with checks that may fail - do actual replacement */
-+	atomic_inc(&ns->attach_writers);
-+	/* Order writer flag before mutations; pairs with find_attach(). */
-+	smp_mb__after_atomic();
- 	__aa_bump_ns_revision(ns);
- 	if (aa_g_export_binary)
- 		__aa_loaddata_update(udata, ns->revision);
-@@ -1412,6 +1415,12 @@ ssize_t aa_replace_profiles(struct aa_ns *policy_ns, struct aa_label *label,
- 		aa_load_ent_free(ent);
- 	}
- 	__aa_labelset_update_subtree(ns);
-+	/* Order mutations before attach_gen; pairs with find_attach(). */
-+	smp_mb__before_atomic();
-+	atomic_long_inc(&ns->attach_gen);
-+	/* Order attach_gen before clearing attach_writers. */
-+	smp_mb__before_atomic();
-+	atomic_dec(&ns->attach_writers);
- 	mutex_unlock(&ns->lock);
- 
- out:
-@@ -1519,8 +1528,17 @@ ssize_t aa_remove_profiles(struct aa_ns *policy_ns, struct aa_label *subj,
- 	if (!name) {
- 		/* remove namespace - can only happen if fqname[0] == ':' */
- 		mutex_lock_nested(&ns->parent->lock, ns->parent->level);
-+		atomic_inc(&ns->attach_writers);
-+		/* Order writer flag before teardown; pairs with find_attach(). */
-+		smp_mb__after_atomic();
- 		__aa_bump_ns_revision(ns);
- 		__aa_remove_ns(ns);
-+		/* Order teardown before attach_gen; pairs with find_attach(). */
-+		smp_mb__before_atomic();
-+		atomic_long_inc(&ns->attach_gen);
-+		/* Order attach_gen before clearing attach_writers. */
-+		smp_mb__before_atomic();
-+		atomic_dec(&ns->attach_writers);
- 		mutex_unlock(&ns->parent->lock);
- 	} else {
- 		/* remove profile */
-@@ -1532,9 +1550,18 @@ ssize_t aa_remove_profiles(struct aa_ns *policy_ns, struct aa_label *subj,
- 			goto fail_ns_lock;
- 		}
- 		name = profile->base.hname;
-+		atomic_inc(&ns->attach_writers);
-+		/* Order writer flag before removal; pairs with find_attach(). */
-+		smp_mb__after_atomic();
- 		__aa_bump_ns_revision(ns);
- 		__remove_profile(profile);
- 		__aa_labelset_update_subtree(ns);
-+		/* Order teardown before attach_gen; pairs with find_attach(). */
-+		smp_mb__before_atomic();
-+		atomic_long_inc(&ns->attach_gen);
-+		/* Order attach_gen before clearing attach_writers. */
-+		smp_mb__before_atomic();
-+		atomic_dec(&ns->attach_writers);
- 		mutex_unlock(&ns->lock);
- 	}
- 
+> diff --git a/security/apparmor/domain.c b/security/apparmor/domain.c
+> index af9e8431e3eae..759564ef99783 100644
+> --- a/security/apparmor/domain.c
+> +++ b/security/apparmor/domain.c
 
+[ ... ]
+
+> @@ -449,10 +455,15 @@ static struct aa_label *find_attach(const struct pa=
+th *path,
+>  							      state);
+>  					rcu_read_lock();
+>  					aa_put_profile(profile);
+> -					if (rev !=3D
+> -					    READ_ONCE(ns->revision))
+> -						/* policy changed */
+> +					/* Pairs with policy.c updates. */
+> +					smp_rmb();
+> +					if (atomic_read(&ns->attach_writers) ||
+> +					    atomic_long_read(&ns->attach_gen) !=3D attach_gen) {
+
+[Severity: Medium]
+Can weakly ordered CPUs reorder the attach_gen load ahead of the
+attach_writers load here?
+
+smp_rmb() sits before both relaxed reads, and the || control dependency
+does not order a subsequent load after an earlier load on architectures
+like ARM64 or PowerPC:
+
+CPU0 (aa_replace_profiles)        CPU1 (find_attach)
+                                  speculative read attach_gen (old)
+smp_mb__before_atomic()
+atomic_long_inc(&ns->attach_gen)
+smp_mb__before_atomic()
+atomic_dec(&ns->attach_writers)
+                                  atomic_read(&ns->attach_writers) =3D=3D 0
+                                  attach_gen =3D=3D old  <-- use-after-free
+
+When that happens, find_attach() skips the restart and dereferences
+RCU-freed profiles via profile->base.list.next or candidate.  Using
+atomic_read_acquire(&ns->attach_writers) or placing smp_rmb() between
+the two loads would pair with the writer's ordering.
+
+> +						rcu_read_unlock();
+> +						cond_resched();
+> +						rcu_read_lock();
+>  						goto restart;
+> +					}
+
+[Severity: High]
+Can this retry loop livelock under real-time scheduling while a policy
+writer holds attach_writers non-zero?
+
+aa_replace_profiles() keeps attach_writers incremented across sleeping
+operations including audit_policy(), synchronize_rcu() in
+__replace_profile(), and __aa_labelset_update_subtree():
+
+aa_replace_profiles() (SCHED_OTHER)
+  atomic_inc(&ns->attach_writers)
+  __replace_profile() -> synchronize_rcu()
+  <preempted by SCHED_FIFO task>
+    find_attach()
+      aa_xattrs_match()
+      atomic_read(&ns->attach_writers) !=3D 0
+      cond_resched()  <-- never yields to writer, spins forever
+
+Because cond_resched() does not yield to a lower-priority task, a
+SCHED_FIFO or SCHED_RR caller in find_attach() that preempts the writer
+on the same CPU spins indefinitely.  Even under normal scheduling,
+concurrent execve() callers matching an xattr profile repeat full DFA
+scans and vfs_getxattr_alloc() lookups at 100% CPU until the update
+completes.
+
+[ ... ]
+
+> diff --git a/security/apparmor/policy.c b/security/apparmor/policy.c
+> index 397f9ff78aeb1..b7ab8e61decb5 100644
+> --- a/security/apparmor/policy.c
+> +++ b/security/apparmor/policy.c
+
+[ ... ]
+
+> @@ -1500,8 +1509,17 @@ ssize_t aa_remove_profiles(struct aa_ns *policy_ns=
+, struct aa_label *subj,
+>  	if (!name) {
+>  		/* remove namespace - can only happen if fqname[0] =3D=3D ':' */
+>  		mutex_lock_nested(&ns->parent->lock, ns->parent->level);
+> +		atomic_inc(&ns->attach_writers);
+> +		/* Order writer flag before teardown; pairs with find_attach(). */
+> +		smp_mb__after_atomic();
+>  		__aa_bump_ns_revision(ns);
+>  		__aa_remove_ns(ns);
+> +		/* Order teardown before attach_gen; pairs with find_attach(). */
+> +		smp_mb__before_atomic();
+> +		atomic_long_inc(&ns->attach_gen);
+> +		/* Order attach_gen before clearing attach_writers. */
+> +		smp_mb__before_atomic();
+> +		atomic_dec(&ns->attach_writers);
+>  		mutex_unlock(&ns->parent->lock);
+
+[Severity: High]
+Does instrumenting only aa_remove_profiles() leave other namespace
+teardown paths exposed to the same use-after-free in find_attach()?
+
+ns_rmdir_op() in security/apparmor/apparmorfs.c calls __aa_remove_ns()
+directly without updating ns->attach_writers or ns->attach_gen, and
+destroy_ns() in security/apparmor/policy_ns.c recursively tears down
+sub-namespaces via __ns_list_release() -> __aa_remove_ns() without
+updating the child namespace's counters.
+
+If find_attach() in that namespace or a child namespace sleeps outside
+RCU in aa_xattrs_match() while destroy_ns() runs
+__aa_profile_list_release(), it wakes up to attach_writers =3D=3D 0 and an
+unchanged attach_gen, skips the restart, and dereferences freed
+profiles.  Moving the attach_writers and attach_gen updates into
+destroy_ns() under ns->lock would cover all teardown paths.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179881814714.715276=
+.2530017612498808078@otcaix.iscas.ac.cn?part=3D1
