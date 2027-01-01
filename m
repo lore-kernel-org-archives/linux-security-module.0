@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798770051;
-	b=He4eWdBi2LG603piHqGlRrdc1dCcStuFbCzA+h8qwaFEC0cNLeQcXXGkowK0QkFlOphY
-	 MSi4kO0G5VoU9BpVdwoCRehvfOaQkLI4CQ61ZusESMiBBdGzyZN8qO6+QbRqXMpePoK00
-	 Gt+CavOoUroX/kTCjtpXOE8y0gKMshAKi4GchwPmyEqneWYmBEOZhevm6DriFG+N8xXC+
-	 Q846fukQ6ywwznygI9dHR1SFcMSbL+yCIAkL/wAM0g7jf+Bs2JCdYAmWI53NXjw92v7dn
-	 k6RJ287eTQuJiJkLz5hnXygrl3zT4YGnqCNBF9zu1b0/lqG6XX8Ux0Ske/E2drgq5rA==
+	t=1798807207;
+	b=nvYtnAU9uczMiCuA7HnWZe04Apg603dua+/rDWoMmqH4cnETlO14K4ypG0SffIFST28G
+	 RIVQOdXA5sUmQYVjn1R6tUloGMHz/12II2pyOHVrN9HjjdGsXsKT8/fYU9YK++wJ7Z43r
+	 pb8tvjD2h8mR/zUlsfizyTHCy/0WA2QiFIJmm5xMb/stIbgc1NrmJyTakr+WY2DbCcIPk
+	 Mc8b1Nsqie1WZdu3zAucBlX5Bab0bj4uNbjB2/iYiM4JQwImWaT1J1LrfO7y1TLZ8DLYg
+	 tPIUxgPDViiLLQ1+RcBbgVfvtznBe+u355TrfGRoJUWv6ceJqOI3QiVaUQypXSJg2dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798770051;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=kEGz6ZID++xZSpcOz/TNjYMM0VkGHKc7XfkC+78VMqk=;
-	b=KsqaYdW5o0aRKLDSXg/FDt+T+XbcIkZ8Cn/fNbqnmrqispqfoAZowOL86PyHKk6cwfwU
-	 msCuzbM7ZtLTqfhtrYe1MZvWRh3kYKsSWmHR2NqLAR7pVPXHtSUxvPZVzHCoKmdr2Cs9A
-	 SKWfcMoRS5Ojc0ZTeE5Z/jfpk/FXh7jGx6+Y3uv2zGv4/bwlO9QymrEfmJAndNbY3PLOE
-	 kgpMgVHLnKhvOX3wH4DxiCfQZnRBqAmIjLykm/TqCfTMlX6eMpvWUUGbjPrO8ds9HhZyM
-	 0YGELywMmoOfMLax0i5q38amqxn/6I3CsJnJgwAkMozwgGRYWvwi6WdADM8LVJwczSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798807207;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=4+PLx4yITHWMvd0WAYwP2mBN0zq9kDxKgriNVFFerbo=;
+	b=vrcnO0GV+Ja7v+y8b20A2pqcaOgCEIYAM4zAJ1Ul5fao+QCqTf2KktQqStBh5iSvQuQe
+	 pm457rIXJqS1wjAuWB6aLCrETyj81ob11vKHxCR5ODyNUMNSHa3gfxNpmrOvk+Hpt5MZw
+	 88rxIxw2FSEqO7XcmopM38mBD2ySPSV7DVPxrdmnl4bPtl4tyP/9+ovfEGYcU37dMKb3E
+	 uc/CXbybfyxcHNY1RobZYIha21BW2zL9L9DgTdPEFxIArDw4JfBzHiQZ/1G/DMud7naZ0
+	 z1JW5eZaxnbF3UEIukHipTu2/MyXd13ODMW5BwClqDwCdIMmlPsHWpHG6tBx5aMlK7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.200
-Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b="Z/TORyx1";
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70629606A683
-	for <linux-security-module@vger.kernel.org>; Fri,  1 Jan 2027 02:20:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70629606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-58602f55a18so3284463b6e.0
-        for <linux-security-module@vger.kernel.org>; Thu, 31 Dec 2026 18:20:51 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90221606A683
+	for <linux-security-module@vger.kernel.org>; Fri,  1 Jan 2027 12:40:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90221606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Z/TORyx1
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id EB16A40017
+	for <linux-security-module@vger.kernel.org>; Fri,  1 Jan 2027 12:40:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1798807204;
+	bh=4+PLx4yITHWMvd0WAYwP2mBN0zq9kDxKgriNVFFerbo=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type;
+	b=Z/TORyx1A/hF9Acd75IavB4sDNFE9t93V/1XiIdzWdAcN6qKe+lK4/iPLhK1zbKlK
+	 zuNvQhoc5UYuxoLdMprfkZePKW5XsY8VuK50geQtXPCXdVvH0hWIeG6Koe9E8Y6zUa
+	 1owmUWvJNtLX4dgt3S4v6v9LAm6j0BiNHifIc4RNUZzaSKT08lXAgHXg7GqzKouuwi
+	 nBIWuaTT/u2Bidd5B7mTGSjvPBFanuZfNwQiRRWvkSIw1nQ5sN/TNTLsk23FBe7zXI
+	 3LT/7SjixZ49PB7udaMP0LZvMzBwQVAArqDo4FyZyd3gTa60Wl7KidEfJi+N2Yddvu
+	 LCIViLnmuGS3tfmyM+nGgFWQCEvsDlP8ZmwM8tqfncUFkCavCn2XVDC90L0pgdMbHN
+	 v6a70zgzjpsBA6fwXAXzSeylNA/E5W68jXFbWOIt6U45LTT/x6jxcf6BT198Nak29w
+	 iD8PMMXBd6yc1e6meFCoOlgj1I1UJQH3ludzXgP8y0YjUGNNA9LY8CVP6Oa1Y26xyh
+	 j/X0VxSAvBl5j12W4anVr7m56msZx6uo5BXA2AEJXB5jT1HMYGllU2bEpqm3qsz2Xr
+	 KE28ZLyZ/1uUtzCD/SqaXOf3KNfC4qPW6rrGA316adBEohsgOa1VDiLBXeLld4KEKX
+	 4PaYBhrxnItHUzTAu7kqP2E0=
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce1abe80f8bso6803462a12.3
+        for <linux-security-module@vger.kernel.org>; Fri, 01 Jan 2027 04:40:03 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798770050; x=1799374850;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kEGz6ZID++xZSpcOz/TNjYMM0VkGHKc7XfkC+78VMqk=;
-        b=ABbFCIZg2sik6jiEBpKatkOWmDcWtgEBs576+ToPn5RJimk31PYGj1XOBnJsCZdV3L
-         5iIXHbIim1jR3Q8rJ4y8sdcJi4hbmdUn2m5bOu0+hPfrjSQyDbDlMfD7d8uwxBwFpbqc
-         0vJdSqCRVyq4MmVnjroLCueLyYSVQ2TFnj6VUngPBuKCk0oj3rE0Z+tv7lg1SEkkU9hK
-         5POVAlx5Xv+22dmpcQQWUW8nZo5f1Br22yypOlJFUQdwl99/VUTRD90a3cf7yVkQpQLR
-         NwBmQh9NYlPxDmiOEZ1NiAD24KFcEDEbBOypRqBvvo6ex4ys841ctWRlX7MZib228oOK
-         6DrQ==
-X-Forwarded-Encrypted: i=1; AL+hErEvY2bMUDjTCND92oclroy5HzotmV+0de1O0Kw2/K/No4r82WSVKIC7JY536GFdAu6YsfKyHcdl28FXuPp59UAfBpMPM9A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrJbSPHDuACLLIDEwOxephJ1/TlWmQccmTIaAo+peU7aHu5rBA
-	0L1jPdbt/n9aUEF+ykviORVIhlcIPfxKJzHm2eOq9YjUO+CM3AG3ivHnZPifn8IgmpgpQYvU3nr
-	lUK7FHxb7ilrvnfijBXn3CPKfGpvizVbYttA8AGgCNQTXOJeCD1JllCA88FY=
+        d=1e100.net; s=20260707; t=1798807202; x=1799412002;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:from:content-language:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4+PLx4yITHWMvd0WAYwP2mBN0zq9kDxKgriNVFFerbo=;
+        b=IIB1o2dbxKjVLmaswsV9Em60RK2nrF70StgHOc1zTmUrpH+Rj595s7USlFiyKgpA1q
+         vOV3jbn2M45YV0cg5/H9f2hPfJeRv3tJ8+DvfSFo3iu8hLIxfF6e5dW5i+LcbXdSRwAf
+         giHkNG88Bu6fjewe88J9oDvtY1SgJvlXqr8S/0bXkonvlEFS8vKLYXVxomm1d3GWjS51
+         RR5l8GeHZ7TFhD+SKSpFPtfm9izdbj3YnSj+bi41nUGUrFXEf+3OfwBk9DqqJaIso2ca
+         hj1QTo4lMg2mQQKk4Q+E77DueYWj43ULxNkHz19oU/adlUFSbrqFcyi1Tg5IHbf1RfAo
+         +FFg==
+X-Forwarded-Encrypted: i=1; AL+hErE8aeHb6l7vSI6oXXhjY2phcQyTpX0+RTEuYTJKfxPtx4u7F466NoEtn/zCTD9ODzvXaHtI7h9Wk8oKAItOpeYrTI0SX6A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIQ/OhWDFo0qJFQKoQHL7g9Jl5TF4e7KHX7XWk6Nr1GrzbG9Hh
+	gjcfUxrdAoMWwIImUFpyU97puUE8Ign4+i06hgbWRK3/rh+bXjHwfJfRMEUCaMnyVb8EHBy9Guh
+	GdiG8rq2uoVuUzL1Xd9GOed3sVbdBYBpDteHiyDjc/rXik6QoBbDMxr5XXQHDGurgRy/DSuJH7G
+	bHhg4Qa1/mL6XeC50cNg==
+X-Gm-Gg: AZFdTZfLvitdCzOwpvcPPYLkKKEI1yBa3gIrduXtXIHlfmaNhlHFB/xBqn4ElfK3Jti
+	kPgbG0ijkucXY45Sd0DqVBuJ0lc+ck+Uyq2WvxCoJDOtbcjoBHf69cpuY4R4BcAAW+yJSFyUOJV
+	Pqejb3rUBB7OgadUj4t6hWU887MwGwAMGZxsmftfpxavN4J+9uq7M1qPZQUr6L8dMTWzAi1B4cs
+	UCB15xACNKjfcAiw+wLWQ13MMHWI5qbnxvyh13k2hCN3qX4U4rbgJKXTKgPPgfZ7u3vHrOw5j+5
+	mqh7t9yrve4d/nb6PiH1jKJz5QpmkW9PvRkjkSC5LYrjUveCbKcOtONnrNUXlz0gxwP6mjcec2n
+	oqiPYOREwkf7x0rytBcB6YRwVaMu/pNHcURJiVx2eM+FXMnMMowaWGcF1Y+PWCkTeRjdJBXPNUQ
+	==
+X-Received: by 2002:a17:90a:d2d0:b0:3bc:ce5b:1f0d with SMTP id 98e67ed59e1d1-3bcce5b2106mr7101093a91.0.1798807201861;
+        Fri, 01 Jan 2027 04:40:01 -0800 (PST)
+X-Received: by 2002:a17:90a:d2d0:b0:3bc:ce5b:1f0d with SMTP id 98e67ed59e1d1-3bcce5b2106mr7101086a91.0.1798807201428;
+        Fri, 01 Jan 2027 04:40:01 -0800 (PST)
+Received: from [192.168.192.72] ([50.47.133.238])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm36087928a91.4.2027.01.01.04.40.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 01 Jan 2027 04:40:00 -0800 (PST)
+Message-ID: <cec5251c-e72b-4df7-9578-c2aa8470c403@canonical.com>
+Date: Fri, 1 Jan 2027 04:39:59 -0800
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -58,261 +103,209 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1a25:b0:595:972d:4f3 with SMTP id
- 5614622812f47-595972d0c92mr9696380b6e.1.1798770050470; Thu, 31 Dec 2026
- 18:20:50 -0800 (PST)
-Date: Thu, 31 Dec 2026 18:20:50 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b370d82.c414113d.21e78.1374.GAE@google.com>
-Subject: [syzbot] [erofs?] memory leak in prepare_creds (8)
-From: syzbot <syzbot+77e62b4a65499623a9e7@syzkaller.appspotmail.com>
-To: brauner@kernel.org, chao@kernel.org, gscrivan@redhat.com, jack@suse.cz, 
-	linux-erofs@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, paul@paul-moore.com, sergeh@kernel.org, 
-	syzkaller-bugs@googlegroups.com, xiang@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] Revert "userns: Let LSMs deny the CAP_SETFCAP
+ snapshot for mapping uid 0"
+To: "Dr. David Alan Gilbert" <linux@treblig.org>
+Cc: Danish Khateeb <danishkhateeb03@gmail.com>,
+ Christian Brauner <brauner@kernel.org>, Paul Moore <paul@paul-moore.com>,
+ Serge Hallyn <serge@hallyn.com>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
+ <mic@digikod.net>, Bradley Morgan <bradley.morgan@linux.dev>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>,
+ Georgia Garcia <georgia.garcia@canonical.com>,
+ James Morris <jmorris@namei.org>,
+ Adam Williamson <adamwill@fedoraproject.org>,
+ linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+ apparmor@lists.ubuntu.com, linux-fsdevel@vger.kernel.org,
+ regressions@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261231190023.147890-1-danishkhateeb03@gmail.com>
+ <20261231190023.147890-3-danishkhateeb03@gmail.com>
+ <8b597657-1547-4df4-a900-f82a18b4647a@canonical.com>
+ <azbz2NP8DM9r5wCs@gallifrey>
+Content-Language: en-US
+From: John Johansen <john.johansen@canonical.com>
+Autocrypt: addr=john.johansen@canonical.com; keydata=
+ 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 lT9Q
+Organization: Canonical
+In-Reply-To: <azbz2NP8DM9r5wCs@gallifrey>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello,
+On 12/31/26 16:31, Dr. David Alan Gilbert wrote:
+> * John Johansen (john.johansen@canonical.com) wrote:
+>> On 12/31/26 11:00, Danish Khateeb wrote:
+>>> This reverts commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7.
+>>>
+>>> That commit asks the LSMs for CAP_SETFCAP whenever a user namespace is
+>>> created, and if they deny it, the namespace can't map uid 0. Existing
+>>> policies never had to allow that. In Fedora, xdm_t can create user
+>>> namespaces but lacks cap_userns { setfcap }, so bubblewrap, which nests
+>>> two of them, fails there:
+>>>
+>>>     bwrap: setting up uid map: Operation not permitted
+>>>
+>>> GTK loads images in such a sandbox, so lightdm-gtk-greeter aborts and
+>>> there is no login screen.
+>>>
+>>> This reopens the gap that the commit closed. As in v7.4, a task can map
+>>> uid 0 in a namespace it creates even if an LSM denies it CAP_SETFCAP.
+>>> Fixing that needs a way that doesn't break existing policies.
+>>>
+>>
+>> 1. There are valid reasons to deny it. Mapping uid 0 is a security sensitive
+>>     operation, and it should be controlled.
+>> 2. LSMs don't have to deny it. It is determined by the policy.
+>>
+>> So why shouldn't this be done at the LSM policy level, which is possible,
+>> instead of taking away the ability for the LSM to mediate the usage.
+>>
+>> The argument for the revert could be applied to almost every LSM hook.
+> 
+> I think the argument for the revert is it's broken existing userspace
+> and it takes some thinking to figure out a clean fix.
+> 
+I get that. The point I was making is security systems/policy do that
+all the time. Some times the correct solution is to fix policy, some
+times its fixing the kernel.
 
-syzbot found the following issue on:
+In this case I do think fixing the kernel is likely the better solution,
+as the new CAP_SETFCAP check, conflates (at least from the LSMs pov) a
+previously existing check with this new use case. So we already have
+existing policy that doesn't want to allow CAP_SETFCAP and that is being
+applied to this use case.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=15300383580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=4f1796844377b032
-dashboard link: https://syzkaller.appspot.com/bug?extid=77e62b4a65499623a9e7
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=14dae5e9580000
+But I would like to hear from Serge on this. The specific patch being
+reverted is a fix to db2e718a47984b9d71ed890eb2ea36ecf150de18. being a fix
+I don't think a simple revert to just 2397c70f76451e3d6b8f85458229b8f93b1f5cb7
+is necessarily the correct solution here.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/a022563ec3e0/disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/affe5d663df0/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/92b6b7fcc5d5/bzImage-a79543c1.xz
+>> Now if the argument is lets not conflate CAP_SETFCAP, and add a new LSM
+>> hook for this instead. That is something I can agree with.
+> 
+> I don't know the LSM detail; but generally if you're adding a new check
+> you can't break existing (sane) userspace. This is of course a pain,
 
-The issue was bisected by AI to:
+but it doesn't break systems that don't have an LSM enabled. That is the
+case that can't break. An LSM should enforce its policy, and that can
+cause failures.
 
-commit 058884d234889bac5f71f77bc317adf7868a0f6d
-Author: Giuseppe Scrivano <gscrivan@redhat.com>
-Date:   Tue Aug 4 05:58:42 2026 +0000
+Its easy to have an LSM fail new checks, and from a security pov failing
+closed is the correct thing todo. We tend not to do that as it is painful
+and breaks people (and annoys devs).
 
-    erofs: accept source file descriptor via fsconfig
+Breaking existing (sane) userspace is something LSMs do all the time. It
+is just the nature of having a tighter security policy than the system an
+application was developed on. As for what is "sane" that will often depend
+on the use case.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=c824acfa-5c33-41ab-8205-a3d05a0a9913
+> especially with multiple LSMs which interact in random ways.
+> 
+> Dave
+> 
+>>
+>>> Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
+>>> Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
+>>> Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
+>>> Suggested-by: Paul Moore <paul@paul-moore.com>
+>>> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+>>> ---
+>>>
+>>> Notes:
+>>>       Tested in VMs on 98540d5e5c12, with KASAN and lockdep:
+>>>                                             before    after
+>>>         Fedora 45, SELinux enforcing:
+>>>           lightdm login screen              missing   shown
+>>>           in xdm_t, as user lightdm:
+>>>             bwrap --unshare-all --dev       EPERM     ok
+>>>             unshare -r unshare -r           EPERM     ok
+>>>           in xdm_t, as root:
+>>>             unshare -r                      EPERM     ok
+>>>         AppArmor, profile without setfcap:
+>>>           bwrap --unshare-all --dev         EPERM     ok
+>>>           unshare -r unshare -r             EPERM     ok
+>>>         Landlock without CAP_SETFCAP:
+>>>           mapping uid 0                     EPERM     ok
+>>>       The root and Landlock lines are the gap that this reopens. The namespaces
+>>>       setfcap_test selftest passes, and the results of Landlock's cap_test are
+>>>       the same before and after.
+>>>       An LLM was used to help with this patch.
+>>>
+>>>    include/linux/user_namespace.h | 5 ++---
+>>>    kernel/user_namespace.c        | 8 +-------
+>>>    2 files changed, 3 insertions(+), 10 deletions(-)
+>>>
+>>> diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+>>> index 370961fde45f..91232053775d 100644
+>>> --- a/include/linux/user_namespace.h
+>>> +++ b/include/linux/user_namespace.h
+>>> @@ -86,9 +86,8 @@ struct user_namespace {
+>>>    	kgid_t			group;
+>>>    	struct ns_common	ns;
+>>>    	unsigned long		flags;
+>>> -	/* parent_could_setfcap: true if the creator of this ns could use
+>>> -	 * CAP_SETFCAP in the parent ns at the child ns creation time.
+>>> -	 */
+>>> +	/* parent_could_setfcap: true if the creator if this ns had CAP_SETFCAP
+>>> +	 * in its effective capability set at the child ns creation time. */
+>>>    	bool			parent_could_setfcap;
+>>>    #ifdef CONFIG_KEYS
+>>> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+>>> index 46e0ea2bcad0..7491dc4c05b2 100644
+>>> --- a/kernel/user_namespace.c
+>>> +++ b/kernel/user_namespace.c
+>>> @@ -128,13 +128,7 @@ int create_user_ns(struct cred *new)
+>>>    	if (!ns)
+>>>    		goto fail_dec;
+>>> -	/*
+>>> -	 * verify_root_map() relies on this once the creator only has
+>>> -	 * capabilities in the new namespace.  Let LSMs deny it, but do not
+>>> -	 * audit: the creator may never map uid 0.
+>>> -	 */
+>>> -	ns->parent_could_setfcap =
+>>> -		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
+>>> +	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP);
+>>>    	ret = ns_common_init(ns);
+>>>    	if (ret)
+>>
 
-AI-generated root cause summary:
-In `fs/erofs/super.c`, `erofs_fc_parse_source()` accepts `FSCONFIG_SET_FD`
-(`fs_value_is_file`) for the `"source"` mount parameter and unconditionally
-steals the `struct file` reference into `sbi->dif0.file` without checking
-`CONFIG_EROFS_FS_BACKED_BY_FILE` or validating the file (e.g., via
-`file_check_backing()` or rejecting pseudo-filesystem / `[fscontext]` files),
-deferring those checks until `erofs_fc_get_tree()`. When a caller sets an erofs
-`fs_context`'s `"source"` fd to its own `[fscontext]` fd (or forms a cycle
-between two `[fscontext]` fds), a permanent reference cycle is created:
-`file->private_data` -> `fs_context->s_fs_info` -> `erofs_sb_info->dif0.file` ->
-`file`. Because closing the fd never drops `file->f_count` to zero,
-`fscontext_release()` / `put_fs_context()` / `erofs_fc_free()` never run,
-permanently leaking the `struct file`, `fs_context`, `erofs_sb_info`,
-`erofs_dev_context`, `fc_log`, `fc->source`, and referenced `cred` / LSM blob /
-namespaces. The `"device"` parameter (`Opt_device`) in `erofs_fc_parse_param()`
-has the same flaw, checking only `FMODE_READ` (which `[fscontext]` satisfies via
-`O_RDWR`) before storing `param->file` in `dif->file`.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=77e62b4a65499623a9e7
-
-AI patch candidate, your feedback is welcome:
-erofs: validate backing files before storing them
-https://lore.kernel.org/all/0ba5f05b-0d78-4e92-b7b6-a31a244d5f84@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+77e62b4a65499623a9e7@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 058884d23488 ("erofs: accept source file descriptor via fsconfig")
-
-2026/12/27 22:37:13 executed programs: 82
-2026/12/27 22:37:19 executed programs: 96
-2026/12/27 22:37:26 executed programs: 110
-2026/12/27 22:37:32 executed programs: 124
-BUG: memory leak
-unreferenced object 0xffff88810354b3c0 (size 184):
-  comm "syz-executor", pid 5799, jiffies 4294941766
-  hex dump (first 32 bytes):
-    02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc 3ca50189):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4783 [inline]
-    slab_alloc_node mm/slub.c:5093 [inline]
-    kmem_cache_alloc_noprof+0x2dd/0x3f0 mm/slub.c:5107
-    prepare_creds+0x22/0x570 kernel/cred.c:186
-    copy_creds+0x44/0x290 kernel/cred.c:287
-    copy_process+0xe2a/0x3030 kernel/fork.c:2208
-    kernel_clone+0x101/0x710 kernel/fork.c:2837
-    __do_sys_clone+0x7f/0xb0 kernel/fork.c:2979
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-BUG: memory leak
-unreferenced object 0xffff888127218200 (size 32):
-  comm "syz-executor", pid 5799, jiffies 4294941766
-  hex dump (first 32 bytes):
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-    f8 b0 0a 00 81 88 ff ff 00 00 00 00 00 00 00 00  ................
-  backtrace (crc 3ed76659):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4783 [inline]
-    slab_alloc_node mm/slub.c:5093 [inline]
-    __do_kmalloc_node mm/slub.c:5600 [inline]
-    __kmalloc_noprof+0x352/0x520 mm/slub.c:5626
-    _kmalloc_noprof include/linux/slab.h:988 [inline]
-    _kzalloc_noprof include/linux/slab.h:1305 [inline]
-    lsm_blob_alloc+0x4d/0x80 security/security.c:219
-    lsm_cred_alloc security/security.c:236 [inline]
-    security_prepare_creds+0x2d/0x290 security/security.c:2921
-    prepare_creds+0x317/0x570 kernel/cred.c:216
-    copy_creds+0x44/0x290 kernel/cred.c:287
-    copy_process+0xe2a/0x3030 kernel/fork.c:2208
-    kernel_clone+0x101/0x710 kernel/fork.c:2837
-    __do_sys_clone+0x7f/0xb0 kernel/fork.c:2979
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-BUG: memory leak
-unreferenced object 0xffff888128df3b40 (size 192):
-  comm "syz.0.17", pid 5986, jiffies 4294941767
-  hex dump (first 32 bytes):
-    80 4a bf 85 ff ff ff ff 00 00 00 00 00 00 00 00  .J..............
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc 141bad35):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4783 [inline]
-    slab_alloc_node mm/slub.c:5093 [inline]
-    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
-    _kmalloc_noprof include/linux/slab.h:984 [inline]
-    _kzalloc_noprof include/linux/slab.h:1305 [inline]
-    alloc_fs_context+0x38/0x4a0 fs/fs_context.c:267
-    __do_sys_fsopen fs/fsopen.c:145 [inline]
-    __se_sys_fsopen fs/fsopen.c:121 [inline]
-    __x64_sys_fsopen+0xe1/0x200 fs/fsopen.c:121
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-BUG: memory leak
-unreferenced object 0xffff888129fcdc00 (size 512):
-  comm "syz.0.17", pid 5986, jiffies 4294941767
-  hex dump (first 32 bytes):
-    80 0a 28 13 81 88 ff ff 00 00 00 00 00 00 00 00  ..(.............
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc f161a594):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4783 [inline]
-    slab_alloc_node mm/slub.c:5093 [inline]
-    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
-    _kmalloc_noprof include/linux/slab.h:984 [inline]
-    _kzalloc_noprof include/linux/slab.h:1305 [inline]
-    erofs_init_fs_context+0x26/0x120 fs/erofs/super.c:1005
-    alloc_fs_context+0x1c4/0x4a0 fs/fs_context.c:295
-    __do_sys_fsopen fs/fsopen.c:145 [inline]
-    __se_sys_fsopen fs/fsopen.c:121 [inline]
-    __x64_sys_fsopen+0xe1/0x200 fs/fsopen.c:121
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-BUG: memory leak
-unreferenced object 0xffff88812a576980 (size 64):
-  comm "syz.0.17", pid 5986, jiffies 4294941767
-  hex dump (first 32 bytes):
-    00 00 00 00 04 00 00 01 00 00 00 00 00 00 00 00  ................
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc 8506e4da):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4783 [inline]
-    slab_alloc_node mm/slub.c:5093 [inline]
-    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
-    _kmalloc_noprof include/linux/slab.h:984 [inline]
-    _kzalloc_noprof include/linux/slab.h:1305 [inline]
-    erofs_init_fs_context+0x4d/0x120 fs/erofs/super.c:1009
-    alloc_fs_context+0x1c4/0x4a0 fs/fs_context.c:295
-    __do_sys_fsopen fs/fsopen.c:145 [inline]
-    __se_sys_fsopen fs/fsopen.c:121 [inline]
-    __x64_sys_fsopen+0xe1/0x200 fs/fsopen.c:121
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-BUG: memory leak
-unreferenced object 0xffff88812a4918a0 (size 96):
-  comm "syz.0.17", pid 5986, jiffies 4294941767
-  hex dump (first 32 bytes):
-    01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc df068dc2):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4783 [inline]
-    slab_alloc_node mm/slub.c:5093 [inline]
-    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
-    _kmalloc_noprof include/linux/slab.h:984 [inline]
-    _kzalloc_noprof include/linux/slab.h:1305 [inline]
-    fscontext_alloc_log fs/fsopen.c:106 [inline]
-    __do_sys_fsopen fs/fsopen.c:152 [inline]
-    __se_sys_fsopen fs/fsopen.c:121 [inline]
-    __x64_sys_fsopen+0x12a/0x200 fs/fsopen.c:121
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-BUG: memory leak
-unreferenced object 0xffff888113280a80 (size 176):
-  comm "syz.0.17", pid 5986, jiffies 4294941767
-  hex dump (first 32 bytes):
-    00 00 00 00 03 00 0a 02 e0 60 a8 85 ff ff ff ff  .........`......
-    80 4c 4c 00 81 88 ff ff 40 3b df 28 81 88 ff ff  .LL.....@;.(....
-  backtrace (crc 5ff20c1c):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4783 [inline]
-    slab_alloc_node mm/slub.c:5093 [inline]
-    kmem_cache_alloc_noprof+0x2dd/0x3f0 mm/slub.c:5107
-    alloc_empty_file+0x57/0x180 fs/file_table.c:262
-    alloc_file fs/file_table.c:396 [inline]
-    alloc_file_pseudo+0xd3/0x180 fs/file_table.c:427
-    __anon_inode_getfile+0xce/0x190 fs/anon_inodes.c:164
-    __anon_inode_getfd fs/anon_inodes.c:281 [inline]
-    anon_inode_getfd+0x68/0xc0 fs/anon_inodes.c:305
-    fscontext_create_fd fs/fsopen.c:97 [inline]
-    __do_sys_fsopen fs/fsopen.c:156 [inline]
-    __se_sys_fsopen fs/fsopen.c:121 [inline]
-    __x64_sys_fsopen+0x170/0x200 fs/fsopen.c:121
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-connection error: failed to recv *flatrpc.ExecutorMessageRawT: read tcp 127.0.0.1:45543->127.0.0.1:45556: read: connection reset by peer
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
