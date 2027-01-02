@@ -1,107 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798895313;
-	b=ROC4oZ6WIm+Sz9JwNTs9Vm7rHj7UJj/yoIUqyhhSJFNU5XnFnBuHVsFwyrwmytUC7Mry
-	 QOetIvVtBsxVWWeo0TsFa0VBs/vck174STGo9jbbtJaJeeHP5Psy2bq8MIh7dazLBZIxY
-	 QsAOLDImJgBI67/pba1+jEMETqt6NEgKQv9stxkJLUlONF/qPEyox6jxcjFivJDi3xE0g
-	 o9jJCj46zHqfKxCAI9Ji0nbMHHQUCL4Td7kMG3XVTkc8VCJa29Y5eoTqI18diCtNo8H9F
-	 0rbP3z9t1y0Jasa9yO05uWk4w3vOtJEaWFXmYczL2MUGB+VC34L8wpUkhGRcwvKWY7Q==
+	t=1798899541;
+	b=AHvw58tGn9s2XtnKPN6Fxw0yjAyYcneODWMd2ESdxQ7t2lJcPGyMWXNVsVo+Pw4fD7Ul
+	 /+hAH5kAbxKo9QrHByuFN2+O8N8a1CWtS/paBil9A9lFFYHQgLJyJBwDS66a9RkLdWC/e
+	 B4kaF8gfEHsVjfo1/VLKWllhbCNKT+qsCtkgOf3Ru3aL6HkDjPpw1wjmUXzMVUcixL1sn
+	 u003etnKG6XK4MQhvVtjhFACLt+FeBxRmgBKANlwoOMlJHqHLRRoAJpjC2HgZ/xo2veeB
+	 OHXsd2tAZdhUqxOKeszPpvPylLVp9Jruq4aWDdP1Pf250mAG+A5Z1rgdEMSshWRsipQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899541;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3mlBhaah3yIJtBv/dSuyLqH7dFbCydTGV8RwY8G722s=;
-	b=pCmdAQYVpyCWeqmTb/i34tjOumltYTEMo+qK+RHVAASuvFJBfYsnql1cfe042KC5rFDU
-	 ON43QMW6xKLpsq2qGXJumOYLoxuc1z0a1cHwUsssr1BwQolTwX3D7iLN49aOjrZi6YxVn
-	 i6bDkKzE9yWn15CMEubzFRSJbVjSfPeiypjkSb1JmtegYrTq3lUyvfYhoIK8nIWvghPAs
-	 uufcKsx+On5XSPcwDqBL/eFD2MFMeJtuDN0XAAoS9Rg20/1dTiApigfFib0hLGjM63+Sm
-	 SlyWlICAOxJlVsopX7Y0yM0C6WDvxUYZLp04JTgtzO1ACmyKxXHcYIdtMpt2GsAb/1Q==
+	 From:X-Google-Original-From:Received:X-Forwarded-Encrypted:X-Received:
+	 MIME-Version:Reply-To:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=1gFsNMxledhHUxFg6XeBAKYWinC0PtV6KxTQRo9saRw=;
+	b=AomNe9C9olPcw1lzAgj2d/o2oDhrnHDVA54JRxItzvs5XI3I/jYWD+FAvC4y1rIkvcss
+	 shVwhz8fb6M4dbGaNB9LxoIMeJWTzpI/gWFqcJ2l019Md7+nk5St70Oo8/7tZYbZKGy94
+	 6UzrLLuhytz/xfyKUBKY1lmkOWfUD7NMH7PvI9aPOnma6wz7aUSozD15d1FZilDSFo5zO
+	 lF86OlM0ezIezMLEfkbNJHfCPcaEd8Ld+uVnnHjIY8wrBCox3NNy1jtqc2+qnVurdAduu
+	 NZXUBGA+IkkOf0mrEq6CHbIuKFN3ebAgLOyMfnycaQLpxAp+4WVlTh50OqLrmKe3LxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0tvzBFdq;
-	arc=none smtp.remote-ip=209.85.210.44
-Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
+	dmarc=pass header.from=har.mn;
+	spf=pass smtp.mailfrom=har.mn;
+	dkim=pass header.d=har.mn header.i=@har.mn header.a=rsa-sha256 header.s=google header.b=SS0o8fRv;
+	arc=none smtp.remote-ip=209.85.160.42
+Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com [209.85.160.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE25606A686
-	for <linux-security-module@vger.kernel.org>; Sat,  2 Jan 2027 13:08:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BE25606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F04A606A68D
+	for <linux-security-module@vger.kernel.org>; Sat,  2 Jan 2027 14:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F04A606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=har.mn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=har.mn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0tvzBFdq
-Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-865be8e64d5so6070817a34.0
-        for <linux-security-module@vger.kernel.org>; Sat, 02 Jan 2027 05:08:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=har.mn header.i=@har.mn header.a=rsa-sha256 header.s=google header.b=SS0o8fRv
+Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-523fa40cc10so4902869fac.2
+        for <linux-security-module@vger.kernel.org>; Sat, 02 Jan 2027 06:18:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798895312; x=1799500112; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3mlBhaah3yIJtBv/dSuyLqH7dFbCydTGV8RwY8G722s=;
-        b=0tvzBFdqayyp/qtRshGXyXFaidMUczCg0VyQzcCsvAKQ0axK/jeotxLspYiTdJHf1i
-         DdTJmuoub2LkVtrlroK3NhwHRCLWLZbuCT3LxPbcjleoqLg83uLpSlYKhwG3m2yzEskY
-         +jKj1StIq0VRqbKHYbBeilZOjp7agU7gSjm8Po6miozweAz6+hwECXvWSayUsG2CN9Op
-         TUUAeJaZQlwl8xz4SBgKczDqZHyrN27fPWP6Qh6CJPdlLQt73kX78RtF6jvSrZA2QxM9
-         pFNiqwUj8fWQZPkpWWGRKj8RFXMlpOK+bFVn5jTlM/SM9oyGmQaVLO/wp0yt3DCxaRnr
-         0hjw==
+        d=har.mn; s=google; t=1798899539; x=1799504339; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:reply-to:mime-version
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1gFsNMxledhHUxFg6XeBAKYWinC0PtV6KxTQRo9saRw=;
+        b=SS0o8fRvVF5vnn0UxFqTgpCWoJ64EH6IOvSsXxCAhy4tNHo4JeIqdZEeboeTBQ0Kmo
+         wg3uzQCMqVcPoRila385COtTtl5fFX4T4FUCLIgG2jycDH22eU45f8pOj6nBD/7TWGig
+         XzPKQv8ghFhW9kBU3L4dm+Vk2gVRgNy8g7VayDSKc8NgFIQ41psR18Eslhd4kWpgvxdv
+         /uab1DQNsXili+zayK6vZgSvtTxdyzq1vzgeWDl9LOEik7zPaYkiPEoGyjy/SQIFdQcX
+         AIB9SCXEWBrq2MjAgW/DpSdCFcPWs6FYF/E4U6DKH+hoLWP5IgdqRLJCc++lI3W1U9Wg
+         wiGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798895312; x=1799500112;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3mlBhaah3yIJtBv/dSuyLqH7dFbCydTGV8RwY8G722s=;
-        b=MIzKiFeDiPuhylb4jOIVkxfcDJ8ryJ+1k53VDwB4OPv0FSZH3tIwOLB+3DxJsCGNAH
-         d3mz1luZ4jOnkNcJVF3WnXHqBhcEixf6yiBnoL5RJRYt6PxldVh/8im0sn/NCUDxqevZ
-         pg3KK/nTJUdgA0YZI7oPVQ9egODaK8qna0f/LJ0rwhhtrFhEooSF3qzgb5LL/iaiCHE8
-         mNzgKdvlR1IC5I2ZC2SmHobbmxQXfFlmcS6G3JiR/cIOK6nVxYqzxCvpDP7CV07HKC2R
-         wR4mjUgAYnqiOTACjobwbP9+fJD9/tKSfsBHqjZ4sYHwHUR6T9YpHgWd+8crzhSm1Zwq
-         eVAw==
-X-Forwarded-Encrypted: i=1; AL+hErE+dar44j2hMf3WWzy4LK+0mLmcCyGHSIkQdEXl/QaOWeGId7cycvcR4qGQ4XPMymI18iSJxBbhFW1LwHqdK3vV2r5ScZ8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBZkvWLvFYugKRglaKSzVefR/3VbWcdcgxpgMSamAqabO9Uegp
-	w1ZsogaCZXrgkqwixJtz2UFfL6r8icQ9Jb0cCuPYcvElrlGReCGcledh
-X-Gm-Gg: AZFdTZcDQwZLAcsszk01lRB15QRfNbOpnj6KHbAEI0CXYGAdX9Yp4FRvCdDBvRxdof1
-	mJgeqG59344lxy1MJOtdUPHsXg/34+sde5KHZBr99wQcCyrsrNQisqTB0De7VS/qD3hPYgN3t1M
-	e2kSGB4XgnGX9UaOXe62IIvNQFugBMuJcIi1VpzqqRXFJuzMVCuA9d8u1jf7ZIV377SotJLaZep
-	gjKoXSdvpmntKvPIuNz4QjHF2WwFekFedIyqspdePd6W1E1OPfzSCEjApHxbunrcz68ldoAKxfw
-	T0qTSpdK9NCsW4Ao9LDmtexdgFZJDuT3KU9to5an3KbKmk+0A9QLm3Ksqie81zt1DnyjfBsRAOM
-	oxV9Vq/x0FKy/f9xyrVI+nOA/ELglMzccYdIoNnl0AP1Xhbu7cN/PBn1GeyJdGRgVP0Pi4JtqjE
-	MRhGqIJtB3Dg/3Ar4p+pmzi2LTEM1N9NtGcGeF8kbr01fy8YovlecG5Qsn2zVK2RmcI8WV8fuRY
-	V3tu2oFy5UMCh2W9DM6PvVAfLZpFhQBxILhSaYqJ3xFECvcTj5ENSMqmAezKzZ8/FtndznErUFD
-	m3kevkxnAYFR6VaILq6Ea92ojdsQ9Hx9mprRIIvY4s9FA1nBbrQD1J0Sxsz5FB39hYADn11gROR
-	5J3ks9thXKutR9UZe
-X-Received: by 2002:a05:6820:4d04:b0:769:1328:bcb0 with SMTP id 006d021491bc7-7691328c710mr1849858eaf.9.1798895312294;
-        Sat, 02 Jan 2027 05:08:32 -0800 (PST)
-Received: from archlinux.lan ([136.34.156.120])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-75b53e7e1ccsm9429765eaf.14.2027.01.02.05.08.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 05:08:30 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	John Johansen <john.johansen@canonical.com>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Christian Brauner <brauner@kernel.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	"Dr. David Alan Gilbert" <linux@treblig.org>,
-	Adam Williamson <adamwill@fedoraproject.org>,
-	selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	linux-security-module@vger.kernel.org,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user namespace
-Date: Sat,  2 Jan 2027 07:08:28 -0600
-Message-ID: <20270102130828.11726-1-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <azhkhN1K9lxKNysL@hallyn.com>
-References: <azhkhN1K9lxKNysL@hallyn.com>
+        d=1e100.net; s=20260707; t=1798899539; x=1799504339;
+        h=content-type:cc:to:subject:message-id:date:reply-to:mime-version
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1gFsNMxledhHUxFg6XeBAKYWinC0PtV6KxTQRo9saRw=;
+        b=BUVH46XhkyGXjI+0w+3/5TdYs/2XNCbGLjlcjgR0X2IUdVs4Nyd3ojuHauEujs3P0f
+         sPfaBXCJ+f77diPtrWUF2rJZzLBfwkfLcB2u9rZu5Sy3BuUEBt69jxfAVuK6pVU1pjUM
+         f5wPEoto/7E2hguz55YdxFmX1tchJizEWGqbx6iIWjFqZh+V3Iwtnn3HW8yvp5x8a7u/
+         jbxg3kPhiNshwR7T4NwwRwMnXIgLIpWVCRiPXSqD+BwT5a1XRvuDFQRHZlMZJB6oPQc9
+         Xzw/wGB6bI0uC966+h4oz7dBwBZXc7Phdc2vpvGD1/Qoksj6o67flEOWa7XjD0FADpmg
+         rQqA==
+X-Forwarded-Encrypted: i=1; AL+hErEImVlP+pN04/z8rWNNQa5R6tgiO5kQiPb8pu1J/wEGYoWYto7xx/1zg678/C/41XDpjh+O2H3MSvNpAsZEPMhFBnpOg5I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyg2M6sVcdLJPHVVaLlaYw7PtwPUYOVBbFY7v6pWWH1zPV7F82
+	17EyJjlrZmBTAPn8rTz9EUMf5Bn6VM3RESHpT1TTKbKqLXX7sFhi/pd/AugT2sFaWkCrH3tMoR+
+	F9Vk=
+X-Gm-Gg: AZFdTZfStolM3BsiLAmtDFY60kbB6iHAiGYza9ezgRkxT4UnqPIqR/lRpXcarTLwi5u
+	+dub0GPuNM4w0fcYe9tCz/yvkdxA6FcF5RHMPw/vo0L2GSTF1xj+CYlYrespaS3cYXdfRRqjGcn
+	pRtfen7eqc0rBKsk6CjoaqH30cfxrA0Wz3pjO0LeTxhb9zSPaedwHi8ccqET3SmIjxWzvCdwQds
+	HgtNVFLf2zjLCcYqui9ziBfWV+BI8l3eo8/zT8d214hdOlGSZDFmYE1P+6p0mNANVo3pE5XijJl
+	J8zjLrKywcqsuvHashkD+bdsIoiuK23wU1NdRSbT4pZyojZo5ArAumyU0AlQW95rASTR05OjMEZ
+	QJWjlsYJGWa6Yzt8AwIvY2PZLs6SGoei8cM6g44RE+/bMDzhvCreu67dh1vFbsGRUVWh7zsB8+S
+	bPMeGWzZTgASE/6pRgOqg7kr3nmFVNEyKEComiWv4lfAGGUvl4F1tM6+1ltNWqaium4n88yYQST
+	2ZMjVD8vXkGLxVL3/rCM1Mr8JUu8n6GV5QejVeHcWfdwwR8yaeUT0LQv3fY9DHkXX1N4wKGFLlJ
+	wKUrKWaQu8EllyhwFzLfN09x1RPS/5TWlrScxuEtXGDJu22UZ/O+i/CzO/pqmjic9RYnICMACQ=
+	=
+X-Received: by 2002:a05:6808:130a:b0:4d6:92b3:c1b7 with SMTP id 5614622812f47-589a3eaac96mr34873997b6e.58.1798899538802;
+        Sat, 02 Jan 2027 06:18:58 -0800 (PST)
+Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com. [209.85.160.42])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585664aad72sm31566457b6e.8.2027.01.02.06.18.58
+        for <linux-security-module@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 02 Jan 2027 06:18:58 -0800 (PST)
+From: Russell Harmon <russ@har.mn>
+X-Google-Original-From: Russell Harmon <rus@har.mn>
+Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-48ed0b68895so6340253fac.1
+        for <linux-security-module@vger.kernel.org>; Sat, 02 Jan 2027 06:18:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHZ8q33fzUdQPu88jw0qR732miP678S67kbMPcIBUDVW2+m/uLAwprxqonXcHnIvb9/ELccmgUhBJg3Btg+d9UDtTpZ7XU=@vger.kernel.org
+X-Received: by 2002:a05:6808:6ec9:b0:4e5:a74e:d6c0 with SMTP id
+ 5614622812f47-589a40ad4f1mr32196943b6e.64.1798899538174; Sat, 02 Jan 2027
+ 06:18:58 -0800 (PST)
 X-Mailing-List: linux-security-module@vger.kernel.org
 List-Id: <linux-security-module.vger.kernel.org>
 List-Post: <mailto:linux-security-module@vger.kernel.org>
@@ -111,27 +98,134 @@ List-Unsubscribe: <mailto:linux-security-module+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-security-module+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Reply-To: russ@har.mn
+Date: Sat, 2 Jan 2027 06:18:32 -0800
+X-Gmail-Original-Message-ID: <CA+zrezQM5EKJnGGt_tBV4sD3x6QC0h0q9=nmqxd0Hn6rkyE+_A@mail.gmail.com>
+X-Gm-Features: Aa3M54qbItNtgIz-ohb-8SpmEba3f8pmig7tfK4RQ0NSEyFNTmW36zQUyWBh_TI
+Message-ID: <CA+zrezQM5EKJnGGt_tBV4sD3x6QC0h0q9=nmqxd0Hn6rkyE+_A@mail.gmail.com>
+Subject: [BUG] vfs_getxattr_alloc() slab out-of-bounds read/write when xattr
+ grows from 0 bytes (plus SELinux/ksmbd siblings)
+To: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Jan 01, 2027 at 08:44:20PM -0600, Serge E. Hallyn wrote:
-> Did you say 4.9?  As in v4.9, Oct 6 2016?  Is that actually the latest
-> kernel under which bwrap needs to map uid 0?
+Subject: [PATCH] xattr: do not re-query handler with size 0 in
+vfs_getxattr_alloc()
 
-Yes, v4.8 was the last one that needed it.
+Affected version: verified on mainline commit 21a7f44fd076 (7.4 merge
+window) and 6.18; introduced in commit 1601fbad2b14 ("xattr: define
+vfs_getxattr_alloc and vfs_xattr_cmp").
 
-> But this will only be a problem for bwrap being executed in a domain which
-> denies cap_setfcap, like xdm_t.  (right?)
+Triggering conditions: CONFIG_SECURITY=y with any filesystem whose xattr
+handler treats size == 0 as a size query even when value != NULL (such
+as FUSE with CONFIG_FUSE_FS=y, including unprivileged FUSE mounts under
+CONFIG_USER_NS=y, or concurrent setxattr() on filesystems like btrfs).
 
-Yes. In Fedora 45, that's 7 of the 114 domains that can create user
-namespaces.
+Problem description:
+vfs_getxattr_alloc() queries an extended attribute's length with
+handler->get(..., NULL, 0), allocates error + 1 bytes if needed, and
+then calls handler->get(..., value, error).
 
-> And if you map host uid 0 into a new user namespace, where you get
-> cap_setfcap, then you regain that capability.
+When the initial size query returns 0, krealloc() allocates a 1-byte
+zeroed buffer (or an existing buffer is reused without reallocation),
+and the second call invokes handler->get(..., value, 0) with size == 0.
+Multiple xattr handlers follow getxattr(2) semantics and treat size == 0
+as a size query regardless of whether value is non-NULL, including
+fuse_getxattr(), btrfs_getxattr(), ceph, gfs2, hfsplus, ntfs3, afs, and
+orangefs (note also xattr_getsecurity()'s own "!value || !size" check).
 
-Not if an LSM denies it, because cap_convert_nscap() asks the LSM again. With
-the revert, tasks that SELinux, AppArmor or Landlock deny CAP_SETFCAP can map
-uid 0, but still can't write file capabilities there. Tasks that don't have
-CAP_SETFCAP at all still can't map it.
+If the xattr length changes from 0 to N > 0 between the two calls
+(deterministically from a FUSE daemon, or via a concurrent setxattr()),
+the second handler->get() leaves value untouched and returns N (up to
+XATTR_SIZE_MAX = 65536).  vfs_getxattr_alloc() then returns N while
+*xattr_value still points to a 1-byte (or undersized) allocation.
 
-Thanks,
-Danish
+Verifiable impact on callers:
+- cap_inode_getsecurity() (security/commoncap.c): reads cap->magic_etc
+  (4 bytes) out of bounds on the 1-byte buffer.  If N is 20 or 24 and
+  the uninitialized/adjacent slab bytes match a v2 or v3 capability
+  header (byte 0 is zeroed by memset(value, 0, 1), matching the
+  little-endian low byte 0x00 of VFS_CAP_REVISION_2/3), it returns the
+  1-byte buffer as a 20- or 24-byte buffer to xattr_getsecurity(), which
+  copies 20 or 24 bytes to userspace via getxattr(2); for v3 (24 bytes),
+  it also reads nscap->rootid at offset 20 and, when mappedroot is valid
+  and non-zero, writes 4 bytes to offset 20 (slab out-of-bounds write).
+- evm_calc_hmac_or_hash() (security/integrity/evm/evm_crypto.c): hashes
+  up to N bytes out of bounds and sets xattr_size = size, allowing a
+  subsequent loop iteration to skip krealloc() and write a later xattr
+  past the end of the undersized buffer.
+- evm_main.c, ima_appraise.c, ima_main.c, ima_template_lib.c, and
+  aa_xattrs_match() (security/apparmor/domain.c): out-of-bounds reads up
+  to N bytes (and an out-of-bounds write in ima_main.c when the inflated
+  xattr_len is passed to the second ima_read_xattr() call).
+
+Fix:
+Skip the second handler->get() call when the initial size query returns
+0, and verify that a nonzero fetch does not return more bytes than the
+size passed to the handler (returning -EIO if a handler violates that
+contract).  Widen size to size_t before adding 1 to avoid signed
+overflow.
+
+Reproducer and testing status:
+No reproducer has been run yet; this report is based on static source
+analysis.  The patch below has been compile-tested (fs/xattr.o builds
+without warnings on commit 21a7f44fd076 with KASAN enabled) and checked
+with scripts/checkpatch.pl (0 errors, 0 warnings), but has not yet been
+runtime-tested.
+
+AI assistance disclosure (per Documentation/process/generated-content.rst):
+The issue in vfs_getxattr_alloc() / cap_inode_getsecurity() was
+initially noticed during AI-assisted static/formal analysis of LSM hooks
+on 6.18 and 7.4 using Anthropic Claude. Google Gemini (Gemini 4 Neon,
+via Antigravity / T3 Code) was then used to audit fs/xattr.c and its callers on
+mainline commit 21a7f44fd076, draft the fix below, compile-check fs/xattr.o, run
+scripts/checkpatch.pl, and draft this message.  I have reviewed the
+analysis and patch and take responsibility for the submission.
+
+Fixes: 1601fbad2b14 ("xattr: define vfs_getxattr_alloc and vfs_xattr_cmp")
+Signed-off-by: Russell Harmon <russ@har.mn>
+---
+ fs/xattr.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/fs/xattr.c b/fs/xattr.c
+index d9f035610f0b..111111111111 100644
+--- a/fs/xattr.c
++++ b/fs/xattr.c
+@@ -402,7 +402,7 @@ vfs_getxattr_alloc(const struct mnt_idmap *idmap,
+struct dentry *dentry,
+  const struct xattr_handler *handler;
+  struct inode *inode = dentry->d_inode;
+  char *value = *xattr_value;
+- int error;
++ int error, size;
+
+  error = xattr_permission(idmap, inode, name, MAY_READ);
+  if (error)
+@@ -417,15 +417,21 @@ vfs_getxattr_alloc(const struct mnt_idmap
+*idmap, struct dentry *dentry,
+  if (error < 0)
+  return error;
+
+- if (!value || (error > xattr_size)) {
+- value = krealloc(*xattr_value, error + 1, flags);
++ size = error;
++ if (!value || ((size_t)size > xattr_size)) {
++ value = krealloc(*xattr_value, (size_t)size + 1, flags);
+  if (!value)
+  return -ENOMEM;
+- memset(value, 0, error + 1);
++ memset(value, 0, (size_t)size + 1);
+  }
+
+- error = handler->get(handler, dentry, inode, name, value, error);
+  *xattr_value = value;
++ if (!size)
++ return 0;
++
++ error = handler->get(handler, dentry, inode, name, value, size);
++ if (error > size)
++ return -EIO;
+  return error;
+ }
